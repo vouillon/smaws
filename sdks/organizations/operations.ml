@@ -1,7 +1,63 @@
 open Types
 open Service_metadata
 
-module AcceptHandshake = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `HandshakeAlreadyInStateException of handshake_already_in_state_exception
+    | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+    | `HandshakeNotFoundException of handshake_not_found_exception
+    | `InvalidHandshakeTransitionException of invalid_handshake_transition_exception
+    | `InvalidInputException of invalid_input_exception
+    | `MasterCannotLeaveOrganizationException of master_cannot_leave_organization_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `DuplicatePolicyAttachmentException of duplicate_policy_attachment_exception
+    | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `PolicyTypeNotEnabledException of policy_type_not_enabled_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception
+    | `AccountAlreadyClosedException of account_already_closed_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `ConflictException of conflict_exception
+    | `FinalizingOrganizationException of finalizing_organization_exception
+    | `AlreadyInOrganizationException of already_in_organization_exception
+    | `DuplicateOrganizationalUnitException of duplicate_organizational_unit_exception
+    | `ParentNotFoundException of parent_not_found_exception
+    | `DuplicatePolicyException of duplicate_policy_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `PolicyTypeNotAvailableForOrganizationException of
+      policy_type_not_available_for_organization_exception
+    | `OrganizationNotEmptyException of organization_not_empty_exception
+    | `OrganizationalUnitNotEmptyException of organizational_unit_not_empty_exception
+    | `OrganizationalUnitNotFoundException of organizational_unit_not_found_exception
+    | `PolicyInUseException of policy_in_use_exception
+    | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+    | `AccountNotRegisteredException of account_not_registered_exception
+    | `CreateAccountStatusNotFoundException of create_account_status_not_found_exception
+    | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+    | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+    | `PolicyNotAttachedException of policy_not_attached_exception
+    | `RootNotFoundException of root_not_found_exception
+    | `PolicyTypeAlreadyEnabledException of policy_type_already_enabled_exception
+    | `AccountOwnerNotVerifiedException of account_owner_not_verified_exception
+    | `DuplicateHandshakeException of duplicate_handshake_exception
+    | `ChildNotFoundException of child_not_found_exception
+    | `DestinationParentNotFoundException of destination_parent_not_found_exception
+    | `DuplicateAccountException of duplicate_account_exception
+    | `SourceParentNotFoundException of source_parent_not_found_exception
+    | `AccountAlreadyRegisteredException of account_already_registered_exception
+    | `InvalidResponsibilityTransferTransitionException of
+      invalid_responsibility_transfer_transition_exception
+    | `ResponsibilityTransferAlreadyInStatusException of
+      responsibility_transfer_already_in_status_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
     | `AccessDeniedForDependencyException _ ->
@@ -23,6 +79,68 @@ module AcceptHandshake = struct
         "com.amazonaws.organizations#MasterCannotLeaveOrganizationException"
     | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
     | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
+    | `DuplicatePolicyAttachmentException _ ->
+        "com.amazonaws.organizations#DuplicatePolicyAttachmentException"
+    | `PolicyChangesInProgressException _ ->
+        "com.amazonaws.organizations#PolicyChangesInProgressException"
+    | `PolicyNotFoundException _ -> "com.amazonaws.organizations#PolicyNotFoundException"
+    | `PolicyTypeNotEnabledException _ ->
+        "com.amazonaws.organizations#PolicyTypeNotEnabledException"
+    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
+    | `UnsupportedAPIEndpointException _ ->
+        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
+    | `AccountAlreadyClosedException _ ->
+        "com.amazonaws.organizations#AccountAlreadyClosedException"
+    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
+    | `ConflictException _ -> "com.amazonaws.organizations#ConflictException"
+    | `FinalizingOrganizationException _ ->
+        "com.amazonaws.organizations#FinalizingOrganizationException"
+    | `AlreadyInOrganizationException _ ->
+        "com.amazonaws.organizations#AlreadyInOrganizationException"
+    | `DuplicateOrganizationalUnitException _ ->
+        "com.amazonaws.organizations#DuplicateOrganizationalUnitException"
+    | `ParentNotFoundException _ -> "com.amazonaws.organizations#ParentNotFoundException"
+    | `DuplicatePolicyException _ -> "com.amazonaws.organizations#DuplicatePolicyException"
+    | `MalformedPolicyDocumentException _ ->
+        "com.amazonaws.organizations#MalformedPolicyDocumentException"
+    | `PolicyTypeNotAvailableForOrganizationException _ ->
+        "com.amazonaws.organizations#PolicyTypeNotAvailableForOrganizationException"
+    | `OrganizationNotEmptyException _ ->
+        "com.amazonaws.organizations#OrganizationNotEmptyException"
+    | `OrganizationalUnitNotEmptyException _ ->
+        "com.amazonaws.organizations#OrganizationalUnitNotEmptyException"
+    | `OrganizationalUnitNotFoundException _ ->
+        "com.amazonaws.organizations#OrganizationalUnitNotFoundException"
+    | `PolicyInUseException _ -> "com.amazonaws.organizations#PolicyInUseException"
+    | `ResourcePolicyNotFoundException _ ->
+        "com.amazonaws.organizations#ResourcePolicyNotFoundException"
+    | `AccountNotRegisteredException _ ->
+        "com.amazonaws.organizations#AccountNotRegisteredException"
+    | `CreateAccountStatusNotFoundException _ ->
+        "com.amazonaws.organizations#CreateAccountStatusNotFoundException"
+    | `EffectivePolicyNotFoundException _ ->
+        "com.amazonaws.organizations#EffectivePolicyNotFoundException"
+    | `ResponsibilityTransferNotFoundException _ ->
+        "com.amazonaws.organizations#ResponsibilityTransferNotFoundException"
+    | `PolicyNotAttachedException _ -> "com.amazonaws.organizations#PolicyNotAttachedException"
+    | `RootNotFoundException _ -> "com.amazonaws.organizations#RootNotFoundException"
+    | `PolicyTypeAlreadyEnabledException _ ->
+        "com.amazonaws.organizations#PolicyTypeAlreadyEnabledException"
+    | `AccountOwnerNotVerifiedException _ ->
+        "com.amazonaws.organizations#AccountOwnerNotVerifiedException"
+    | `DuplicateHandshakeException _ -> "com.amazonaws.organizations#DuplicateHandshakeException"
+    | `ChildNotFoundException _ -> "com.amazonaws.organizations#ChildNotFoundException"
+    | `DestinationParentNotFoundException _ ->
+        "com.amazonaws.organizations#DestinationParentNotFoundException"
+    | `DuplicateAccountException _ -> "com.amazonaws.organizations#DuplicateAccountException"
+    | `SourceParentNotFoundException _ ->
+        "com.amazonaws.organizations#SourceParentNotFoundException"
+    | `AccountAlreadyRegisteredException _ ->
+        "com.amazonaws.organizations#AccountAlreadyRegisteredException"
+    | `InvalidResponsibilityTransferTransitionException _ ->
+        "com.amazonaws.organizations#InvalidResponsibilityTransferTransitionException"
+    | `ResponsibilityTransferAlreadyInStatusException _ ->
+        "com.amazonaws.organizations#ResponsibilityTransferAlreadyInStatusException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -63,10 +181,147 @@ module AcceptHandshake = struct
       | _, "TooManyRequestsException" ->
           `TooManyRequestsException
             (Json_deserializers.too_many_requests_exception_of_yojson tree path)
+      | _, "DuplicatePolicyAttachmentException" ->
+          `DuplicatePolicyAttachmentException
+            (Json_deserializers.duplicate_policy_attachment_exception_of_yojson tree path)
+      | _, "PolicyChangesInProgressException" ->
+          `PolicyChangesInProgressException
+            (Json_deserializers.policy_changes_in_progress_exception_of_yojson tree path)
+      | _, "PolicyNotFoundException" ->
+          `PolicyNotFoundException
+            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
+      | _, "PolicyTypeNotEnabledException" ->
+          `PolicyTypeNotEnabledException
+            (Json_deserializers.policy_type_not_enabled_exception_of_yojson tree path)
+      | _, "TargetNotFoundException" ->
+          `TargetNotFoundException
+            (Json_deserializers.target_not_found_exception_of_yojson tree path)
+      | _, "UnsupportedAPIEndpointException" ->
+          `UnsupportedAPIEndpointException
+            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
+      | _, "AccountAlreadyClosedException" ->
+          `AccountAlreadyClosedException
+            (Json_deserializers.account_already_closed_exception_of_yojson tree path)
+      | _, "AccountNotFoundException" ->
+          `AccountNotFoundException
+            (Json_deserializers.account_not_found_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "FinalizingOrganizationException" ->
+          `FinalizingOrganizationException
+            (Json_deserializers.finalizing_organization_exception_of_yojson tree path)
+      | _, "AlreadyInOrganizationException" ->
+          `AlreadyInOrganizationException
+            (Json_deserializers.already_in_organization_exception_of_yojson tree path)
+      | _, "DuplicateOrganizationalUnitException" ->
+          `DuplicateOrganizationalUnitException
+            (Json_deserializers.duplicate_organizational_unit_exception_of_yojson tree path)
+      | _, "ParentNotFoundException" ->
+          `ParentNotFoundException
+            (Json_deserializers.parent_not_found_exception_of_yojson tree path)
+      | _, "DuplicatePolicyException" ->
+          `DuplicatePolicyException
+            (Json_deserializers.duplicate_policy_exception_of_yojson tree path)
+      | _, "MalformedPolicyDocumentException" ->
+          `MalformedPolicyDocumentException
+            (Json_deserializers.malformed_policy_document_exception_of_yojson tree path)
+      | _, "PolicyTypeNotAvailableForOrganizationException" ->
+          `PolicyTypeNotAvailableForOrganizationException
+            (Json_deserializers.policy_type_not_available_for_organization_exception_of_yojson tree
+               path)
+      | _, "OrganizationNotEmptyException" ->
+          `OrganizationNotEmptyException
+            (Json_deserializers.organization_not_empty_exception_of_yojson tree path)
+      | _, "OrganizationalUnitNotEmptyException" ->
+          `OrganizationalUnitNotEmptyException
+            (Json_deserializers.organizational_unit_not_empty_exception_of_yojson tree path)
+      | _, "OrganizationalUnitNotFoundException" ->
+          `OrganizationalUnitNotFoundException
+            (Json_deserializers.organizational_unit_not_found_exception_of_yojson tree path)
+      | _, "PolicyInUseException" ->
+          `PolicyInUseException (Json_deserializers.policy_in_use_exception_of_yojson tree path)
+      | _, "ResourcePolicyNotFoundException" ->
+          `ResourcePolicyNotFoundException
+            (Json_deserializers.resource_policy_not_found_exception_of_yojson tree path)
+      | _, "AccountNotRegisteredException" ->
+          `AccountNotRegisteredException
+            (Json_deserializers.account_not_registered_exception_of_yojson tree path)
+      | _, "CreateAccountStatusNotFoundException" ->
+          `CreateAccountStatusNotFoundException
+            (Json_deserializers.create_account_status_not_found_exception_of_yojson tree path)
+      | _, "EffectivePolicyNotFoundException" ->
+          `EffectivePolicyNotFoundException
+            (Json_deserializers.effective_policy_not_found_exception_of_yojson tree path)
+      | _, "ResponsibilityTransferNotFoundException" ->
+          `ResponsibilityTransferNotFoundException
+            (Json_deserializers.responsibility_transfer_not_found_exception_of_yojson tree path)
+      | _, "PolicyNotAttachedException" ->
+          `PolicyNotAttachedException
+            (Json_deserializers.policy_not_attached_exception_of_yojson tree path)
+      | _, "RootNotFoundException" ->
+          `RootNotFoundException (Json_deserializers.root_not_found_exception_of_yojson tree path)
+      | _, "PolicyTypeAlreadyEnabledException" ->
+          `PolicyTypeAlreadyEnabledException
+            (Json_deserializers.policy_type_already_enabled_exception_of_yojson tree path)
+      | _, "AccountOwnerNotVerifiedException" ->
+          `AccountOwnerNotVerifiedException
+            (Json_deserializers.account_owner_not_verified_exception_of_yojson tree path)
+      | _, "DuplicateHandshakeException" ->
+          `DuplicateHandshakeException
+            (Json_deserializers.duplicate_handshake_exception_of_yojson tree path)
+      | _, "ChildNotFoundException" ->
+          `ChildNotFoundException (Json_deserializers.child_not_found_exception_of_yojson tree path)
+      | _, "DestinationParentNotFoundException" ->
+          `DestinationParentNotFoundException
+            (Json_deserializers.destination_parent_not_found_exception_of_yojson tree path)
+      | _, "DuplicateAccountException" ->
+          `DuplicateAccountException
+            (Json_deserializers.duplicate_account_exception_of_yojson tree path)
+      | _, "SourceParentNotFoundException" ->
+          `SourceParentNotFoundException
+            (Json_deserializers.source_parent_not_found_exception_of_yojson tree path)
+      | _, "AccountAlreadyRegisteredException" ->
+          `AccountAlreadyRegisteredException
+            (Json_deserializers.account_already_registered_exception_of_yojson tree path)
+      | _, "InvalidResponsibilityTransferTransitionException" ->
+          `InvalidResponsibilityTransferTransitionException
+            (Json_deserializers.invalid_responsibility_transfer_transition_exception_of_yojson tree
+               path)
+      | _, "ResponsibilityTransferAlreadyInStatusException" ->
+          `ResponsibilityTransferAlreadyInStatusException
+            (Json_deserializers.responsibility_transfer_already_in_status_exception_of_yojson tree
+               path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcceptHandshake = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `HandshakeAlreadyInStateException of handshake_already_in_state_exception
+    | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+    | `HandshakeNotFoundException of handshake_not_found_exception
+    | `InvalidHandshakeTransitionException of invalid_handshake_transition_exception
+    | `InvalidInputException of invalid_input_exception
+    | `MasterCannotLeaveOrganizationException of master_cannot_leave_organization_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -85,70 +340,30 @@ module AcceptHandshake = struct
 end
 
 module AttachPolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `DuplicatePolicyAttachmentException _ ->
-        "com.amazonaws.organizations#DuplicatePolicyAttachmentException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `PolicyChangesInProgressException _ ->
-        "com.amazonaws.organizations#PolicyChangesInProgressException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.organizations#PolicyNotFoundException"
-    | `PolicyTypeNotEnabledException _ ->
-        "com.amazonaws.organizations#PolicyTypeNotEnabledException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `DuplicatePolicyAttachmentException of duplicate_policy_attachment_exception
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `PolicyTypeNotEnabledException of policy_type_not_enabled_exception
+    | `ServiceException of service_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "DuplicatePolicyAttachmentException" ->
-          `DuplicatePolicyAttachmentException
-            (Json_deserializers.duplicate_policy_attachment_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyChangesInProgressException" ->
-          `PolicyChangesInProgressException
-            (Json_deserializers.policy_changes_in_progress_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "PolicyTypeNotEnabledException" ->
-          `PolicyTypeNotEnabledException
-            (Json_deserializers.policy_type_not_enabled_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -167,47 +382,25 @@ module AttachPolicy = struct
 end
 
 module CancelHandshake = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `HandshakeAlreadyInStateException _ ->
-        "com.amazonaws.organizations#HandshakeAlreadyInStateException"
-    | `HandshakeNotFoundException _ -> "com.amazonaws.organizations#HandshakeNotFoundException"
-    | `InvalidHandshakeTransitionException _ ->
-        "com.amazonaws.organizations#InvalidHandshakeTransitionException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `HandshakeAlreadyInStateException of handshake_already_in_state_exception
+    | `HandshakeNotFoundException of handshake_not_found_exception
+    | `InvalidHandshakeTransitionException of invalid_handshake_transition_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "HandshakeAlreadyInStateException" ->
-          `HandshakeAlreadyInStateException
-            (Json_deserializers.handshake_already_in_state_exception_of_yojson tree path)
-      | _, "HandshakeNotFoundException" ->
-          `HandshakeNotFoundException
-            (Json_deserializers.handshake_not_found_exception_of_yojson tree path)
-      | _, "InvalidHandshakeTransitionException" ->
-          `InvalidHandshakeTransitionException
-            (Json_deserializers.invalid_handshake_transition_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -226,59 +419,28 @@ module CancelHandshake = struct
 end
 
 module CloseAccount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountAlreadyClosedException _ ->
-        "com.amazonaws.organizations#AccountAlreadyClosedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConflictException _ -> "com.amazonaws.organizations#ConflictException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountAlreadyClosedException of account_already_closed_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConflictException of conflict_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountAlreadyClosedException" ->
-          `AccountAlreadyClosedException
-            (Json_deserializers.account_already_closed_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -297,52 +459,26 @@ module CloseAccount = struct
 end
 
 module CreateAccount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `FinalizingOrganizationException _ ->
-        "com.amazonaws.organizations#FinalizingOrganizationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `FinalizingOrganizationException of finalizing_organization_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "FinalizingOrganizationException" ->
-          `FinalizingOrganizationException
-            (Json_deserializers.finalizing_organization_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -360,52 +496,26 @@ module CreateAccount = struct
 end
 
 module CreateGovCloudAccount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `FinalizingOrganizationException _ ->
-        "com.amazonaws.organizations#FinalizingOrganizationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `FinalizingOrganizationException of finalizing_organization_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "FinalizingOrganizationException" ->
-          `FinalizingOrganizationException
-            (Json_deserializers.finalizing_organization_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -424,47 +534,25 @@ module CreateGovCloudAccount = struct
 end
 
 module CreateOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccessDeniedForDependencyException _ ->
-        "com.amazonaws.organizations#AccessDeniedForDependencyException"
-    | `AlreadyInOrganizationException _ ->
-        "com.amazonaws.organizations#AlreadyInOrganizationException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccessDeniedForDependencyException of access_denied_for_dependency_exception
+    | `AlreadyInOrganizationException of already_in_organization_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccessDeniedForDependencyException" ->
-          `AccessDeniedForDependencyException
-            (Json_deserializers.access_denied_for_dependency_exception_of_yojson tree path)
-      | _, "AlreadyInOrganizationException" ->
-          `AlreadyInOrganizationException
-            (Json_deserializers.already_in_organization_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -483,51 +571,26 @@ module CreateOrganization = struct
 end
 
 module CreateOrganizationalUnit = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `DuplicateOrganizationalUnitException _ ->
-        "com.amazonaws.organizations#DuplicateOrganizationalUnitException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ParentNotFoundException _ -> "com.amazonaws.organizations#ParentNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `DuplicateOrganizationalUnitException of duplicate_organizational_unit_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ParentNotFoundException of parent_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "DuplicateOrganizationalUnitException" ->
-          `DuplicateOrganizationalUnitException
-            (Json_deserializers.duplicate_organizational_unit_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ParentNotFoundException" ->
-          `ParentNotFoundException
-            (Json_deserializers.parent_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -546,62 +609,29 @@ module CreateOrganizationalUnit = struct
 end
 
 module CreatePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `DuplicatePolicyException _ -> "com.amazonaws.organizations#DuplicatePolicyException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `MalformedPolicyDocumentException _ ->
-        "com.amazonaws.organizations#MalformedPolicyDocumentException"
-    | `PolicyTypeNotAvailableForOrganizationException _ ->
-        "com.amazonaws.organizations#PolicyTypeNotAvailableForOrganizationException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `DuplicatePolicyException of duplicate_policy_exception
+    | `InvalidInputException of invalid_input_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `PolicyTypeNotAvailableForOrganizationException of
+      policy_type_not_available_for_organization_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "DuplicatePolicyException" ->
-          `DuplicatePolicyException
-            (Json_deserializers.duplicate_policy_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "MalformedPolicyDocumentException" ->
-          `MalformedPolicyDocumentException
-            (Json_deserializers.malformed_policy_document_exception_of_yojson tree path)
-      | _, "PolicyTypeNotAvailableForOrganizationException" ->
-          `PolicyTypeNotAvailableForOrganizationException
-            (Json_deserializers.policy_type_not_available_for_organization_exception_of_yojson tree
-               path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -619,47 +649,25 @@ module CreatePolicy = struct
 end
 
 module DeclineHandshake = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `HandshakeAlreadyInStateException _ ->
-        "com.amazonaws.organizations#HandshakeAlreadyInStateException"
-    | `HandshakeNotFoundException _ -> "com.amazonaws.organizations#HandshakeNotFoundException"
-    | `InvalidHandshakeTransitionException _ ->
-        "com.amazonaws.organizations#InvalidHandshakeTransitionException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `HandshakeAlreadyInStateException of handshake_already_in_state_exception
+    | `HandshakeNotFoundException of handshake_not_found_exception
+    | `InvalidHandshakeTransitionException of invalid_handshake_transition_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "HandshakeAlreadyInStateException" ->
-          `HandshakeAlreadyInStateException
-            (Json_deserializers.handshake_already_in_state_exception_of_yojson tree path)
-      | _, "HandshakeNotFoundException" ->
-          `HandshakeNotFoundException
-            (Json_deserializers.handshake_not_found_exception_of_yojson tree path)
-      | _, "InvalidHandshakeTransitionException" ->
-          `InvalidHandshakeTransitionException
-            (Json_deserializers.invalid_handshake_transition_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -678,47 +686,25 @@ module DeclineHandshake = struct
 end
 
 module DeleteOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `OrganizationNotEmptyException _ ->
-        "com.amazonaws.organizations#OrganizationNotEmptyException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `OrganizationNotEmptyException of organization_not_empty_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "OrganizationNotEmptyException" ->
-          `OrganizationNotEmptyException
-            (Json_deserializers.organization_not_empty_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -737,48 +723,25 @@ module DeleteOrganization = struct
 end
 
 module DeleteOrganizationalUnit = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `OrganizationalUnitNotEmptyException _ ->
-        "com.amazonaws.organizations#OrganizationalUnitNotEmptyException"
-    | `OrganizationalUnitNotFoundException _ ->
-        "com.amazonaws.organizations#OrganizationalUnitNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `OrganizationalUnitNotEmptyException of organizational_unit_not_empty_exception
+    | `OrganizationalUnitNotFoundException of organizational_unit_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "OrganizationalUnitNotEmptyException" ->
-          `OrganizationalUnitNotEmptyException
-            (Json_deserializers.organizational_unit_not_empty_exception_of_yojson tree path)
-      | _, "OrganizationalUnitNotFoundException" ->
-          `OrganizationalUnitNotFoundException
-            (Json_deserializers.organizational_unit_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -797,50 +760,26 @@ module DeleteOrganizationalUnit = struct
 end
 
 module DeletePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `PolicyInUseException _ -> "com.amazonaws.organizations#PolicyInUseException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.organizations#PolicyNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyInUseException of policy_in_use_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyInUseException" ->
-          `PolicyInUseException (Json_deserializers.policy_in_use_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -859,49 +798,25 @@ module DeletePolicy = struct
 end
 
 module DeleteResourcePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `ResourcePolicyNotFoundException _ ->
-        "com.amazonaws.organizations#ResourcePolicyNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "ResourcePolicyNotFoundException" ->
-          `ResourcePolicyNotFoundException
-            (Json_deserializers.resource_policy_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -920,56 +835,27 @@ module DeleteResourcePolicy = struct
 end
 
 module DeregisterDelegatedAdministrator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AccountNotRegisteredException _ ->
-        "com.amazonaws.organizations#AccountNotRegisteredException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AccountNotRegisteredException of account_not_registered_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AccountNotRegisteredException" ->
-          `AccountNotRegisteredException
-            (Json_deserializers.account_not_registered_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -988,37 +874,23 @@ module DeregisterDelegatedAdministrator = struct
 end
 
 module DescribeAccount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1037,43 +909,24 @@ module DescribeAccount = struct
 end
 
 module DescribeCreateAccountStatus = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `CreateAccountStatusNotFoundException _ ->
-        "com.amazonaws.organizations#CreateAccountStatusNotFoundException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `CreateAccountStatusNotFoundException of create_account_status_not_found_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "CreateAccountStatusNotFoundException" ->
-          `CreateAccountStatusNotFoundException
-            (Json_deserializers.create_account_status_not_found_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1092,51 +945,26 @@ module DescribeCreateAccountStatus = struct
 end
 
 module DescribeEffectivePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `EffectivePolicyNotFoundException _ ->
-        "com.amazonaws.organizations#EffectivePolicyNotFoundException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "EffectivePolicyNotFoundException" ->
-          `EffectivePolicyNotFoundException
-            (Json_deserializers.effective_policy_not_found_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1155,37 +983,23 @@ module DescribeEffectivePolicy = struct
 end
 
 module DescribeHandshake = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `HandshakeNotFoundException _ -> "com.amazonaws.organizations#HandshakeNotFoundException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `HandshakeNotFoundException of handshake_not_found_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "HandshakeNotFoundException" ->
-          `HandshakeNotFoundException
-            (Json_deserializers.handshake_not_found_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1204,35 +1018,22 @@ module DescribeHandshake = struct
 end
 
 module DescribeOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1251,38 +1052,23 @@ module DescribeOrganization = struct
 end
 
 module DescribeOrganizationalUnit = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `OrganizationalUnitNotFoundException _ ->
-        "com.amazonaws.organizations#OrganizationalUnitNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `OrganizationalUnitNotFoundException of organizational_unit_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "OrganizationalUnitNotFoundException" ->
-          `OrganizationalUnitNotFoundException
-            (Json_deserializers.organizational_unit_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1301,42 +1087,24 @@ module DescribeOrganizationalUnit = struct
 end
 
 module DescribePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.organizations#PolicyNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1354,44 +1122,24 @@ module DescribePolicy = struct
 end
 
 module DescribeResourcePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `ResourcePolicyNotFoundException _ ->
-        "com.amazonaws.organizations#ResourcePolicyNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "ResourcePolicyNotFoundException" ->
-          `ResourcePolicyNotFoundException
-            (Json_deserializers.resource_policy_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1410,43 +1158,24 @@ module DescribeResourcePolicy = struct
 end
 
 module DescribeResponsibilityTransfer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ResponsibilityTransferNotFoundException _ ->
-        "com.amazonaws.organizations#ResponsibilityTransferNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResponsibilityTransferNotFoundException" ->
-          `ResponsibilityTransferNotFoundException
-            (Json_deserializers.responsibility_transfer_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1465,64 +1194,29 @@ module DescribeResponsibilityTransfer = struct
 end
 
 module DetachPolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `PolicyChangesInProgressException _ ->
-        "com.amazonaws.organizations#PolicyChangesInProgressException"
-    | `PolicyNotAttachedException _ -> "com.amazonaws.organizations#PolicyNotAttachedException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.organizations#PolicyNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+    | `PolicyNotAttachedException of policy_not_attached_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ServiceException of service_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyChangesInProgressException" ->
-          `PolicyChangesInProgressException
-            (Json_deserializers.policy_changes_in_progress_exception_of_yojson tree path)
-      | _, "PolicyNotAttachedException" ->
-          `PolicyNotAttachedException
-            (Json_deserializers.policy_not_attached_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1541,47 +1235,25 @@ module DetachPolicy = struct
 end
 
 module DisableAWSServiceAccess = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1600,60 +1272,28 @@ module DisableAWSServiceAccess = struct
 end
 
 module DisablePolicyType = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `PolicyChangesInProgressException _ ->
-        "com.amazonaws.organizations#PolicyChangesInProgressException"
-    | `PolicyTypeNotEnabledException _ ->
-        "com.amazonaws.organizations#PolicyTypeNotEnabledException"
-    | `RootNotFoundException _ -> "com.amazonaws.organizations#RootNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+    | `PolicyTypeNotEnabledException of policy_type_not_enabled_exception
+    | `RootNotFoundException of root_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyChangesInProgressException" ->
-          `PolicyChangesInProgressException
-            (Json_deserializers.policy_changes_in_progress_exception_of_yojson tree path)
-      | _, "PolicyTypeNotEnabledException" ->
-          `PolicyTypeNotEnabledException
-            (Json_deserializers.policy_type_not_enabled_exception_of_yojson tree path)
-      | _, "RootNotFoundException" ->
-          `RootNotFoundException (Json_deserializers.root_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1672,47 +1312,25 @@ module DisablePolicyType = struct
 end
 
 module EnableAWSServiceAccess = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1731,47 +1349,25 @@ module EnableAWSServiceAccess = struct
 end
 
 module EnableAllFeatures = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `HandshakeConstraintViolationException _ ->
-        "com.amazonaws.organizations#HandshakeConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "HandshakeConstraintViolationException" ->
-          `HandshakeConstraintViolationException
-            (Json_deserializers.handshake_constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1790,66 +1386,30 @@ module EnableAllFeatures = struct
 end
 
 module EnablePolicyType = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `PolicyChangesInProgressException _ ->
-        "com.amazonaws.organizations#PolicyChangesInProgressException"
-    | `PolicyTypeAlreadyEnabledException _ ->
-        "com.amazonaws.organizations#PolicyTypeAlreadyEnabledException"
-    | `PolicyTypeNotAvailableForOrganizationException _ ->
-        "com.amazonaws.organizations#PolicyTypeNotAvailableForOrganizationException"
-    | `RootNotFoundException _ -> "com.amazonaws.organizations#RootNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+    | `PolicyTypeAlreadyEnabledException of policy_type_already_enabled_exception
+    | `PolicyTypeNotAvailableForOrganizationException of
+      policy_type_not_available_for_organization_exception
+    | `RootNotFoundException of root_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyChangesInProgressException" ->
-          `PolicyChangesInProgressException
-            (Json_deserializers.policy_changes_in_progress_exception_of_yojson tree path)
-      | _, "PolicyTypeAlreadyEnabledException" ->
-          `PolicyTypeAlreadyEnabledException
-            (Json_deserializers.policy_type_already_enabled_exception_of_yojson tree path)
-      | _, "PolicyTypeNotAvailableForOrganizationException" ->
-          `PolicyTypeNotAvailableForOrganizationException
-            (Json_deserializers.policy_type_not_available_for_organization_exception_of_yojson tree
-               path)
-      | _, "RootNotFoundException" ->
-          `RootNotFoundException (Json_deserializers.root_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1868,61 +1428,28 @@ module EnablePolicyType = struct
 end
 
 module InviteAccountToOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountOwnerNotVerifiedException _ ->
-        "com.amazonaws.organizations#AccountOwnerNotVerifiedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `DuplicateHandshakeException _ -> "com.amazonaws.organizations#DuplicateHandshakeException"
-    | `FinalizingOrganizationException _ ->
-        "com.amazonaws.organizations#FinalizingOrganizationException"
-    | `HandshakeConstraintViolationException _ ->
-        "com.amazonaws.organizations#HandshakeConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountOwnerNotVerifiedException of account_owner_not_verified_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `DuplicateHandshakeException of duplicate_handshake_exception
+    | `FinalizingOrganizationException of finalizing_organization_exception
+    | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountOwnerNotVerifiedException" ->
-          `AccountOwnerNotVerifiedException
-            (Json_deserializers.account_owner_not_verified_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "DuplicateHandshakeException" ->
-          `DuplicateHandshakeException
-            (Json_deserializers.duplicate_handshake_exception_of_yojson tree path)
-      | _, "FinalizingOrganizationException" ->
-          `FinalizingOrganizationException
-            (Json_deserializers.finalizing_organization_exception_of_yojson tree path)
-      | _, "HandshakeConstraintViolationException" ->
-          `HandshakeConstraintViolationException
-            (Json_deserializers.handshake_constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1941,56 +1468,27 @@ module InviteAccountToOrganization = struct
 end
 
 module InviteOrganizationToTransferResponsibility = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `DuplicateHandshakeException _ -> "com.amazonaws.organizations#DuplicateHandshakeException"
-    | `HandshakeConstraintViolationException _ ->
-        "com.amazonaws.organizations#HandshakeConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `DuplicateHandshakeException of duplicate_handshake_exception
+    | `HandshakeConstraintViolationException of handshake_constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "DuplicateHandshakeException" ->
-          `DuplicateHandshakeException
-            (Json_deserializers.duplicate_handshake_exception_of_yojson tree path)
-      | _, "HandshakeConstraintViolationException" ->
-          `HandshakeConstraintViolationException
-            (Json_deserializers.handshake_constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2011,51 +1509,26 @@ module InviteOrganizationToTransferResponsibility = struct
 end
 
 module LeaveOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `MasterCannotLeaveOrganizationException _ ->
-        "com.amazonaws.organizations#MasterCannotLeaveOrganizationException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `MasterCannotLeaveOrganizationException of master_cannot_leave_organization_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "MasterCannotLeaveOrganizationException" ->
-          `MasterCannotLeaveOrganizationException
-            (Json_deserializers.master_cannot_leave_organization_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2074,42 +1547,24 @@ module LeaveOrganization = struct
 end
 
 module ListAWSServiceAccessForOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2146,33 +1601,22 @@ module ListAWSServiceAccessForOrganization = struct
 end
 
 module ListAccounts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2204,37 +1648,23 @@ module ListAccounts = struct
 end
 
 module ListAccountsForParent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ParentNotFoundException _ -> "com.amazonaws.organizations#ParentNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ParentNotFoundException of parent_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ParentNotFoundException" ->
-          `ParentNotFoundException
-            (Json_deserializers.parent_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2270,47 +1700,25 @@ module ListAccountsForParent = struct
 end
 
 module ListAccountsWithInvalidEffectivePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `EffectivePolicyNotFoundException _ ->
-        "com.amazonaws.organizations#EffectivePolicyNotFoundException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "EffectivePolicyNotFoundException" ->
-          `EffectivePolicyNotFoundException
-            (Json_deserializers.effective_policy_not_found_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2351,37 +1759,23 @@ module ListAccountsWithInvalidEffectivePolicy = struct
 end
 
 module ListChildren = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ParentNotFoundException _ -> "com.amazonaws.organizations#ParentNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ParentNotFoundException of parent_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ParentNotFoundException" ->
-          `ParentNotFoundException
-            (Json_deserializers.parent_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2413,38 +1807,23 @@ module ListChildren = struct
 end
 
 module ListCreateAccountStatus = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2480,42 +1859,24 @@ module ListCreateAccountStatus = struct
 end
 
 module ListDelegatedAdministrators = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2554,51 +1915,26 @@ module ListDelegatedAdministrators = struct
 end
 
 module ListDelegatedServicesForAccount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AccountNotRegisteredException _ ->
-        "com.amazonaws.organizations#AccountNotRegisteredException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AccountNotRegisteredException of account_not_registered_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AccountNotRegisteredException" ->
-          `AccountNotRegisteredException
-            (Json_deserializers.account_not_registered_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2637,51 +1973,26 @@ module ListDelegatedServicesForAccount = struct
 end
 
 module ListEffectivePolicyValidationErrors = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `EffectivePolicyNotFoundException _ ->
-        "com.amazonaws.organizations#EffectivePolicyNotFoundException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "EffectivePolicyNotFoundException" ->
-          `EffectivePolicyNotFoundException
-            (Json_deserializers.effective_policy_not_found_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2721,33 +2032,22 @@ module ListEffectivePolicyValidationErrors = struct
 end
 
 module ListHandshakesForAccount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2783,38 +2083,23 @@ module ListHandshakesForAccount = struct
 end
 
 module ListHandshakesForOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2850,47 +2135,25 @@ module ListHandshakesForOrganization = struct
 end
 
 module ListInboundResponsibilityTransfers = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ResponsibilityTransferNotFoundException _ ->
-        "com.amazonaws.organizations#ResponsibilityTransferNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResponsibilityTransferNotFoundException" ->
-          `ResponsibilityTransferNotFoundException
-            (Json_deserializers.responsibility_transfer_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2910,37 +2173,23 @@ module ListInboundResponsibilityTransfers = struct
 end
 
 module ListOrganizationalUnitsForParent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ParentNotFoundException _ -> "com.amazonaws.organizations#ParentNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ParentNotFoundException of parent_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ParentNotFoundException" ->
-          `ParentNotFoundException
-            (Json_deserializers.parent_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2977,42 +2226,24 @@ module ListOrganizationalUnitsForParent = struct
 end
 
 module ListOutboundResponsibilityTransfers = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3032,36 +2263,23 @@ module ListOutboundResponsibilityTransfers = struct
 end
 
 module ListParents = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ChildNotFoundException _ -> "com.amazonaws.organizations#ChildNotFoundException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ChildNotFoundException of child_not_found_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ChildNotFoundException" ->
-          `ChildNotFoundException (Json_deserializers.child_not_found_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3093,38 +2311,23 @@ module ListParents = struct
 end
 
 module ListPolicies = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3156,42 +2359,24 @@ module ListPolicies = struct
 end
 
 module ListPoliciesForTarget = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3227,33 +2412,22 @@ module ListPoliciesForTarget = struct
 end
 
 module ListRoots = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3285,37 +2459,23 @@ module ListRoots = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3352,42 +2512,24 @@ module ListTagsForResource = struct
 end
 
 module ListTargetsForPolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.organizations#PolicyNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3423,56 +2565,27 @@ module ListTargetsForPolicy = struct
 end
 
 module MoveAccount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `DestinationParentNotFoundException _ ->
-        "com.amazonaws.organizations#DestinationParentNotFoundException"
-    | `DuplicateAccountException _ -> "com.amazonaws.organizations#DuplicateAccountException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `SourceParentNotFoundException _ ->
-        "com.amazonaws.organizations#SourceParentNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `DestinationParentNotFoundException of destination_parent_not_found_exception
+    | `DuplicateAccountException of duplicate_account_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `SourceParentNotFoundException of source_parent_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "DestinationParentNotFoundException" ->
-          `DestinationParentNotFoundException
-            (Json_deserializers.destination_parent_not_found_exception_of_yojson tree path)
-      | _, "DuplicateAccountException" ->
-          `DuplicateAccountException
-            (Json_deserializers.duplicate_account_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "SourceParentNotFoundException" ->
-          `SourceParentNotFoundException
-            (Json_deserializers.source_parent_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3491,47 +2604,25 @@ module MoveAccount = struct
 end
 
 module PutResourcePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3550,56 +2641,27 @@ module PutResourcePolicy = struct
 end
 
 module RegisterDelegatedAdministrator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountAlreadyRegisteredException _ ->
-        "com.amazonaws.organizations#AccountAlreadyRegisteredException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountAlreadyRegisteredException of account_already_registered_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountAlreadyRegisteredException" ->
-          `AccountAlreadyRegisteredException
-            (Json_deserializers.account_already_registered_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3618,51 +2680,26 @@ module RegisterDelegatedAdministrator = struct
 end
 
 module RemoveAccountFromOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AccountNotFoundException _ -> "com.amazonaws.organizations#AccountNotFoundException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `MasterCannotLeaveOrganizationException _ ->
-        "com.amazonaws.organizations#MasterCannotLeaveOrganizationException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `MasterCannotLeaveOrganizationException of master_cannot_leave_organization_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "MasterCannotLeaveOrganizationException" ->
-          `MasterCannotLeaveOrganizationException
-            (Json_deserializers.master_cannot_leave_organization_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3681,46 +2718,25 @@ module RemoveAccountFromOrganization = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3739,64 +2755,30 @@ module TagResource = struct
 end
 
 module TerminateResponsibilityTransfer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `InvalidResponsibilityTransferTransitionException _ ->
-        "com.amazonaws.organizations#InvalidResponsibilityTransferTransitionException"
-    | `ResponsibilityTransferAlreadyInStatusException _ ->
-        "com.amazonaws.organizations#ResponsibilityTransferAlreadyInStatusException"
-    | `ResponsibilityTransferNotFoundException _ ->
-        "com.amazonaws.organizations#ResponsibilityTransferNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidResponsibilityTransferTransitionException of
+      invalid_responsibility_transfer_transition_exception
+    | `ResponsibilityTransferAlreadyInStatusException of
+      responsibility_transfer_already_in_status_exception
+    | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "InvalidResponsibilityTransferTransitionException" ->
-          `InvalidResponsibilityTransferTransitionException
-            (Json_deserializers.invalid_responsibility_transfer_transition_exception_of_yojson tree
-               path)
-      | _, "ResponsibilityTransferAlreadyInStatusException" ->
-          `ResponsibilityTransferAlreadyInStatusException
-            (Json_deserializers.responsibility_transfer_already_in_status_exception_of_yojson tree
-               path)
-      | _, "ResponsibilityTransferNotFoundException" ->
-          `ResponsibilityTransferNotFoundException
-            (Json_deserializers.responsibility_transfer_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3815,46 +2797,25 @@ module TerminateResponsibilityTransfer = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TargetNotFoundException _ -> "com.amazonaws.organizations#TargetNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceException of service_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3873,48 +2834,25 @@ module UntagResource = struct
 end
 
 module UpdateOrganizationalUnit = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `DuplicateOrganizationalUnitException _ ->
-        "com.amazonaws.organizations#DuplicateOrganizationalUnitException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `OrganizationalUnitNotFoundException _ ->
-        "com.amazonaws.organizations#OrganizationalUnitNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `DuplicateOrganizationalUnitException of duplicate_organizational_unit_exception
+    | `InvalidInputException of invalid_input_exception
+    | `OrganizationalUnitNotFoundException of organizational_unit_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "DuplicateOrganizationalUnitException" ->
-          `DuplicateOrganizationalUnitException
-            (Json_deserializers.duplicate_organizational_unit_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "OrganizationalUnitNotFoundException" ->
-          `OrganizationalUnitNotFoundException
-            (Json_deserializers.organizational_unit_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3933,65 +2871,29 @@ module UpdateOrganizationalUnit = struct
 end
 
 module UpdatePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.organizations#ConcurrentModificationException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `DuplicatePolicyException _ -> "com.amazonaws.organizations#DuplicatePolicyException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `MalformedPolicyDocumentException _ ->
-        "com.amazonaws.organizations#MalformedPolicyDocumentException"
-    | `PolicyChangesInProgressException _ ->
-        "com.amazonaws.organizations#PolicyChangesInProgressException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.organizations#PolicyNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `DuplicatePolicyException of duplicate_policy_exception
+    | `InvalidInputException of invalid_input_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `PolicyChangesInProgressException of policy_changes_in_progress_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "DuplicatePolicyException" ->
-          `DuplicatePolicyException
-            (Json_deserializers.duplicate_policy_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "MalformedPolicyDocumentException" ->
-          `MalformedPolicyDocumentException
-            (Json_deserializers.malformed_policy_document_exception_of_yojson tree path)
-      | _, "PolicyChangesInProgressException" ->
-          `PolicyChangesInProgressException
-            (Json_deserializers.policy_changes_in_progress_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4009,47 +2911,25 @@ module UpdatePolicy = struct
 end
 
 module UpdateResponsibilityTransfer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.organizations#AccessDeniedException"
-    | `AWSOrganizationsNotInUseException _ ->
-        "com.amazonaws.organizations#AWSOrganizationsNotInUseException"
-    | `ConstraintViolationException _ -> "com.amazonaws.organizations#ConstraintViolationException"
-    | `InvalidInputException _ -> "com.amazonaws.organizations#InvalidInputException"
-    | `ResponsibilityTransferNotFoundException _ ->
-        "com.amazonaws.organizations#ResponsibilityTransferNotFoundException"
-    | `ServiceException _ -> "com.amazonaws.organizations#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.organizations#TooManyRequestsException"
-    | `UnsupportedAPIEndpointException _ ->
-        "com.amazonaws.organizations#UnsupportedAPIEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResponsibilityTransferNotFoundException of responsibility_transfer_not_found_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSOrganizationsNotInUseException" ->
-          `AWSOrganizationsNotInUseException
-            (Json_deserializers.aws_organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResponsibilityTransferNotFoundException" ->
-          `ResponsibilityTransferNotFoundException
-            (Json_deserializers.responsibility_transfer_not_found_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedAPIEndpointException" ->
-          `UnsupportedAPIEndpointException
-            (Json_deserializers.unsupported_api_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

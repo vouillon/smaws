@@ -1,7 +1,19 @@
 open Types
 open Service_metadata
 
-module DeleteRecommendationPreferences = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
     | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
@@ -12,6 +24,7 @@ module DeleteRecommendationPreferences = struct
     | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
     | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
     | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
+    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -37,10 +50,34 @@ module DeleteRecommendationPreferences = struct
             (Json_deserializers.service_unavailable_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DeleteRecommendationPreferences = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -59,45 +96,25 @@ module DeleteRecommendationPreferences = struct
 end
 
 module DescribeRecommendationExportJobs = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -136,44 +153,25 @@ module DescribeRecommendationExportJobs = struct
 end
 
 module ExportAutoScalingGroupRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -193,44 +191,25 @@ module ExportAutoScalingGroupRecommendations = struct
 end
 
 module ExportEBSVolumeRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -249,44 +228,25 @@ module ExportEBSVolumeRecommendations = struct
 end
 
 module ExportEC2InstanceRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -305,44 +265,25 @@ module ExportEC2InstanceRecommendations = struct
 end
 
 module ExportECSServiceRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -361,44 +302,25 @@ module ExportECSServiceRecommendations = struct
 end
 
 module ExportIdleRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -417,44 +339,25 @@ module ExportIdleRecommendations = struct
 end
 
 module ExportLambdaFunctionRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -474,44 +377,25 @@ module ExportLambdaFunctionRecommendations = struct
 end
 
 module ExportLicenseRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -530,44 +414,25 @@ module ExportLicenseRecommendations = struct
 end
 
 module ExportRDSDatabaseRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -586,45 +451,25 @@ module ExportRDSDatabaseRecommendations = struct
 end
 
 module GetAutoScalingGroupRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -644,45 +489,25 @@ module GetAutoScalingGroupRecommendations = struct
 end
 
 module GetEBSVolumeRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -701,45 +526,25 @@ module GetEBSVolumeRecommendations = struct
 end
 
 module GetEC2InstanceRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -758,45 +563,25 @@ module GetEC2InstanceRecommendations = struct
 end
 
 module GetEC2RecommendationProjectedMetrics = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -816,45 +601,25 @@ module GetEC2RecommendationProjectedMetrics = struct
 end
 
 module GetECSServiceRecommendationProjectedMetrics = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -875,45 +640,25 @@ module GetECSServiceRecommendationProjectedMetrics = struct
 end
 
 module GetECSServiceRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -932,45 +677,25 @@ module GetECSServiceRecommendations = struct
 end
 
 module GetEffectiveRecommendationPreferences = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -990,38 +715,23 @@ module GetEffectiveRecommendationPreferences = struct
 end
 
 module GetEnrollmentStatus = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1040,38 +750,23 @@ module GetEnrollmentStatus = struct
 end
 
 module GetEnrollmentStatusesForOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1111,45 +806,25 @@ module GetEnrollmentStatusesForOrganization = struct
 end
 
 module GetIdleRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1168,44 +843,25 @@ module GetIdleRecommendations = struct
 end
 
 module GetLambdaFunctionRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.computeoptimizer#LimitExceededException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1244,45 +900,25 @@ module GetLambdaFunctionRecommendations = struct
 end
 
 module GetLicenseRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1301,45 +937,25 @@ module GetLicenseRecommendations = struct
 end
 
 module GetRDSDatabaseRecommendationProjectedMetrics = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1361,45 +977,25 @@ module GetRDSDatabaseRecommendationProjectedMetrics = struct
 end
 
 module GetRDSDatabaseRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1418,45 +1014,25 @@ module GetRDSDatabaseRecommendations = struct
 end
 
 module GetRecommendationPreferences = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1495,41 +1071,24 @@ module GetRecommendationPreferences = struct
 end
 
 module GetRecommendationSummaries = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1568,45 +1127,25 @@ module GetRecommendationSummaries = struct
 end
 
 module PutRecommendationPreferences = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizer#OptInRequiredException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.computeoptimizer#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1625,38 +1164,23 @@ module PutRecommendationPreferences = struct
 end
 
 module UpdateEnrollmentStatus = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizer#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.computeoptimizer#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizer#InvalidParameterValueException"
-    | `MissingAuthenticationToken _ -> "com.amazonaws.computeoptimizer#MissingAuthenticationToken"
-    | `ServiceUnavailableException _ -> "com.amazonaws.computeoptimizer#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizer#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingAuthenticationToken of missing_authentication_token
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MissingAuthenticationToken" ->
-          `MissingAuthenticationToken
-            (Json_deserializers.missing_authentication_token_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

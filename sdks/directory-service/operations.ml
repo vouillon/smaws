@@ -1,7 +1,50 @@
 open Types
 open Service_metadata
 
-module AcceptSharedDirectory = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryAlreadySharedException of directory_already_shared_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `IpRouteLimitExceededException of ip_route_limit_exceeded_exception
+    | `AccessDeniedException of access_denied_exception
+    | `DirectoryAlreadyInRegionException of directory_already_in_region_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `RegionLimitExceededException of region_limit_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `DirectoryLimitExceededException of directory_limit_exceeded_exception
+    | `AuthenticationFailedException of authentication_failed_exception
+    | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception
+    | `CertificateDoesNotExistException of certificate_does_not_exist_exception
+    | `CertificateInUseException of certificate_in_use_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `DisableAlreadyInProgressException of disable_already_in_progress_exception
+    | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
+    | `DirectoryInDesiredStateException of directory_in_desired_state_exception
+    | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
+    | `EnableAlreadyInProgressException of enable_already_in_progress_exception
+    | `NoAvailableCertificateException of no_available_certificate_exception
+    | `CertificateAlreadyExistsException of certificate_already_exists_exception
+    | `CertificateLimitExceededException of certificate_limit_exceeded_exception
+    | `InvalidCertificateException of invalid_certificate_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `UserDoesNotExistException of user_does_not_exist_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `OrganizationsException of organizations_exception
+    | `ShareLimitExceededException of share_limit_exceeded_exception
+    | `DirectoryNotSharedException of directory_not_shared_exception
+    | `DomainControllerLimitExceededException of domain_controller_limit_exceeded_exception
+    | `IncompatibleSettingsException of incompatible_settings_exception
+    | `UnsupportedSettingsException of unsupported_settings_exception ]
+
   let error_to_string = function
     | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
     | `DirectoryAlreadySharedException _ ->
@@ -9,6 +52,64 @@ module AcceptSharedDirectory = struct
     | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
     | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
     | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
+    | `DirectoryUnavailableException _ ->
+        "com.amazonaws.directoryservice#DirectoryUnavailableException"
+    | `EntityAlreadyExistsException _ ->
+        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
+    | `IpRouteLimitExceededException _ ->
+        "com.amazonaws.directoryservice#IpRouteLimitExceededException"
+    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
+    | `DirectoryAlreadyInRegionException _ ->
+        "com.amazonaws.directoryservice#DirectoryAlreadyInRegionException"
+    | `DirectoryDoesNotExistException _ ->
+        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
+    | `RegionLimitExceededException _ ->
+        "com.amazonaws.directoryservice#RegionLimitExceededException"
+    | `UnsupportedOperationException _ ->
+        "com.amazonaws.directoryservice#UnsupportedOperationException"
+    | `TagLimitExceededException _ -> "com.amazonaws.directoryservice#TagLimitExceededException"
+    | `DirectoryLimitExceededException _ ->
+        "com.amazonaws.directoryservice#DirectoryLimitExceededException"
+    | `AuthenticationFailedException _ ->
+        "com.amazonaws.directoryservice#AuthenticationFailedException"
+    | `ADAssessmentLimitExceededException _ ->
+        "com.amazonaws.directoryservice#ADAssessmentLimitExceededException"
+    | `InsufficientPermissionsException _ ->
+        "com.amazonaws.directoryservice#InsufficientPermissionsException"
+    | `SnapshotLimitExceededException _ ->
+        "com.amazonaws.directoryservice#SnapshotLimitExceededException"
+    | `CertificateDoesNotExistException _ ->
+        "com.amazonaws.directoryservice#CertificateDoesNotExistException"
+    | `CertificateInUseException _ -> "com.amazonaws.directoryservice#CertificateInUseException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
+    | `DisableAlreadyInProgressException _ ->
+        "com.amazonaws.directoryservice#DisableAlreadyInProgressException"
+    | `InvalidClientAuthStatusException _ ->
+        "com.amazonaws.directoryservice#InvalidClientAuthStatusException"
+    | `DirectoryInDesiredStateException _ ->
+        "com.amazonaws.directoryservice#DirectoryInDesiredStateException"
+    | `InvalidLDAPSStatusException _ -> "com.amazonaws.directoryservice#InvalidLDAPSStatusException"
+    | `EnableAlreadyInProgressException _ ->
+        "com.amazonaws.directoryservice#EnableAlreadyInProgressException"
+    | `NoAvailableCertificateException _ ->
+        "com.amazonaws.directoryservice#NoAvailableCertificateException"
+    | `CertificateAlreadyExistsException _ ->
+        "com.amazonaws.directoryservice#CertificateAlreadyExistsException"
+    | `CertificateLimitExceededException _ ->
+        "com.amazonaws.directoryservice#CertificateLimitExceededException"
+    | `InvalidCertificateException _ -> "com.amazonaws.directoryservice#InvalidCertificateException"
+    | `InvalidPasswordException _ -> "com.amazonaws.directoryservice#InvalidPasswordException"
+    | `UserDoesNotExistException _ -> "com.amazonaws.directoryservice#UserDoesNotExistException"
+    | `InvalidTargetException _ -> "com.amazonaws.directoryservice#InvalidTargetException"
+    | `OrganizationsException _ -> "com.amazonaws.directoryservice#OrganizationsException"
+    | `ShareLimitExceededException _ -> "com.amazonaws.directoryservice#ShareLimitExceededException"
+    | `DirectoryNotSharedException _ -> "com.amazonaws.directoryservice#DirectoryNotSharedException"
+    | `DomainControllerLimitExceededException _ ->
+        "com.amazonaws.directoryservice#DomainControllerLimitExceededException"
+    | `IncompatibleSettingsException _ ->
+        "com.amazonaws.directoryservice#IncompatibleSettingsException"
+    | `UnsupportedSettingsException _ ->
+        "com.amazonaws.directoryservice#UnsupportedSettingsException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -26,10 +127,131 @@ module AcceptSharedDirectory = struct
             (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
       | _, "ServiceException" ->
           `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
+      | _, "DirectoryUnavailableException" ->
+          `DirectoryUnavailableException
+            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
+      | _, "EntityAlreadyExistsException" ->
+          `EntityAlreadyExistsException
+            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
+      | _, "IpRouteLimitExceededException" ->
+          `IpRouteLimitExceededException
+            (Json_deserializers.ip_route_limit_exceeded_exception_of_yojson tree path)
+      | _, "AccessDeniedException" ->
+          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
+      | _, "DirectoryAlreadyInRegionException" ->
+          `DirectoryAlreadyInRegionException
+            (Json_deserializers.directory_already_in_region_exception_of_yojson tree path)
+      | _, "DirectoryDoesNotExistException" ->
+          `DirectoryDoesNotExistException
+            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
+      | _, "RegionLimitExceededException" ->
+          `RegionLimitExceededException
+            (Json_deserializers.region_limit_exceeded_exception_of_yojson tree path)
+      | _, "UnsupportedOperationException" ->
+          `UnsupportedOperationException
+            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
+      | _, "TagLimitExceededException" ->
+          `TagLimitExceededException
+            (Json_deserializers.tag_limit_exceeded_exception_of_yojson tree path)
+      | _, "DirectoryLimitExceededException" ->
+          `DirectoryLimitExceededException
+            (Json_deserializers.directory_limit_exceeded_exception_of_yojson tree path)
+      | _, "AuthenticationFailedException" ->
+          `AuthenticationFailedException
+            (Json_deserializers.authentication_failed_exception_of_yojson tree path)
+      | _, "ADAssessmentLimitExceededException" ->
+          `ADAssessmentLimitExceededException
+            (Json_deserializers.ad_assessment_limit_exceeded_exception_of_yojson tree path)
+      | _, "InsufficientPermissionsException" ->
+          `InsufficientPermissionsException
+            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
+      | _, "SnapshotLimitExceededException" ->
+          `SnapshotLimitExceededException
+            (Json_deserializers.snapshot_limit_exceeded_exception_of_yojson tree path)
+      | _, "CertificateDoesNotExistException" ->
+          `CertificateDoesNotExistException
+            (Json_deserializers.certificate_does_not_exist_exception_of_yojson tree path)
+      | _, "CertificateInUseException" ->
+          `CertificateInUseException
+            (Json_deserializers.certificate_in_use_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "DisableAlreadyInProgressException" ->
+          `DisableAlreadyInProgressException
+            (Json_deserializers.disable_already_in_progress_exception_of_yojson tree path)
+      | _, "InvalidClientAuthStatusException" ->
+          `InvalidClientAuthStatusException
+            (Json_deserializers.invalid_client_auth_status_exception_of_yojson tree path)
+      | _, "DirectoryInDesiredStateException" ->
+          `DirectoryInDesiredStateException
+            (Json_deserializers.directory_in_desired_state_exception_of_yojson tree path)
+      | _, "InvalidLDAPSStatusException" ->
+          `InvalidLDAPSStatusException
+            (Json_deserializers.invalid_ldaps_status_exception_of_yojson tree path)
+      | _, "EnableAlreadyInProgressException" ->
+          `EnableAlreadyInProgressException
+            (Json_deserializers.enable_already_in_progress_exception_of_yojson tree path)
+      | _, "NoAvailableCertificateException" ->
+          `NoAvailableCertificateException
+            (Json_deserializers.no_available_certificate_exception_of_yojson tree path)
+      | _, "CertificateAlreadyExistsException" ->
+          `CertificateAlreadyExistsException
+            (Json_deserializers.certificate_already_exists_exception_of_yojson tree path)
+      | _, "CertificateLimitExceededException" ->
+          `CertificateLimitExceededException
+            (Json_deserializers.certificate_limit_exceeded_exception_of_yojson tree path)
+      | _, "InvalidCertificateException" ->
+          `InvalidCertificateException
+            (Json_deserializers.invalid_certificate_exception_of_yojson tree path)
+      | _, "InvalidPasswordException" ->
+          `InvalidPasswordException
+            (Json_deserializers.invalid_password_exception_of_yojson tree path)
+      | _, "UserDoesNotExistException" ->
+          `UserDoesNotExistException
+            (Json_deserializers.user_does_not_exist_exception_of_yojson tree path)
+      | _, "InvalidTargetException" ->
+          `InvalidTargetException (Json_deserializers.invalid_target_exception_of_yojson tree path)
+      | _, "OrganizationsException" ->
+          `OrganizationsException (Json_deserializers.organizations_exception_of_yojson tree path)
+      | _, "ShareLimitExceededException" ->
+          `ShareLimitExceededException
+            (Json_deserializers.share_limit_exceeded_exception_of_yojson tree path)
+      | _, "DirectoryNotSharedException" ->
+          `DirectoryNotSharedException
+            (Json_deserializers.directory_not_shared_exception_of_yojson tree path)
+      | _, "DomainControllerLimitExceededException" ->
+          `DomainControllerLimitExceededException
+            (Json_deserializers.domain_controller_limit_exceeded_exception_of_yojson tree path)
+      | _, "IncompatibleSettingsException" ->
+          `IncompatibleSettingsException
+            (Json_deserializers.incompatible_settings_exception_of_yojson tree path)
+      | _, "UnsupportedSettingsException" ->
+          `UnsupportedSettingsException
+            (Json_deserializers.unsupported_settings_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcceptSharedDirectory = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryAlreadySharedException of directory_already_shared_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -48,44 +270,24 @@ module AcceptSharedDirectory = struct
 end
 
 module AddIpRoutes = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `IpRouteLimitExceededException _ ->
-        "com.amazonaws.directoryservice#IpRouteLimitExceededException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `IpRouteLimitExceededException of ip_route_limit_exceeded_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "IpRouteLimitExceededException" ->
-          `IpRouteLimitExceededException
-            (Json_deserializers.ip_route_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -103,57 +305,27 @@ module AddIpRoutes = struct
 end
 
 module AddRegion = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryAlreadyInRegionException _ ->
-        "com.amazonaws.directoryservice#DirectoryAlreadyInRegionException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `RegionLimitExceededException _ ->
-        "com.amazonaws.directoryservice#RegionLimitExceededException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryAlreadyInRegionException of directory_already_in_region_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RegionLimitExceededException of region_limit_exceeded_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryAlreadyInRegionException" ->
-          `DirectoryAlreadyInRegionException
-            (Json_deserializers.directory_already_in_region_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RegionLimitExceededException" ->
-          `RegionLimitExceededException
-            (Json_deserializers.region_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -171,33 +343,22 @@ module AddRegion = struct
 end
 
 module AddTagsToResource = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `TagLimitExceededException _ -> "com.amazonaws.directoryservice#TagLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TagLimitExceededException" ->
-          `TagLimitExceededException
-            (Json_deserializers.tag_limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -216,25 +377,20 @@ module AddTagsToResource = struct
 end
 
 module CancelSchemaExtension = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -253,30 +409,21 @@ module CancelSchemaExtension = struct
 end
 
 module ConnectDirectory = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryLimitExceededException _ ->
-        "com.amazonaws.directoryservice#DirectoryLimitExceededException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryLimitExceededException of directory_limit_exceeded_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryLimitExceededException" ->
-          `DirectoryLimitExceededException
-            (Json_deserializers.directory_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -294,34 +441,22 @@ module ConnectDirectory = struct
 end
 
 module CreateAlias = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -339,49 +474,25 @@ module CreateAlias = struct
 end
 
 module CreateComputer = struct
-  let error_to_string = function
-    | `AuthenticationFailedException _ ->
-        "com.amazonaws.directoryservice#AuthenticationFailedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthenticationFailedException of authentication_failed_exception
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthenticationFailedException" ->
-          `AuthenticationFailedException
-            (Json_deserializers.authentication_failed_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -399,44 +510,24 @@ module CreateComputer = struct
 end
 
 module CreateConditionalForwarder = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -455,30 +546,21 @@ module CreateConditionalForwarder = struct
 end
 
 module CreateDirectory = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryLimitExceededException _ ->
-        "com.amazonaws.directoryservice#DirectoryLimitExceededException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryLimitExceededException of directory_limit_exceeded_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryLimitExceededException" ->
-          `DirectoryLimitExceededException
-            (Json_deserializers.directory_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -496,44 +578,24 @@ module CreateDirectory = struct
 end
 
 module CreateHybridAD = struct
-  let error_to_string = function
-    | `ADAssessmentLimitExceededException _ ->
-        "com.amazonaws.directoryservice#ADAssessmentLimitExceededException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryLimitExceededException _ ->
-        "com.amazonaws.directoryservice#DirectoryLimitExceededException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
+    | `ClientException of client_exception
+    | `DirectoryLimitExceededException of directory_limit_exceeded_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ADAssessmentLimitExceededException" ->
-          `ADAssessmentLimitExceededException
-            (Json_deserializers.ad_assessment_limit_exceeded_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryLimitExceededException" ->
-          `DirectoryLimitExceededException
-            (Json_deserializers.directory_limit_exceeded_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -551,40 +613,23 @@ module CreateHybridAD = struct
 end
 
 module CreateLogSubscription = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.directoryservice#InsufficientPermissionsException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -603,35 +648,22 @@ module CreateLogSubscription = struct
 end
 
 module CreateMicrosoftAD = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryLimitExceededException _ ->
-        "com.amazonaws.directoryservice#DirectoryLimitExceededException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryLimitExceededException of directory_limit_exceeded_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryLimitExceededException" ->
-          `DirectoryLimitExceededException
-            (Json_deserializers.directory_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -650,34 +682,22 @@ module CreateMicrosoftAD = struct
 end
 
 module CreateSnapshot = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `SnapshotLimitExceededException _ ->
-        "com.amazonaws.directoryservice#SnapshotLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "SnapshotLimitExceededException" ->
-          `SnapshotLimitExceededException
-            (Json_deserializers.snapshot_limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -695,39 +715,23 @@ module CreateSnapshot = struct
 end
 
 module CreateTrust = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -745,34 +749,22 @@ module CreateTrust = struct
 end
 
 module DeleteADAssessment = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -791,39 +783,23 @@ module DeleteADAssessment = struct
 end
 
 module DeleteConditionalForwarder = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -842,25 +818,20 @@ module DeleteConditionalForwarder = struct
 end
 
 module DeleteDirectory = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -878,30 +849,21 @@ module DeleteDirectory = struct
 end
 
 module DeleteLogSubscription = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -920,29 +882,21 @@ module DeleteLogSubscription = struct
 end
 
 module DeleteSnapshot = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -960,34 +914,22 @@ module DeleteSnapshot = struct
 end
 
 module DeleteTrust = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1005,49 +947,25 @@ module DeleteTrust = struct
 end
 
 module DeregisterCertificate = struct
-  let error_to_string = function
-    | `CertificateDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#CertificateDoesNotExistException"
-    | `CertificateInUseException _ -> "com.amazonaws.directoryservice#CertificateInUseException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CertificateDoesNotExistException of certificate_does_not_exist_exception
+    | `CertificateInUseException of certificate_in_use_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CertificateDoesNotExistException" ->
-          `CertificateDoesNotExistException
-            (Json_deserializers.certificate_does_not_exist_exception_of_yojson tree path)
-      | _, "CertificateInUseException" ->
-          `CertificateInUseException
-            (Json_deserializers.certificate_in_use_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1066,29 +984,21 @@ module DeregisterCertificate = struct
 end
 
 module DeregisterEventTopic = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1107,34 +1017,22 @@ module DeregisterEventTopic = struct
 end
 
 module DescribeADAssessment = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1153,31 +1051,21 @@ module DescribeADAssessment = struct
 end
 
 module DescribeCAEnrollmentPolicy = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1196,40 +1084,23 @@ module DescribeCAEnrollmentPolicy = struct
 end
 
 module DescribeCertificate = struct
-  let error_to_string = function
-    | `CertificateDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#CertificateDoesNotExistException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CertificateDoesNotExistException of certificate_does_not_exist_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CertificateDoesNotExistException" ->
-          `CertificateDoesNotExistException
-            (Json_deserializers.certificate_does_not_exist_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1248,38 +1119,23 @@ module DescribeCertificate = struct
 end
 
 module DescribeClientAuthenticationSettings = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1319,39 +1175,23 @@ module DescribeClientAuthenticationSettings = struct
 end
 
 module DescribeConditionalForwarders = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1370,33 +1210,22 @@ module DescribeConditionalForwarders = struct
 end
 
 module DescribeDirectories = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1433,34 +1262,22 @@ module DescribeDirectories = struct
 end
 
 module DescribeDirectoryDataAccess = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1479,38 +1296,23 @@ module DescribeDirectoryDataAccess = struct
 end
 
 module DescribeDomainControllers = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1546,29 +1348,21 @@ module DescribeDomainControllers = struct
 end
 
 module DescribeEventTopics = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1587,39 +1381,23 @@ module DescribeEventTopics = struct
 end
 
 module DescribeHybridADUpdate = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1638,39 +1416,23 @@ module DescribeHybridADUpdate = struct
 end
 
 module DescribeLDAPSSettings = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1707,42 +1469,24 @@ module DescribeLDAPSSettings = struct
 end
 
 module DescribeRegions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1778,39 +1522,23 @@ module DescribeRegions = struct
 end
 
 module DescribeSettings = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1828,38 +1556,23 @@ module DescribeSettings = struct
 end
 
 module DescribeSharedDirectories = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1898,33 +1611,22 @@ module DescribeSharedDirectories = struct
 end
 
 module DescribeSnapshots = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1961,38 +1663,23 @@ module DescribeSnapshots = struct
 end
 
 module DescribeTrusts = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2028,37 +1715,23 @@ module DescribeTrusts = struct
 end
 
 module DescribeUpdateDirectory = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2097,47 +1770,25 @@ module DescribeUpdateDirectory = struct
 end
 
 module DisableCAEnrollmentPolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `DisableAlreadyInProgressException _ ->
-        "com.amazonaws.directoryservice#DisableAlreadyInProgressException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `DisableAlreadyInProgressException of disable_already_in_progress_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "DisableAlreadyInProgressException" ->
-          `DisableAlreadyInProgressException
-            (Json_deserializers.disable_already_in_progress_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2156,39 +1807,23 @@ module DisableCAEnrollmentPolicy = struct
 end
 
 module DisableClientAuthentication = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidClientAuthStatusException _ ->
-        "com.amazonaws.directoryservice#InvalidClientAuthStatusException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidClientAuthStatusException" ->
-          `InvalidClientAuthStatusException
-            (Json_deserializers.invalid_client_auth_status_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2207,44 +1842,24 @@ module DisableClientAuthentication = struct
 end
 
 module DisableDirectoryDataAccess = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryInDesiredStateException _ ->
-        "com.amazonaws.directoryservice#DirectoryInDesiredStateException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryInDesiredStateException of directory_in_desired_state_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryInDesiredStateException" ->
-          `DirectoryInDesiredStateException
-            (Json_deserializers.directory_in_desired_state_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2263,44 +1878,24 @@ module DisableDirectoryDataAccess = struct
 end
 
 module DisableLDAPS = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `InvalidLDAPSStatusException _ -> "com.amazonaws.directoryservice#InvalidLDAPSStatusException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidLDAPSStatusException" ->
-          `InvalidLDAPSStatusException
-            (Json_deserializers.invalid_ldaps_status_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2318,25 +1913,20 @@ module DisableLDAPS = struct
 end
 
 module DisableRadius = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2354,35 +1944,22 @@ module DisableRadius = struct
 end
 
 module DisableSso = struct
-  let error_to_string = function
-    | `AuthenticationFailedException _ ->
-        "com.amazonaws.directoryservice#AuthenticationFailedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.directoryservice#InsufficientPermissionsException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthenticationFailedException of authentication_failed_exception
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthenticationFailedException" ->
-          `AuthenticationFailedException
-            (Json_deserializers.authentication_failed_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2400,52 +1977,26 @@ module DisableSso = struct
 end
 
 module EnableCAEnrollmentPolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EnableAlreadyInProgressException _ ->
-        "com.amazonaws.directoryservice#EnableAlreadyInProgressException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EnableAlreadyInProgressException of enable_already_in_progress_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EnableAlreadyInProgressException" ->
-          `EnableAlreadyInProgressException
-            (Json_deserializers.enable_already_in_progress_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2464,44 +2015,24 @@ module EnableCAEnrollmentPolicy = struct
 end
 
 module EnableClientAuthentication = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidClientAuthStatusException _ ->
-        "com.amazonaws.directoryservice#InvalidClientAuthStatusException"
-    | `NoAvailableCertificateException _ ->
-        "com.amazonaws.directoryservice#NoAvailableCertificateException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
+    | `NoAvailableCertificateException of no_available_certificate_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidClientAuthStatusException" ->
-          `InvalidClientAuthStatusException
-            (Json_deserializers.invalid_client_auth_status_exception_of_yojson tree path)
-      | _, "NoAvailableCertificateException" ->
-          `NoAvailableCertificateException
-            (Json_deserializers.no_available_certificate_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2520,44 +2051,24 @@ module EnableClientAuthentication = struct
 end
 
 module EnableDirectoryDataAccess = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryInDesiredStateException _ ->
-        "com.amazonaws.directoryservice#DirectoryInDesiredStateException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryInDesiredStateException of directory_in_desired_state_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryInDesiredStateException" ->
-          `DirectoryInDesiredStateException
-            (Json_deserializers.directory_in_desired_state_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2576,49 +2087,25 @@ module EnableDirectoryDataAccess = struct
 end
 
 module EnableLDAPS = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `InvalidLDAPSStatusException _ -> "com.amazonaws.directoryservice#InvalidLDAPSStatusException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `NoAvailableCertificateException _ ->
-        "com.amazonaws.directoryservice#NoAvailableCertificateException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoAvailableCertificateException of no_available_certificate_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidLDAPSStatusException" ->
-          `InvalidLDAPSStatusException
-            (Json_deserializers.invalid_ldaps_status_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoAvailableCertificateException" ->
-          `NoAvailableCertificateException
-            (Json_deserializers.no_available_certificate_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2636,34 +2123,22 @@ module EnableLDAPS = struct
 end
 
 module EnableRadius = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#EntityAlreadyExistsException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityAlreadyExistsException" ->
-          `EntityAlreadyExistsException
-            (Json_deserializers.entity_already_exists_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2681,35 +2156,22 @@ module EnableRadius = struct
 end
 
 module EnableSso = struct
-  let error_to_string = function
-    | `AuthenticationFailedException _ ->
-        "com.amazonaws.directoryservice#AuthenticationFailedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.directoryservice#InsufficientPermissionsException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthenticationFailedException of authentication_failed_exception
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthenticationFailedException" ->
-          `AuthenticationFailedException
-            (Json_deserializers.authentication_failed_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2727,25 +2189,20 @@ module EnableSso = struct
 end
 
 module GetDirectoryLimits = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2764,25 +2221,20 @@ module GetDirectoryLimits = struct
 end
 
 module GetSnapshotLimits = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2801,35 +2253,22 @@ module GetSnapshotLimits = struct
 end
 
 module ListADAssessments = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2866,39 +2305,23 @@ module ListADAssessments = struct
 end
 
 module ListCertificates = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2934,33 +2357,22 @@ module ListCertificates = struct
 end
 
 module ListIpRoutes = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2996,29 +2408,21 @@ module ListIpRoutes = struct
 end
 
 module ListLogSubscriptions = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3055,29 +2459,21 @@ module ListLogSubscriptions = struct
 end
 
 module ListSchemaExtensions = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3114,33 +2510,22 @@ module ListSchemaExtensions = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.directoryservice#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3177,54 +2562,26 @@ module ListTagsForResource = struct
 end
 
 module RegisterCertificate = struct
-  let error_to_string = function
-    | `CertificateAlreadyExistsException _ ->
-        "com.amazonaws.directoryservice#CertificateAlreadyExistsException"
-    | `CertificateLimitExceededException _ ->
-        "com.amazonaws.directoryservice#CertificateLimitExceededException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `InvalidCertificateException _ -> "com.amazonaws.directoryservice#InvalidCertificateException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CertificateAlreadyExistsException of certificate_already_exists_exception
+    | `CertificateLimitExceededException of certificate_limit_exceeded_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidCertificateException of invalid_certificate_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CertificateAlreadyExistsException" ->
-          `CertificateAlreadyExistsException
-            (Json_deserializers.certificate_already_exists_exception_of_yojson tree path)
-      | _, "CertificateLimitExceededException" ->
-          `CertificateLimitExceededException
-            (Json_deserializers.certificate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidCertificateException" ->
-          `InvalidCertificateException
-            (Json_deserializers.invalid_certificate_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3243,29 +2600,21 @@ module RegisterCertificate = struct
 end
 
 module RegisterEventTopic = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3284,34 +2633,22 @@ module RegisterEventTopic = struct
 end
 
 module RejectSharedDirectory = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryAlreadySharedException _ ->
-        "com.amazonaws.directoryservice#DirectoryAlreadySharedException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryAlreadySharedException of directory_already_shared_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryAlreadySharedException" ->
-          `DirectoryAlreadySharedException
-            (Json_deserializers.directory_already_shared_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3330,34 +2667,22 @@ module RejectSharedDirectory = struct
 end
 
 module RemoveIpRoutes = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3375,39 +2700,23 @@ module RemoveIpRoutes = struct
 end
 
 module RemoveRegion = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3425,29 +2734,21 @@ module RemoveRegion = struct
 end
 
 module RemoveTagsFromResource = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3466,43 +2767,24 @@ module RemoveTagsFromResource = struct
 end
 
 module ResetUserPassword = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidPasswordException _ -> "com.amazonaws.directoryservice#InvalidPasswordException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | `UserDoesNotExistException _ -> "com.amazonaws.directoryservice#UserDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `UserDoesNotExistException of user_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _, "UserDoesNotExistException" ->
-          `UserDoesNotExistException
-            (Json_deserializers.user_does_not_exist_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3521,29 +2803,21 @@ module ResetUserPassword = struct
 end
 
 module RestoreFromSnapshot = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3562,52 +2836,27 @@ module RestoreFromSnapshot = struct
 end
 
 module ShareDirectory = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryAlreadySharedException _ ->
-        "com.amazonaws.directoryservice#DirectoryAlreadySharedException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `InvalidTargetException _ -> "com.amazonaws.directoryservice#InvalidTargetException"
-    | `OrganizationsException _ -> "com.amazonaws.directoryservice#OrganizationsException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `ShareLimitExceededException _ -> "com.amazonaws.directoryservice#ShareLimitExceededException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryAlreadySharedException of directory_already_shared_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `OrganizationsException of organizations_exception
+    | `ServiceException of service_exception
+    | `ShareLimitExceededException of share_limit_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryAlreadySharedException" ->
-          `DirectoryAlreadySharedException
-            (Json_deserializers.directory_already_shared_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTargetException" ->
-          `InvalidTargetException (Json_deserializers.invalid_target_exception_of_yojson tree path)
-      | _, "OrganizationsException" ->
-          `OrganizationsException (Json_deserializers.organizations_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "ShareLimitExceededException" ->
-          `ShareLimitExceededException
-            (Json_deserializers.share_limit_exceeded_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3625,40 +2874,23 @@ module ShareDirectory = struct
 end
 
 module StartADAssessment = struct
-  let error_to_string = function
-    | `ADAssessmentLimitExceededException _ ->
-        "com.amazonaws.directoryservice#ADAssessmentLimitExceededException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ADAssessmentLimitExceededException" ->
-          `ADAssessmentLimitExceededException
-            (Json_deserializers.ad_assessment_limit_exceeded_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3677,39 +2909,23 @@ module StartADAssessment = struct
 end
 
 module StartSchemaExtension = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `SnapshotLimitExceededException _ ->
-        "com.amazonaws.directoryservice#SnapshotLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "SnapshotLimitExceededException" ->
-          `SnapshotLimitExceededException
-            (Json_deserializers.snapshot_limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3728,32 +2944,22 @@ module StartSchemaExtension = struct
 end
 
 module UnshareDirectory = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryNotSharedException _ -> "com.amazonaws.directoryservice#DirectoryNotSharedException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidTargetException _ -> "com.amazonaws.directoryservice#InvalidTargetException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryNotSharedException of directory_not_shared_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryNotSharedException" ->
-          `DirectoryNotSharedException
-            (Json_deserializers.directory_not_shared_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidTargetException" ->
-          `InvalidTargetException (Json_deserializers.invalid_target_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3771,39 +2977,23 @@ module UnshareDirectory = struct
 end
 
 module UpdateConditionalForwarder = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3822,53 +3012,26 @@ module UpdateConditionalForwarder = struct
 end
 
 module UpdateDirectorySetup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.directoryservice#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryInDesiredStateException _ ->
-        "com.amazonaws.directoryservice#DirectoryInDesiredStateException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `SnapshotLimitExceededException _ ->
-        "com.amazonaws.directoryservice#SnapshotLimitExceededException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryInDesiredStateException of directory_in_desired_state_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryInDesiredStateException" ->
-          `DirectoryInDesiredStateException
-            (Json_deserializers.directory_in_desired_state_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "SnapshotLimitExceededException" ->
-          `SnapshotLimitExceededException
-            (Json_deserializers.snapshot_limit_exceeded_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3887,40 +3050,23 @@ module UpdateDirectorySetup = struct
 end
 
 module UpdateHybridAD = struct
-  let error_to_string = function
-    | `ADAssessmentLimitExceededException _ ->
-        "com.amazonaws.directoryservice#ADAssessmentLimitExceededException"
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ADAssessmentLimitExceededException" ->
-          `ADAssessmentLimitExceededException
-            (Json_deserializers.ad_assessment_limit_exceeded_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3938,44 +3084,24 @@ module UpdateHybridAD = struct
 end
 
 module UpdateNumberOfDomainControllers = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `DomainControllerLimitExceededException _ ->
-        "com.amazonaws.directoryservice#DomainControllerLimitExceededException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `DomainControllerLimitExceededException of domain_controller_limit_exceeded_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "DomainControllerLimitExceededException" ->
-          `DomainControllerLimitExceededException
-            (Json_deserializers.domain_controller_limit_exceeded_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3994,29 +3120,21 @@ module UpdateNumberOfDomainControllers = struct
 end
 
 module UpdateRadius = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4034,50 +3152,25 @@ module UpdateRadius = struct
 end
 
 module UpdateSettings = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `DirectoryDoesNotExistException _ ->
-        "com.amazonaws.directoryservice#DirectoryDoesNotExistException"
-    | `DirectoryUnavailableException _ ->
-        "com.amazonaws.directoryservice#DirectoryUnavailableException"
-    | `IncompatibleSettingsException _ ->
-        "com.amazonaws.directoryservice#IncompatibleSettingsException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | `UnsupportedSettingsException _ ->
-        "com.amazonaws.directoryservice#UnsupportedSettingsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `IncompatibleSettingsException of incompatible_settings_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `UnsupportedSettingsException of unsupported_settings_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "DirectoryDoesNotExistException" ->
-          `DirectoryDoesNotExistException
-            (Json_deserializers.directory_does_not_exist_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "IncompatibleSettingsException" ->
-          `IncompatibleSettingsException
-            (Json_deserializers.incompatible_settings_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _, "UnsupportedSettingsException" ->
-          `UnsupportedSettingsException
-            (Json_deserializers.unsupported_settings_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4095,29 +3188,21 @@ module UpdateSettings = struct
 end
 
 module UpdateTrust = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4135,34 +3220,22 @@ module UpdateTrust = struct
 end
 
 module VerifyTrust = struct
-  let error_to_string = function
-    | `ClientException _ -> "com.amazonaws.directoryservice#ClientException"
-    | `EntityDoesNotExistException _ -> "com.amazonaws.directoryservice#EntityDoesNotExistException"
-    | `InvalidParameterException _ -> "com.amazonaws.directoryservice#InvalidParameterException"
-    | `ServiceException _ -> "com.amazonaws.directoryservice#ServiceException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.directoryservice#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "EntityDoesNotExistException" ->
-          `EntityDoesNotExistException
-            (Json_deserializers.entity_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

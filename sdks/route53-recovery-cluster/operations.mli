@@ -1,54 +1,53 @@
 open Types
 
-module GetRoutingControlState : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceLimitExceededException of service_limit_exceeded_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module GetRoutingControlState : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_routing_control_state_request,
       get_routing_control_state_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_routing_control_state_request ->
-    ( get_routing_control_state_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_routing_control_state_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_routing_control_state_request ->
     ( get_routing_control_state_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -76,66 +75,41 @@ end
    controls in Route 53 ARC}}}"]
 
 module ListRoutingControls : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_routing_controls_request,
       list_routing_controls_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_routing_controls_request ->
-    ( list_routing_controls_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_routing_controls_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_routing_controls_request ->
     ( list_routing_controls_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_routing_controls_request,
       list_routing_controls_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -143,16 +117,7 @@ module ListRoutingControls : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_routing_controls_request ->
-    ( list_routing_controls_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_routing_controls_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -185,7 +150,7 @@ end
    controls in Route 53 ARC}}}"]
 
 module UpdateRoutingControlState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -193,50 +158,28 @@ module UpdateRoutingControlState : sig
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_routing_control_state_request,
       update_routing_control_state_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_routing_control_state_request ->
-    ( update_routing_control_state_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_routing_control_state_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_routing_control_state_request ->
     ( update_routing_control_state_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -269,7 +212,7 @@ end
    controls overall}}}"]
 
 module UpdateRoutingControlStates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -278,53 +221,28 @@ module UpdateRoutingControlStates : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceLimitExceededException of service_limit_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_routing_control_states_request,
       update_routing_control_states_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceLimitExceededException of service_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_routing_control_states_request ->
-    ( update_routing_control_states_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceLimitExceededException of service_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_routing_control_states_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_routing_control_states_request ->
     ( update_routing_control_states_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointTemporarilyUnavailableException of endpoint_temporarily_unavailable_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceLimitExceededException of service_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

@@ -1,7 +1,128 @@
 open Types
 open Service_metadata
 
-module AddTagsToOnPremisesInstances = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceLimitExceededException of instance_limit_exceeded_exception
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InstanceNotRegisteredException of instance_not_registered_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagRequiredException of tag_required_exception
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidRevisionException of invalid_revision_exception
+    | `RevisionRequiredException of revision_required_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InstanceIdRequiredException of instance_id_required_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `DeploymentNotStartedException of deployment_not_started_exception
+    | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
+    | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
+    | `DeploymentTargetListSizeExceededException of deployment_target_list_size_exceeded_exception
+    | `InstanceDoesNotExistException of instance_does_not_exist_exception
+    | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception
+    | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
+    | `DeploymentIsNotInReadyStateException of deployment_is_not_in_ready_state_exception
+    | `InvalidDeploymentStatusException of invalid_deployment_status_exception
+    | `InvalidDeploymentWaitTypeException of invalid_deployment_wait_type_exception
+    | `UnsupportedActionForDeploymentTypeException of
+      unsupported_action_for_deployment_type_exception
+    | `ApplicationAlreadyExistsException of application_already_exists_exception
+    | `ApplicationLimitExceededException of application_limit_exceeded_exception
+    | `InvalidTagsToAddException of invalid_tags_to_add_exception
+    | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `DeploymentLimitExceededException of deployment_limit_exceeded_exception
+    | `DescriptionTooLongException of description_too_long_exception
+    | `InvalidAlarmConfigException of invalid_alarm_config_exception
+    | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
+    | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
+    | `InvalidFileExistsBehaviorException of invalid_file_exists_behavior_exception
+    | `InvalidGitHubAccountTokenException of invalid_git_hub_account_token_exception
+    | `InvalidIgnoreApplicationStopFailuresValueException of
+      invalid_ignore_application_stop_failures_value_exception
+    | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `InvalidTargetInstancesException of invalid_target_instances_exception
+    | `InvalidTrafficRoutingConfigurationException of
+      invalid_traffic_routing_configuration_exception
+    | `InvalidUpdateOutdatedInstancesOnlyValueException of
+      invalid_update_outdated_instances_only_value_exception
+    | `RevisionDoesNotExistException of revision_does_not_exist_exception
+    | `ThrottlingException of throttling_exception
+    | `DeploymentConfigAlreadyExistsException of deployment_config_already_exists_exception
+    | `DeploymentConfigLimitExceededException of deployment_config_limit_exceeded_exception
+    | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
+    | `InvalidMinimumHealthyHostValueException of invalid_minimum_healthy_host_value_exception
+    | `InvalidZonalDeploymentConfigurationException of
+      invalid_zonal_deployment_configuration_exception
+    | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
+    | `DeploymentGroupLimitExceededException of deployment_group_limit_exceeded_exception
+    | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
+    | `InvalidBlueGreenDeploymentConfigurationException of
+      invalid_blue_green_deployment_configuration_exception
+    | `InvalidDeploymentStyleException of invalid_deployment_style_exception
+    | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
+    | `InvalidEC2TagException of invalid_ec2_tag_exception
+    | `InvalidECSServiceException of invalid_ecs_service_exception
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
+    | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
+    | `InvalidTriggerConfigException of invalid_trigger_config_exception
+    | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
+    | `RoleRequiredException of role_required_exception
+    | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
+    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception
+    | `DeploymentConfigInUseException of deployment_config_in_use_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `GitHubAccountTokenDoesNotExistException of git_hub_account_token_does_not_exist_exception
+    | `GitHubAccountTokenNameRequiredException of git_hub_account_token_name_required_exception
+    | `InvalidGitHubAccountTokenNameException of invalid_git_hub_account_token_name_exception
+    | `OperationNotSupportedException of operation_not_supported_exception
+    | `ResourceValidationException of resource_validation_exception
+    | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
+    | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
+    | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
+    | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidSortByException of invalid_sort_by_exception
+    | `InvalidSortOrderException of invalid_sort_order_exception
+    | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
+    | `InvalidInstanceStatusException of invalid_instance_status_exception
+    | `InvalidInstanceTypeException of invalid_instance_type_exception
+    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception
+    | `InvalidExternalIdException of invalid_external_id_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception
+    | `InvalidRegistrationStatusException of invalid_registration_status_exception
+    | `InvalidTagFilterException of invalid_tag_filter_exception
+    | `ArnNotSupportedException of arn_not_supported_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `ResourceArnRequiredException of resource_arn_required_exception
+    | `InvalidLifecycleEventHookExecutionIdException of
+      invalid_lifecycle_event_hook_execution_id_exception
+    | `InvalidLifecycleEventHookExecutionStatusException of
+      invalid_lifecycle_event_hook_execution_status_exception
+    | `LifecycleEventAlreadyCompletedException of lifecycle_event_already_completed_exception
+    | `IamArnRequiredException of iam_arn_required_exception
+    | `IamSessionArnAlreadyRegisteredException of iam_session_arn_already_registered_exception
+    | `IamUserArnAlreadyRegisteredException of iam_user_arn_already_registered_exception
+    | `IamUserArnRequiredException of iam_user_arn_required_exception
+    | `InstanceNameAlreadyRegisteredException of instance_name_already_registered_exception
+    | `InvalidIamSessionArnException of invalid_iam_session_arn_exception
+    | `InvalidIamUserArnException of invalid_iam_user_arn_exception
+    | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ]
+
   let error_to_string = function
     | `InstanceLimitExceededException _ -> "com.amazonaws.codedeploy#InstanceLimitExceededException"
     | `InstanceNameRequiredException _ -> "com.amazonaws.codedeploy#InstanceNameRequiredException"
@@ -10,6 +131,173 @@ module AddTagsToOnPremisesInstances = struct
     | `InvalidTagException _ -> "com.amazonaws.codedeploy#InvalidTagException"
     | `TagLimitExceededException _ -> "com.amazonaws.codedeploy#TagLimitExceededException"
     | `TagRequiredException _ -> "com.amazonaws.codedeploy#TagRequiredException"
+    | `ApplicationDoesNotExistException _ ->
+        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
+    | `ApplicationNameRequiredException _ ->
+        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
+    | `BatchLimitExceededException _ -> "com.amazonaws.codedeploy#BatchLimitExceededException"
+    | `InvalidApplicationNameException _ ->
+        "com.amazonaws.codedeploy#InvalidApplicationNameException"
+    | `InvalidRevisionException _ -> "com.amazonaws.codedeploy#InvalidRevisionException"
+    | `RevisionRequiredException _ -> "com.amazonaws.codedeploy#RevisionRequiredException"
+    | `DeploymentConfigDoesNotExistException _ ->
+        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
+    | `DeploymentGroupNameRequiredException _ ->
+        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
+    | `InvalidDeploymentGroupNameException _ ->
+        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
+    | `DeploymentDoesNotExistException _ ->
+        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
+    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
+    | `InstanceIdRequiredException _ -> "com.amazonaws.codedeploy#InstanceIdRequiredException"
+    | `InvalidComputePlatformException _ ->
+        "com.amazonaws.codedeploy#InvalidComputePlatformException"
+    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
+    | `DeploymentNotStartedException _ -> "com.amazonaws.codedeploy#DeploymentNotStartedException"
+    | `DeploymentTargetDoesNotExistException _ ->
+        "com.amazonaws.codedeploy#DeploymentTargetDoesNotExistException"
+    | `DeploymentTargetIdRequiredException _ ->
+        "com.amazonaws.codedeploy#DeploymentTargetIdRequiredException"
+    | `DeploymentTargetListSizeExceededException _ ->
+        "com.amazonaws.codedeploy#DeploymentTargetListSizeExceededException"
+    | `InstanceDoesNotExistException _ -> "com.amazonaws.codedeploy#InstanceDoesNotExistException"
+    | `InvalidDeploymentTargetIdException _ ->
+        "com.amazonaws.codedeploy#InvalidDeploymentTargetIdException"
+    | `DeploymentAlreadyCompletedException _ ->
+        "com.amazonaws.codedeploy#DeploymentAlreadyCompletedException"
+    | `DeploymentIsNotInReadyStateException _ ->
+        "com.amazonaws.codedeploy#DeploymentIsNotInReadyStateException"
+    | `InvalidDeploymentStatusException _ ->
+        "com.amazonaws.codedeploy#InvalidDeploymentStatusException"
+    | `InvalidDeploymentWaitTypeException _ ->
+        "com.amazonaws.codedeploy#InvalidDeploymentWaitTypeException"
+    | `UnsupportedActionForDeploymentTypeException _ ->
+        "com.amazonaws.codedeploy#UnsupportedActionForDeploymentTypeException"
+    | `ApplicationAlreadyExistsException _ ->
+        "com.amazonaws.codedeploy#ApplicationAlreadyExistsException"
+    | `ApplicationLimitExceededException _ ->
+        "com.amazonaws.codedeploy#ApplicationLimitExceededException"
+    | `InvalidTagsToAddException _ -> "com.amazonaws.codedeploy#InvalidTagsToAddException"
+    | `AlarmsLimitExceededException _ -> "com.amazonaws.codedeploy#AlarmsLimitExceededException"
+    | `DeploymentGroupDoesNotExistException _ ->
+        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
+    | `DeploymentLimitExceededException _ ->
+        "com.amazonaws.codedeploy#DeploymentLimitExceededException"
+    | `DescriptionTooLongException _ -> "com.amazonaws.codedeploy#DescriptionTooLongException"
+    | `InvalidAlarmConfigException _ -> "com.amazonaws.codedeploy#InvalidAlarmConfigException"
+    | `InvalidAutoRollbackConfigException _ ->
+        "com.amazonaws.codedeploy#InvalidAutoRollbackConfigException"
+    | `InvalidAutoScalingGroupException _ ->
+        "com.amazonaws.codedeploy#InvalidAutoScalingGroupException"
+    | `InvalidDeploymentConfigNameException _ ->
+        "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
+    | `InvalidFileExistsBehaviorException _ ->
+        "com.amazonaws.codedeploy#InvalidFileExistsBehaviorException"
+    | `InvalidGitHubAccountTokenException _ ->
+        "com.amazonaws.codedeploy#InvalidGitHubAccountTokenException"
+    | `InvalidIgnoreApplicationStopFailuresValueException _ ->
+        "com.amazonaws.codedeploy#InvalidIgnoreApplicationStopFailuresValueException"
+    | `InvalidLoadBalancerInfoException _ ->
+        "com.amazonaws.codedeploy#InvalidLoadBalancerInfoException"
+    | `InvalidRoleException _ -> "com.amazonaws.codedeploy#InvalidRoleException"
+    | `InvalidTargetInstancesException _ ->
+        "com.amazonaws.codedeploy#InvalidTargetInstancesException"
+    | `InvalidTrafficRoutingConfigurationException _ ->
+        "com.amazonaws.codedeploy#InvalidTrafficRoutingConfigurationException"
+    | `InvalidUpdateOutdatedInstancesOnlyValueException _ ->
+        "com.amazonaws.codedeploy#InvalidUpdateOutdatedInstancesOnlyValueException"
+    | `RevisionDoesNotExistException _ -> "com.amazonaws.codedeploy#RevisionDoesNotExistException"
+    | `ThrottlingException _ -> "com.amazonaws.codedeploy#ThrottlingException"
+    | `DeploymentConfigAlreadyExistsException _ ->
+        "com.amazonaws.codedeploy#DeploymentConfigAlreadyExistsException"
+    | `DeploymentConfigLimitExceededException _ ->
+        "com.amazonaws.codedeploy#DeploymentConfigLimitExceededException"
+    | `DeploymentConfigNameRequiredException _ ->
+        "com.amazonaws.codedeploy#DeploymentConfigNameRequiredException"
+    | `InvalidMinimumHealthyHostValueException _ ->
+        "com.amazonaws.codedeploy#InvalidMinimumHealthyHostValueException"
+    | `InvalidZonalDeploymentConfigurationException _ ->
+        "com.amazonaws.codedeploy#InvalidZonalDeploymentConfigurationException"
+    | `DeploymentGroupAlreadyExistsException _ ->
+        "com.amazonaws.codedeploy#DeploymentGroupAlreadyExistsException"
+    | `DeploymentGroupLimitExceededException _ ->
+        "com.amazonaws.codedeploy#DeploymentGroupLimitExceededException"
+    | `ECSServiceMappingLimitExceededException _ ->
+        "com.amazonaws.codedeploy#ECSServiceMappingLimitExceededException"
+    | `InvalidBlueGreenDeploymentConfigurationException _ ->
+        "com.amazonaws.codedeploy#InvalidBlueGreenDeploymentConfigurationException"
+    | `InvalidDeploymentStyleException _ ->
+        "com.amazonaws.codedeploy#InvalidDeploymentStyleException"
+    | `InvalidEC2TagCombinationException _ ->
+        "com.amazonaws.codedeploy#InvalidEC2TagCombinationException"
+    | `InvalidEC2TagException _ -> "com.amazonaws.codedeploy#InvalidEC2TagException"
+    | `InvalidECSServiceException _ -> "com.amazonaws.codedeploy#InvalidECSServiceException"
+    | `InvalidInputException _ -> "com.amazonaws.codedeploy#InvalidInputException"
+    | `InvalidOnPremisesTagCombinationException _ ->
+        "com.amazonaws.codedeploy#InvalidOnPremisesTagCombinationException"
+    | `InvalidTargetGroupPairException _ ->
+        "com.amazonaws.codedeploy#InvalidTargetGroupPairException"
+    | `InvalidTriggerConfigException _ -> "com.amazonaws.codedeploy#InvalidTriggerConfigException"
+    | `LifecycleHookLimitExceededException _ ->
+        "com.amazonaws.codedeploy#LifecycleHookLimitExceededException"
+    | `RoleRequiredException _ -> "com.amazonaws.codedeploy#RoleRequiredException"
+    | `TagSetListLimitExceededException _ ->
+        "com.amazonaws.codedeploy#TagSetListLimitExceededException"
+    | `TriggerTargetsLimitExceededException _ ->
+        "com.amazonaws.codedeploy#TriggerTargetsLimitExceededException"
+    | `DeploymentConfigInUseException _ -> "com.amazonaws.codedeploy#DeploymentConfigInUseException"
+    | `InvalidOperationException _ -> "com.amazonaws.codedeploy#InvalidOperationException"
+    | `GitHubAccountTokenDoesNotExistException _ ->
+        "com.amazonaws.codedeploy#GitHubAccountTokenDoesNotExistException"
+    | `GitHubAccountTokenNameRequiredException _ ->
+        "com.amazonaws.codedeploy#GitHubAccountTokenNameRequiredException"
+    | `InvalidGitHubAccountTokenNameException _ ->
+        "com.amazonaws.codedeploy#InvalidGitHubAccountTokenNameException"
+    | `OperationNotSupportedException _ -> "com.amazonaws.codedeploy#OperationNotSupportedException"
+    | `ResourceValidationException _ -> "com.amazonaws.codedeploy#ResourceValidationException"
+    | `BucketNameFilterRequiredException _ ->
+        "com.amazonaws.codedeploy#BucketNameFilterRequiredException"
+    | `InvalidBucketNameFilterException _ ->
+        "com.amazonaws.codedeploy#InvalidBucketNameFilterException"
+    | `InvalidDeployedStateFilterException _ ->
+        "com.amazonaws.codedeploy#InvalidDeployedStateFilterException"
+    | `InvalidKeyPrefixFilterException _ ->
+        "com.amazonaws.codedeploy#InvalidKeyPrefixFilterException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
+    | `InvalidSortByException _ -> "com.amazonaws.codedeploy#InvalidSortByException"
+    | `InvalidSortOrderException _ -> "com.amazonaws.codedeploy#InvalidSortOrderException"
+    | `InvalidDeploymentInstanceTypeException _ ->
+        "com.amazonaws.codedeploy#InvalidDeploymentInstanceTypeException"
+    | `InvalidInstanceStatusException _ -> "com.amazonaws.codedeploy#InvalidInstanceStatusException"
+    | `InvalidInstanceTypeException _ -> "com.amazonaws.codedeploy#InvalidInstanceTypeException"
+    | `InvalidTargetFilterNameException _ ->
+        "com.amazonaws.codedeploy#InvalidTargetFilterNameException"
+    | `InvalidExternalIdException _ -> "com.amazonaws.codedeploy#InvalidExternalIdException"
+    | `InvalidTimeRangeException _ -> "com.amazonaws.codedeploy#InvalidTimeRangeException"
+    | `InvalidRegistrationStatusException _ ->
+        "com.amazonaws.codedeploy#InvalidRegistrationStatusException"
+    | `InvalidTagFilterException _ -> "com.amazonaws.codedeploy#InvalidTagFilterException"
+    | `ArnNotSupportedException _ -> "com.amazonaws.codedeploy#ArnNotSupportedException"
+    | `InvalidArnException _ -> "com.amazonaws.codedeploy#InvalidArnException"
+    | `ResourceArnRequiredException _ -> "com.amazonaws.codedeploy#ResourceArnRequiredException"
+    | `InvalidLifecycleEventHookExecutionIdException _ ->
+        "com.amazonaws.codedeploy#InvalidLifecycleEventHookExecutionIdException"
+    | `InvalidLifecycleEventHookExecutionStatusException _ ->
+        "com.amazonaws.codedeploy#InvalidLifecycleEventHookExecutionStatusException"
+    | `LifecycleEventAlreadyCompletedException _ ->
+        "com.amazonaws.codedeploy#LifecycleEventAlreadyCompletedException"
+    | `IamArnRequiredException _ -> "com.amazonaws.codedeploy#IamArnRequiredException"
+    | `IamSessionArnAlreadyRegisteredException _ ->
+        "com.amazonaws.codedeploy#IamSessionArnAlreadyRegisteredException"
+    | `IamUserArnAlreadyRegisteredException _ ->
+        "com.amazonaws.codedeploy#IamUserArnAlreadyRegisteredException"
+    | `IamUserArnRequiredException _ -> "com.amazonaws.codedeploy#IamUserArnRequiredException"
+    | `InstanceNameAlreadyRegisteredException _ ->
+        "com.amazonaws.codedeploy#InstanceNameAlreadyRegisteredException"
+    | `InvalidIamSessionArnException _ -> "com.amazonaws.codedeploy#InvalidIamSessionArnException"
+    | `InvalidIamUserArnException _ -> "com.amazonaws.codedeploy#InvalidIamUserArnException"
+    | `MultipleIamArnsProvidedException _ ->
+        "com.amazonaws.codedeploy#MultipleIamArnsProvidedException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -33,10 +321,338 @@ module AddTagsToOnPremisesInstances = struct
             (Json_deserializers.tag_limit_exceeded_exception_of_yojson tree path)
       | _, "TagRequiredException" ->
           `TagRequiredException (Json_deserializers.tag_required_exception_of_yojson tree path)
+      | _, "ApplicationDoesNotExistException" ->
+          `ApplicationDoesNotExistException
+            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
+      | _, "ApplicationNameRequiredException" ->
+          `ApplicationNameRequiredException
+            (Json_deserializers.application_name_required_exception_of_yojson tree path)
+      | _, "BatchLimitExceededException" ->
+          `BatchLimitExceededException
+            (Json_deserializers.batch_limit_exceeded_exception_of_yojson tree path)
+      | _, "InvalidApplicationNameException" ->
+          `InvalidApplicationNameException
+            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
+      | _, "InvalidRevisionException" ->
+          `InvalidRevisionException
+            (Json_deserializers.invalid_revision_exception_of_yojson tree path)
+      | _, "RevisionRequiredException" ->
+          `RevisionRequiredException
+            (Json_deserializers.revision_required_exception_of_yojson tree path)
+      | _, "DeploymentConfigDoesNotExistException" ->
+          `DeploymentConfigDoesNotExistException
+            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
+      | _, "DeploymentGroupNameRequiredException" ->
+          `DeploymentGroupNameRequiredException
+            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
+      | _, "InvalidDeploymentGroupNameException" ->
+          `InvalidDeploymentGroupNameException
+            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
+      | _, "DeploymentDoesNotExistException" ->
+          `DeploymentDoesNotExistException
+            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
+      | _, "DeploymentIdRequiredException" ->
+          `DeploymentIdRequiredException
+            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
+      | _, "InstanceIdRequiredException" ->
+          `InstanceIdRequiredException
+            (Json_deserializers.instance_id_required_exception_of_yojson tree path)
+      | _, "InvalidComputePlatformException" ->
+          `InvalidComputePlatformException
+            (Json_deserializers.invalid_compute_platform_exception_of_yojson tree path)
+      | _, "InvalidDeploymentIdException" ->
+          `InvalidDeploymentIdException
+            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
+      | _, "DeploymentNotStartedException" ->
+          `DeploymentNotStartedException
+            (Json_deserializers.deployment_not_started_exception_of_yojson tree path)
+      | _, "DeploymentTargetDoesNotExistException" ->
+          `DeploymentTargetDoesNotExistException
+            (Json_deserializers.deployment_target_does_not_exist_exception_of_yojson tree path)
+      | _, "DeploymentTargetIdRequiredException" ->
+          `DeploymentTargetIdRequiredException
+            (Json_deserializers.deployment_target_id_required_exception_of_yojson tree path)
+      | _, "DeploymentTargetListSizeExceededException" ->
+          `DeploymentTargetListSizeExceededException
+            (Json_deserializers.deployment_target_list_size_exceeded_exception_of_yojson tree path)
+      | _, "InstanceDoesNotExistException" ->
+          `InstanceDoesNotExistException
+            (Json_deserializers.instance_does_not_exist_exception_of_yojson tree path)
+      | _, "InvalidDeploymentTargetIdException" ->
+          `InvalidDeploymentTargetIdException
+            (Json_deserializers.invalid_deployment_target_id_exception_of_yojson tree path)
+      | _, "DeploymentAlreadyCompletedException" ->
+          `DeploymentAlreadyCompletedException
+            (Json_deserializers.deployment_already_completed_exception_of_yojson tree path)
+      | _, "DeploymentIsNotInReadyStateException" ->
+          `DeploymentIsNotInReadyStateException
+            (Json_deserializers.deployment_is_not_in_ready_state_exception_of_yojson tree path)
+      | _, "InvalidDeploymentStatusException" ->
+          `InvalidDeploymentStatusException
+            (Json_deserializers.invalid_deployment_status_exception_of_yojson tree path)
+      | _, "InvalidDeploymentWaitTypeException" ->
+          `InvalidDeploymentWaitTypeException
+            (Json_deserializers.invalid_deployment_wait_type_exception_of_yojson tree path)
+      | _, "UnsupportedActionForDeploymentTypeException" ->
+          `UnsupportedActionForDeploymentTypeException
+            (Json_deserializers.unsupported_action_for_deployment_type_exception_of_yojson tree path)
+      | _, "ApplicationAlreadyExistsException" ->
+          `ApplicationAlreadyExistsException
+            (Json_deserializers.application_already_exists_exception_of_yojson tree path)
+      | _, "ApplicationLimitExceededException" ->
+          `ApplicationLimitExceededException
+            (Json_deserializers.application_limit_exceeded_exception_of_yojson tree path)
+      | _, "InvalidTagsToAddException" ->
+          `InvalidTagsToAddException
+            (Json_deserializers.invalid_tags_to_add_exception_of_yojson tree path)
+      | _, "AlarmsLimitExceededException" ->
+          `AlarmsLimitExceededException
+            (Json_deserializers.alarms_limit_exceeded_exception_of_yojson tree path)
+      | _, "DeploymentGroupDoesNotExistException" ->
+          `DeploymentGroupDoesNotExistException
+            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
+      | _, "DeploymentLimitExceededException" ->
+          `DeploymentLimitExceededException
+            (Json_deserializers.deployment_limit_exceeded_exception_of_yojson tree path)
+      | _, "DescriptionTooLongException" ->
+          `DescriptionTooLongException
+            (Json_deserializers.description_too_long_exception_of_yojson tree path)
+      | _, "InvalidAlarmConfigException" ->
+          `InvalidAlarmConfigException
+            (Json_deserializers.invalid_alarm_config_exception_of_yojson tree path)
+      | _, "InvalidAutoRollbackConfigException" ->
+          `InvalidAutoRollbackConfigException
+            (Json_deserializers.invalid_auto_rollback_config_exception_of_yojson tree path)
+      | _, "InvalidAutoScalingGroupException" ->
+          `InvalidAutoScalingGroupException
+            (Json_deserializers.invalid_auto_scaling_group_exception_of_yojson tree path)
+      | _, "InvalidDeploymentConfigNameException" ->
+          `InvalidDeploymentConfigNameException
+            (Json_deserializers.invalid_deployment_config_name_exception_of_yojson tree path)
+      | _, "InvalidFileExistsBehaviorException" ->
+          `InvalidFileExistsBehaviorException
+            (Json_deserializers.invalid_file_exists_behavior_exception_of_yojson tree path)
+      | _, "InvalidGitHubAccountTokenException" ->
+          `InvalidGitHubAccountTokenException
+            (Json_deserializers.invalid_git_hub_account_token_exception_of_yojson tree path)
+      | _, "InvalidIgnoreApplicationStopFailuresValueException" ->
+          `InvalidIgnoreApplicationStopFailuresValueException
+            (Json_deserializers.invalid_ignore_application_stop_failures_value_exception_of_yojson
+               tree path)
+      | _, "InvalidLoadBalancerInfoException" ->
+          `InvalidLoadBalancerInfoException
+            (Json_deserializers.invalid_load_balancer_info_exception_of_yojson tree path)
+      | _, "InvalidRoleException" ->
+          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
+      | _, "InvalidTargetInstancesException" ->
+          `InvalidTargetInstancesException
+            (Json_deserializers.invalid_target_instances_exception_of_yojson tree path)
+      | _, "InvalidTrafficRoutingConfigurationException" ->
+          `InvalidTrafficRoutingConfigurationException
+            (Json_deserializers.invalid_traffic_routing_configuration_exception_of_yojson tree path)
+      | _, "InvalidUpdateOutdatedInstancesOnlyValueException" ->
+          `InvalidUpdateOutdatedInstancesOnlyValueException
+            (Json_deserializers.invalid_update_outdated_instances_only_value_exception_of_yojson
+               tree path)
+      | _, "RevisionDoesNotExistException" ->
+          `RevisionDoesNotExistException
+            (Json_deserializers.revision_does_not_exist_exception_of_yojson tree path)
+      | _, "ThrottlingException" ->
+          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "DeploymentConfigAlreadyExistsException" ->
+          `DeploymentConfigAlreadyExistsException
+            (Json_deserializers.deployment_config_already_exists_exception_of_yojson tree path)
+      | _, "DeploymentConfigLimitExceededException" ->
+          `DeploymentConfigLimitExceededException
+            (Json_deserializers.deployment_config_limit_exceeded_exception_of_yojson tree path)
+      | _, "DeploymentConfigNameRequiredException" ->
+          `DeploymentConfigNameRequiredException
+            (Json_deserializers.deployment_config_name_required_exception_of_yojson tree path)
+      | _, "InvalidMinimumHealthyHostValueException" ->
+          `InvalidMinimumHealthyHostValueException
+            (Json_deserializers.invalid_minimum_healthy_host_value_exception_of_yojson tree path)
+      | _, "InvalidZonalDeploymentConfigurationException" ->
+          `InvalidZonalDeploymentConfigurationException
+            (Json_deserializers.invalid_zonal_deployment_configuration_exception_of_yojson tree path)
+      | _, "DeploymentGroupAlreadyExistsException" ->
+          `DeploymentGroupAlreadyExistsException
+            (Json_deserializers.deployment_group_already_exists_exception_of_yojson tree path)
+      | _, "DeploymentGroupLimitExceededException" ->
+          `DeploymentGroupLimitExceededException
+            (Json_deserializers.deployment_group_limit_exceeded_exception_of_yojson tree path)
+      | _, "ECSServiceMappingLimitExceededException" ->
+          `ECSServiceMappingLimitExceededException
+            (Json_deserializers.ecs_service_mapping_limit_exceeded_exception_of_yojson tree path)
+      | _, "InvalidBlueGreenDeploymentConfigurationException" ->
+          `InvalidBlueGreenDeploymentConfigurationException
+            (Json_deserializers.invalid_blue_green_deployment_configuration_exception_of_yojson tree
+               path)
+      | _, "InvalidDeploymentStyleException" ->
+          `InvalidDeploymentStyleException
+            (Json_deserializers.invalid_deployment_style_exception_of_yojson tree path)
+      | _, "InvalidEC2TagCombinationException" ->
+          `InvalidEC2TagCombinationException
+            (Json_deserializers.invalid_ec2_tag_combination_exception_of_yojson tree path)
+      | _, "InvalidEC2TagException" ->
+          `InvalidEC2TagException (Json_deserializers.invalid_ec2_tag_exception_of_yojson tree path)
+      | _, "InvalidECSServiceException" ->
+          `InvalidECSServiceException
+            (Json_deserializers.invalid_ecs_service_exception_of_yojson tree path)
+      | _, "InvalidInputException" ->
+          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
+      | _, "InvalidOnPremisesTagCombinationException" ->
+          `InvalidOnPremisesTagCombinationException
+            (Json_deserializers.invalid_on_premises_tag_combination_exception_of_yojson tree path)
+      | _, "InvalidTargetGroupPairException" ->
+          `InvalidTargetGroupPairException
+            (Json_deserializers.invalid_target_group_pair_exception_of_yojson tree path)
+      | _, "InvalidTriggerConfigException" ->
+          `InvalidTriggerConfigException
+            (Json_deserializers.invalid_trigger_config_exception_of_yojson tree path)
+      | _, "LifecycleHookLimitExceededException" ->
+          `LifecycleHookLimitExceededException
+            (Json_deserializers.lifecycle_hook_limit_exceeded_exception_of_yojson tree path)
+      | _, "RoleRequiredException" ->
+          `RoleRequiredException (Json_deserializers.role_required_exception_of_yojson tree path)
+      | _, "TagSetListLimitExceededException" ->
+          `TagSetListLimitExceededException
+            (Json_deserializers.tag_set_list_limit_exceeded_exception_of_yojson tree path)
+      | _, "TriggerTargetsLimitExceededException" ->
+          `TriggerTargetsLimitExceededException
+            (Json_deserializers.trigger_targets_limit_exceeded_exception_of_yojson tree path)
+      | _, "DeploymentConfigInUseException" ->
+          `DeploymentConfigInUseException
+            (Json_deserializers.deployment_config_in_use_exception_of_yojson tree path)
+      | _, "InvalidOperationException" ->
+          `InvalidOperationException
+            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
+      | _, "GitHubAccountTokenDoesNotExistException" ->
+          `GitHubAccountTokenDoesNotExistException
+            (Json_deserializers.git_hub_account_token_does_not_exist_exception_of_yojson tree path)
+      | _, "GitHubAccountTokenNameRequiredException" ->
+          `GitHubAccountTokenNameRequiredException
+            (Json_deserializers.git_hub_account_token_name_required_exception_of_yojson tree path)
+      | _, "InvalidGitHubAccountTokenNameException" ->
+          `InvalidGitHubAccountTokenNameException
+            (Json_deserializers.invalid_git_hub_account_token_name_exception_of_yojson tree path)
+      | _, "OperationNotSupportedException" ->
+          `OperationNotSupportedException
+            (Json_deserializers.operation_not_supported_exception_of_yojson tree path)
+      | _, "ResourceValidationException" ->
+          `ResourceValidationException
+            (Json_deserializers.resource_validation_exception_of_yojson tree path)
+      | _, "BucketNameFilterRequiredException" ->
+          `BucketNameFilterRequiredException
+            (Json_deserializers.bucket_name_filter_required_exception_of_yojson tree path)
+      | _, "InvalidBucketNameFilterException" ->
+          `InvalidBucketNameFilterException
+            (Json_deserializers.invalid_bucket_name_filter_exception_of_yojson tree path)
+      | _, "InvalidDeployedStateFilterException" ->
+          `InvalidDeployedStateFilterException
+            (Json_deserializers.invalid_deployed_state_filter_exception_of_yojson tree path)
+      | _, "InvalidKeyPrefixFilterException" ->
+          `InvalidKeyPrefixFilterException
+            (Json_deserializers.invalid_key_prefix_filter_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "InvalidSortByException" ->
+          `InvalidSortByException (Json_deserializers.invalid_sort_by_exception_of_yojson tree path)
+      | _, "InvalidSortOrderException" ->
+          `InvalidSortOrderException
+            (Json_deserializers.invalid_sort_order_exception_of_yojson tree path)
+      | _, "InvalidDeploymentInstanceTypeException" ->
+          `InvalidDeploymentInstanceTypeException
+            (Json_deserializers.invalid_deployment_instance_type_exception_of_yojson tree path)
+      | _, "InvalidInstanceStatusException" ->
+          `InvalidInstanceStatusException
+            (Json_deserializers.invalid_instance_status_exception_of_yojson tree path)
+      | _, "InvalidInstanceTypeException" ->
+          `InvalidInstanceTypeException
+            (Json_deserializers.invalid_instance_type_exception_of_yojson tree path)
+      | _, "InvalidTargetFilterNameException" ->
+          `InvalidTargetFilterNameException
+            (Json_deserializers.invalid_target_filter_name_exception_of_yojson tree path)
+      | _, "InvalidExternalIdException" ->
+          `InvalidExternalIdException
+            (Json_deserializers.invalid_external_id_exception_of_yojson tree path)
+      | _, "InvalidTimeRangeException" ->
+          `InvalidTimeRangeException
+            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
+      | _, "InvalidRegistrationStatusException" ->
+          `InvalidRegistrationStatusException
+            (Json_deserializers.invalid_registration_status_exception_of_yojson tree path)
+      | _, "InvalidTagFilterException" ->
+          `InvalidTagFilterException
+            (Json_deserializers.invalid_tag_filter_exception_of_yojson tree path)
+      | _, "ArnNotSupportedException" ->
+          `ArnNotSupportedException
+            (Json_deserializers.arn_not_supported_exception_of_yojson tree path)
+      | _, "InvalidArnException" ->
+          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
+      | _, "ResourceArnRequiredException" ->
+          `ResourceArnRequiredException
+            (Json_deserializers.resource_arn_required_exception_of_yojson tree path)
+      | _, "InvalidLifecycleEventHookExecutionIdException" ->
+          `InvalidLifecycleEventHookExecutionIdException
+            (Json_deserializers.invalid_lifecycle_event_hook_execution_id_exception_of_yojson tree
+               path)
+      | _, "InvalidLifecycleEventHookExecutionStatusException" ->
+          `InvalidLifecycleEventHookExecutionStatusException
+            (Json_deserializers.invalid_lifecycle_event_hook_execution_status_exception_of_yojson
+               tree path)
+      | _, "LifecycleEventAlreadyCompletedException" ->
+          `LifecycleEventAlreadyCompletedException
+            (Json_deserializers.lifecycle_event_already_completed_exception_of_yojson tree path)
+      | _, "IamArnRequiredException" ->
+          `IamArnRequiredException
+            (Json_deserializers.iam_arn_required_exception_of_yojson tree path)
+      | _, "IamSessionArnAlreadyRegisteredException" ->
+          `IamSessionArnAlreadyRegisteredException
+            (Json_deserializers.iam_session_arn_already_registered_exception_of_yojson tree path)
+      | _, "IamUserArnAlreadyRegisteredException" ->
+          `IamUserArnAlreadyRegisteredException
+            (Json_deserializers.iam_user_arn_already_registered_exception_of_yojson tree path)
+      | _, "IamUserArnRequiredException" ->
+          `IamUserArnRequiredException
+            (Json_deserializers.iam_user_arn_required_exception_of_yojson tree path)
+      | _, "InstanceNameAlreadyRegisteredException" ->
+          `InstanceNameAlreadyRegisteredException
+            (Json_deserializers.instance_name_already_registered_exception_of_yojson tree path)
+      | _, "InvalidIamSessionArnException" ->
+          `InvalidIamSessionArnException
+            (Json_deserializers.invalid_iam_session_arn_exception_of_yojson tree path)
+      | _, "InvalidIamUserArnException" ->
+          `InvalidIamUserArnException
+            (Json_deserializers.invalid_iam_user_arn_exception_of_yojson tree path)
+      | _, "MultipleIamArnsProvidedException" ->
+          `MultipleIamArnsProvidedException
+            (Json_deserializers.multiple_iam_arns_provided_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddTagsToOnPremisesInstances = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceLimitExceededException of instance_limit_exceeded_exception
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InstanceNotRegisteredException of instance_not_registered_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagRequiredException of tag_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -55,42 +671,23 @@ module AddTagsToOnPremisesInstances = struct
 end
 
 module BatchGetApplicationRevisions = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `BatchLimitExceededException _ -> "com.amazonaws.codedeploy#BatchLimitExceededException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidRevisionException _ -> "com.amazonaws.codedeploy#InvalidRevisionException"
-    | `RevisionRequiredException _ -> "com.amazonaws.codedeploy#RevisionRequiredException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidRevisionException of invalid_revision_exception
+    | `RevisionRequiredException of revision_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "BatchLimitExceededException" ->
-          `BatchLimitExceededException
-            (Json_deserializers.batch_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidRevisionException" ->
-          `InvalidRevisionException
-            (Json_deserializers.invalid_revision_exception_of_yojson tree path)
-      | _, "RevisionRequiredException" ->
-          `RevisionRequiredException
-            (Json_deserializers.revision_required_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -109,34 +706,21 @@ module BatchGetApplicationRevisions = struct
 end
 
 module BatchGetApplications = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `BatchLimitExceededException _ -> "com.amazonaws.codedeploy#BatchLimitExceededException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "BatchLimitExceededException" ->
-          `BatchLimitExceededException
-            (Json_deserializers.batch_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -155,49 +739,24 @@ module BatchGetApplications = struct
 end
 
 module BatchGetDeploymentGroups = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `BatchLimitExceededException _ -> "com.amazonaws.codedeploy#BatchLimitExceededException"
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentGroupNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidDeploymentGroupNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "BatchLimitExceededException" ->
-          `BatchLimitExceededException
-            (Json_deserializers.batch_limit_exceeded_exception_of_yojson tree path)
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupNameRequiredException" ->
-          `DeploymentGroupNameRequiredException
-            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentGroupNameException" ->
-          `InvalidDeploymentGroupNameException
-            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -216,45 +775,24 @@ module BatchGetDeploymentGroups = struct
 end
 
 module BatchGetDeploymentInstances = struct
-  let error_to_string = function
-    | `BatchLimitExceededException _ -> "com.amazonaws.codedeploy#BatchLimitExceededException"
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `InstanceIdRequiredException _ -> "com.amazonaws.codedeploy#InstanceIdRequiredException"
-    | `InvalidComputePlatformException _ ->
-        "com.amazonaws.codedeploy#InvalidComputePlatformException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InstanceIdRequiredException of instance_id_required_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BatchLimitExceededException" ->
-          `BatchLimitExceededException
-            (Json_deserializers.batch_limit_exceeded_exception_of_yojson tree path)
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "InstanceIdRequiredException" ->
-          `InstanceIdRequiredException
-            (Json_deserializers.instance_id_required_exception_of_yojson tree path)
-      | _, "InvalidComputePlatformException" ->
-          `InvalidComputePlatformException
-            (Json_deserializers.invalid_compute_platform_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -273,27 +811,20 @@ module BatchGetDeploymentInstances = struct
 end
 
 module BatchGetDeployments = struct
-  let error_to_string = function
-    | `BatchLimitExceededException _ -> "com.amazonaws.codedeploy#BatchLimitExceededException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BatchLimitExceededException" ->
-          `BatchLimitExceededException
-            (Json_deserializers.batch_limit_exceeded_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -312,56 +843,26 @@ module BatchGetDeployments = struct
 end
 
 module BatchGetDeploymentTargets = struct
-  let error_to_string = function
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `DeploymentNotStartedException _ -> "com.amazonaws.codedeploy#DeploymentNotStartedException"
-    | `DeploymentTargetDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentTargetDoesNotExistException"
-    | `DeploymentTargetIdRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentTargetIdRequiredException"
-    | `DeploymentTargetListSizeExceededException _ ->
-        "com.amazonaws.codedeploy#DeploymentTargetListSizeExceededException"
-    | `InstanceDoesNotExistException _ -> "com.amazonaws.codedeploy#InstanceDoesNotExistException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidDeploymentTargetIdException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentTargetIdException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `DeploymentNotStartedException of deployment_not_started_exception
+    | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
+    | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
+    | `DeploymentTargetListSizeExceededException of deployment_target_list_size_exceeded_exception
+    | `InstanceDoesNotExistException of instance_does_not_exist_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "DeploymentNotStartedException" ->
-          `DeploymentNotStartedException
-            (Json_deserializers.deployment_not_started_exception_of_yojson tree path)
-      | _, "DeploymentTargetDoesNotExistException" ->
-          `DeploymentTargetDoesNotExistException
-            (Json_deserializers.deployment_target_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentTargetIdRequiredException" ->
-          `DeploymentTargetIdRequiredException
-            (Json_deserializers.deployment_target_id_required_exception_of_yojson tree path)
-      | _, "DeploymentTargetListSizeExceededException" ->
-          `DeploymentTargetListSizeExceededException
-            (Json_deserializers.deployment_target_list_size_exceeded_exception_of_yojson tree path)
-      | _, "InstanceDoesNotExistException" ->
-          `InstanceDoesNotExistException
-            (Json_deserializers.instance_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidDeploymentTargetIdException" ->
-          `InvalidDeploymentTargetIdException
-            (Json_deserializers.invalid_deployment_target_id_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -380,27 +881,20 @@ module BatchGetDeploymentTargets = struct
 end
 
 module BatchGetOnPremisesInstances = struct
-  let error_to_string = function
-    | `BatchLimitExceededException _ -> "com.amazonaws.codedeploy#BatchLimitExceededException"
-    | `InstanceNameRequiredException _ -> "com.amazonaws.codedeploy#InstanceNameRequiredException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BatchLimitExceededException" ->
-          `BatchLimitExceededException
-            (Json_deserializers.batch_limit_exceeded_exception_of_yojson tree path)
-      | _, "InstanceNameRequiredException" ->
-          `InstanceNameRequiredException
-            (Json_deserializers.instance_name_required_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -419,53 +913,26 @@ module BatchGetOnPremisesInstances = struct
 end
 
 module ContinueDeployment = struct
-  let error_to_string = function
-    | `DeploymentAlreadyCompletedException _ ->
-        "com.amazonaws.codedeploy#DeploymentAlreadyCompletedException"
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `DeploymentIsNotInReadyStateException _ ->
-        "com.amazonaws.codedeploy#DeploymentIsNotInReadyStateException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidDeploymentStatusException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentStatusException"
-    | `InvalidDeploymentWaitTypeException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentWaitTypeException"
-    | `UnsupportedActionForDeploymentTypeException _ ->
-        "com.amazonaws.codedeploy#UnsupportedActionForDeploymentTypeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `DeploymentIsNotInReadyStateException of deployment_is_not_in_ready_state_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidDeploymentStatusException of invalid_deployment_status_exception
+    | `InvalidDeploymentWaitTypeException of invalid_deployment_wait_type_exception
+    | `UnsupportedActionForDeploymentTypeException of
+      unsupported_action_for_deployment_type_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentAlreadyCompletedException" ->
-          `DeploymentAlreadyCompletedException
-            (Json_deserializers.deployment_already_completed_exception_of_yojson tree path)
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "DeploymentIsNotInReadyStateException" ->
-          `DeploymentIsNotInReadyStateException
-            (Json_deserializers.deployment_is_not_in_ready_state_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidDeploymentStatusException" ->
-          `InvalidDeploymentStatusException
-            (Json_deserializers.invalid_deployment_status_exception_of_yojson tree path)
-      | _, "InvalidDeploymentWaitTypeException" ->
-          `InvalidDeploymentWaitTypeException
-            (Json_deserializers.invalid_deployment_wait_type_exception_of_yojson tree path)
-      | _, "UnsupportedActionForDeploymentTypeException" ->
-          `UnsupportedActionForDeploymentTypeException
-            (Json_deserializers.unsupported_action_for_deployment_type_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -484,44 +951,23 @@ module ContinueDeployment = struct
 end
 
 module CreateApplication = struct
-  let error_to_string = function
-    | `ApplicationAlreadyExistsException _ ->
-        "com.amazonaws.codedeploy#ApplicationAlreadyExistsException"
-    | `ApplicationLimitExceededException _ ->
-        "com.amazonaws.codedeploy#ApplicationLimitExceededException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidComputePlatformException _ ->
-        "com.amazonaws.codedeploy#InvalidComputePlatformException"
-    | `InvalidTagsToAddException _ -> "com.amazonaws.codedeploy#InvalidTagsToAddException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationAlreadyExistsException of application_already_exists_exception
+    | `ApplicationLimitExceededException of application_limit_exceeded_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidTagsToAddException of invalid_tags_to_add_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationAlreadyExistsException" ->
-          `ApplicationAlreadyExistsException
-            (Json_deserializers.application_already_exists_exception_of_yojson tree path)
-      | _, "ApplicationLimitExceededException" ->
-          `ApplicationLimitExceededException
-            (Json_deserializers.application_limit_exceeded_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidComputePlatformException" ->
-          `InvalidComputePlatformException
-            (Json_deserializers.invalid_compute_platform_exception_of_yojson tree path)
-      | _, "InvalidTagsToAddException" ->
-          `InvalidTagsToAddException
-            (Json_deserializers.invalid_tags_to_add_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -540,137 +986,46 @@ module CreateApplication = struct
 end
 
 module CreateDeployment = struct
-  let error_to_string = function
-    | `AlarmsLimitExceededException _ -> "com.amazonaws.codedeploy#AlarmsLimitExceededException"
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentGroupDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
-    | `DeploymentGroupNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
-    | `DeploymentLimitExceededException _ ->
-        "com.amazonaws.codedeploy#DeploymentLimitExceededException"
-    | `DescriptionTooLongException _ -> "com.amazonaws.codedeploy#DescriptionTooLongException"
-    | `InvalidAlarmConfigException _ -> "com.amazonaws.codedeploy#InvalidAlarmConfigException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidAutoRollbackConfigException _ ->
-        "com.amazonaws.codedeploy#InvalidAutoRollbackConfigException"
-    | `InvalidAutoScalingGroupException _ ->
-        "com.amazonaws.codedeploy#InvalidAutoScalingGroupException"
-    | `InvalidDeploymentConfigNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
-    | `InvalidDeploymentGroupNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
-    | `InvalidFileExistsBehaviorException _ ->
-        "com.amazonaws.codedeploy#InvalidFileExistsBehaviorException"
-    | `InvalidGitHubAccountTokenException _ ->
-        "com.amazonaws.codedeploy#InvalidGitHubAccountTokenException"
-    | `InvalidIgnoreApplicationStopFailuresValueException _ ->
-        "com.amazonaws.codedeploy#InvalidIgnoreApplicationStopFailuresValueException"
-    | `InvalidLoadBalancerInfoException _ ->
-        "com.amazonaws.codedeploy#InvalidLoadBalancerInfoException"
-    | `InvalidRevisionException _ -> "com.amazonaws.codedeploy#InvalidRevisionException"
-    | `InvalidRoleException _ -> "com.amazonaws.codedeploy#InvalidRoleException"
-    | `InvalidTargetInstancesException _ ->
-        "com.amazonaws.codedeploy#InvalidTargetInstancesException"
-    | `InvalidTrafficRoutingConfigurationException _ ->
-        "com.amazonaws.codedeploy#InvalidTrafficRoutingConfigurationException"
-    | `InvalidUpdateOutdatedInstancesOnlyValueException _ ->
-        "com.amazonaws.codedeploy#InvalidUpdateOutdatedInstancesOnlyValueException"
-    | `RevisionDoesNotExistException _ -> "com.amazonaws.codedeploy#RevisionDoesNotExistException"
-    | `RevisionRequiredException _ -> "com.amazonaws.codedeploy#RevisionRequiredException"
-    | `ThrottlingException _ -> "com.amazonaws.codedeploy#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `DeploymentLimitExceededException of deployment_limit_exceeded_exception
+    | `DescriptionTooLongException of description_too_long_exception
+    | `InvalidAlarmConfigException of invalid_alarm_config_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
+    | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+    | `InvalidFileExistsBehaviorException of invalid_file_exists_behavior_exception
+    | `InvalidGitHubAccountTokenException of invalid_git_hub_account_token_exception
+    | `InvalidIgnoreApplicationStopFailuresValueException of
+      invalid_ignore_application_stop_failures_value_exception
+    | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
+    | `InvalidRevisionException of invalid_revision_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `InvalidTargetInstancesException of invalid_target_instances_exception
+    | `InvalidTrafficRoutingConfigurationException of
+      invalid_traffic_routing_configuration_exception
+    | `InvalidUpdateOutdatedInstancesOnlyValueException of
+      invalid_update_outdated_instances_only_value_exception
+    | `RevisionDoesNotExistException of revision_does_not_exist_exception
+    | `RevisionRequiredException of revision_required_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AlarmsLimitExceededException" ->
-          `AlarmsLimitExceededException
-            (Json_deserializers.alarms_limit_exceeded_exception_of_yojson tree path)
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupDoesNotExistException" ->
-          `DeploymentGroupDoesNotExistException
-            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupNameRequiredException" ->
-          `DeploymentGroupNameRequiredException
-            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
-      | _, "DeploymentLimitExceededException" ->
-          `DeploymentLimitExceededException
-            (Json_deserializers.deployment_limit_exceeded_exception_of_yojson tree path)
-      | _, "DescriptionTooLongException" ->
-          `DescriptionTooLongException
-            (Json_deserializers.description_too_long_exception_of_yojson tree path)
-      | _, "InvalidAlarmConfigException" ->
-          `InvalidAlarmConfigException
-            (Json_deserializers.invalid_alarm_config_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidAutoRollbackConfigException" ->
-          `InvalidAutoRollbackConfigException
-            (Json_deserializers.invalid_auto_rollback_config_exception_of_yojson tree path)
-      | _, "InvalidAutoScalingGroupException" ->
-          `InvalidAutoScalingGroupException
-            (Json_deserializers.invalid_auto_scaling_group_exception_of_yojson tree path)
-      | _, "InvalidDeploymentConfigNameException" ->
-          `InvalidDeploymentConfigNameException
-            (Json_deserializers.invalid_deployment_config_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentGroupNameException" ->
-          `InvalidDeploymentGroupNameException
-            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
-      | _, "InvalidFileExistsBehaviorException" ->
-          `InvalidFileExistsBehaviorException
-            (Json_deserializers.invalid_file_exists_behavior_exception_of_yojson tree path)
-      | _, "InvalidGitHubAccountTokenException" ->
-          `InvalidGitHubAccountTokenException
-            (Json_deserializers.invalid_git_hub_account_token_exception_of_yojson tree path)
-      | _, "InvalidIgnoreApplicationStopFailuresValueException" ->
-          `InvalidIgnoreApplicationStopFailuresValueException
-            (Json_deserializers.invalid_ignore_application_stop_failures_value_exception_of_yojson
-               tree path)
-      | _, "InvalidLoadBalancerInfoException" ->
-          `InvalidLoadBalancerInfoException
-            (Json_deserializers.invalid_load_balancer_info_exception_of_yojson tree path)
-      | _, "InvalidRevisionException" ->
-          `InvalidRevisionException
-            (Json_deserializers.invalid_revision_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "InvalidTargetInstancesException" ->
-          `InvalidTargetInstancesException
-            (Json_deserializers.invalid_target_instances_exception_of_yojson tree path)
-      | _, "InvalidTrafficRoutingConfigurationException" ->
-          `InvalidTrafficRoutingConfigurationException
-            (Json_deserializers.invalid_traffic_routing_configuration_exception_of_yojson tree path)
-      | _, "InvalidUpdateOutdatedInstancesOnlyValueException" ->
-          `InvalidUpdateOutdatedInstancesOnlyValueException
-            (Json_deserializers.invalid_update_outdated_instances_only_value_exception_of_yojson
-               tree path)
-      | _, "RevisionDoesNotExistException" ->
-          `RevisionDoesNotExistException
-            (Json_deserializers.revision_does_not_exist_exception_of_yojson tree path)
-      | _, "RevisionRequiredException" ->
-          `RevisionRequiredException
-            (Json_deserializers.revision_required_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -688,55 +1043,27 @@ module CreateDeployment = struct
 end
 
 module CreateDeploymentConfig = struct
-  let error_to_string = function
-    | `DeploymentConfigAlreadyExistsException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigAlreadyExistsException"
-    | `DeploymentConfigLimitExceededException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigLimitExceededException"
-    | `DeploymentConfigNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigNameRequiredException"
-    | `InvalidComputePlatformException _ ->
-        "com.amazonaws.codedeploy#InvalidComputePlatformException"
-    | `InvalidDeploymentConfigNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
-    | `InvalidMinimumHealthyHostValueException _ ->
-        "com.amazonaws.codedeploy#InvalidMinimumHealthyHostValueException"
-    | `InvalidTrafficRoutingConfigurationException _ ->
-        "com.amazonaws.codedeploy#InvalidTrafficRoutingConfigurationException"
-    | `InvalidZonalDeploymentConfigurationException _ ->
-        "com.amazonaws.codedeploy#InvalidZonalDeploymentConfigurationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentConfigAlreadyExistsException of deployment_config_already_exists_exception
+    | `DeploymentConfigLimitExceededException of deployment_config_limit_exceeded_exception
+    | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
+    | `InvalidMinimumHealthyHostValueException of invalid_minimum_healthy_host_value_exception
+    | `InvalidTrafficRoutingConfigurationException of
+      invalid_traffic_routing_configuration_exception
+    | `InvalidZonalDeploymentConfigurationException of
+      invalid_zonal_deployment_configuration_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentConfigAlreadyExistsException" ->
-          `DeploymentConfigAlreadyExistsException
-            (Json_deserializers.deployment_config_already_exists_exception_of_yojson tree path)
-      | _, "DeploymentConfigLimitExceededException" ->
-          `DeploymentConfigLimitExceededException
-            (Json_deserializers.deployment_config_limit_exceeded_exception_of_yojson tree path)
-      | _, "DeploymentConfigNameRequiredException" ->
-          `DeploymentConfigNameRequiredException
-            (Json_deserializers.deployment_config_name_required_exception_of_yojson tree path)
-      | _, "InvalidComputePlatformException" ->
-          `InvalidComputePlatformException
-            (Json_deserializers.invalid_compute_platform_exception_of_yojson tree path)
-      | _, "InvalidDeploymentConfigNameException" ->
-          `InvalidDeploymentConfigNameException
-            (Json_deserializers.invalid_deployment_config_name_exception_of_yojson tree path)
-      | _, "InvalidMinimumHealthyHostValueException" ->
-          `InvalidMinimumHealthyHostValueException
-            (Json_deserializers.invalid_minimum_healthy_host_value_exception_of_yojson tree path)
-      | _, "InvalidTrafficRoutingConfigurationException" ->
-          `InvalidTrafficRoutingConfigurationException
-            (Json_deserializers.invalid_traffic_routing_configuration_exception_of_yojson tree path)
-      | _, "InvalidZonalDeploymentConfigurationException" ->
-          `InvalidZonalDeploymentConfigurationException
-            (Json_deserializers.invalid_zonal_deployment_configuration_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -755,164 +1082,52 @@ module CreateDeploymentConfig = struct
 end
 
 module CreateDeploymentGroup = struct
-  let error_to_string = function
-    | `AlarmsLimitExceededException _ -> "com.amazonaws.codedeploy#AlarmsLimitExceededException"
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentGroupAlreadyExistsException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupAlreadyExistsException"
-    | `DeploymentGroupLimitExceededException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupLimitExceededException"
-    | `DeploymentGroupNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
-    | `ECSServiceMappingLimitExceededException _ ->
-        "com.amazonaws.codedeploy#ECSServiceMappingLimitExceededException"
-    | `InvalidAlarmConfigException _ -> "com.amazonaws.codedeploy#InvalidAlarmConfigException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidAutoRollbackConfigException _ ->
-        "com.amazonaws.codedeploy#InvalidAutoRollbackConfigException"
-    | `InvalidAutoScalingGroupException _ ->
-        "com.amazonaws.codedeploy#InvalidAutoScalingGroupException"
-    | `InvalidBlueGreenDeploymentConfigurationException _ ->
-        "com.amazonaws.codedeploy#InvalidBlueGreenDeploymentConfigurationException"
-    | `InvalidDeploymentConfigNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
-    | `InvalidDeploymentGroupNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
-    | `InvalidDeploymentStyleException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentStyleException"
-    | `InvalidEC2TagCombinationException _ ->
-        "com.amazonaws.codedeploy#InvalidEC2TagCombinationException"
-    | `InvalidEC2TagException _ -> "com.amazonaws.codedeploy#InvalidEC2TagException"
-    | `InvalidECSServiceException _ -> "com.amazonaws.codedeploy#InvalidECSServiceException"
-    | `InvalidInputException _ -> "com.amazonaws.codedeploy#InvalidInputException"
-    | `InvalidLoadBalancerInfoException _ ->
-        "com.amazonaws.codedeploy#InvalidLoadBalancerInfoException"
-    | `InvalidOnPremisesTagCombinationException _ ->
-        "com.amazonaws.codedeploy#InvalidOnPremisesTagCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.codedeploy#InvalidRoleException"
-    | `InvalidTagException _ -> "com.amazonaws.codedeploy#InvalidTagException"
-    | `InvalidTagsToAddException _ -> "com.amazonaws.codedeploy#InvalidTagsToAddException"
-    | `InvalidTargetGroupPairException _ ->
-        "com.amazonaws.codedeploy#InvalidTargetGroupPairException"
-    | `InvalidTrafficRoutingConfigurationException _ ->
-        "com.amazonaws.codedeploy#InvalidTrafficRoutingConfigurationException"
-    | `InvalidTriggerConfigException _ -> "com.amazonaws.codedeploy#InvalidTriggerConfigException"
-    | `LifecycleHookLimitExceededException _ ->
-        "com.amazonaws.codedeploy#LifecycleHookLimitExceededException"
-    | `RoleRequiredException _ -> "com.amazonaws.codedeploy#RoleRequiredException"
-    | `TagSetListLimitExceededException _ ->
-        "com.amazonaws.codedeploy#TagSetListLimitExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.codedeploy#ThrottlingException"
-    | `TriggerTargetsLimitExceededException _ ->
-        "com.amazonaws.codedeploy#TriggerTargetsLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
+    | `DeploymentGroupLimitExceededException of deployment_group_limit_exceeded_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
+    | `InvalidAlarmConfigException of invalid_alarm_config_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
+    | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
+    | `InvalidBlueGreenDeploymentConfigurationException of
+      invalid_blue_green_deployment_configuration_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+    | `InvalidDeploymentStyleException of invalid_deployment_style_exception
+    | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
+    | `InvalidEC2TagException of invalid_ec2_tag_exception
+    | `InvalidECSServiceException of invalid_ecs_service_exception
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
+    | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `InvalidTagsToAddException of invalid_tags_to_add_exception
+    | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
+    | `InvalidTrafficRoutingConfigurationException of
+      invalid_traffic_routing_configuration_exception
+    | `InvalidTriggerConfigException of invalid_trigger_config_exception
+    | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
+    | `RoleRequiredException of role_required_exception
+    | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AlarmsLimitExceededException" ->
-          `AlarmsLimitExceededException
-            (Json_deserializers.alarms_limit_exceeded_exception_of_yojson tree path)
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupAlreadyExistsException" ->
-          `DeploymentGroupAlreadyExistsException
-            (Json_deserializers.deployment_group_already_exists_exception_of_yojson tree path)
-      | _, "DeploymentGroupLimitExceededException" ->
-          `DeploymentGroupLimitExceededException
-            (Json_deserializers.deployment_group_limit_exceeded_exception_of_yojson tree path)
-      | _, "DeploymentGroupNameRequiredException" ->
-          `DeploymentGroupNameRequiredException
-            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
-      | _, "ECSServiceMappingLimitExceededException" ->
-          `ECSServiceMappingLimitExceededException
-            (Json_deserializers.ecs_service_mapping_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidAlarmConfigException" ->
-          `InvalidAlarmConfigException
-            (Json_deserializers.invalid_alarm_config_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidAutoRollbackConfigException" ->
-          `InvalidAutoRollbackConfigException
-            (Json_deserializers.invalid_auto_rollback_config_exception_of_yojson tree path)
-      | _, "InvalidAutoScalingGroupException" ->
-          `InvalidAutoScalingGroupException
-            (Json_deserializers.invalid_auto_scaling_group_exception_of_yojson tree path)
-      | _, "InvalidBlueGreenDeploymentConfigurationException" ->
-          `InvalidBlueGreenDeploymentConfigurationException
-            (Json_deserializers.invalid_blue_green_deployment_configuration_exception_of_yojson tree
-               path)
-      | _, "InvalidDeploymentConfigNameException" ->
-          `InvalidDeploymentConfigNameException
-            (Json_deserializers.invalid_deployment_config_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentGroupNameException" ->
-          `InvalidDeploymentGroupNameException
-            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentStyleException" ->
-          `InvalidDeploymentStyleException
-            (Json_deserializers.invalid_deployment_style_exception_of_yojson tree path)
-      | _, "InvalidEC2TagCombinationException" ->
-          `InvalidEC2TagCombinationException
-            (Json_deserializers.invalid_ec2_tag_combination_exception_of_yojson tree path)
-      | _, "InvalidEC2TagException" ->
-          `InvalidEC2TagException (Json_deserializers.invalid_ec2_tag_exception_of_yojson tree path)
-      | _, "InvalidECSServiceException" ->
-          `InvalidECSServiceException
-            (Json_deserializers.invalid_ecs_service_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "InvalidLoadBalancerInfoException" ->
-          `InvalidLoadBalancerInfoException
-            (Json_deserializers.invalid_load_balancer_info_exception_of_yojson tree path)
-      | _, "InvalidOnPremisesTagCombinationException" ->
-          `InvalidOnPremisesTagCombinationException
-            (Json_deserializers.invalid_on_premises_tag_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "InvalidTagException" ->
-          `InvalidTagException (Json_deserializers.invalid_tag_exception_of_yojson tree path)
-      | _, "InvalidTagsToAddException" ->
-          `InvalidTagsToAddException
-            (Json_deserializers.invalid_tags_to_add_exception_of_yojson tree path)
-      | _, "InvalidTargetGroupPairException" ->
-          `InvalidTargetGroupPairException
-            (Json_deserializers.invalid_target_group_pair_exception_of_yojson tree path)
-      | _, "InvalidTrafficRoutingConfigurationException" ->
-          `InvalidTrafficRoutingConfigurationException
-            (Json_deserializers.invalid_traffic_routing_configuration_exception_of_yojson tree path)
-      | _, "InvalidTriggerConfigException" ->
-          `InvalidTriggerConfigException
-            (Json_deserializers.invalid_trigger_config_exception_of_yojson tree path)
-      | _, "LifecycleHookLimitExceededException" ->
-          `LifecycleHookLimitExceededException
-            (Json_deserializers.lifecycle_hook_limit_exceeded_exception_of_yojson tree path)
-      | _, "RoleRequiredException" ->
-          `RoleRequiredException (Json_deserializers.role_required_exception_of_yojson tree path)
-      | _, "TagSetListLimitExceededException" ->
-          `TagSetListLimitExceededException
-            (Json_deserializers.tag_set_list_limit_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TriggerTargetsLimitExceededException" ->
-          `TriggerTargetsLimitExceededException
-            (Json_deserializers.trigger_targets_limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -931,28 +1146,20 @@ module CreateDeploymentGroup = struct
 end
 
 module DeleteApplication = struct
-  let error_to_string = function
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidRoleException _ -> "com.amazonaws.codedeploy#InvalidRoleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidRoleException of invalid_role_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -971,33 +1178,21 @@ module DeleteApplication = struct
 end
 
 module DeleteDeploymentConfig = struct
-  let error_to_string = function
-    | `DeploymentConfigInUseException _ -> "com.amazonaws.codedeploy#DeploymentConfigInUseException"
-    | `DeploymentConfigNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigNameRequiredException"
-    | `InvalidDeploymentConfigNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
-    | `InvalidOperationException _ -> "com.amazonaws.codedeploy#InvalidOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentConfigInUseException of deployment_config_in_use_exception
+    | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
+    | `InvalidOperationException of invalid_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentConfigInUseException" ->
-          `DeploymentConfigInUseException
-            (Json_deserializers.deployment_config_in_use_exception_of_yojson tree path)
-      | _, "DeploymentConfigNameRequiredException" ->
-          `DeploymentConfigNameRequiredException
-            (Json_deserializers.deployment_config_name_required_exception_of_yojson tree path)
-      | _, "InvalidDeploymentConfigNameException" ->
-          `InvalidDeploymentConfigNameException
-            (Json_deserializers.invalid_deployment_config_name_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1016,38 +1211,22 @@ module DeleteDeploymentConfig = struct
 end
 
 module DeleteDeploymentGroup = struct
-  let error_to_string = function
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `DeploymentGroupNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidDeploymentGroupNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
-    | `InvalidRoleException _ -> "com.amazonaws.codedeploy#InvalidRoleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+    | `InvalidRoleException of invalid_role_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "DeploymentGroupNameRequiredException" ->
-          `DeploymentGroupNameRequiredException
-            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentGroupNameException" ->
-          `InvalidDeploymentGroupNameException
-            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1066,38 +1245,22 @@ module DeleteDeploymentGroup = struct
 end
 
 module DeleteGitHubAccountToken = struct
-  let error_to_string = function
-    | `GitHubAccountTokenDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#GitHubAccountTokenDoesNotExistException"
-    | `GitHubAccountTokenNameRequiredException _ ->
-        "com.amazonaws.codedeploy#GitHubAccountTokenNameRequiredException"
-    | `InvalidGitHubAccountTokenNameException _ ->
-        "com.amazonaws.codedeploy#InvalidGitHubAccountTokenNameException"
-    | `OperationNotSupportedException _ -> "com.amazonaws.codedeploy#OperationNotSupportedException"
-    | `ResourceValidationException _ -> "com.amazonaws.codedeploy#ResourceValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GitHubAccountTokenDoesNotExistException of git_hub_account_token_does_not_exist_exception
+    | `GitHubAccountTokenNameRequiredException of git_hub_account_token_name_required_exception
+    | `InvalidGitHubAccountTokenNameException of invalid_git_hub_account_token_name_exception
+    | `OperationNotSupportedException of operation_not_supported_exception
+    | `ResourceValidationException of resource_validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GitHubAccountTokenDoesNotExistException" ->
-          `GitHubAccountTokenDoesNotExistException
-            (Json_deserializers.git_hub_account_token_does_not_exist_exception_of_yojson tree path)
-      | _, "GitHubAccountTokenNameRequiredException" ->
-          `GitHubAccountTokenNameRequiredException
-            (Json_deserializers.git_hub_account_token_name_required_exception_of_yojson tree path)
-      | _, "InvalidGitHubAccountTokenNameException" ->
-          `InvalidGitHubAccountTokenNameException
-            (Json_deserializers.invalid_git_hub_account_token_name_exception_of_yojson tree path)
-      | _, "OperationNotSupportedException" ->
-          `OperationNotSupportedException
-            (Json_deserializers.operation_not_supported_exception_of_yojson tree path)
-      | _, "ResourceValidationException" ->
-          `ResourceValidationException
-            (Json_deserializers.resource_validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1116,12 +1279,13 @@ module DeleteGitHubAccountToken = struct
 end
 
 module DeleteResourcesByExternalId = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1140,23 +1304,19 @@ module DeleteResourcesByExternalId = struct
 end
 
 module DeregisterOnPremisesInstance = struct
-  let error_to_string = function
-    | `InstanceNameRequiredException _ -> "com.amazonaws.codedeploy#InstanceNameRequiredException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InstanceNameRequiredException" ->
-          `InstanceNameRequiredException
-            (Json_deserializers.instance_name_required_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1175,30 +1335,20 @@ module DeregisterOnPremisesInstance = struct
 end
 
 module GetApplication = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1216,42 +1366,23 @@ module GetApplication = struct
 end
 
 module GetApplicationRevision = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidRevisionException _ -> "com.amazonaws.codedeploy#InvalidRevisionException"
-    | `RevisionDoesNotExistException _ -> "com.amazonaws.codedeploy#RevisionDoesNotExistException"
-    | `RevisionRequiredException _ -> "com.amazonaws.codedeploy#RevisionRequiredException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidRevisionException of invalid_revision_exception
+    | `RevisionDoesNotExistException of revision_does_not_exist_exception
+    | `RevisionRequiredException of revision_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidRevisionException" ->
-          `InvalidRevisionException
-            (Json_deserializers.invalid_revision_exception_of_yojson tree path)
-      | _, "RevisionDoesNotExistException" ->
-          `RevisionDoesNotExistException
-            (Json_deserializers.revision_does_not_exist_exception_of_yojson tree path)
-      | _, "RevisionRequiredException" ->
-          `RevisionRequiredException
-            (Json_deserializers.revision_required_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1270,28 +1401,20 @@ module GetApplicationRevision = struct
 end
 
 module GetDeployment = struct
-  let error_to_string = function
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1309,35 +1432,21 @@ module GetDeployment = struct
 end
 
 module GetDeploymentConfig = struct
-  let error_to_string = function
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentConfigNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigNameRequiredException"
-    | `InvalidComputePlatformException _ ->
-        "com.amazonaws.codedeploy#InvalidComputePlatformException"
-    | `InvalidDeploymentConfigNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentConfigNameRequiredException" ->
-          `DeploymentConfigNameRequiredException
-            (Json_deserializers.deployment_config_name_required_exception_of_yojson tree path)
-      | _, "InvalidComputePlatformException" ->
-          `InvalidComputePlatformException
-            (Json_deserializers.invalid_compute_platform_exception_of_yojson tree path)
-      | _, "InvalidDeploymentConfigNameException" ->
-          `InvalidDeploymentConfigNameException
-            (Json_deserializers.invalid_deployment_config_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1356,50 +1465,24 @@ module GetDeploymentConfig = struct
 end
 
 module GetDeploymentGroup = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentGroupDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
-    | `DeploymentGroupNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidDeploymentGroupNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupDoesNotExistException" ->
-          `DeploymentGroupDoesNotExistException
-            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupNameRequiredException" ->
-          `DeploymentGroupNameRequiredException
-            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentGroupNameException" ->
-          `InvalidDeploymentGroupNameException
-            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1418,45 +1501,24 @@ module GetDeploymentGroup = struct
 end
 
 module GetDeploymentInstance = struct
-  let error_to_string = function
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `InstanceDoesNotExistException _ -> "com.amazonaws.codedeploy#InstanceDoesNotExistException"
-    | `InstanceIdRequiredException _ -> "com.amazonaws.codedeploy#InstanceIdRequiredException"
-    | `InvalidComputePlatformException _ ->
-        "com.amazonaws.codedeploy#InvalidComputePlatformException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InstanceDoesNotExistException of instance_does_not_exist_exception
+    | `InstanceIdRequiredException of instance_id_required_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "InstanceDoesNotExistException" ->
-          `InstanceDoesNotExistException
-            (Json_deserializers.instance_does_not_exist_exception_of_yojson tree path)
-      | _, "InstanceIdRequiredException" ->
-          `InstanceIdRequiredException
-            (Json_deserializers.instance_id_required_exception_of_yojson tree path)
-      | _, "InvalidComputePlatformException" ->
-          `InvalidComputePlatformException
-            (Json_deserializers.invalid_compute_platform_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1475,51 +1537,25 @@ module GetDeploymentInstance = struct
 end
 
 module GetDeploymentTarget = struct
-  let error_to_string = function
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `DeploymentNotStartedException _ -> "com.amazonaws.codedeploy#DeploymentNotStartedException"
-    | `DeploymentTargetDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentTargetDoesNotExistException"
-    | `DeploymentTargetIdRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentTargetIdRequiredException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidDeploymentTargetIdException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentTargetIdException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `DeploymentNotStartedException of deployment_not_started_exception
+    | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
+    | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "DeploymentNotStartedException" ->
-          `DeploymentNotStartedException
-            (Json_deserializers.deployment_not_started_exception_of_yojson tree path)
-      | _, "DeploymentTargetDoesNotExistException" ->
-          `DeploymentTargetDoesNotExistException
-            (Json_deserializers.deployment_target_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentTargetIdRequiredException" ->
-          `DeploymentTargetIdRequiredException
-            (Json_deserializers.deployment_target_id_required_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidDeploymentTargetIdException" ->
-          `InvalidDeploymentTargetIdException
-            (Json_deserializers.invalid_deployment_target_id_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1538,27 +1574,20 @@ module GetDeploymentTarget = struct
 end
 
 module GetOnPremisesInstance = struct
-  let error_to_string = function
-    | `InstanceNameRequiredException _ -> "com.amazonaws.codedeploy#InstanceNameRequiredException"
-    | `InstanceNotRegisteredException _ -> "com.amazonaws.codedeploy#InstanceNotRegisteredException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InstanceNotRegisteredException of instance_not_registered_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InstanceNameRequiredException" ->
-          `InstanceNameRequiredException
-            (Json_deserializers.instance_name_required_exception_of_yojson tree path)
-      | _, "InstanceNotRegisteredException" ->
-          `InstanceNotRegisteredException
-            (Json_deserializers.instance_not_registered_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1577,61 +1606,27 @@ module GetOnPremisesInstance = struct
 end
 
 module ListApplicationRevisions = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `BucketNameFilterRequiredException _ ->
-        "com.amazonaws.codedeploy#BucketNameFilterRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidBucketNameFilterException _ ->
-        "com.amazonaws.codedeploy#InvalidBucketNameFilterException"
-    | `InvalidDeployedStateFilterException _ ->
-        "com.amazonaws.codedeploy#InvalidDeployedStateFilterException"
-    | `InvalidKeyPrefixFilterException _ ->
-        "com.amazonaws.codedeploy#InvalidKeyPrefixFilterException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | `InvalidSortByException _ -> "com.amazonaws.codedeploy#InvalidSortByException"
-    | `InvalidSortOrderException _ -> "com.amazonaws.codedeploy#InvalidSortOrderException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
+    | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
+    | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidSortByException of invalid_sort_by_exception
+    | `InvalidSortOrderException of invalid_sort_order_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "BucketNameFilterRequiredException" ->
-          `BucketNameFilterRequiredException
-            (Json_deserializers.bucket_name_filter_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidBucketNameFilterException" ->
-          `InvalidBucketNameFilterException
-            (Json_deserializers.invalid_bucket_name_filter_exception_of_yojson tree path)
-      | _, "InvalidDeployedStateFilterException" ->
-          `InvalidDeployedStateFilterException
-            (Json_deserializers.invalid_deployed_state_filter_exception_of_yojson tree path)
-      | _, "InvalidKeyPrefixFilterException" ->
-          `InvalidKeyPrefixFilterException
-            (Json_deserializers.invalid_key_prefix_filter_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidSortByException" ->
-          `InvalidSortByException (Json_deserializers.invalid_sort_by_exception_of_yojson tree path)
-      | _, "InvalidSortOrderException" ->
-          `InvalidSortOrderException
-            (Json_deserializers.invalid_sort_order_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1670,19 +1665,18 @@ module ListApplicationRevisions = struct
 end
 
 module ListApplications = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1718,19 +1712,18 @@ module ListApplications = struct
 end
 
 module ListDeploymentConfigs = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1767,34 +1760,21 @@ module ListDeploymentConfigs = struct
 end
 
 module ListDeploymentGroups = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1831,59 +1811,27 @@ module ListDeploymentGroups = struct
 end
 
 module ListDeploymentInstances = struct
-  let error_to_string = function
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `DeploymentNotStartedException _ -> "com.amazonaws.codedeploy#DeploymentNotStartedException"
-    | `InvalidComputePlatformException _ ->
-        "com.amazonaws.codedeploy#InvalidComputePlatformException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidDeploymentInstanceTypeException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentInstanceTypeException"
-    | `InvalidInstanceStatusException _ -> "com.amazonaws.codedeploy#InvalidInstanceStatusException"
-    | `InvalidInstanceTypeException _ -> "com.amazonaws.codedeploy#InvalidInstanceTypeException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | `InvalidTargetFilterNameException _ ->
-        "com.amazonaws.codedeploy#InvalidTargetFilterNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `DeploymentNotStartedException of deployment_not_started_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
+    | `InvalidInstanceStatusException of invalid_instance_status_exception
+    | `InvalidInstanceTypeException of invalid_instance_type_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "DeploymentNotStartedException" ->
-          `DeploymentNotStartedException
-            (Json_deserializers.deployment_not_started_exception_of_yojson tree path)
-      | _, "InvalidComputePlatformException" ->
-          `InvalidComputePlatformException
-            (Json_deserializers.invalid_compute_platform_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidDeploymentInstanceTypeException" ->
-          `InvalidDeploymentInstanceTypeException
-            (Json_deserializers.invalid_deployment_instance_type_exception_of_yojson tree path)
-      | _, "InvalidInstanceStatusException" ->
-          `InvalidInstanceStatusException
-            (Json_deserializers.invalid_instance_status_exception_of_yojson tree path)
-      | _, "InvalidInstanceTypeException" ->
-          `InvalidInstanceTypeException
-            (Json_deserializers.invalid_instance_type_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidTargetFilterNameException" ->
-          `InvalidTargetFilterNameException
-            (Json_deserializers.invalid_target_filter_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1922,54 +1870,26 @@ module ListDeploymentInstances = struct
 end
 
 module ListDeploymentTargets = struct
-  let error_to_string = function
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `DeploymentNotStartedException _ -> "com.amazonaws.codedeploy#DeploymentNotStartedException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidDeploymentInstanceTypeException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentInstanceTypeException"
-    | `InvalidInstanceStatusException _ -> "com.amazonaws.codedeploy#InvalidInstanceStatusException"
-    | `InvalidInstanceTypeException _ -> "com.amazonaws.codedeploy#InvalidInstanceTypeException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | `InvalidTargetFilterNameException _ ->
-        "com.amazonaws.codedeploy#InvalidTargetFilterNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `DeploymentNotStartedException of deployment_not_started_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
+    | `InvalidInstanceStatusException of invalid_instance_status_exception
+    | `InvalidInstanceTypeException of invalid_instance_type_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "DeploymentNotStartedException" ->
-          `DeploymentNotStartedException
-            (Json_deserializers.deployment_not_started_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidDeploymentInstanceTypeException" ->
-          `InvalidDeploymentInstanceTypeException
-            (Json_deserializers.invalid_deployment_instance_type_exception_of_yojson tree path)
-      | _, "InvalidInstanceStatusException" ->
-          `InvalidInstanceStatusException
-            (Json_deserializers.invalid_instance_status_exception_of_yojson tree path)
-      | _, "InvalidInstanceTypeException" ->
-          `InvalidInstanceTypeException
-            (Json_deserializers.invalid_instance_type_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidTargetFilterNameException" ->
-          `InvalidTargetFilterNameException
-            (Json_deserializers.invalid_target_filter_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1988,65 +1908,28 @@ module ListDeploymentTargets = struct
 end
 
 module ListDeployments = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `DeploymentGroupDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
-    | `DeploymentGroupNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidDeploymentGroupNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
-    | `InvalidDeploymentStatusException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentStatusException"
-    | `InvalidExternalIdException _ -> "com.amazonaws.codedeploy#InvalidExternalIdException"
-    | `InvalidInputException _ -> "com.amazonaws.codedeploy#InvalidInputException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | `InvalidTimeRangeException _ -> "com.amazonaws.codedeploy#InvalidTimeRangeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+    | `InvalidDeploymentStatusException of invalid_deployment_status_exception
+    | `InvalidExternalIdException of invalid_external_id_exception
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "DeploymentGroupDoesNotExistException" ->
-          `DeploymentGroupDoesNotExistException
-            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupNameRequiredException" ->
-          `DeploymentGroupNameRequiredException
-            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentGroupNameException" ->
-          `InvalidDeploymentGroupNameException
-            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentStatusException" ->
-          `InvalidDeploymentStatusException
-            (Json_deserializers.invalid_deployment_status_exception_of_yojson tree path)
-      | _, "InvalidExternalIdException" ->
-          `InvalidExternalIdException
-            (Json_deserializers.invalid_external_id_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidTimeRangeException" ->
-          `InvalidTimeRangeException
-            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2082,27 +1965,20 @@ module ListDeployments = struct
 end
 
 module ListGitHubAccountTokenNames = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | `OperationNotSupportedException _ -> "com.amazonaws.codedeploy#OperationNotSupportedException"
-    | `ResourceValidationException _ -> "com.amazonaws.codedeploy#ResourceValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `OperationNotSupportedException of operation_not_supported_exception
+    | `ResourceValidationException of resource_validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "OperationNotSupportedException" ->
-          `OperationNotSupportedException
-            (Json_deserializers.operation_not_supported_exception_of_yojson tree path)
-      | _, "ResourceValidationException" ->
-          `ResourceValidationException
-            (Json_deserializers.resource_validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2121,28 +1997,20 @@ module ListGitHubAccountTokenNames = struct
 end
 
 module ListOnPremisesInstances = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codedeploy#InvalidNextTokenException"
-    | `InvalidRegistrationStatusException _ ->
-        "com.amazonaws.codedeploy#InvalidRegistrationStatusException"
-    | `InvalidTagFilterException _ -> "com.amazonaws.codedeploy#InvalidTagFilterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRegistrationStatusException of invalid_registration_status_exception
+    | `InvalidTagFilterException of invalid_tag_filter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidRegistrationStatusException" ->
-          `InvalidRegistrationStatusException
-            (Json_deserializers.invalid_registration_status_exception_of_yojson tree path)
-      | _, "InvalidTagFilterException" ->
-          `InvalidTagFilterException
-            (Json_deserializers.invalid_tag_filter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2161,26 +2029,20 @@ module ListOnPremisesInstances = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ArnNotSupportedException _ -> "com.amazonaws.codedeploy#ArnNotSupportedException"
-    | `InvalidArnException _ -> "com.amazonaws.codedeploy#InvalidArnException"
-    | `ResourceArnRequiredException _ -> "com.amazonaws.codedeploy#ResourceArnRequiredException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArnNotSupportedException of arn_not_supported_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `ResourceArnRequiredException of resource_arn_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArnNotSupportedException" ->
-          `ArnNotSupportedException
-            (Json_deserializers.arn_not_supported_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "ResourceArnRequiredException" ->
-          `ResourceArnRequiredException
-            (Json_deserializers.resource_arn_required_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2199,50 +2061,27 @@ module ListTagsForResource = struct
 end
 
 module PutLifecycleEventHookExecutionStatus = struct
-  let error_to_string = function
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `InvalidLifecycleEventHookExecutionIdException _ ->
-        "com.amazonaws.codedeploy#InvalidLifecycleEventHookExecutionIdException"
-    | `InvalidLifecycleEventHookExecutionStatusException _ ->
-        "com.amazonaws.codedeploy#InvalidLifecycleEventHookExecutionStatusException"
-    | `LifecycleEventAlreadyCompletedException _ ->
-        "com.amazonaws.codedeploy#LifecycleEventAlreadyCompletedException"
-    | `UnsupportedActionForDeploymentTypeException _ ->
-        "com.amazonaws.codedeploy#UnsupportedActionForDeploymentTypeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `InvalidLifecycleEventHookExecutionIdException of
+      invalid_lifecycle_event_hook_execution_id_exception
+    | `InvalidLifecycleEventHookExecutionStatusException of
+      invalid_lifecycle_event_hook_execution_status_exception
+    | `LifecycleEventAlreadyCompletedException of lifecycle_event_already_completed_exception
+    | `UnsupportedActionForDeploymentTypeException of
+      unsupported_action_for_deployment_type_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "InvalidLifecycleEventHookExecutionIdException" ->
-          `InvalidLifecycleEventHookExecutionIdException
-            (Json_deserializers.invalid_lifecycle_event_hook_execution_id_exception_of_yojson tree
-               path)
-      | _, "InvalidLifecycleEventHookExecutionStatusException" ->
-          `InvalidLifecycleEventHookExecutionStatusException
-            (Json_deserializers.invalid_lifecycle_event_hook_execution_status_exception_of_yojson
-               tree path)
-      | _, "LifecycleEventAlreadyCompletedException" ->
-          `LifecycleEventAlreadyCompletedException
-            (Json_deserializers.lifecycle_event_already_completed_exception_of_yojson tree path)
-      | _, "UnsupportedActionForDeploymentTypeException" ->
-          `UnsupportedActionForDeploymentTypeException
-            (Json_deserializers.unsupported_action_for_deployment_type_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2262,42 +2101,23 @@ module PutLifecycleEventHookExecutionStatus = struct
 end
 
 module RegisterApplicationRevision = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `DescriptionTooLongException _ -> "com.amazonaws.codedeploy#DescriptionTooLongException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidRevisionException _ -> "com.amazonaws.codedeploy#InvalidRevisionException"
-    | `RevisionRequiredException _ -> "com.amazonaws.codedeploy#RevisionRequiredException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `DescriptionTooLongException of description_too_long_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidRevisionException of invalid_revision_exception
+    | `RevisionRequiredException of revision_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "DescriptionTooLongException" ->
-          `DescriptionTooLongException
-            (Json_deserializers.description_too_long_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidRevisionException" ->
-          `InvalidRevisionException
-            (Json_deserializers.invalid_revision_exception_of_yojson tree path)
-      | _, "RevisionRequiredException" ->
-          `RevisionRequiredException
-            (Json_deserializers.revision_required_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2316,59 +2136,27 @@ module RegisterApplicationRevision = struct
 end
 
 module RegisterOnPremisesInstance = struct
-  let error_to_string = function
-    | `IamArnRequiredException _ -> "com.amazonaws.codedeploy#IamArnRequiredException"
-    | `IamSessionArnAlreadyRegisteredException _ ->
-        "com.amazonaws.codedeploy#IamSessionArnAlreadyRegisteredException"
-    | `IamUserArnAlreadyRegisteredException _ ->
-        "com.amazonaws.codedeploy#IamUserArnAlreadyRegisteredException"
-    | `IamUserArnRequiredException _ -> "com.amazonaws.codedeploy#IamUserArnRequiredException"
-    | `InstanceNameAlreadyRegisteredException _ ->
-        "com.amazonaws.codedeploy#InstanceNameAlreadyRegisteredException"
-    | `InstanceNameRequiredException _ -> "com.amazonaws.codedeploy#InstanceNameRequiredException"
-    | `InvalidIamSessionArnException _ -> "com.amazonaws.codedeploy#InvalidIamSessionArnException"
-    | `InvalidIamUserArnException _ -> "com.amazonaws.codedeploy#InvalidIamUserArnException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | `MultipleIamArnsProvidedException _ ->
-        "com.amazonaws.codedeploy#MultipleIamArnsProvidedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `IamArnRequiredException of iam_arn_required_exception
+    | `IamSessionArnAlreadyRegisteredException of iam_session_arn_already_registered_exception
+    | `IamUserArnAlreadyRegisteredException of iam_user_arn_already_registered_exception
+    | `IamUserArnRequiredException of iam_user_arn_required_exception
+    | `InstanceNameAlreadyRegisteredException of instance_name_already_registered_exception
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InvalidIamSessionArnException of invalid_iam_session_arn_exception
+    | `InvalidIamUserArnException of invalid_iam_user_arn_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception
+    | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "IamArnRequiredException" ->
-          `IamArnRequiredException
-            (Json_deserializers.iam_arn_required_exception_of_yojson tree path)
-      | _, "IamSessionArnAlreadyRegisteredException" ->
-          `IamSessionArnAlreadyRegisteredException
-            (Json_deserializers.iam_session_arn_already_registered_exception_of_yojson tree path)
-      | _, "IamUserArnAlreadyRegisteredException" ->
-          `IamUserArnAlreadyRegisteredException
-            (Json_deserializers.iam_user_arn_already_registered_exception_of_yojson tree path)
-      | _, "IamUserArnRequiredException" ->
-          `IamUserArnRequiredException
-            (Json_deserializers.iam_user_arn_required_exception_of_yojson tree path)
-      | _, "InstanceNameAlreadyRegisteredException" ->
-          `InstanceNameAlreadyRegisteredException
-            (Json_deserializers.instance_name_already_registered_exception_of_yojson tree path)
-      | _, "InstanceNameRequiredException" ->
-          `InstanceNameRequiredException
-            (Json_deserializers.instance_name_required_exception_of_yojson tree path)
-      | _, "InvalidIamSessionArnException" ->
-          `InvalidIamSessionArnException
-            (Json_deserializers.invalid_iam_session_arn_exception_of_yojson tree path)
-      | _, "InvalidIamUserArnException" ->
-          `InvalidIamUserArnException
-            (Json_deserializers.invalid_iam_user_arn_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _, "MultipleIamArnsProvidedException" ->
-          `MultipleIamArnsProvidedException
-            (Json_deserializers.multiple_iam_arns_provided_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2387,41 +2175,24 @@ module RegisterOnPremisesInstance = struct
 end
 
 module RemoveTagsFromOnPremisesInstances = struct
-  let error_to_string = function
-    | `InstanceLimitExceededException _ -> "com.amazonaws.codedeploy#InstanceLimitExceededException"
-    | `InstanceNameRequiredException _ -> "com.amazonaws.codedeploy#InstanceNameRequiredException"
-    | `InstanceNotRegisteredException _ -> "com.amazonaws.codedeploy#InstanceNotRegisteredException"
-    | `InvalidInstanceNameException _ -> "com.amazonaws.codedeploy#InvalidInstanceNameException"
-    | `InvalidTagException _ -> "com.amazonaws.codedeploy#InvalidTagException"
-    | `TagLimitExceededException _ -> "com.amazonaws.codedeploy#TagLimitExceededException"
-    | `TagRequiredException _ -> "com.amazonaws.codedeploy#TagRequiredException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceLimitExceededException of instance_limit_exceeded_exception
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InstanceNotRegisteredException of instance_not_registered_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagRequiredException of tag_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InstanceLimitExceededException" ->
-          `InstanceLimitExceededException
-            (Json_deserializers.instance_limit_exceeded_exception_of_yojson tree path)
-      | _, "InstanceNameRequiredException" ->
-          `InstanceNameRequiredException
-            (Json_deserializers.instance_name_required_exception_of_yojson tree path)
-      | _, "InstanceNotRegisteredException" ->
-          `InstanceNotRegisteredException
-            (Json_deserializers.instance_not_registered_exception_of_yojson tree path)
-      | _, "InvalidInstanceNameException" ->
-          `InvalidInstanceNameException
-            (Json_deserializers.invalid_instance_name_exception_of_yojson tree path)
-      | _, "InvalidTagException" ->
-          `InvalidTagException (Json_deserializers.invalid_tag_exception_of_yojson tree path)
-      | _, "TagLimitExceededException" ->
-          `TagLimitExceededException
-            (Json_deserializers.tag_limit_exceeded_exception_of_yojson tree path)
-      | _, "TagRequiredException" ->
-          `TagRequiredException (Json_deserializers.tag_required_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2440,42 +2211,24 @@ module RemoveTagsFromOnPremisesInstances = struct
 end
 
 module SkipWaitTimeForInstanceTermination = struct
-  let error_to_string = function
-    | `DeploymentAlreadyCompletedException _ ->
-        "com.amazonaws.codedeploy#DeploymentAlreadyCompletedException"
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `DeploymentNotStartedException _ -> "com.amazonaws.codedeploy#DeploymentNotStartedException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `UnsupportedActionForDeploymentTypeException _ ->
-        "com.amazonaws.codedeploy#UnsupportedActionForDeploymentTypeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `DeploymentNotStartedException of deployment_not_started_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `UnsupportedActionForDeploymentTypeException of
+      unsupported_action_for_deployment_type_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentAlreadyCompletedException" ->
-          `DeploymentAlreadyCompletedException
-            (Json_deserializers.deployment_already_completed_exception_of_yojson tree path)
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "DeploymentNotStartedException" ->
-          `DeploymentNotStartedException
-            (Json_deserializers.deployment_not_started_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "UnsupportedActionForDeploymentTypeException" ->
-          `UnsupportedActionForDeploymentTypeException
-            (Json_deserializers.unsupported_action_for_deployment_type_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2494,43 +2247,24 @@ module SkipWaitTimeForInstanceTermination = struct
 end
 
 module StopDeployment = struct
-  let error_to_string = function
-    | `DeploymentAlreadyCompletedException _ ->
-        "com.amazonaws.codedeploy#DeploymentAlreadyCompletedException"
-    | `DeploymentDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentDoesNotExistException"
-    | `DeploymentGroupDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
-    | `DeploymentIdRequiredException _ -> "com.amazonaws.codedeploy#DeploymentIdRequiredException"
-    | `InvalidDeploymentIdException _ -> "com.amazonaws.codedeploy#InvalidDeploymentIdException"
-    | `UnsupportedActionForDeploymentTypeException _ ->
-        "com.amazonaws.codedeploy#UnsupportedActionForDeploymentTypeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `UnsupportedActionForDeploymentTypeException of
+      unsupported_action_for_deployment_type_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeploymentAlreadyCompletedException" ->
-          `DeploymentAlreadyCompletedException
-            (Json_deserializers.deployment_already_completed_exception_of_yojson tree path)
-      | _, "DeploymentDoesNotExistException" ->
-          `DeploymentDoesNotExistException
-            (Json_deserializers.deployment_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupDoesNotExistException" ->
-          `DeploymentGroupDoesNotExistException
-            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentIdRequiredException" ->
-          `DeploymentIdRequiredException
-            (Json_deserializers.deployment_id_required_exception_of_yojson tree path)
-      | _, "InvalidDeploymentIdException" ->
-          `InvalidDeploymentIdException
-            (Json_deserializers.invalid_deployment_id_exception_of_yojson tree path)
-      | _, "UnsupportedActionForDeploymentTypeException" ->
-          `UnsupportedActionForDeploymentTypeException
-            (Json_deserializers.unsupported_action_for_deployment_type_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2548,48 +2282,25 @@ module StopDeployment = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ArnNotSupportedException _ -> "com.amazonaws.codedeploy#ArnNotSupportedException"
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentGroupDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
-    | `InvalidArnException _ -> "com.amazonaws.codedeploy#InvalidArnException"
-    | `InvalidTagsToAddException _ -> "com.amazonaws.codedeploy#InvalidTagsToAddException"
-    | `ResourceArnRequiredException _ -> "com.amazonaws.codedeploy#ResourceArnRequiredException"
-    | `TagRequiredException _ -> "com.amazonaws.codedeploy#TagRequiredException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ArnNotSupportedException of arn_not_supported_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidTagsToAddException of invalid_tags_to_add_exception
+    | `ResourceArnRequiredException of resource_arn_required_exception
+    | `TagRequiredException of tag_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ArnNotSupportedException" ->
-          `ArnNotSupportedException
-            (Json_deserializers.arn_not_supported_exception_of_yojson tree path)
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupDoesNotExistException" ->
-          `DeploymentGroupDoesNotExistException
-            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidTagsToAddException" ->
-          `InvalidTagsToAddException
-            (Json_deserializers.invalid_tags_to_add_exception_of_yojson tree path)
-      | _, "ResourceArnRequiredException" ->
-          `ResourceArnRequiredException
-            (Json_deserializers.resource_arn_required_exception_of_yojson tree path)
-      | _, "TagRequiredException" ->
-          `TagRequiredException (Json_deserializers.tag_required_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2607,48 +2318,25 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ArnNotSupportedException _ -> "com.amazonaws.codedeploy#ArnNotSupportedException"
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentGroupDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
-    | `InvalidArnException _ -> "com.amazonaws.codedeploy#InvalidArnException"
-    | `InvalidTagsToAddException _ -> "com.amazonaws.codedeploy#InvalidTagsToAddException"
-    | `ResourceArnRequiredException _ -> "com.amazonaws.codedeploy#ResourceArnRequiredException"
-    | `TagRequiredException _ -> "com.amazonaws.codedeploy#TagRequiredException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ArnNotSupportedException of arn_not_supported_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidTagsToAddException of invalid_tags_to_add_exception
+    | `ResourceArnRequiredException of resource_arn_required_exception
+    | `TagRequiredException of tag_required_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ArnNotSupportedException" ->
-          `ArnNotSupportedException
-            (Json_deserializers.arn_not_supported_exception_of_yojson tree path)
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupDoesNotExistException" ->
-          `DeploymentGroupDoesNotExistException
-            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidTagsToAddException" ->
-          `InvalidTagsToAddException
-            (Json_deserializers.invalid_tags_to_add_exception_of_yojson tree path)
-      | _, "ResourceArnRequiredException" ->
-          `ResourceArnRequiredException
-            (Json_deserializers.resource_arn_required_exception_of_yojson tree path)
-      | _, "TagRequiredException" ->
-          `TagRequiredException (Json_deserializers.tag_required_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2666,35 +2354,21 @@ module UntagResource = struct
 end
 
 module UpdateApplication = struct
-  let error_to_string = function
-    | `ApplicationAlreadyExistsException _ ->
-        "com.amazonaws.codedeploy#ApplicationAlreadyExistsException"
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApplicationAlreadyExistsException of application_already_exists_exception
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ApplicationAlreadyExistsException" ->
-          `ApplicationAlreadyExistsException
-            (Json_deserializers.application_already_exists_exception_of_yojson tree path)
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2713,157 +2387,50 @@ module UpdateApplication = struct
 end
 
 module UpdateDeploymentGroup = struct
-  let error_to_string = function
-    | `AlarmsLimitExceededException _ -> "com.amazonaws.codedeploy#AlarmsLimitExceededException"
-    | `ApplicationDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#ApplicationDoesNotExistException"
-    | `ApplicationNameRequiredException _ ->
-        "com.amazonaws.codedeploy#ApplicationNameRequiredException"
-    | `DeploymentConfigDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentConfigDoesNotExistException"
-    | `DeploymentGroupAlreadyExistsException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupAlreadyExistsException"
-    | `DeploymentGroupDoesNotExistException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupDoesNotExistException"
-    | `DeploymentGroupNameRequiredException _ ->
-        "com.amazonaws.codedeploy#DeploymentGroupNameRequiredException"
-    | `ECSServiceMappingLimitExceededException _ ->
-        "com.amazonaws.codedeploy#ECSServiceMappingLimitExceededException"
-    | `InvalidAlarmConfigException _ -> "com.amazonaws.codedeploy#InvalidAlarmConfigException"
-    | `InvalidApplicationNameException _ ->
-        "com.amazonaws.codedeploy#InvalidApplicationNameException"
-    | `InvalidAutoRollbackConfigException _ ->
-        "com.amazonaws.codedeploy#InvalidAutoRollbackConfigException"
-    | `InvalidAutoScalingGroupException _ ->
-        "com.amazonaws.codedeploy#InvalidAutoScalingGroupException"
-    | `InvalidBlueGreenDeploymentConfigurationException _ ->
-        "com.amazonaws.codedeploy#InvalidBlueGreenDeploymentConfigurationException"
-    | `InvalidDeploymentConfigNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentConfigNameException"
-    | `InvalidDeploymentGroupNameException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentGroupNameException"
-    | `InvalidDeploymentStyleException _ ->
-        "com.amazonaws.codedeploy#InvalidDeploymentStyleException"
-    | `InvalidEC2TagCombinationException _ ->
-        "com.amazonaws.codedeploy#InvalidEC2TagCombinationException"
-    | `InvalidEC2TagException _ -> "com.amazonaws.codedeploy#InvalidEC2TagException"
-    | `InvalidECSServiceException _ -> "com.amazonaws.codedeploy#InvalidECSServiceException"
-    | `InvalidInputException _ -> "com.amazonaws.codedeploy#InvalidInputException"
-    | `InvalidLoadBalancerInfoException _ ->
-        "com.amazonaws.codedeploy#InvalidLoadBalancerInfoException"
-    | `InvalidOnPremisesTagCombinationException _ ->
-        "com.amazonaws.codedeploy#InvalidOnPremisesTagCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.codedeploy#InvalidRoleException"
-    | `InvalidTagException _ -> "com.amazonaws.codedeploy#InvalidTagException"
-    | `InvalidTargetGroupPairException _ ->
-        "com.amazonaws.codedeploy#InvalidTargetGroupPairException"
-    | `InvalidTrafficRoutingConfigurationException _ ->
-        "com.amazonaws.codedeploy#InvalidTrafficRoutingConfigurationException"
-    | `InvalidTriggerConfigException _ -> "com.amazonaws.codedeploy#InvalidTriggerConfigException"
-    | `LifecycleHookLimitExceededException _ ->
-        "com.amazonaws.codedeploy#LifecycleHookLimitExceededException"
-    | `TagSetListLimitExceededException _ ->
-        "com.amazonaws.codedeploy#TagSetListLimitExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.codedeploy#ThrottlingException"
-    | `TriggerTargetsLimitExceededException _ ->
-        "com.amazonaws.codedeploy#TriggerTargetsLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
+    | `InvalidAlarmConfigException of invalid_alarm_config_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
+    | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
+    | `InvalidBlueGreenDeploymentConfigurationException of
+      invalid_blue_green_deployment_configuration_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+    | `InvalidDeploymentStyleException of invalid_deployment_style_exception
+    | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
+    | `InvalidEC2TagException of invalid_ec2_tag_exception
+    | `InvalidECSServiceException of invalid_ecs_service_exception
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
+    | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
+    | `InvalidTrafficRoutingConfigurationException of
+      invalid_traffic_routing_configuration_exception
+    | `InvalidTriggerConfigException of invalid_trigger_config_exception
+    | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
+    | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AlarmsLimitExceededException" ->
-          `AlarmsLimitExceededException
-            (Json_deserializers.alarms_limit_exceeded_exception_of_yojson tree path)
-      | _, "ApplicationDoesNotExistException" ->
-          `ApplicationDoesNotExistException
-            (Json_deserializers.application_does_not_exist_exception_of_yojson tree path)
-      | _, "ApplicationNameRequiredException" ->
-          `ApplicationNameRequiredException
-            (Json_deserializers.application_name_required_exception_of_yojson tree path)
-      | _, "DeploymentConfigDoesNotExistException" ->
-          `DeploymentConfigDoesNotExistException
-            (Json_deserializers.deployment_config_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupAlreadyExistsException" ->
-          `DeploymentGroupAlreadyExistsException
-            (Json_deserializers.deployment_group_already_exists_exception_of_yojson tree path)
-      | _, "DeploymentGroupDoesNotExistException" ->
-          `DeploymentGroupDoesNotExistException
-            (Json_deserializers.deployment_group_does_not_exist_exception_of_yojson tree path)
-      | _, "DeploymentGroupNameRequiredException" ->
-          `DeploymentGroupNameRequiredException
-            (Json_deserializers.deployment_group_name_required_exception_of_yojson tree path)
-      | _, "ECSServiceMappingLimitExceededException" ->
-          `ECSServiceMappingLimitExceededException
-            (Json_deserializers.ecs_service_mapping_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidAlarmConfigException" ->
-          `InvalidAlarmConfigException
-            (Json_deserializers.invalid_alarm_config_exception_of_yojson tree path)
-      | _, "InvalidApplicationNameException" ->
-          `InvalidApplicationNameException
-            (Json_deserializers.invalid_application_name_exception_of_yojson tree path)
-      | _, "InvalidAutoRollbackConfigException" ->
-          `InvalidAutoRollbackConfigException
-            (Json_deserializers.invalid_auto_rollback_config_exception_of_yojson tree path)
-      | _, "InvalidAutoScalingGroupException" ->
-          `InvalidAutoScalingGroupException
-            (Json_deserializers.invalid_auto_scaling_group_exception_of_yojson tree path)
-      | _, "InvalidBlueGreenDeploymentConfigurationException" ->
-          `InvalidBlueGreenDeploymentConfigurationException
-            (Json_deserializers.invalid_blue_green_deployment_configuration_exception_of_yojson tree
-               path)
-      | _, "InvalidDeploymentConfigNameException" ->
-          `InvalidDeploymentConfigNameException
-            (Json_deserializers.invalid_deployment_config_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentGroupNameException" ->
-          `InvalidDeploymentGroupNameException
-            (Json_deserializers.invalid_deployment_group_name_exception_of_yojson tree path)
-      | _, "InvalidDeploymentStyleException" ->
-          `InvalidDeploymentStyleException
-            (Json_deserializers.invalid_deployment_style_exception_of_yojson tree path)
-      | _, "InvalidEC2TagCombinationException" ->
-          `InvalidEC2TagCombinationException
-            (Json_deserializers.invalid_ec2_tag_combination_exception_of_yojson tree path)
-      | _, "InvalidEC2TagException" ->
-          `InvalidEC2TagException (Json_deserializers.invalid_ec2_tag_exception_of_yojson tree path)
-      | _, "InvalidECSServiceException" ->
-          `InvalidECSServiceException
-            (Json_deserializers.invalid_ecs_service_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "InvalidLoadBalancerInfoException" ->
-          `InvalidLoadBalancerInfoException
-            (Json_deserializers.invalid_load_balancer_info_exception_of_yojson tree path)
-      | _, "InvalidOnPremisesTagCombinationException" ->
-          `InvalidOnPremisesTagCombinationException
-            (Json_deserializers.invalid_on_premises_tag_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "InvalidTagException" ->
-          `InvalidTagException (Json_deserializers.invalid_tag_exception_of_yojson tree path)
-      | _, "InvalidTargetGroupPairException" ->
-          `InvalidTargetGroupPairException
-            (Json_deserializers.invalid_target_group_pair_exception_of_yojson tree path)
-      | _, "InvalidTrafficRoutingConfigurationException" ->
-          `InvalidTrafficRoutingConfigurationException
-            (Json_deserializers.invalid_traffic_routing_configuration_exception_of_yojson tree path)
-      | _, "InvalidTriggerConfigException" ->
-          `InvalidTriggerConfigException
-            (Json_deserializers.invalid_trigger_config_exception_of_yojson tree path)
-      | _, "LifecycleHookLimitExceededException" ->
-          `LifecycleHookLimitExceededException
-            (Json_deserializers.lifecycle_hook_limit_exceeded_exception_of_yojson tree path)
-      | _, "TagSetListLimitExceededException" ->
-          `TagSetListLimitExceededException
-            (Json_deserializers.tag_set_list_limit_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TriggerTargetsLimitExceededException" ->
-          `TriggerTargetsLimitExceededException
-            (Json_deserializers.trigger_targets_limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

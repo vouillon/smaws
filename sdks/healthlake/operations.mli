@@ -1,298 +1,218 @@
 open Types
 
-module CreateFHIRDatastore : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateFHIRDatastore : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_fhir_datastore_request,
       create_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_fhir_datastore_request ->
-    ( create_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_fhir_datastore_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_fhir_datastore_request ->
     ( create_fhir_datastore_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Create a FHIR-enabled data store."]
 
 module DeleteFHIRDatastore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_fhir_datastore_request,
       delete_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_fhir_datastore_request ->
-    ( delete_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_fhir_datastore_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_fhir_datastore_request ->
     ( delete_fhir_datastore_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Delete a FHIR-enabled data store."]
 
 module DescribeFHIRDatastore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fhir_datastore_request,
       describe_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fhir_datastore_request ->
-    ( describe_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_fhir_datastore_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fhir_datastore_request ->
     ( describe_fhir_datastore_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Get properties for a FHIR-enabled data store."]
 
 module DescribeFHIRExportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fhir_export_job_request,
       describe_fhir_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fhir_export_job_request ->
-    ( describe_fhir_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_fhir_export_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fhir_export_job_request ->
     ( describe_fhir_export_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Get FHIR export job properties."]
 
 module DescribeFHIRImportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fhir_import_job_request,
       describe_fhir_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fhir_import_job_request ->
-    ( describe_fhir_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_fhir_import_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fhir_import_job_request ->
     ( describe_fhir_import_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Get the import job properties to learn more about the job or job progress."]
 
 module ListFHIRDatastores : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_fhir_datastores_request,
-      list_fhir_datastores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_fhir_datastores_request, list_fhir_datastores_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_datastores_request ->
-    ( list_fhir_datastores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_fhir_datastores_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_datastores_request ->
     ( list_fhir_datastores_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_fhir_datastores_request,
-      list_fhir_datastores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_fhir_datastores_request, list_fhir_datastores_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_datastores_request ->
-    ( list_fhir_datastores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_fhir_datastores_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -302,61 +222,40 @@ end
    status."]
 
 module ListFHIRExportJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_fhir_export_jobs_request,
       list_fhir_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_export_jobs_request ->
-    ( list_fhir_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_fhir_export_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_export_jobs_request ->
     ( list_fhir_export_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_fhir_export_jobs_request,
       list_fhir_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -364,15 +263,7 @@ module ListFHIRExportJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_export_jobs_request ->
-    ( list_fhir_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_fhir_export_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -380,61 +271,40 @@ end
 [@@ocaml.doc "Lists all FHIR export jobs associated with an account and their statuses."]
 
 module ListFHIRImportJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_fhir_import_jobs_request,
       list_fhir_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_import_jobs_request ->
-    ( list_fhir_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_fhir_import_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_import_jobs_request ->
     ( list_fhir_import_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_fhir_import_jobs_request,
       list_fhir_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -442,15 +312,7 @@ module ListFHIRImportJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_fhir_import_jobs_request ->
-    ( list_fhir_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_fhir_import_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -458,136 +320,97 @@ end
 [@@ocaml.doc "List all FHIR import jobs associated with an account and their statuses."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns a list of all existing tags associated with a data store."]
 
 module StartFHIRExportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_fhir_export_job_request,
       start_fhir_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_fhir_export_job_request ->
-    ( start_fhir_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (start_fhir_export_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_fhir_export_job_request ->
     ( start_fhir_export_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Start a FHIR export job."]
 
 module StartFHIRImportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_fhir_import_job_request,
       start_fhir_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_fhir_import_job_request ->
-    ( start_fhir_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (start_fhir_import_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_fhir_import_job_request ->
     ( start_fhir_import_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -597,128 +420,84 @@ end
    object."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Add a user-specifed key and value tag to a data store."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Remove a user-specifed key and value tag from a data store."]
 
 module UpdateFHIRDatastore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_fhir_datastore_request,
       update_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_fhir_datastore_request ->
-    ( update_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_fhir_datastore_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_fhir_datastore_request ->
     ( update_fhir_datastore_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update the properties of a FHIR-enabled data store."]
@@ -727,11 +506,7 @@ module Waiters : sig
   val fhir_datastore_active :
     ( describe_fhir_datastore_request,
       describe_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> DescribeFHIRDatastore.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_fhir_datastore_active :
@@ -739,14 +514,7 @@ module Waiters : sig
     max_wait:float ->
     describe_fhir_datastore_request ->
     ( ( describe_fhir_datastore_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerException of internal_server_exception
-         | `ResourceNotFoundException of resource_not_found_exception
-         | `ThrottlingException of throttling_exception
-         | `ValidationException of validation_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeFHIRDatastore.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_fhir_datastore_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -757,11 +525,7 @@ module Waiters : sig
   val fhir_datastore_deleted :
     ( describe_fhir_datastore_request,
       describe_fhir_datastore_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> DescribeFHIRDatastore.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_fhir_datastore_deleted :
@@ -769,14 +533,7 @@ module Waiters : sig
     max_wait:float ->
     describe_fhir_datastore_request ->
     ( ( describe_fhir_datastore_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerException of internal_server_exception
-         | `ResourceNotFoundException of resource_not_found_exception
-         | `ThrottlingException of throttling_exception
-         | `ValidationException of validation_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeFHIRDatastore.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_fhir_datastore_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -787,11 +544,7 @@ module Waiters : sig
   val fhir_export_job_completed :
     ( describe_fhir_export_job_request,
       describe_fhir_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> DescribeFHIRExportJob.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_fhir_export_job_completed :
@@ -799,14 +552,7 @@ module Waiters : sig
     max_wait:float ->
     describe_fhir_export_job_request ->
     ( ( describe_fhir_export_job_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerException of internal_server_exception
-         | `ResourceNotFoundException of resource_not_found_exception
-         | `ThrottlingException of throttling_exception
-         | `ValidationException of validation_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeFHIRExportJob.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_fhir_export_job_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -817,11 +563,7 @@ module Waiters : sig
   val fhir_import_job_completed :
     ( describe_fhir_import_job_request,
       describe_fhir_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> DescribeFHIRImportJob.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_fhir_import_job_completed :
@@ -829,14 +571,7 @@ module Waiters : sig
     max_wait:float ->
     describe_fhir_import_job_request ->
     ( ( describe_fhir_import_job_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerException of internal_server_exception
-         | `ResourceNotFoundException of resource_not_found_exception
-         | `ThrottlingException of throttling_exception
-         | `ValidationException of validation_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeFHIRImportJob.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_fhir_import_job_response, 'error) Smaws_Lib.Waiter.failure )
     result

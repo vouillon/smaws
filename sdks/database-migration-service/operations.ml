@@ -1,11 +1,72 @@
 open Types
 open Service_metadata
 
-module AddTagsToResource = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidOperationFault of invalid_operation_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `KMSAccessDeniedFault of kms_access_denied_fault
+    | `KMSDisabledFault of kms_disabled_fault
+    | `KMSInvalidStateFault of kms_invalid_state_fault
+    | `KMSNotFoundFault of kms_not_found_fault
+    | `KMSThrottlingFault of kms_throttling_fault
+    | `SNSInvalidTopicFault of sns_invalid_topic_fault
+    | `SNSNoAuthorizationFault of sns_no_authorization_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault
+    | `InvalidSubnet of invalid_subnet
+    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+      replication_subnet_group_does_not_cover_enough_a_zs
+    | `InsufficientResourceCapacityFault of insufficient_resource_capacity_fault
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+    | `CollectorNotFoundFault of collector_not_found_fault
+    | `InvalidCertificateFault of invalid_certificate_fault
+    | `UpgradeDependencyFailureFault of upgrade_dependency_failure_fault
+    | `SubnetAlreadyInUse of subnet_already_in_use
+    | `KMSFault of kms_fault ]
+
   let error_to_string = function
     | `InvalidResourceStateFault _ ->
         "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
     | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
+    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
+    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
+    | `InvalidOperationFault _ -> "com.amazonaws.databasemigrationservice#InvalidOperationFault"
+    | `ResourceAlreadyExistsFault _ ->
+        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
+    | `ResourceQuotaExceededFault _ ->
+        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
+    | `KMSKeyNotAccessibleFault _ ->
+        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
+    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
+    | `KMSAccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#KMSAccessDeniedFault"
+    | `KMSDisabledFault _ -> "com.amazonaws.databasemigrationservice#KMSDisabledFault"
+    | `KMSInvalidStateFault _ -> "com.amazonaws.databasemigrationservice#KMSInvalidStateFault"
+    | `KMSNotFoundFault _ -> "com.amazonaws.databasemigrationservice#KMSNotFoundFault"
+    | `KMSThrottlingFault _ -> "com.amazonaws.databasemigrationservice#KMSThrottlingFault"
+    | `SNSInvalidTopicFault _ -> "com.amazonaws.databasemigrationservice#SNSInvalidTopicFault"
+    | `SNSNoAuthorizationFault _ -> "com.amazonaws.databasemigrationservice#SNSNoAuthorizationFault"
+    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
+    | `InvalidSubnet _ -> "com.amazonaws.databasemigrationservice#InvalidSubnet"
+    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs _ ->
+        "com.amazonaws.databasemigrationservice#ReplicationSubnetGroupDoesNotCoverEnoughAZs"
+    | `InsufficientResourceCapacityFault _ ->
+        "com.amazonaws.databasemigrationservice#InsufficientResourceCapacityFault"
+    | `StorageQuotaExceededFault _ ->
+        "com.amazonaws.databasemigrationservice#StorageQuotaExceededFault"
+    | `CollectorNotFoundFault _ -> "com.amazonaws.databasemigrationservice#CollectorNotFoundFault"
+    | `InvalidCertificateFault _ -> "com.amazonaws.databasemigrationservice#InvalidCertificateFault"
+    | `UpgradeDependencyFailureFault _ ->
+        "com.amazonaws.databasemigrationservice#UpgradeDependencyFailureFault"
+    | `SubnetAlreadyInUse _ -> "com.amazonaws.databasemigrationservice#SubnetAlreadyInUse"
+    | `KMSFault _ -> "com.amazonaws.databasemigrationservice#KMSFault"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -15,10 +76,83 @@ module AddTagsToResource = struct
             (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
       | _, "ResourceNotFoundFault" ->
           `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
+      | _, "AccessDeniedFault" ->
+          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
+      | _, "FailedDependencyFault" ->
+          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
+      | _, "InvalidOperationFault" ->
+          `InvalidOperationFault (Json_deserializers.invalid_operation_fault_of_yojson tree path)
+      | _, "ResourceAlreadyExistsFault" ->
+          `ResourceAlreadyExistsFault
+            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
+      | _, "ResourceQuotaExceededFault" ->
+          `ResourceQuotaExceededFault
+            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
+      | _, "KMSKeyNotAccessibleFault" ->
+          `KMSKeyNotAccessibleFault
+            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
+      | _, "S3AccessDeniedFault" ->
+          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
+      | _, "KMSAccessDeniedFault" ->
+          `KMSAccessDeniedFault (Json_deserializers.kms_access_denied_fault_of_yojson tree path)
+      | _, "KMSDisabledFault" ->
+          `KMSDisabledFault (Json_deserializers.kms_disabled_fault_of_yojson tree path)
+      | _, "KMSInvalidStateFault" ->
+          `KMSInvalidStateFault (Json_deserializers.kms_invalid_state_fault_of_yojson tree path)
+      | _, "KMSNotFoundFault" ->
+          `KMSNotFoundFault (Json_deserializers.kms_not_found_fault_of_yojson tree path)
+      | _, "KMSThrottlingFault" ->
+          `KMSThrottlingFault (Json_deserializers.kms_throttling_fault_of_yojson tree path)
+      | _, "SNSInvalidTopicFault" ->
+          `SNSInvalidTopicFault (Json_deserializers.sns_invalid_topic_fault_of_yojson tree path)
+      | _, "SNSNoAuthorizationFault" ->
+          `SNSNoAuthorizationFault
+            (Json_deserializers.sns_no_authorization_fault_of_yojson tree path)
+      | _, "S3ResourceNotFoundFault" ->
+          `S3ResourceNotFoundFault
+            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
+      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
+      | _, "ReplicationSubnetGroupDoesNotCoverEnoughAZs" ->
+          `ReplicationSubnetGroupDoesNotCoverEnoughAZs
+            (Json_deserializers.replication_subnet_group_does_not_cover_enough_a_zs_of_yojson tree
+               path)
+      | _, "InsufficientResourceCapacityFault" ->
+          `InsufficientResourceCapacityFault
+            (Json_deserializers.insufficient_resource_capacity_fault_of_yojson tree path)
+      | _, "StorageQuotaExceededFault" ->
+          `StorageQuotaExceededFault
+            (Json_deserializers.storage_quota_exceeded_fault_of_yojson tree path)
+      | _, "CollectorNotFoundFault" ->
+          `CollectorNotFoundFault (Json_deserializers.collector_not_found_fault_of_yojson tree path)
+      | _, "InvalidCertificateFault" ->
+          `InvalidCertificateFault
+            (Json_deserializers.invalid_certificate_fault_of_yojson tree path)
+      | _, "UpgradeDependencyFailureFault" ->
+          `UpgradeDependencyFailureFault
+            (Json_deserializers.upgrade_dependency_failure_fault_of_yojson tree path)
+      | _, "SubnetAlreadyInUse" ->
+          `SubnetAlreadyInUse (Json_deserializers.subnet_already_in_use_of_yojson tree path)
+      | _, "KMSFault" -> `KMSFault (Json_deserializers.kms_fault_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddTagsToResource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -37,18 +171,17 @@ module AddTagsToResource = struct
 end
 
 module ApplyPendingMaintenanceAction = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -67,26 +200,20 @@ module ApplyPendingMaintenanceAction = struct
 end
 
 module BatchStartRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -105,26 +232,20 @@ module BatchStartRecommendations = struct
 end
 
 module CancelMetadataModelConversion = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -143,26 +264,20 @@ module CancelMetadataModelConversion = struct
 end
 
 module CancelMetadataModelCreation = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -181,26 +296,20 @@ module CancelMetadataModelCreation = struct
 end
 
 module CancelReplicationTaskAssessmentRun = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -220,34 +329,22 @@ module CancelReplicationTaskAssessmentRun = struct
 end
 
 module CreateDataMigration = struct
-  let error_to_string = function
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidOperationFault _ -> "com.amazonaws.databasemigrationservice#InvalidOperationFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidOperationFault of invalid_operation_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidOperationFault" ->
-          `InvalidOperationFault (Json_deserializers.invalid_operation_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -266,31 +363,21 @@ module CreateDataMigration = struct
 end
 
 module CreateDataProvider = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -309,44 +396,24 @@ module CreateDataProvider = struct
 end
 
 module CreateEndpoint = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -364,50 +431,27 @@ module CreateEndpoint = struct
 end
 
 module CreateEventSubscription = struct
-  let error_to_string = function
-    | `KMSAccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#KMSAccessDeniedFault"
-    | `KMSDisabledFault _ -> "com.amazonaws.databasemigrationservice#KMSDisabledFault"
-    | `KMSInvalidStateFault _ -> "com.amazonaws.databasemigrationservice#KMSInvalidStateFault"
-    | `KMSNotFoundFault _ -> "com.amazonaws.databasemigrationservice#KMSNotFoundFault"
-    | `KMSThrottlingFault _ -> "com.amazonaws.databasemigrationservice#KMSThrottlingFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `SNSInvalidTopicFault _ -> "com.amazonaws.databasemigrationservice#SNSInvalidTopicFault"
-    | `SNSNoAuthorizationFault _ -> "com.amazonaws.databasemigrationservice#SNSNoAuthorizationFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `KMSAccessDeniedFault of kms_access_denied_fault
+    | `KMSDisabledFault of kms_disabled_fault
+    | `KMSInvalidStateFault of kms_invalid_state_fault
+    | `KMSNotFoundFault of kms_not_found_fault
+    | `KMSThrottlingFault of kms_throttling_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `SNSInvalidTopicFault of sns_invalid_topic_fault
+    | `SNSNoAuthorizationFault of sns_no_authorization_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "KMSAccessDeniedFault" ->
-          `KMSAccessDeniedFault (Json_deserializers.kms_access_denied_fault_of_yojson tree path)
-      | _, "KMSDisabledFault" ->
-          `KMSDisabledFault (Json_deserializers.kms_disabled_fault_of_yojson tree path)
-      | _, "KMSInvalidStateFault" ->
-          `KMSInvalidStateFault (Json_deserializers.kms_invalid_state_fault_of_yojson tree path)
-      | _, "KMSNotFoundFault" ->
-          `KMSNotFoundFault (Json_deserializers.kms_not_found_fault_of_yojson tree path)
-      | _, "KMSThrottlingFault" ->
-          `KMSThrottlingFault (Json_deserializers.kms_throttling_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "SNSInvalidTopicFault" ->
-          `SNSInvalidTopicFault (Json_deserializers.sns_invalid_topic_fault_of_yojson tree path)
-      | _, "SNSNoAuthorizationFault" ->
-          `SNSNoAuthorizationFault
-            (Json_deserializers.sns_no_authorization_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -426,35 +470,22 @@ module CreateEventSubscription = struct
 end
 
 module CreateFleetAdvisorCollector = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -473,51 +504,26 @@ module CreateFleetAdvisorCollector = struct
 end
 
 module CreateInstanceProfile = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -536,41 +542,24 @@ module CreateInstanceProfile = struct
 end
 
 module CreateMigrationProject = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -589,49 +578,26 @@ module CreateMigrationProject = struct
 end
 
 module CreateReplicationConfig = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `InvalidSubnet _ -> "com.amazonaws.databasemigrationservice#InvalidSubnet"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.databasemigrationservice#ReplicationSubnetGroupDoesNotCoverEnoughAZs"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `InvalidSubnet of invalid_subnet
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+      replication_subnet_group_does_not_cover_enough_a_zs
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ReplicationSubnetGroupDoesNotCoverEnoughAZs" ->
-          `ReplicationSubnetGroupDoesNotCoverEnoughAZs
-            (Json_deserializers.replication_subnet_group_does_not_cover_enough_a_zs_of_yojson tree
-               path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -650,59 +616,28 @@ module CreateReplicationConfig = struct
 end
 
 module CreateReplicationInstance = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InsufficientResourceCapacityFault _ ->
-        "com.amazonaws.databasemigrationservice#InsufficientResourceCapacityFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `InvalidSubnet _ -> "com.amazonaws.databasemigrationservice#InvalidSubnet"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.databasemigrationservice#ReplicationSubnetGroupDoesNotCoverEnoughAZs"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `StorageQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#StorageQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InsufficientResourceCapacityFault of insufficient_resource_capacity_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `InvalidSubnet of invalid_subnet
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+      replication_subnet_group_does_not_cover_enough_a_zs
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InsufficientResourceCapacityFault" ->
-          `InsufficientResourceCapacityFault
-            (Json_deserializers.insufficient_resource_capacity_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ReplicationSubnetGroupDoesNotCoverEnoughAZs" ->
-          `ReplicationSubnetGroupDoesNotCoverEnoughAZs
-            (Json_deserializers.replication_subnet_group_does_not_cover_enough_a_zs_of_yojson tree
-               path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "StorageQuotaExceededFault" ->
-          `StorageQuotaExceededFault
-            (Json_deserializers.storage_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -721,39 +656,24 @@ module CreateReplicationInstance = struct
 end
 
 module CreateReplicationSubnetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidSubnet _ -> "com.amazonaws.databasemigrationservice#InvalidSubnet"
-    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.databasemigrationservice#ReplicationSubnetGroupDoesNotCoverEnoughAZs"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidSubnet of invalid_subnet
+    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+      replication_subnet_group_does_not_cover_enough_a_zs
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
-      | _, "ReplicationSubnetGroupDoesNotCoverEnoughAZs" ->
-          `ReplicationSubnetGroupDoesNotCoverEnoughAZs
-            (Json_deserializers.replication_subnet_group_does_not_cover_enough_a_zs_of_yojson tree
-               path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -772,41 +692,23 @@ module CreateReplicationSubnetGroup = struct
 end
 
 module CreateReplicationTask = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -825,23 +727,19 @@ module CreateReplicationTask = struct
 end
 
 module DeleteCertificate = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -860,26 +758,20 @@ module DeleteCertificate = struct
 end
 
 module DeleteConnection = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -898,26 +790,20 @@ module DeleteConnection = struct
 end
 
 module DeleteDataMigration = struct
-  let error_to_string = function
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -936,29 +822,21 @@ module DeleteDataMigration = struct
 end
 
 module DeleteDataProvider = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -977,23 +855,19 @@ module DeleteDataProvider = struct
 end
 
 module DeleteEndpoint = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1011,26 +885,20 @@ module DeleteEndpoint = struct
 end
 
 module DeleteEventSubscription = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1049,26 +917,20 @@ module DeleteEventSubscription = struct
 end
 
 module DeleteFleetAdvisorCollector = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `CollectorNotFoundFault _ -> "com.amazonaws.databasemigrationservice#CollectorNotFoundFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `CollectorNotFoundFault of collector_not_found_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "CollectorNotFoundFault" ->
-          `CollectorNotFoundFault (Json_deserializers.collector_not_found_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1087,24 +949,20 @@ module DeleteFleetAdvisorCollector = struct
 end
 
 module DeleteFleetAdvisorDatabases = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidOperationFault _ -> "com.amazonaws.databasemigrationservice#InvalidOperationFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidOperationFault of invalid_operation_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidOperationFault" ->
-          `InvalidOperationFault (Json_deserializers.invalid_operation_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1123,29 +981,21 @@ module DeleteFleetAdvisorDatabases = struct
 end
 
 module DeleteInstanceProfile = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1164,29 +1014,21 @@ module DeleteInstanceProfile = struct
 end
 
 module DeleteMigrationProject = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1205,26 +1047,20 @@ module DeleteMigrationProject = struct
 end
 
 module DeleteReplicationConfig = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1243,23 +1079,19 @@ module DeleteReplicationConfig = struct
 end
 
 module DeleteReplicationInstance = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1278,26 +1110,20 @@ module DeleteReplicationInstance = struct
 end
 
 module DeleteReplicationSubnetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1316,23 +1142,19 @@ module DeleteReplicationSubnetGroup = struct
 end
 
 module DeleteReplicationTask = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1351,26 +1173,20 @@ module DeleteReplicationTask = struct
 end
 
 module DeleteReplicationTaskAssessmentRun = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1390,12 +1206,13 @@ module DeleteReplicationTaskAssessmentRun = struct
 end
 
 module DescribeAccountAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1414,26 +1231,20 @@ module DescribeAccountAttributes = struct
 end
 
 module DescribeApplicableIndividualAssessments = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1470,18 +1281,17 @@ module DescribeApplicableIndividualAssessments = struct
 end
 
 module DescribeCertificates = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1515,18 +1325,17 @@ module DescribeCertificates = struct
 end
 
 module DescribeConnections = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1560,18 +1369,17 @@ module DescribeConnections = struct
 end
 
 module DescribeConversionConfiguration = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1590,26 +1398,20 @@ module DescribeConversionConfiguration = struct
 end
 
 module DescribeDataMigrations = struct
-  let error_to_string = function
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1648,24 +1450,20 @@ module DescribeDataMigrations = struct
 end
 
 module DescribeDataProviders = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1701,12 +1499,13 @@ module DescribeDataProviders = struct
 end
 
 module DescribeEndpointSettings = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1742,12 +1541,13 @@ module DescribeEndpointSettings = struct
 end
 
 module DescribeEndpointTypes = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1783,18 +1583,17 @@ module DescribeEndpointTypes = struct
 end
 
 module DescribeEndpoints = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1828,12 +1627,13 @@ module DescribeEndpoints = struct
 end
 
 module DescribeEngineVersions = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1869,12 +1669,13 @@ module DescribeEngineVersions = struct
 end
 
 module DescribeEventCategories = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1893,18 +1694,17 @@ module DescribeEventCategories = struct
 end
 
 module DescribeEventSubscriptions = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1940,12 +1740,13 @@ module DescribeEventSubscriptions = struct
 end
 
 module DescribeEvents = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1978,12 +1779,13 @@ module DescribeEvents = struct
 end
 
 module DescribeExtensionPackAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2020,20 +1822,18 @@ module DescribeExtensionPackAssociations = struct
 end
 
 module DescribeFleetAdvisorCollectors = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2069,20 +1869,18 @@ module DescribeFleetAdvisorCollectors = struct
 end
 
 module DescribeFleetAdvisorDatabases = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2118,20 +1916,18 @@ module DescribeFleetAdvisorDatabases = struct
 end
 
 module DescribeFleetAdvisorLsaAnalysis = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2167,20 +1963,18 @@ module DescribeFleetAdvisorLsaAnalysis = struct
 end
 
 module DescribeFleetAdvisorSchemaObjectSummary = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2218,20 +2012,18 @@ module DescribeFleetAdvisorSchemaObjectSummary = struct
 end
 
 module DescribeFleetAdvisorSchemas = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2267,24 +2059,20 @@ module DescribeFleetAdvisorSchemas = struct
 end
 
 module DescribeInstanceProfiles = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2320,21 +2108,19 @@ module DescribeInstanceProfiles = struct
 end
 
 module DescribeMetadataModel = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2353,18 +2139,17 @@ module DescribeMetadataModel = struct
 end
 
 module DescribeMetadataModelAssessments = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2400,21 +2185,19 @@ module DescribeMetadataModelAssessments = struct
 end
 
 module DescribeMetadataModelChildren = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2453,18 +2236,17 @@ module DescribeMetadataModelChildren = struct
 end
 
 module DescribeMetadataModelConversions = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2500,21 +2282,19 @@ module DescribeMetadataModelConversions = struct
 end
 
 module DescribeMetadataModelCreations = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2553,18 +2333,17 @@ module DescribeMetadataModelCreations = struct
 end
 
 module DescribeMetadataModelExportsAsScript = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2601,18 +2380,17 @@ module DescribeMetadataModelExportsAsScript = struct
 end
 
 module DescribeMetadataModelExportsToTarget = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2649,18 +2427,17 @@ module DescribeMetadataModelExportsToTarget = struct
 end
 
 module DescribeMetadataModelImports = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2696,24 +2473,20 @@ module DescribeMetadataModelImports = struct
 end
 
 module DescribeMigrationProjects = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2749,12 +2522,13 @@ module DescribeMigrationProjects = struct
 end
 
 module DescribeOrderableReplicationInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2791,18 +2565,17 @@ module DescribeOrderableReplicationInstances = struct
 end
 
 module DescribePendingMaintenanceActions = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2839,23 +2612,19 @@ module DescribePendingMaintenanceActions = struct
 end
 
 module DescribeRecommendationLimitations = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2891,23 +2660,19 @@ module DescribeRecommendationLimitations = struct
 end
 
 module DescribeRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2943,23 +2708,19 @@ module DescribeRecommendations = struct
 end
 
 module DescribeRefreshSchemasStatus = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2978,18 +2739,17 @@ module DescribeRefreshSchemasStatus = struct
 end
 
 module DescribeReplicationConfigs = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3025,23 +2785,19 @@ module DescribeReplicationConfigs = struct
 end
 
 module DescribeReplicationInstanceTaskLogs = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3078,18 +2834,17 @@ module DescribeReplicationInstanceTaskLogs = struct
 end
 
 module DescribeReplicationInstances = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3125,18 +2880,17 @@ module DescribeReplicationInstances = struct
 end
 
 module DescribeReplicationSubnetGroups = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3172,23 +2926,19 @@ module DescribeReplicationSubnetGroups = struct
 end
 
 module DescribeReplicationTableStatistics = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3225,18 +2975,17 @@ module DescribeReplicationTableStatistics = struct
 end
 
 module DescribeReplicationTaskAssessmentResults = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3274,18 +3023,17 @@ module DescribeReplicationTaskAssessmentResults = struct
 end
 
 module DescribeReplicationTaskAssessmentRuns = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3322,18 +3070,17 @@ module DescribeReplicationTaskAssessmentRuns = struct
 end
 
 module DescribeReplicationTaskIndividualAssessments = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3371,18 +3118,17 @@ module DescribeReplicationTaskIndividualAssessments = struct
 end
 
 module DescribeReplicationTasks = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3418,18 +3164,17 @@ module DescribeReplicationTasks = struct
 end
 
 module DescribeReplications = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3463,23 +3208,19 @@ module DescribeReplications = struct
 end
 
 module DescribeSchemas = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3513,26 +3254,20 @@ module DescribeSchemas = struct
 end
 
 module DescribeTableStatistics = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3568,18 +3303,17 @@ module DescribeTableStatistics = struct
 end
 
 module ExportMetadataModelAssessment = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3598,26 +3332,20 @@ module ExportMetadataModelAssessment = struct
 end
 
 module GetTargetSelectionRules = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3636,34 +3364,21 @@ module GetTargetSelectionRules = struct
 end
 
 module ImportCertificate = struct
-  let error_to_string = function
-    | `InvalidCertificateFault _ -> "com.amazonaws.databasemigrationservice#InvalidCertificateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidCertificateFault of invalid_certificate_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidCertificateFault" ->
-          `InvalidCertificateFault
-            (Json_deserializers.invalid_certificate_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3682,23 +3397,19 @@ module ImportCertificate = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3717,23 +3428,19 @@ module ListTagsForResource = struct
 end
 
 module ModifyConversionConfiguration = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3752,26 +3459,20 @@ module ModifyConversionConfiguration = struct
 end
 
 module ModifyDataMigration = struct
-  let error_to_string = function
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3790,29 +3491,21 @@ module ModifyDataMigration = struct
 end
 
 module ModifyDataProvider = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3831,36 +3524,22 @@ module ModifyDataProvider = struct
 end
 
 module ModifyEndpoint = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3878,48 +3557,27 @@ module ModifyEndpoint = struct
 end
 
 module ModifyEventSubscription = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `KMSAccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#KMSAccessDeniedFault"
-    | `KMSDisabledFault _ -> "com.amazonaws.databasemigrationservice#KMSDisabledFault"
-    | `KMSInvalidStateFault _ -> "com.amazonaws.databasemigrationservice#KMSInvalidStateFault"
-    | `KMSNotFoundFault _ -> "com.amazonaws.databasemigrationservice#KMSNotFoundFault"
-    | `KMSThrottlingFault _ -> "com.amazonaws.databasemigrationservice#KMSThrottlingFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `SNSInvalidTopicFault _ -> "com.amazonaws.databasemigrationservice#SNSInvalidTopicFault"
-    | `SNSNoAuthorizationFault _ -> "com.amazonaws.databasemigrationservice#SNSNoAuthorizationFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `KMSAccessDeniedFault of kms_access_denied_fault
+    | `KMSDisabledFault of kms_disabled_fault
+    | `KMSInvalidStateFault of kms_invalid_state_fault
+    | `KMSNotFoundFault of kms_not_found_fault
+    | `KMSThrottlingFault of kms_throttling_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `SNSInvalidTopicFault of sns_invalid_topic_fault
+    | `SNSNoAuthorizationFault of sns_no_authorization_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "KMSAccessDeniedFault" ->
-          `KMSAccessDeniedFault (Json_deserializers.kms_access_denied_fault_of_yojson tree path)
-      | _, "KMSDisabledFault" ->
-          `KMSDisabledFault (Json_deserializers.kms_disabled_fault_of_yojson tree path)
-      | _, "KMSInvalidStateFault" ->
-          `KMSInvalidStateFault (Json_deserializers.kms_invalid_state_fault_of_yojson tree path)
-      | _, "KMSNotFoundFault" ->
-          `KMSNotFoundFault (Json_deserializers.kms_not_found_fault_of_yojson tree path)
-      | _, "KMSThrottlingFault" ->
-          `KMSThrottlingFault (Json_deserializers.kms_throttling_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "SNSInvalidTopicFault" ->
-          `SNSInvalidTopicFault (Json_deserializers.sns_invalid_topic_fault_of_yojson tree path)
-      | _, "SNSNoAuthorizationFault" ->
-          `SNSNoAuthorizationFault
-            (Json_deserializers.sns_no_authorization_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3938,41 +3596,24 @@ module ModifyEventSubscription = struct
 end
 
 module ModifyInstanceProfile = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3991,36 +3632,23 @@ module ModifyInstanceProfile = struct
 end
 
 module ModifyMigrationProject = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4039,39 +3667,24 @@ module ModifyMigrationProject = struct
 end
 
 module ModifyReplicationConfig = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `InvalidSubnet _ -> "com.amazonaws.databasemigrationservice#InvalidSubnet"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.databasemigrationservice#ReplicationSubnetGroupDoesNotCoverEnoughAZs"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `InvalidSubnet of invalid_subnet
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+      replication_subnet_group_does_not_cover_enough_a_zs
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ReplicationSubnetGroupDoesNotCoverEnoughAZs" ->
-          `ReplicationSubnetGroupDoesNotCoverEnoughAZs
-            (Json_deserializers.replication_subnet_group_does_not_cover_enough_a_zs_of_yojson tree
-               path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4090,46 +3703,24 @@ module ModifyReplicationConfig = struct
 end
 
 module ModifyReplicationInstance = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InsufficientResourceCapacityFault _ ->
-        "com.amazonaws.databasemigrationservice#InsufficientResourceCapacityFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `StorageQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#StorageQuotaExceededFault"
-    | `UpgradeDependencyFailureFault _ ->
-        "com.amazonaws.databasemigrationservice#UpgradeDependencyFailureFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InsufficientResourceCapacityFault of insufficient_resource_capacity_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+    | `UpgradeDependencyFailureFault of upgrade_dependency_failure_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InsufficientResourceCapacityFault" ->
-          `InsufficientResourceCapacityFault
-            (Json_deserializers.insufficient_resource_capacity_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "StorageQuotaExceededFault" ->
-          `StorageQuotaExceededFault
-            (Json_deserializers.storage_quota_exceeded_fault_of_yojson tree path)
-      | _, "UpgradeDependencyFailureFault" ->
-          `UpgradeDependencyFailureFault
-            (Json_deserializers.upgrade_dependency_failure_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4148,37 +3739,24 @@ module ModifyReplicationInstance = struct
 end
 
 module ModifyReplicationSubnetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidSubnet _ -> "com.amazonaws.databasemigrationservice#InvalidSubnet"
-    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.databasemigrationservice#ReplicationSubnetGroupDoesNotCoverEnoughAZs"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `SubnetAlreadyInUse _ -> "com.amazonaws.databasemigrationservice#SubnetAlreadyInUse"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidSubnet of invalid_subnet
+    | `ReplicationSubnetGroupDoesNotCoverEnoughAZs of
+      replication_subnet_group_does_not_cover_enough_a_zs
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `SubnetAlreadyInUse of subnet_already_in_use ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
-      | _, "ReplicationSubnetGroupDoesNotCoverEnoughAZs" ->
-          `ReplicationSubnetGroupDoesNotCoverEnoughAZs
-            (Json_deserializers.replication_subnet_group_does_not_cover_enough_a_zs_of_yojson tree
-               path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "SubnetAlreadyInUse" ->
-          `SubnetAlreadyInUse (Json_deserializers.subnet_already_in_use_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4197,33 +3775,21 @@ module ModifyReplicationSubnetGroup = struct
 end
 
 module ModifyReplicationTask = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4242,36 +3808,22 @@ module ModifyReplicationTask = struct
 end
 
 module MoveReplicationTask = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4290,23 +3842,19 @@ module MoveReplicationTask = struct
 end
 
 module RebootReplicationInstance = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4325,33 +3873,21 @@ module RebootReplicationInstance = struct
 end
 
 module RefreshSchemas = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4369,23 +3905,19 @@ module RefreshSchemas = struct
 end
 
 module ReloadReplicationTables = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4404,23 +3936,19 @@ module ReloadReplicationTables = struct
 end
 
 module ReloadTables = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4438,23 +3966,19 @@ module ReloadTables = struct
 end
 
 module RemoveTagsFromResource = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4473,23 +3997,19 @@ module RemoveTagsFromResource = struct
 end
 
 module RunFleetAdvisorLsaAnalysis = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4508,34 +4028,22 @@ module RunFleetAdvisorLsaAnalysis = struct
 end
 
 module StartDataMigration = struct
-  let error_to_string = function
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidOperationFault _ -> "com.amazonaws.databasemigrationservice#InvalidOperationFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidOperationFault of invalid_operation_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidOperationFault" ->
-          `InvalidOperationFault (Json_deserializers.invalid_operation_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4554,48 +4062,25 @@ module StartDataMigration = struct
 end
 
 module StartExtensionPackAssociation = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4614,48 +4099,25 @@ module StartExtensionPackAssociation = struct
 end
 
 module StartMetadataModelAssessment = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4674,48 +4136,25 @@ module StartMetadataModelAssessment = struct
 end
 
 module StartMetadataModelConversion = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4734,31 +4173,21 @@ module StartMetadataModelConversion = struct
 end
 
 module StartMetadataModelCreation = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4777,48 +4206,25 @@ module StartMetadataModelCreation = struct
 end
 
 module StartMetadataModelExportAsScript = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4838,48 +4244,25 @@ module StartMetadataModelExportAsScript = struct
 end
 
 module StartMetadataModelExportToTarget = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4899,48 +4282,25 @@ module StartMetadataModelExportToTarget = struct
 end
 
 module StartMetadataModelImport = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4959,26 +4319,20 @@ module StartMetadataModelImport = struct
 end
 
 module StartRecommendations = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4997,26 +4351,20 @@ module StartRecommendations = struct
 end
 
 module StartReplication = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5035,26 +4383,20 @@ module StartReplication = struct
 end
 
 module StartReplicationTask = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5073,23 +4415,19 @@ module StartReplicationTask = struct
 end
 
 module StartReplicationTaskAssessment = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5108,57 +4446,29 @@ module StartReplicationTaskAssessment = struct
 end
 
 module StartReplicationTaskAssessmentRun = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSAccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#KMSAccessDeniedFault"
-    | `KMSDisabledFault _ -> "com.amazonaws.databasemigrationservice#KMSDisabledFault"
-    | `KMSFault _ -> "com.amazonaws.databasemigrationservice#KMSFault"
-    | `KMSInvalidStateFault _ -> "com.amazonaws.databasemigrationservice#KMSInvalidStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `KMSNotFoundFault _ -> "com.amazonaws.databasemigrationservice#KMSNotFoundFault"
-    | `ResourceAlreadyExistsFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceAlreadyExistsFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `S3AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#S3AccessDeniedFault"
-    | `S3ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#S3ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSAccessDeniedFault of kms_access_denied_fault
+    | `KMSDisabledFault of kms_disabled_fault
+    | `KMSFault of kms_fault
+    | `KMSInvalidStateFault of kms_invalid_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `KMSNotFoundFault of kms_not_found_fault
+    | `ResourceAlreadyExistsFault of resource_already_exists_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `S3AccessDeniedFault of s3_access_denied_fault
+    | `S3ResourceNotFoundFault of s3_resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSAccessDeniedFault" ->
-          `KMSAccessDeniedFault (Json_deserializers.kms_access_denied_fault_of_yojson tree path)
-      | _, "KMSDisabledFault" ->
-          `KMSDisabledFault (Json_deserializers.kms_disabled_fault_of_yojson tree path)
-      | _, "KMSFault" -> `KMSFault (Json_deserializers.kms_fault_of_yojson tree path)
-      | _, "KMSInvalidStateFault" ->
-          `KMSInvalidStateFault (Json_deserializers.kms_invalid_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "KMSNotFoundFault" ->
-          `KMSNotFoundFault (Json_deserializers.kms_not_found_fault_of_yojson tree path)
-      | _, "ResourceAlreadyExistsFault" ->
-          `ResourceAlreadyExistsFault
-            (Json_deserializers.resource_already_exists_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "S3AccessDeniedFault" ->
-          `S3AccessDeniedFault (Json_deserializers.s3_access_denied_fault_of_yojson tree path)
-      | _, "S3ResourceNotFoundFault" ->
-          `S3ResourceNotFoundFault
-            (Json_deserializers.s3_resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5178,26 +4488,20 @@ module StartReplicationTaskAssessmentRun = struct
 end
 
 module StopDataMigration = struct
-  let error_to_string = function
-    | `FailedDependencyFault _ -> "com.amazonaws.databasemigrationservice#FailedDependencyFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FailedDependencyFault of failed_dependency_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FailedDependencyFault" ->
-          `FailedDependencyFault (Json_deserializers.failed_dependency_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5216,26 +4520,20 @@ module StopDataMigration = struct
 end
 
 module StopReplication = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5254,23 +4552,19 @@ module StopReplication = struct
 end
 
 module StopReplicationTask = struct
-  let error_to_string = function
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5289,36 +4583,22 @@ module StopReplicationTask = struct
 end
 
 module TestConnection = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | `KMSKeyNotAccessibleFault _ ->
-        "com.amazonaws.databasemigrationservice#KMSKeyNotAccessibleFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.databasemigrationservice#ResourceNotFoundFault"
-    | `ResourceQuotaExceededFault _ ->
-        "com.amazonaws.databasemigrationservice#ResourceQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `ResourceQuotaExceededFault of resource_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _, "KMSKeyNotAccessibleFault" ->
-          `KMSKeyNotAccessibleFault
-            (Json_deserializers.kms_key_not_accessible_fault_of_yojson tree path)
-      | _, "ResourceNotFoundFault" ->
-          `ResourceNotFoundFault (Json_deserializers.resource_not_found_fault_of_yojson tree path)
-      | _, "ResourceQuotaExceededFault" ->
-          `ResourceQuotaExceededFault
-            (Json_deserializers.resource_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5336,23 +4616,19 @@ module TestConnection = struct
 end
 
 module UpdateSubscriptionsToEventBridge = struct
-  let error_to_string = function
-    | `AccessDeniedFault _ -> "com.amazonaws.databasemigrationservice#AccessDeniedFault"
-    | `InvalidResourceStateFault _ ->
-        "com.amazonaws.databasemigrationservice#InvalidResourceStateFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedFault of access_denied_fault
+    | `InvalidResourceStateFault of invalid_resource_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedFault" ->
-          `AccessDeniedFault (Json_deserializers.access_denied_fault_of_yojson tree path)
-      | _, "InvalidResourceStateFault" ->
-          `InvalidResourceStateFault
-            (Json_deserializers.invalid_resource_state_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

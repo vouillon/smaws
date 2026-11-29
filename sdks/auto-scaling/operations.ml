@@ -3,10 +3,38 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AttachInstances = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure
+    | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
+    | `AlreadyExistsFault of already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
+    | `ResourceInUseFault of resource_in_use_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault
+    | `InvalidNextToken of invalid_next_token
+    | `IdempotentParameterMismatchError of idempotent_parameter_mismatch_error
+    | `IrreversibleInstanceRefreshFault of irreversible_instance_refresh_fault ]
+
   let error_to_string = function
     | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
     | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
+    | `InstanceRefreshInProgressFault _ ->
+        "com.amazonaws.autoscaling#InstanceRefreshInProgressFault"
+    | `AlreadyExistsFault _ -> "com.amazonaws.autoscaling#AlreadyExistsFault"
+    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
+    | `ActiveInstanceRefreshNotFoundFault _ ->
+        "com.amazonaws.autoscaling#ActiveInstanceRefreshNotFoundFault"
+    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
+    | `ScalingActivityInProgressFault _ ->
+        "com.amazonaws.autoscaling#ScalingActivityInProgressFault"
+    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
+    | `IdempotentParameterMismatchError _ ->
+        "com.amazonaws.autoscaling#IdempotentParameterMismatchError"
+    | `IrreversibleInstanceRefreshFault _ ->
+        "com.amazonaws.autoscaling#IrreversibleInstanceRefreshFault"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -25,6 +53,83 @@ module AttachInstances = struct
         with
         | Ok s -> `ServiceLinkedRoleFailure s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InstanceRefreshInProgress" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:instance_refresh_in_progress_fault_of_xml
+        with
+        | Ok s -> `InstanceRefreshInProgressFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "AlreadyExists" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:already_exists_fault_of_xml
+        with
+        | Ok s -> `AlreadyExistsFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "LimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:limit_exceeded_fault_of_xml
+        with
+        | Ok s -> `LimitExceededFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ActiveInstanceRefreshNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:active_instance_refresh_not_found_fault_of_xml
+        with
+        | Ok s -> `ActiveInstanceRefreshNotFoundFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceInUse" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_in_use_fault_of_xml
+        with
+        | Ok s -> `ResourceInUseFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ScalingActivityInProgress" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:scaling_activity_in_progress_fault_of_xml
+        with
+        | Ok s -> `ScalingActivityInProgressFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidNextToken" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_next_token_of_xml
+        with
+        | Ok s -> `InvalidNextToken s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "IdempotentParameterMismatch" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:idempotent_parameter_mismatch_error_of_xml
+        with
+        | Ok s -> `IdempotentParameterMismatchError s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "IrreversibleInstanceRefresh" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:irreversible_instance_refresh_fault_of_xml
+        with
+        | Ok s -> `IrreversibleInstanceRefreshFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AttachInstances = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -44,36 +149,17 @@ module AttachInstances = struct
 end
 
 module AttachLoadBalancers = struct
-  let error_to_string = function
-    | `InstanceRefreshInProgressFault _ ->
-        "com.amazonaws.autoscaling#InstanceRefreshInProgressFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InstanceRefreshInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:instance_refresh_in_progress_fault_of_xml
-        with
-        | Ok s -> `InstanceRefreshInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -92,36 +178,17 @@ module AttachLoadBalancers = struct
 end
 
 module AttachLoadBalancerTargetGroups = struct
-  let error_to_string = function
-    | `InstanceRefreshInProgressFault _ ->
-        "com.amazonaws.autoscaling#InstanceRefreshInProgressFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InstanceRefreshInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:instance_refresh_in_progress_fault_of_xml
-        with
-        | Ok s -> `InstanceRefreshInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -141,36 +208,17 @@ module AttachLoadBalancerTargetGroups = struct
 end
 
 module AttachTrafficSources = struct
-  let error_to_string = function
-    | `InstanceRefreshInProgressFault _ ->
-        "com.amazonaws.autoscaling#InstanceRefreshInProgressFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InstanceRefreshInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:instance_refresh_in_progress_fault_of_xml
-        with
-        | Ok s -> `InstanceRefreshInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -190,19 +238,14 @@ module AttachTrafficSources = struct
 end
 
 module BatchDeleteScheduledAction = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -222,35 +265,17 @@ module BatchDeleteScheduledAction = struct
 end
 
 module BatchPutScheduledUpdateGroupAction = struct
-  let error_to_string = function
-    | `AlreadyExistsFault _ -> "com.amazonaws.autoscaling#AlreadyExistsFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsFault of already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_fault_of_xml
-        with
-        | Ok s -> `AlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -270,36 +295,17 @@ module BatchPutScheduledUpdateGroupAction = struct
 end
 
 module CancelInstanceRefresh = struct
-  let error_to_string = function
-    | `ActiveInstanceRefreshNotFoundFault _ ->
-        "com.amazonaws.autoscaling#ActiveInstanceRefreshNotFoundFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ActiveInstanceRefreshNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:active_instance_refresh_not_found_fault_of_xml
-        with
-        | Ok s -> `ActiveInstanceRefreshNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -319,19 +325,14 @@ module CancelInstanceRefresh = struct
 end
 
 module CompleteLifecycleAction = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -351,43 +352,18 @@ module CompleteLifecycleAction = struct
 end
 
 module CreateAutoScalingGroup = struct
-  let error_to_string = function
-    | `AlreadyExistsFault _ -> "com.amazonaws.autoscaling#AlreadyExistsFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsFault of already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_fault_of_xml
-        with
-        | Ok s -> `AlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -407,35 +383,17 @@ module CreateAutoScalingGroup = struct
 end
 
 module CreateLaunchConfiguration = struct
-  let error_to_string = function
-    | `AlreadyExistsFault _ -> "com.amazonaws.autoscaling#AlreadyExistsFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsFault of already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_fault_of_xml
-        with
-        | Ok s -> `AlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -455,43 +413,18 @@ module CreateLaunchConfiguration = struct
 end
 
 module CreateOrUpdateTags = struct
-  let error_to_string = function
-    | `AlreadyExistsFault _ -> "com.amazonaws.autoscaling#AlreadyExistsFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsFault of already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ResourceInUseFault of resource_in_use_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_fault_of_xml
-        with
-        | Ok s -> `AlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_fault_of_xml
-        with
-        | Ok s -> `ResourceInUseFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -511,36 +444,17 @@ module CreateOrUpdateTags = struct
 end
 
 module DeleteAutoScalingGroup = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
-    | `ScalingActivityInProgressFault _ ->
-        "com.amazonaws.autoscaling#ScalingActivityInProgressFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ResourceInUseFault of resource_in_use_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_fault_of_xml
-        with
-        | Ok s -> `ResourceInUseFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ScalingActivityInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:scaling_activity_in_progress_fault_of_xml
-        with
-        | Ok s -> `ScalingActivityInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -560,27 +474,16 @@ module DeleteAutoScalingGroup = struct
 end
 
 module DeleteLaunchConfiguration = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ResourceInUseFault of resource_in_use_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_fault_of_xml
-        with
-        | Ok s -> `ResourceInUseFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -600,19 +503,14 @@ module DeleteLaunchConfiguration = struct
 end
 
 module DeleteLifecycleHook = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -631,19 +529,14 @@ module DeleteLifecycleHook = struct
 end
 
 module DeleteNotificationConfiguration = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -663,27 +556,16 @@ module DeleteNotificationConfiguration = struct
 end
 
 module DeletePolicy = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -703,19 +585,14 @@ module DeletePolicy = struct
 end
 
 module DeleteScheduledAction = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -735,27 +612,16 @@ module DeleteScheduledAction = struct
 end
 
 module DeleteTags = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ResourceInUseFault of resource_in_use_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_fault_of_xml
-        with
-        | Ok s -> `ResourceInUseFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -773,44 +639,18 @@ module DeleteTags = struct
 end
 
 module DeleteWarmPool = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
-    | `ScalingActivityInProgressFault _ ->
-        "com.amazonaws.autoscaling#ScalingActivityInProgressFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ResourceInUseFault of resource_in_use_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_fault_of_xml
-        with
-        | Ok s -> `ResourceInUseFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ScalingActivityInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:scaling_activity_in_progress_fault_of_xml
-        with
-        | Ok s -> `ScalingActivityInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -829,19 +669,14 @@ module DeleteWarmPool = struct
 end
 
 module DescribeAccountLimits = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -861,19 +696,14 @@ module DescribeAccountLimits = struct
 end
 
 module DescribeAdjustmentTypes = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -893,27 +723,16 @@ module DescribeAdjustmentTypes = struct
 end
 
 module DescribeAutoScalingGroups = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -951,27 +770,16 @@ module DescribeAutoScalingGroups = struct
 end
 
 module DescribeAutoScalingInstances = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1011,19 +819,14 @@ module DescribeAutoScalingInstances = struct
 end
 
 module DescribeAutoScalingNotificationTypes = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1044,27 +847,16 @@ module DescribeAutoScalingNotificationTypes = struct
 end
 
 module DescribeInstanceRefreshes = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1101,27 +893,16 @@ module DescribeInstanceRefreshes = struct
 end
 
 module DescribeLaunchConfigurations = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1159,19 +940,14 @@ module DescribeLaunchConfigurations = struct
 end
 
 module DescribeLifecycleHookTypes = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1191,19 +967,14 @@ module DescribeLifecycleHookTypes = struct
 end
 
 module DescribeLifecycleHooks = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1223,27 +994,16 @@ module DescribeLifecycleHooks = struct
 end
 
 module DescribeLoadBalancerTargetGroups = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1280,27 +1040,16 @@ module DescribeLoadBalancerTargetGroups = struct
 end
 
 module DescribeLoadBalancers = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1337,19 +1086,14 @@ module DescribeLoadBalancers = struct
 end
 
 module DescribeMetricCollectionTypes = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1369,27 +1113,16 @@ module DescribeMetricCollectionTypes = struct
 end
 
 module DescribeNotificationConfigurations = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1429,35 +1162,17 @@ module DescribeNotificationConfigurations = struct
 end
 
 module DescribePolicies = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1494,27 +1209,16 @@ module DescribePolicies = struct
 end
 
 module DescribeScalingActivities = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1552,19 +1256,14 @@ module DescribeScalingActivities = struct
 end
 
 module DescribeScalingProcessTypes = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1584,27 +1283,16 @@ module DescribeScalingProcessTypes = struct
 end
 
 module DescribeScheduledActions = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1642,27 +1330,16 @@ module DescribeScheduledActions = struct
 end
 
 module DescribeTags = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1696,19 +1373,14 @@ module DescribeTags = struct
 end
 
 module DescribeTerminationPolicyTypes = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1728,27 +1400,16 @@ module DescribeTerminationPolicyTypes = struct
 end
 
 module DescribeTrafficSources = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1785,35 +1446,17 @@ module DescribeTrafficSources = struct
 end
 
 module DescribeWarmPool = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.autoscaling#InvalidNextToken"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1850,19 +1493,14 @@ module DescribeWarmPool = struct
 end
 
 module DetachInstances = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1881,19 +1519,14 @@ module DetachInstances = struct
 end
 
 module DetachLoadBalancerTargetGroups = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1913,19 +1546,14 @@ module DetachLoadBalancerTargetGroups = struct
 end
 
 module DetachLoadBalancers = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1944,19 +1572,14 @@ module DetachLoadBalancers = struct
 end
 
 module DetachTrafficSources = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1976,19 +1599,14 @@ module DetachTrafficSources = struct
 end
 
 module DisableMetricsCollection = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2008,19 +1626,14 @@ module DisableMetricsCollection = struct
 end
 
 module EnableMetricsCollection = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2040,19 +1653,14 @@ module EnableMetricsCollection = struct
 end
 
 module EnterStandby = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2071,28 +1679,16 @@ module EnterStandby = struct
 end
 
 module ExecutePolicy = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ScalingActivityInProgressFault _ ->
-        "com.amazonaws.autoscaling#ScalingActivityInProgressFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ScalingActivityInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:scaling_activity_in_progress_fault_of_xml
-        with
-        | Ok s -> `ScalingActivityInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2112,19 +1708,14 @@ module ExecutePolicy = struct
 end
 
 module ExitStandby = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2143,19 +1734,14 @@ module ExitStandby = struct
 end
 
 module GetPredictiveScalingForecast = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2175,28 +1761,16 @@ module GetPredictiveScalingForecast = struct
 end
 
 module LaunchInstances = struct
-  let error_to_string = function
-    | `IdempotentParameterMismatchError _ ->
-        "com.amazonaws.autoscaling#IdempotentParameterMismatchError"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `IdempotentParameterMismatchError of idempotent_parameter_mismatch_error
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "IdempotentParameterMismatch" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:idempotent_parameter_mismatch_error_of_xml
-        with
-        | Ok s -> `IdempotentParameterMismatchError s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2215,27 +1789,16 @@ module LaunchInstances = struct
 end
 
 module PutLifecycleHook = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2254,35 +1817,17 @@ module PutLifecycleHook = struct
 end
 
 module PutNotificationConfiguration = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2302,35 +1847,17 @@ module PutNotificationConfiguration = struct
 end
 
 module PutScalingPolicy = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2349,35 +1876,17 @@ module PutScalingPolicy = struct
 end
 
 module PutScheduledUpdateGroupAction = struct
-  let error_to_string = function
-    | `AlreadyExistsFault _ -> "com.amazonaws.autoscaling#AlreadyExistsFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsFault of already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_fault_of_xml
-        with
-        | Ok s -> `AlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2397,36 +1906,17 @@ module PutScheduledUpdateGroupAction = struct
 end
 
 module PutWarmPool = struct
-  let error_to_string = function
-    | `InstanceRefreshInProgressFault _ ->
-        "com.amazonaws.autoscaling#InstanceRefreshInProgressFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InstanceRefreshInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:instance_refresh_in_progress_fault_of_xml
-        with
-        | Ok s -> `InstanceRefreshInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2445,19 +1935,14 @@ module PutWarmPool = struct
 end
 
 module RecordLifecycleActionHeartbeat = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2477,27 +1962,16 @@ module RecordLifecycleActionHeartbeat = struct
 end
 
 module ResumeProcesses = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ResourceInUseFault of resource_in_use_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_fault_of_xml
-        with
-        | Ok s -> `ResourceInUseFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2517,45 +1991,18 @@ module ResumeProcesses = struct
 end
 
 module RollbackInstanceRefresh = struct
-  let error_to_string = function
-    | `ActiveInstanceRefreshNotFoundFault _ ->
-        "com.amazonaws.autoscaling#ActiveInstanceRefreshNotFoundFault"
-    | `IrreversibleInstanceRefreshFault _ ->
-        "com.amazonaws.autoscaling#IrreversibleInstanceRefreshFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
+    | `IrreversibleInstanceRefreshFault of irreversible_instance_refresh_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ActiveInstanceRefreshNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:active_instance_refresh_not_found_fault_of_xml
-        with
-        | Ok s -> `ActiveInstanceRefreshNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "IrreversibleInstanceRefresh" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:irreversible_instance_refresh_fault_of_xml
-        with
-        | Ok s -> `IrreversibleInstanceRefreshFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2575,28 +2022,16 @@ module RollbackInstanceRefresh = struct
 end
 
 module SetDesiredCapacity = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ScalingActivityInProgressFault _ ->
-        "com.amazonaws.autoscaling#ScalingActivityInProgressFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ScalingActivityInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:scaling_activity_in_progress_fault_of_xml
-        with
-        | Ok s -> `ScalingActivityInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2616,19 +2051,14 @@ module SetDesiredCapacity = struct
 end
 
 module SetInstanceHealth = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2648,27 +2078,16 @@ module SetInstanceHealth = struct
 end
 
 module SetInstanceProtection = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2688,36 +2107,17 @@ module SetInstanceProtection = struct
 end
 
 module StartInstanceRefresh = struct
-  let error_to_string = function
-    | `InstanceRefreshInProgressFault _ ->
-        "com.amazonaws.autoscaling#InstanceRefreshInProgressFault"
-    | `LimitExceededFault _ -> "com.amazonaws.autoscaling#LimitExceededFault"
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceContentionFault of resource_contention_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InstanceRefreshInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:instance_refresh_in_progress_fault_of_xml
-        with
-        | Ok s -> `InstanceRefreshInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2737,27 +2137,16 @@ module StartInstanceRefresh = struct
 end
 
 module SuspendProcesses = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ResourceInUseFault _ -> "com.amazonaws.autoscaling#ResourceInUseFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ResourceInUseFault of resource_in_use_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_fault_of_xml
-        with
-        | Ok s -> `ResourceInUseFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2777,28 +2166,16 @@ module SuspendProcesses = struct
 end
 
 module TerminateInstanceInAutoScalingGroup = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ScalingActivityInProgressFault _ ->
-        "com.amazonaws.autoscaling#ScalingActivityInProgressFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ScalingActivityInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:scaling_activity_in_progress_fault_of_xml
-        with
-        | Ok s -> `ScalingActivityInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2818,36 +2195,17 @@ module TerminateInstanceInAutoScalingGroup = struct
 end
 
 module UpdateAutoScalingGroup = struct
-  let error_to_string = function
-    | `ResourceContentionFault _ -> "com.amazonaws.autoscaling#ResourceContentionFault"
-    | `ScalingActivityInProgressFault _ ->
-        "com.amazonaws.autoscaling#ScalingActivityInProgressFault"
-    | `ServiceLinkedRoleFailure _ -> "com.amazonaws.autoscaling#ServiceLinkedRoleFailure"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceContention" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_contention_fault_of_xml
-        with
-        | Ok s -> `ResourceContentionFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ScalingActivityInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:scaling_activity_in_progress_fault_of_xml
-        with
-        | Ok s -> `ScalingActivityInProgressFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceLinkedRoleFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_linked_role_failure_of_xml
-        with
-        | Ok s -> `ServiceLinkedRoleFailure s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

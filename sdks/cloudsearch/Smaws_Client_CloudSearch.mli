@@ -422,47 +422,49 @@ val make_build_suggesters_response :
 val make_build_suggesters_request : domain_name:domain_name -> unit -> build_suggesters_request
 (** {1:operations Operations} *)
 
-module BuildSuggesters : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `DisabledOperationException of disabled_operation_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module BuildSuggesters : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( build_suggesters_request,
-      build_suggesters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (build_suggesters_request, build_suggesters_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     build_suggesters_request ->
-    ( build_suggesters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (build_suggesters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     build_suggesters_request ->
     ( build_suggesters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -471,51 +473,29 @@ end
    }Configuring Suggesters} in the {i Amazon CloudSearch Developer Guide}."]
 
 module CreateDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_domain_request,
-      create_domain_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_domain_request, create_domain_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_domain_request ->
-    ( create_domain_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_domain_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_domain_request ->
-    ( create_domain_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_domain_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new search domain. For more information, see {{: \
@@ -523,54 +503,35 @@ end
    Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineAnalysisScheme : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( define_analysis_scheme_request,
       define_analysis_scheme_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     define_analysis_scheme_request ->
-    ( define_analysis_scheme_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (define_analysis_scheme_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     define_analysis_scheme_request ->
     ( define_analysis_scheme_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -580,54 +541,32 @@ end
    }Configuring Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineExpression : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( define_expression_request,
-      define_expression_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (define_expression_request, define_expression_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     define_expression_request ->
-    ( define_expression_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (define_expression_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     define_expression_request ->
     ( define_expression_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -638,54 +577,32 @@ end
    }Configuring Expressions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineIndexField : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( define_index_field_request,
-      define_index_field_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (define_index_field_request, define_index_field_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     define_index_field_request ->
-    ( define_index_field_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (define_index_field_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     define_index_field_request ->
     ( define_index_field_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -699,54 +616,32 @@ end
    }Configuring Index Fields} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineSuggester : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( define_suggester_request,
-      define_suggester_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (define_suggester_request, define_suggester_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     define_suggester_request ->
-    ( define_suggester_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (define_suggester_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     define_suggester_request ->
     ( define_suggester_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -758,50 +653,34 @@ end
    Search Suggestions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteAnalysisScheme : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_analysis_scheme_request,
       delete_analysis_scheme_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_analysis_scheme_request ->
-    ( delete_analysis_scheme_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_analysis_scheme_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_analysis_scheme_request ->
     ( delete_analysis_scheme_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -810,39 +689,26 @@ end
    }Configuring Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
-    | `InternalException of internal_exception ] ->
-    string
+    | `InternalException of internal_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_domain_request,
-      delete_domain_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_domain_request, delete_domain_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_request ->
-    ( delete_domain_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception ] )
-    result
+    (delete_domain_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_request ->
-    ( delete_domain_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_domain_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Permanently deletes a search domain and all of its data. Once a domain has been deleted, it \
@@ -851,50 +717,31 @@ end
    Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteExpression : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_expression_request,
-      delete_expression_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_expression_request, delete_expression_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_expression_request ->
-    ( delete_expression_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_expression_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_expression_request ->
     ( delete_expression_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -904,50 +751,31 @@ end
    }Configuring Expressions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteIndexField : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_index_field_request,
-      delete_index_field_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_index_field_request, delete_index_field_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_index_field_request ->
-    ( delete_index_field_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_index_field_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_index_field_request ->
     ( delete_index_field_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -957,50 +785,31 @@ end
    }Configuring Index Fields} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteSuggester : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_suggester_request,
-      delete_suggester_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_suggester_request, delete_suggester_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_suggester_request ->
-    ( delete_suggester_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_suggester_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_suggester_request ->
     ( delete_suggester_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1009,42 +818,32 @@ end
    Search Suggestions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeAnalysisSchemes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_analysis_schemes_request,
       describe_analysis_schemes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_analysis_schemes_request ->
-    ( describe_analysis_schemes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_analysis_schemes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_analysis_schemes_request ->
     ( describe_analysis_schemes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1058,54 +857,35 @@ end
    }Configuring Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeAvailabilityOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `DisabledOperationException of disabled_operation_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_availability_options_request,
       describe_availability_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_availability_options_request ->
-    ( describe_availability_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_availability_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_availability_options_request ->
     ( describe_availability_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1117,50 +897,34 @@ end
    }Configuring Availability Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeDomainEndpointOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `DisabledOperationException of disabled_operation_exception
     | `InternalException of internal_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_domain_endpoint_options_request,
       describe_domain_endpoint_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_domain_endpoint_options_request ->
-    ( describe_domain_endpoint_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_domain_endpoint_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_domain_endpoint_options_request ->
     ( describe_domain_endpoint_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1170,38 +934,28 @@ end
    }Configuring Domain Endpoint Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeDomains : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
-    | `InternalException of internal_exception ] ->
-    string
+    | `InternalException of internal_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_domains_request,
-      describe_domains_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_domains_request, describe_domains_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_domains_request ->
-    ( describe_domains_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception ] )
-    result
+    (describe_domains_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_domains_request ->
     ( describe_domains_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1213,42 +967,29 @@ end
    Information about a Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeExpressions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_expressions_request,
-      describe_expressions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_expressions_request, describe_expressions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_expressions_request ->
-    ( describe_expressions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_expressions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_expressions_request ->
     ( describe_expressions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1260,42 +1001,32 @@ end
    }Configuring Expressions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeIndexFields : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_index_fields_request,
       describe_index_fields_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_index_fields_request ->
-    ( describe_index_fields_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_index_fields_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_index_fields_request ->
     ( describe_index_fields_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1307,42 +1038,32 @@ end
    Domain Information} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeScalingParameters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_scaling_parameters_request,
       describe_scaling_parameters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_parameters_request ->
-    ( describe_scaling_parameters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_scaling_parameters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_parameters_request ->
     ( describe_scaling_parameters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1352,42 +1073,32 @@ end
    }Configuring Scaling Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeServiceAccessPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_service_access_policies_request,
       describe_service_access_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_service_access_policies_request ->
-    ( describe_service_access_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_service_access_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_service_access_policies_request ->
     ( describe_service_access_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1399,42 +1110,29 @@ end
    }Configuring Access for a Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeSuggesters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_suggesters_request,
-      describe_suggesters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_suggesters_request, describe_suggesters_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_suggesters_request ->
-    ( describe_suggesters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_suggesters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_suggesters_request ->
     ( describe_suggesters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1447,46 +1145,30 @@ end
    Search Suggestions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module IndexDocuments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( index_documents_request,
-      index_documents_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (index_documents_request, index_documents_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     index_documents_request ->
-    ( index_documents_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (index_documents_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     index_documents_request ->
     ( index_documents_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1495,35 +1177,34 @@ end
    [RequiresIndexDocuments]."]
 
 module ListDomainNames : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       list_domain_names_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( list_domain_names_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ] )
-    result
+    (list_domain_names_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( list_domain_names_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists all search domains owned by an account."]
 
 module UpdateAvailabilityOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `DisabledOperationException of disabled_operation_exception
@@ -1531,50 +1212,28 @@ module UpdateAvailabilityOptions : sig
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_availability_options_request,
       update_availability_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_availability_options_request ->
-    ( update_availability_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_availability_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_availability_options_request ->
     ( update_availability_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1586,7 +1245,7 @@ end
    }Configuring Availability Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module UpdateDomainEndpointOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `DisabledOperationException of disabled_operation_exception
@@ -1594,50 +1253,28 @@ module UpdateDomainEndpointOptions : sig
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_domain_endpoint_options_request,
       update_domain_endpoint_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_domain_endpoint_options_request ->
-    ( update_domain_endpoint_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_domain_endpoint_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_domain_endpoint_options_request ->
     ( update_domain_endpoint_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `DisabledOperationException of disabled_operation_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1647,54 +1284,35 @@ end
    }Configuring Domain Endpoint Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module UpdateScalingParameters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_scaling_parameters_request,
       update_scaling_parameters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_scaling_parameters_request ->
-    ( update_scaling_parameters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_scaling_parameters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_scaling_parameters_request ->
     ( update_scaling_parameters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1708,54 +1326,35 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UpdateServiceAccessPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `BaseException of base_exception
     | `InternalException of internal_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_service_access_policies_request,
       update_service_access_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_service_access_policies_request ->
-    ( update_service_access_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_service_access_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_service_access_policies_request ->
     ( update_service_access_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `BaseException of base_exception
-      | `InternalException of internal_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

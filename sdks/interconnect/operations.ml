@@ -1,13 +1,25 @@
 open Types
 open Service_metadata
 
-module CreateConnection = struct
+module Errors = struct
+  type t = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
   let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
 
   let error_deserializer tree path =
     let handler a = a in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateConnection = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -26,12 +38,13 @@ module CreateConnection = struct
 end
 
 module DeleteConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -50,12 +63,13 @@ module DeleteConnection = struct
 end
 
 module GetConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -73,12 +87,13 @@ module GetConnection = struct
 end
 
 module GetEnvironment = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -96,12 +111,13 @@ module GetEnvironment = struct
 end
 
 module AcceptConnectionProposal = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -120,12 +136,13 @@ module AcceptConnectionProposal = struct
 end
 
 module DescribeConnectionProposal = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -144,12 +161,13 @@ module DescribeConnectionProposal = struct
 end
 
 module ListAttachPoints = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -186,12 +204,13 @@ module ListAttachPoints = struct
 end
 
 module ListConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -228,12 +247,13 @@ module ListConnections = struct
 end
 
 module ListEnvironments = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -270,12 +290,13 @@ module ListEnvironments = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -294,12 +315,13 @@ module ListTagsForResource = struct
 end
 
 module TagResource = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -317,12 +339,13 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -340,12 +363,13 @@ module UntagResource = struct
 end
 
 module UpdateConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

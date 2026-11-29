@@ -1,56 +1,90 @@
 open Types
 
-module AcceptSharedDirectory : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryAlreadySharedException of directory_already_shared_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `IpRouteLimitExceededException of ip_route_limit_exceeded_exception
+    | `AccessDeniedException of access_denied_exception
+    | `DirectoryAlreadyInRegionException of directory_already_in_region_exception
+    | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+    | `RegionLimitExceededException of region_limit_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `DirectoryLimitExceededException of directory_limit_exceeded_exception
+    | `AuthenticationFailedException of authentication_failed_exception
+    | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception
+    | `CertificateDoesNotExistException of certificate_does_not_exist_exception
+    | `CertificateInUseException of certificate_in_use_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `DisableAlreadyInProgressException of disable_already_in_progress_exception
+    | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
+    | `DirectoryInDesiredStateException of directory_in_desired_state_exception
+    | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
+    | `EnableAlreadyInProgressException of enable_already_in_progress_exception
+    | `NoAvailableCertificateException of no_available_certificate_exception
+    | `CertificateAlreadyExistsException of certificate_already_exists_exception
+    | `CertificateLimitExceededException of certificate_limit_exceeded_exception
+    | `InvalidCertificateException of invalid_certificate_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `UserDoesNotExistException of user_does_not_exist_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `OrganizationsException of organizations_exception
+    | `ShareLimitExceededException of share_limit_exceeded_exception
+    | `DirectoryNotSharedException of directory_not_shared_exception
+    | `DomainControllerLimitExceededException of domain_controller_limit_exceeded_exception
+    | `IncompatibleSettingsException of incompatible_settings_exception
+    | `UnsupportedSettingsException of unsupported_settings_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AcceptSharedDirectory : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClientException of client_exception
+    | `DirectoryAlreadySharedException of directory_already_shared_exception
+    | `EntityDoesNotExistException of entity_does_not_exist_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( accept_shared_directory_request,
       accept_shared_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_shared_directory_request ->
-    ( accept_shared_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (accept_shared_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     accept_shared_directory_request ->
     ( accept_shared_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Accepts a directory sharing request that was sent from the directory owner account."]
 
 module AddIpRoutes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
@@ -58,51 +92,23 @@ module AddIpRoutes : sig
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `IpRouteLimitExceededException of ip_route_limit_exceeded_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( add_ip_routes_request,
-      add_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `IpRouteLimitExceededException of ip_route_limit_exceeded_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (add_ip_routes_request, add_ip_routes_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_ip_routes_request ->
-    ( add_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `IpRouteLimitExceededException of ip_route_limit_exceeded_exception
-      | `ServiceException of service_exception ] )
-    result
+    (add_ip_routes_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_ip_routes_request ->
-    ( add_ip_routes_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `IpRouteLimitExceededException of ip_route_limit_exceeded_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (add_ip_routes_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "If the DNS server for your self-managed domain uses a publicly addressable IP address, you must \
@@ -117,7 +123,7 @@ end
    }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module AddRegion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -128,108 +134,50 @@ module AddRegion : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `RegionLimitExceededException of region_limit_exceeded_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( add_region_request,
-      add_region_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryAlreadyInRegionException of directory_already_in_region_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegionLimitExceededException of region_limit_exceeded_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (add_region_request, add_region_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    add_region_request ->
-    ( add_region_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryAlreadyInRegionException of directory_already_in_region_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegionLimitExceededException of region_limit_exceeded_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> add_region_request -> (add_region_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_region_request ->
-    ( add_region_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryAlreadyInRegionException of directory_already_in_region_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegionLimitExceededException of region_limit_exceeded_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (add_region_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Adds two domain controllers in the specified Region for the specified directory."]
 
 module AddTagsToResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `TagLimitExceededException of tag_limit_exceeded_exception ] ->
-    string
+    | `TagLimitExceededException of tag_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( add_tags_to_resource_request,
-      add_tags_to_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (add_tags_to_resource_request, add_tags_to_resource_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_to_resource_request ->
-    ( add_tags_to_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception ] )
-    result
+    (add_tags_to_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_tags_to_resource_request ->
     ( add_tags_to_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -238,42 +186,32 @@ end
    each resource."]
 
 module CancelSchemaExtension : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( cancel_schema_extension_request,
       cancel_schema_extension_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_schema_extension_request ->
-    ( cancel_schema_extension_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    result
+    (cancel_schema_extension_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_schema_extension_request ->
     ( cancel_schema_extension_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -283,46 +221,30 @@ end
    [CreatingSnapshot], and [UpdatingSchema]."]
 
 module ConnectDirectory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryLimitExceededException of directory_limit_exceeded_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( connect_directory_request,
-      connect_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (connect_directory_request, connect_directory_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     connect_directory_request ->
-    ( connect_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (connect_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     connect_directory_request ->
     ( connect_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -334,51 +256,29 @@ end
    }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module CreateAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_alias_request,
-      create_alias_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_alias_request, create_alias_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_alias_request ->
-    ( create_alias_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (create_alias_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_alias_request ->
-    ( create_alias_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_alias_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an alias for a directory and assigns the alias to the directory. The alias is used to \
@@ -387,7 +287,7 @@ end
    only be used when absolutely necessary."]
 
 module CreateComputer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AuthenticationFailedException of authentication_failed_exception
     | `ClientException of client_exception
@@ -396,59 +296,29 @@ module CreateComputer : sig
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_computer_request,
-      create_computer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_computer_request, create_computer_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_computer_request ->
-    ( create_computer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_computer_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_computer_request ->
-    ( create_computer_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_computer_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates an Active Directory computer object in the specified directory."]
 
 module CreateConditionalForwarder : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
@@ -456,50 +326,28 @@ module CreateConditionalForwarder : sig
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_conditional_forwarder_request,
       create_conditional_forwarder_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_conditional_forwarder_request ->
-    ( create_conditional_forwarder_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_conditional_forwarder_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_conditional_forwarder_request ->
     ( create_conditional_forwarder_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -508,47 +356,29 @@ end
    conditional forwarder points to the trusted domain."]
 
 module CreateDirectory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryLimitExceededException of directory_limit_exceeded_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_directory_request,
-      create_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (create_directory_request, create_directory_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_directory_request ->
-    ( create_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (create_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_directory_request ->
-    ( create_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_directory_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a Simple AD directory. For more information, see {{: \
@@ -561,7 +391,7 @@ end
    }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module CreateHybridAD : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
     | `ClientException of client_exception
@@ -569,51 +399,24 @@ module CreateHybridAD : sig
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_hybrid_ad_request,
-      create_hybrid_ad_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_hybrid_ad_request, create_hybrid_ad_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_hybrid_ad_request ->
-    ( create_hybrid_ad_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_hybrid_ad_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_hybrid_ad_request ->
-    ( create_hybrid_ad_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_hybrid_ad_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a hybrid directory that connects your self-managed Active Directory (AD) infrastructure \
@@ -624,54 +427,35 @@ end
    of directory creation."]
 
 module CreateLogSubscription : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InsufficientPermissionsException of insufficient_permissions_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_log_subscription_request,
       create_log_subscription_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_log_subscription_request ->
-    ( create_log_subscription_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_log_subscription_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_log_subscription_request ->
     ( create_log_subscription_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -679,50 +463,31 @@ end
    to the specified Amazon CloudWatch log group in your Amazon Web Services account."]
 
 module CreateMicrosoftAD : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryLimitExceededException of directory_limit_exceeded_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_microsoft_ad_request,
-      create_microsoft_ad_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_microsoft_ad_request, create_microsoft_ad_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_microsoft_ad_request ->
-    ( create_microsoft_ad_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_microsoft_ad_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_microsoft_ad_request ->
     ( create_microsoft_ad_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryLimitExceededException of directory_limit_exceeded_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -736,106 +501,60 @@ end
    }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module CreateSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ] ->
-    string
+    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_snapshot_request,
-      create_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_snapshot_request, create_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_snapshot_request ->
-    ( create_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ] )
-    result
+    (create_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_snapshot_request ->
-    ( create_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_snapshot_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a snapshot of a Simple AD or Microsoft AD directory in the Amazon Web Services cloud.\n\n\
   \  You cannot take snapshots of AD Connector directories."]
 
 module CreateTrust : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_trust_request,
-      create_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_trust_request, create_trust_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_trust_request ->
-    ( create_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_trust_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_trust_request ->
-    ( create_trust_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_trust_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Directory Service for Microsoft Active Directory allows you to configure trust relationships. \
@@ -847,50 +566,31 @@ end
    forest trust or an external trust."]
 
 module DeleteADAssessment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_ad_assessment_request,
-      delete_ad_assessment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_ad_assessment_request, delete_ad_assessment_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_ad_assessment_request ->
-    ( delete_ad_assessment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (delete_ad_assessment_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_ad_assessment_request ->
     ( delete_ad_assessment_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -900,97 +600,63 @@ end
    even if they are in progress."]
 
 module DeleteConditionalForwarder : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_conditional_forwarder_request,
       delete_conditional_forwarder_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_conditional_forwarder_request ->
-    ( delete_conditional_forwarder_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (delete_conditional_forwarder_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_conditional_forwarder_request ->
     ( delete_conditional_forwarder_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes a conditional forwarder that has been set up for your Amazon Web Services directory."]
 
 module DeleteDirectory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_directory_request,
-      delete_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_directory_request, delete_directory_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_directory_request ->
-    ( delete_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    result
+    (delete_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_directory_request ->
-    ( delete_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_directory_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes an Directory Service directory.\n\n\
@@ -1001,148 +667,95 @@ end
    }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module DeleteLogSubscription : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_log_subscription_request,
       delete_log_subscription_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_log_subscription_request ->
-    ( delete_log_subscription_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (delete_log_subscription_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_log_subscription_request ->
     ( delete_log_subscription_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified log subscription."]
 
 module DeleteSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_snapshot_request,
-      delete_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_snapshot_request, delete_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_snapshot_request ->
-    ( delete_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (delete_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_snapshot_request ->
-    ( delete_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_snapshot_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes a directory snapshot."]
 
 module DeleteTrust : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_trust_request,
-      delete_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_trust_request, delete_trust_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_trust_request ->
-    ( delete_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (delete_trust_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_trust_request ->
-    ( delete_trust_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_trust_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes an existing trust relationship between your Managed Microsoft AD directory and an \
    external domain."]
 
 module DeregisterCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CertificateDoesNotExistException of certificate_does_not_exist_exception
     | `CertificateInUseException of certificate_in_use_exception
@@ -1151,53 +764,28 @@ module DeregisterCertificate : sig
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deregister_certificate_request,
       deregister_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateDoesNotExistException of certificate_does_not_exist_exception
-      | `CertificateInUseException of certificate_in_use_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_certificate_request ->
-    ( deregister_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateDoesNotExistException of certificate_does_not_exist_exception
-      | `CertificateInUseException of certificate_in_use_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (deregister_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_certificate_request ->
     ( deregister_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateDoesNotExistException of certificate_does_not_exist_exception
-      | `CertificateInUseException of certificate_in_use_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1205,95 +793,66 @@ end
    certificate authentication."]
 
 module DeregisterEventTopic : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deregister_event_topic_request,
       deregister_event_topic_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_event_topic_request ->
-    ( deregister_event_topic_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (deregister_event_topic_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_event_topic_request ->
     ( deregister_event_topic_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes the specified directory as a publisher to the specified Amazon SNS topic."]
 
 module DescribeADAssessment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_ad_assessment_request,
       describe_ad_assessment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_ad_assessment_request ->
-    ( describe_ad_assessment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_ad_assessment_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_ad_assessment_request ->
     ( describe_ad_assessment_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1302,46 +861,33 @@ end
    progress and review results."]
 
 module DescribeCAEnrollmentPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_ca_enrollment_policy_request,
       describe_ca_enrollment_policy_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_ca_enrollment_policy_request ->
-    ( describe_ca_enrollment_policy_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_ca_enrollment_policy_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_ca_enrollment_policy_request ->
     ( describe_ca_enrollment_policy_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1350,54 +896,32 @@ end
    and managed through Amazon Web Services Private Certificate Authority."]
 
 module DescribeCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CertificateDoesNotExistException of certificate_does_not_exist_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_certificate_request,
-      describe_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateDoesNotExistException of certificate_does_not_exist_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_certificate_request, describe_certificate_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_certificate_request ->
-    ( describe_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateDoesNotExistException of certificate_does_not_exist_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_certificate_request ->
     ( describe_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateDoesNotExistException of certificate_does_not_exist_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1405,66 +929,41 @@ end
    authentication."]
 
 module DescribeClientAuthenticationSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_client_authentication_settings_request,
       describe_client_authentication_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_client_authentication_settings_request ->
-    ( describe_client_authentication_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_client_authentication_settings_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_client_authentication_settings_request ->
     ( describe_client_authentication_settings_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_client_authentication_settings_request,
       describe_client_authentication_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1472,16 +971,7 @@ module DescribeClientAuthenticationSettings : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_client_authentication_settings_request ->
-    ( describe_client_authentication_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (describe_client_authentication_settings_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1496,54 +986,35 @@ end
    is supported."]
 
 module DescribeConditionalForwarders : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_conditional_forwarders_request,
       describe_conditional_forwarders_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_conditional_forwarders_request ->
-    ( describe_conditional_forwarders_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_conditional_forwarders_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_conditional_forwarders_request ->
     ( describe_conditional_forwarders_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1552,77 +1023,42 @@ end
    conditional forwarders for the specified directory ID."]
 
 module DescribeDirectories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_directories_request,
-      describe_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_directories_request, describe_directories_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_directories_request ->
-    ( describe_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (describe_directories_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_directories_request ->
     ( describe_directories_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_directories_request,
-      describe_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_directories_request, describe_directories_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_directories_request ->
-    ( describe_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
-    Seq.t
+    (describe_directories_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1643,50 +1079,34 @@ end
    {!Types.type-describe_directories_request.limit} parameter."]
 
 module DescribeDirectoryDataAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_directory_data_access_request,
       describe_directory_data_access_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_directory_data_access_request ->
-    ( describe_directory_data_access_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_directory_data_access_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_directory_data_access_request ->
     ( describe_directory_data_access_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1694,66 +1114,41 @@ end
    the specified directory."]
 
 module DescribeDomainControllers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_domain_controllers_request,
       describe_domain_controllers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_domain_controllers_request ->
-    ( describe_domain_controllers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_domain_controllers_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_domain_controllers_request ->
     ( describe_domain_controllers_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_domain_controllers_request,
       describe_domain_controllers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1761,16 +1156,7 @@ module DescribeDomainControllers : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_domain_controllers_request ->
-    ( describe_domain_controllers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (describe_domain_controllers_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1778,46 +1164,30 @@ end
 [@@ocaml.doc "Provides information about any domain controllers in your directory."]
 
 module DescribeEventTopics : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_event_topics_request,
-      describe_event_topics_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_event_topics_request, describe_event_topics_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_event_topics_request ->
-    ( describe_event_topics_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (describe_event_topics_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_event_topics_request ->
     ( describe_event_topics_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1827,54 +1197,35 @@ end
    all of the associations in the account."]
 
 module DescribeHybridADUpdate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_hybrid_ad_update_request,
       describe_hybrid_ad_update_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_hybrid_ad_update_request ->
-    ( describe_hybrid_ad_update_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_hybrid_ad_update_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_hybrid_ad_update_request ->
     ( describe_hybrid_ad_update_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1883,66 +1234,41 @@ end
    settings (IDs and DNS IPs)."]
 
 module DescribeLDAPSSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_ldaps_settings_request,
       describe_ldaps_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_ldaps_settings_request ->
-    ( describe_ldaps_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_ldaps_settings_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_ldaps_settings_request ->
     ( describe_ldaps_settings_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_ldaps_settings_request,
       describe_ldaps_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1950,16 +1276,7 @@ module DescribeLDAPSSettings : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_ldaps_settings_request ->
-    ( describe_ldaps_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (describe_ldaps_settings_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1970,7 +1287,7 @@ end
 [@@ocaml.doc "Describes the status of LDAP security for the specified directory."]
 
 module DescribeRegions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -1978,81 +1295,34 @@ module DescribeRegions : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_regions_request,
-      describe_regions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_regions_request, describe_regions_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_regions_request ->
-    ( describe_regions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_regions_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_regions_request ->
-    ( describe_regions_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_regions_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( describe_regions_request,
-      describe_regions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_regions_request, describe_regions_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_regions_request ->
-    ( describe_regions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (describe_regions_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2064,119 +1334,72 @@ end
   "Provides information about the Regions that are configured for multi-Region replication."]
 
 module DescribeSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_settings_request,
-      describe_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_settings_request, describe_settings_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_settings_request ->
-    ( describe_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_settings_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_settings_request ->
     ( describe_settings_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves information about the configurable settings for the specified directory."]
 
 module DescribeSharedDirectories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_shared_directories_request,
       describe_shared_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_shared_directories_request ->
-    ( describe_shared_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_shared_directories_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_shared_directories_request ->
     ( describe_shared_directories_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_shared_directories_request,
       describe_shared_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2184,16 +1407,7 @@ module DescribeSharedDirectories : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_shared_directories_request ->
-    ( describe_shared_directories_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (describe_shared_directories_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2204,77 +1418,42 @@ end
 [@@ocaml.doc "Returns the shared directories in your account."]
 
 module DescribeSnapshots : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_snapshots_request,
-      describe_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_snapshots_request, describe_snapshots_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_snapshots_request ->
-    ( describe_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (describe_snapshots_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_snapshots_request ->
     ( describe_snapshots_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_snapshots_request,
-      describe_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_snapshots_request, describe_snapshots_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_snapshots_request ->
-    ( describe_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
-    Seq.t
+    (describe_snapshots_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2291,83 +1470,41 @@ end
   \ You can also specify a maximum number of return results with the {i Limit} parameter."]
 
 module DescribeTrusts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_trusts_request,
-      describe_trusts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_trusts_request, describe_trusts_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trusts_request ->
-    ( describe_trusts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_trusts_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trusts_request ->
-    ( describe_trusts_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_trusts_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( describe_trusts_request,
-      describe_trusts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_trusts_request, describe_trusts_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_trusts_request ->
-    ( describe_trusts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (describe_trusts_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2381,66 +1518,41 @@ end
    all the trust relationships belonging to the account."]
 
 module DescribeUpdateDirectory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_update_directory_request,
       describe_update_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_update_directory_request ->
-    ( describe_update_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (describe_update_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_update_directory_request ->
     ( describe_update_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_update_directory_request,
       describe_update_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2448,16 +1560,7 @@ module DescribeUpdateDirectory : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_update_directory_request ->
-    ( describe_update_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
-    Seq.t
+    (describe_update_directory_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2468,7 +1571,7 @@ end
 [@@ocaml.doc "Describes the updates of a directory for a particular update type."]
 
 module DisableCAEnrollmentPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -2477,53 +1580,28 @@ module DisableCAEnrollmentPolicy : sig
     | `DisableAlreadyInProgressException of disable_already_in_progress_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_ca_enrollment_policy_request,
       disable_ca_enrollment_policy_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `DisableAlreadyInProgressException of disable_already_in_progress_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_ca_enrollment_policy_request ->
-    ( disable_ca_enrollment_policy_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `DisableAlreadyInProgressException of disable_already_in_progress_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (disable_ca_enrollment_policy_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_ca_enrollment_policy_request ->
     ( disable_ca_enrollment_policy_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `DisableAlreadyInProgressException of disable_already_in_progress_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2534,60 +1612,41 @@ end
    enrolled, but existing certificates remain valid and functional until they expire."]
 
 module DisableClientAuthentication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_client_authentication_request,
       disable_client_authentication_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_client_authentication_request ->
-    ( disable_client_authentication_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (disable_client_authentication_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_client_authentication_request ->
     ( disable_client_authentication_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Disables alternative client authentication methods for the specified directory."]
 
 module DisableDirectoryDataAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -2595,50 +1654,28 @@ module DisableDirectoryDataAccess : sig
     | `DirectoryInDesiredStateException of directory_in_desired_state_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_directory_data_access_request,
       disable_directory_data_access_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_directory_data_access_request ->
-    ( disable_directory_data_access_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (disable_directory_data_access_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_directory_data_access_request ->
     ( disable_directory_data_access_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2648,7 +1685,7 @@ end
    }Directory Service Data API Reference}."]
 
 module DisableLDAPS : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
@@ -2656,148 +1693,82 @@ module DisableLDAPS : sig
     | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( disable_ldaps_request,
-      disable_ldaps_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (disable_ldaps_request, disable_ldaps_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_ldaps_request ->
-    ( disable_ldaps_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (disable_ldaps_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_ldaps_request ->
-    ( disable_ldaps_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (disable_ldaps_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deactivates LDAP secure calls for the specified directory."]
 
 module DisableRadius : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( disable_radius_request,
-      disable_radius_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (disable_radius_request, disable_radius_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_radius_request ->
-    ( disable_radius_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    result
+    (disable_radius_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_radius_request ->
-    ( disable_radius_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (disable_radius_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Disables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service \
    (RADIUS) server for an AD Connector or Microsoft AD directory."]
 
 module DisableSso : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AuthenticationFailedException of authentication_failed_exception
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InsufficientPermissionsException of insufficient_permissions_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( disable_sso_request,
-      disable_sso_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (disable_sso_request, disable_sso_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_sso_request ->
-    ( disable_sso_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception ] )
-    result
+    (disable_sso_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_sso_request ->
-    ( disable_sso_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (disable_sso_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Disables single-sign on for a directory."]
 
 module EnableCAEnrollmentPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -2807,56 +1778,28 @@ module EnableCAEnrollmentPolicy : sig
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_ca_enrollment_policy_request,
       enable_ca_enrollment_policy_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EnableAlreadyInProgressException of enable_already_in_progress_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_ca_enrollment_policy_request ->
-    ( enable_ca_enrollment_policy_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EnableAlreadyInProgressException of enable_already_in_progress_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (enable_ca_enrollment_policy_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_ca_enrollment_policy_request ->
     ( enable_ca_enrollment_policy_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EnableAlreadyInProgressException of enable_already_in_progress_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2868,7 +1811,7 @@ end
    permissions."]
 
 module EnableClientAuthentication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -2876,56 +1819,34 @@ module EnableClientAuthentication : sig
     | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
     | `NoAvailableCertificateException of no_available_certificate_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_client_authentication_request,
       enable_client_authentication_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
-      | `NoAvailableCertificateException of no_available_certificate_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_client_authentication_request ->
-    ( enable_client_authentication_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
-      | `NoAvailableCertificateException of no_available_certificate_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (enable_client_authentication_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_client_authentication_request ->
     ( enable_client_authentication_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidClientAuthStatusException of invalid_client_auth_status_exception
-      | `NoAvailableCertificateException of no_available_certificate_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Enables alternative client authentication methods for the specified directory."]
 
 module EnableDirectoryDataAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -2933,50 +1854,28 @@ module EnableDirectoryDataAccess : sig
     | `DirectoryInDesiredStateException of directory_in_desired_state_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_directory_data_access_request,
       enable_directory_data_access_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_directory_data_access_request ->
-    ( enable_directory_data_access_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (enable_directory_data_access_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_directory_data_access_request ->
     ( enable_directory_data_access_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2986,7 +1885,7 @@ end
    }Directory Service Data API Reference}."]
 
 module EnableLDAPS : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
@@ -2995,154 +1894,77 @@ module EnableLDAPS : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NoAvailableCertificateException of no_available_certificate_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( enable_ldaps_request,
-      enable_ldaps_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NoAvailableCertificateException of no_available_certificate_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (enable_ldaps_request, enable_ldaps_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_ldaps_request ->
-    ( enable_ldaps_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NoAvailableCertificateException of no_available_certificate_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (enable_ldaps_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_ldaps_request ->
-    ( enable_ldaps_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidLDAPSStatusException of invalid_ldaps_status_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NoAvailableCertificateException of no_available_certificate_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (enable_ldaps_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Activates the switch for the specific directory to always use LDAP secure calls."]
 
 module EnableRadius : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( enable_radius_request,
-      enable_radius_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (enable_radius_request, enable_radius_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_radius_request ->
-    ( enable_radius_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (enable_radius_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_radius_request ->
-    ( enable_radius_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (enable_radius_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Enables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service \
    (RADIUS) server for an AD Connector or Microsoft AD directory."]
 
 module EnableSso : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AuthenticationFailedException of authentication_failed_exception
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InsufficientPermissionsException of insufficient_permissions_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( enable_sso_request,
-      enable_sso_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (enable_sso_request, enable_sso_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    enable_sso_request ->
-    ( enable_sso_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> enable_sso_request -> (enable_sso_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_sso_request ->
-    ( enable_sso_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthenticationFailedException of authentication_failed_exception
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InsufficientPermissionsException of insufficient_permissions_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (enable_sso_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Enables single sign-on for a directory. Single sign-on allows users in your directory to access \
@@ -3150,159 +1972,98 @@ end
    enter their credentials separately."]
 
 module GetDirectoryLimits : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_directory_limits_request,
-      get_directory_limits_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (get_directory_limits_request, get_directory_limits_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_directory_limits_request ->
-    ( get_directory_limits_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    result
+    (get_directory_limits_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_directory_limits_request ->
     ( get_directory_limits_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Obtains directory limit information for the current Region."]
 
 module GetSnapshotLimits : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_snapshot_limits_request,
-      get_snapshot_limits_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (get_snapshot_limits_request, get_snapshot_limits_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_snapshot_limits_request ->
-    ( get_snapshot_limits_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ] )
-    result
+    (get_snapshot_limits_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_snapshot_limits_request ->
     ( get_snapshot_limits_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Obtains the manual snapshot limits for a directory."]
 
 module ListADAssessments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_ad_assessments_request,
-      list_ad_assessments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_ad_assessments_request, list_ad_assessments_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ad_assessments_request ->
-    ( list_ad_assessments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (list_ad_assessments_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_ad_assessments_request ->
     ( list_ad_assessments_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_ad_assessments_request,
-      list_ad_assessments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_ad_assessments_request, list_ad_assessments_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_ad_assessments_request ->
-    ( list_ad_assessments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (list_ad_assessments_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3315,83 +2076,43 @@ end
    your account. Use this operation to monitor assessment status and manage multiple assessments."]
 
 module ListCertificates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_certificates_request,
-      list_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_certificates_request, list_certificates_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_certificates_request ->
-    ( list_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (list_certificates_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_certificates_request ->
     ( list_certificates_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_certificates_request,
-      list_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_certificates_request, list_certificates_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_certificates_request ->
-    ( list_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (list_certificates_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3404,77 +2125,38 @@ end
    certificate authentication."]
 
 module ListIpRoutes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_ip_routes_request,
-      list_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_ip_routes_request, list_ip_routes_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ip_routes_request ->
-    ( list_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (list_ip_routes_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_ip_routes_request ->
-    ( list_ip_routes_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_ip_routes_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_ip_routes_request,
-      list_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_ip_routes_request, list_ip_routes_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_ip_routes_request ->
-    ( list_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
-    Seq.t
+    (list_ip_routes_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3485,56 +2167,39 @@ end
 [@@ocaml.doc "Lists the address blocks that you have added to a directory."]
 
 module ListLogSubscriptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_log_subscriptions_request,
       list_log_subscriptions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_log_subscriptions_request ->
-    ( list_log_subscriptions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
-    result
+    (list_log_subscriptions_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_log_subscriptions_request ->
     ( list_log_subscriptions_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_log_subscriptions_request,
       list_log_subscriptions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3542,14 +2207,7 @@ module ListLogSubscriptions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_log_subscriptions_request ->
-    ( list_log_subscriptions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
-    result
-    Seq.t
+    (list_log_subscriptions_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3560,56 +2218,39 @@ end
 [@@ocaml.doc "Lists the active log subscriptions for the Amazon Web Services account."]
 
 module ListSchemaExtensions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_schema_extensions_request,
       list_schema_extensions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_schema_extensions_request ->
-    ( list_schema_extensions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
-    result
+    (list_schema_extensions_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_schema_extensions_request ->
     ( list_schema_extensions_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_schema_extensions_request,
       list_schema_extensions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3617,14 +2258,7 @@ module ListSchemaExtensions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_schema_extensions_request ->
-    ( list_schema_extensions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ServiceException of service_exception ] )
-    result
-    Seq.t
+    (list_schema_extensions_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3635,61 +2269,40 @@ end
 [@@ocaml.doc "Lists all schema extensions applied to a Microsoft AD Directory."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (list_tags_for_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_tags_for_resource_request,
       list_tags_for_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3697,15 +2310,7 @@ module ListTagsForResource : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
-    Seq.t
+    (list_tags_for_resource_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3716,7 +2321,7 @@ end
 [@@ocaml.doc "Lists all tags on a directory."]
 
 module RegisterCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CertificateAlreadyExistsException of certificate_already_exists_exception
     | `CertificateLimitExceededException of certificate_limit_exceeded_exception
@@ -3726,101 +2331,54 @@ module RegisterCertificate : sig
     | `InvalidCertificateException of invalid_certificate_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( register_certificate_request,
-      register_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateAlreadyExistsException of certificate_already_exists_exception
-      | `CertificateLimitExceededException of certificate_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidCertificateException of invalid_certificate_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (register_certificate_request, register_certificate_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_certificate_request ->
-    ( register_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateAlreadyExistsException of certificate_already_exists_exception
-      | `CertificateLimitExceededException of certificate_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidCertificateException of invalid_certificate_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (register_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_certificate_request ->
     ( register_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateAlreadyExistsException of certificate_already_exists_exception
-      | `CertificateLimitExceededException of certificate_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidCertificateException of invalid_certificate_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Registers a certificate for a secure LDAP or client certificate authentication."]
 
 module RegisterEventTopic : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( register_event_topic_request,
-      register_event_topic_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (register_event_topic_request, register_event_topic_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_event_topic_request ->
-    ( register_event_topic_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (register_event_topic_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_event_topic_request ->
     ( register_event_topic_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3831,205 +2389,130 @@ end
    to an Active status."]
 
 module RejectSharedDirectory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryAlreadySharedException of directory_already_shared_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( reject_shared_directory_request,
       reject_shared_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_shared_directory_request ->
-    ( reject_shared_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (reject_shared_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reject_shared_directory_request ->
     ( reject_shared_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Rejects a directory sharing request that was sent from the directory owner account."]
 
 module RemoveIpRoutes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( remove_ip_routes_request,
-      remove_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (remove_ip_routes_request, remove_ip_routes_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_ip_routes_request ->
-    ( remove_ip_routes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (remove_ip_routes_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_ip_routes_request ->
-    ( remove_ip_routes_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (remove_ip_routes_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes IP address blocks from a directory."]
 
 module RemoveRegion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( remove_region_request,
-      remove_region_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (remove_region_request, remove_region_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_region_request ->
-    ( remove_region_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (remove_region_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_region_request ->
-    ( remove_region_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (remove_region_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Stops all replication and removes the domain controllers from the specified Region. You cannot \
    remove the primary Region with this operation. Instead, use the {!module-DeleteDirectory} API."]
 
 module RemoveTagsFromResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_tags_from_resource_request,
       remove_tags_from_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_from_resource_request ->
-    ( remove_tags_from_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (remove_tags_from_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_from_resource_request ->
     ( remove_tags_from_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes tags from a directory."]
 
 module ResetUserPassword : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
@@ -4037,50 +2520,25 @@ module ResetUserPassword : sig
     | `InvalidPasswordException of invalid_password_exception
     | `ServiceException of service_exception
     | `UnsupportedOperationException of unsupported_operation_exception
-    | `UserDoesNotExistException of user_does_not_exist_exception ] ->
-    string
+    | `UserDoesNotExistException of user_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( reset_user_password_request,
-      reset_user_password_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidPasswordException of invalid_password_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `UserDoesNotExistException of user_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+    (reset_user_password_request, reset_user_password_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reset_user_password_request ->
-    ( reset_user_password_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidPasswordException of invalid_password_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `UserDoesNotExistException of user_does_not_exist_exception ] )
-    result
+    (reset_user_password_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reset_user_password_request ->
     ( reset_user_password_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidPasswordException of invalid_password_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `UserDoesNotExistException of user_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4098,46 +2556,30 @@ end
    }What Gets Created} in the {i Directory Service Administration Guide}.}}"]
 
 module RestoreFromSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( restore_from_snapshot_request,
-      restore_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (restore_from_snapshot_request, restore_from_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_from_snapshot_request ->
-    ( restore_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (restore_from_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     restore_from_snapshot_request ->
     ( restore_from_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4150,7 +2592,7 @@ end
    the restore operation is complete."]
 
 module ShareDirectory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -4161,60 +2603,24 @@ module ShareDirectory : sig
     | `OrganizationsException of organizations_exception
     | `ServiceException of service_exception
     | `ShareLimitExceededException of share_limit_exceeded_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( share_directory_request,
-      share_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `OrganizationsException of organizations_exception
-      | `ServiceException of service_exception
-      | `ShareLimitExceededException of share_limit_exceeded_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (share_directory_request, share_directory_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     share_directory_request ->
-    ( share_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `OrganizationsException of organizations_exception
-      | `ServiceException of service_exception
-      | `ShareLimitExceededException of share_limit_exceeded_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (share_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     share_directory_request ->
-    ( share_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryAlreadySharedException of directory_already_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `OrganizationsException of organizations_exception
-      | `ServiceException of service_exception
-      | `ShareLimitExceededException of share_limit_exceeded_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (share_directory_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Shares a specified directory ({!Types.type-share_directory_request.directory_id}) in your \
@@ -4234,54 +2640,32 @@ end
    is called, which sends a directory sharing request to the directory consumer."]
 
 module StartADAssessment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_ad_assessment_request,
-      start_ad_assessment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (start_ad_assessment_request, start_ad_assessment_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_ad_assessment_request ->
-    ( start_ad_assessment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (start_ad_assessment_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_ad_assessment_request ->
     ( start_ad_assessment_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4301,163 +2685,106 @@ end
    {!Types.type-start_ad_assessment_request.assessment_configuration}."]
 
 module StartSchemaExtension : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ] ->
-    string
+    | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_schema_extension_request,
       start_schema_extension_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_schema_extension_request ->
-    ( start_schema_extension_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ] )
-    result
+    (start_schema_extension_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_schema_extension_request ->
     ( start_schema_extension_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Applies a schema extension to a Microsoft AD directory."]
 
 module UnshareDirectory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryNotSharedException of directory_not_shared_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidTargetException of invalid_target_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( unshare_directory_request,
-      unshare_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryNotSharedException of directory_not_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+    (unshare_directory_request, unshare_directory_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     unshare_directory_request ->
-    ( unshare_directory_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryNotSharedException of directory_not_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `ServiceException of service_exception ] )
-    result
+    (unshare_directory_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     unshare_directory_request ->
     ( unshare_directory_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryNotSharedException of directory_not_shared_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Stops the directory sharing between the directory owner and consumer accounts."]
 
 module UpdateConditionalForwarder : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_conditional_forwarder_request,
       update_conditional_forwarder_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_conditional_forwarder_request ->
-    ( update_conditional_forwarder_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (update_conditional_forwarder_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_conditional_forwarder_request ->
     ( update_conditional_forwarder_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Updates a conditional forwarder that has been set up for your Amazon Web Services directory."]
 
 module UpdateDirectorySetup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ClientException of client_exception
@@ -4467,110 +2794,58 @@ module UpdateDirectorySetup : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
     | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_directory_setup_request,
       update_directory_setup_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_directory_setup_request ->
-    ( update_directory_setup_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (update_directory_setup_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_directory_setup_request ->
     ( update_directory_setup_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryInDesiredStateException of directory_in_desired_state_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `SnapshotLimitExceededException of snapshot_limit_exceeded_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates directory configuration for the specified update type."]
 
 module UpdateHybridAD : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_hybrid_ad_request,
-      update_hybrid_ad_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (update_hybrid_ad_request, update_hybrid_ad_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_hybrid_ad_request ->
-    ( update_hybrid_ad_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (update_hybrid_ad_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_hybrid_ad_request ->
-    ( update_hybrid_ad_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ADAssessmentLimitExceededException of ad_assessment_limit_exceeded_exception
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_hybrid_ad_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the configuration of an existing hybrid directory. You can recover hybrid directory \
@@ -4587,7 +2862,7 @@ end
    [UpdateHybridADRequest$SelfManagedInstancesSettings]."]
 
 module UpdateNumberOfDomainControllers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryUnavailableException of directory_unavailable_exception
@@ -4595,50 +2870,28 @@ module UpdateNumberOfDomainControllers : sig
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_number_of_domain_controllers_request,
       update_number_of_domain_controllers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `DomainControllerLimitExceededException of domain_controller_limit_exceeded_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_number_of_domain_controllers_request ->
-    ( update_number_of_domain_controllers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `DomainControllerLimitExceededException of domain_controller_limit_exceeded_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (update_number_of_domain_controllers_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_number_of_domain_controllers_request ->
     ( update_number_of_domain_controllers_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `DomainControllerLimitExceededException of domain_controller_limit_exceeded_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4649,54 +2902,35 @@ end
    another update request."]
 
 module UpdateRadius : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_radius_request,
-      update_radius_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_radius_request, update_radius_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_radius_request ->
-    ( update_radius_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (update_radius_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_radius_request ->
-    ( update_radius_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_radius_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the Remote Authentication Dial In User Service (RADIUS) server information for an AD \
    Connector or Microsoft AD directory."]
 
 module UpdateSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `DirectoryDoesNotExistException of directory_does_not_exist_exception
@@ -4705,150 +2939,79 @@ module UpdateSettings : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
     | `UnsupportedOperationException of unsupported_operation_exception
-    | `UnsupportedSettingsException of unsupported_settings_exception ] ->
-    string
+    | `UnsupportedSettingsException of unsupported_settings_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_settings_request,
-      update_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `IncompatibleSettingsException of incompatible_settings_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `UnsupportedSettingsException of unsupported_settings_exception ] )
-    Smaws_Lib.Operation.t
+    (update_settings_request, update_settings_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_settings_request ->
-    ( update_settings_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `IncompatibleSettingsException of incompatible_settings_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `UnsupportedSettingsException of unsupported_settings_exception ] )
-    result
+    (update_settings_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_settings_request ->
-    ( update_settings_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `DirectoryUnavailableException of directory_unavailable_exception
-      | `IncompatibleSettingsException of incompatible_settings_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `UnsupportedSettingsException of unsupported_settings_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_settings_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Updates the configurable settings for the specified directory."]
 
 module UpdateTrust : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ServiceException of service_exception ] ->
-    string
+    | `ServiceException of service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_trust_request,
-      update_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_trust_request, update_trust_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_trust_request ->
-    ( update_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ] )
-    result
+    (update_trust_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_trust_request ->
-    ( update_trust_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_trust_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the trust that has been set up between your Managed Microsoft AD directory and an \
    self-managed Active Directory."]
 
 module VerifyTrust : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientException of client_exception
     | `EntityDoesNotExistException of entity_does_not_exist_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `ServiceException of service_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( verify_trust_request,
-      verify_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (verify_trust_request, verify_trust_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     verify_trust_request ->
-    ( verify_trust_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (verify_trust_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     verify_trust_request ->
-    ( verify_trust_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `EntityDoesNotExistException of entity_does_not_exist_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (verify_trust_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Directory Service for Microsoft Active Directory allows you to configure and verify trust \
@@ -4860,13 +3023,7 @@ module Waiters : sig
   val hybrid_ad_updated :
     ( describe_hybrid_ad_update_request,
       describe_hybrid_ad_update_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientException of client_exception
-      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServiceException of service_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> DescribeHybridADUpdate.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_hybrid_ad_updated :
@@ -4874,16 +3031,7 @@ module Waiters : sig
     max_wait:float ->
     describe_hybrid_ad_update_request ->
     ( ( describe_hybrid_ad_update_result Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `ClientException of client_exception
-         | `DirectoryDoesNotExistException of directory_does_not_exist_exception
-         | `InvalidNextTokenException of invalid_next_token_exception
-         | `InvalidParameterException of invalid_parameter_exception
-         | `ServiceException of service_exception
-         | `UnsupportedOperationException of unsupported_operation_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeHybridADUpdate.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_hybrid_ad_update_result, 'error) Smaws_Lib.Waiter.failure )
     result

@@ -1,7 +1,20 @@
 open Types
 open Service_metadata
 
-module AssociateCreatedArtifact = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation
+    | `PolicyErrorException of policy_error_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
     | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
@@ -12,6 +25,7 @@ module AssociateCreatedArtifact = struct
     | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
     | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
     | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
+    | `PolicyErrorException _ -> "com.amazonaws.migrationhub#PolicyErrorException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -37,10 +51,35 @@ module AssociateCreatedArtifact = struct
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
       | _, "UnauthorizedOperation" ->
           `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
+      | _, "PolicyErrorException" ->
+          `PolicyErrorException (Json_deserializers.policy_error_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateCreatedArtifact = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -59,48 +98,21 @@ module AssociateCreatedArtifact = struct
 end
 
 module AssociateDiscoveredResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `PolicyErrorException _ -> "com.amazonaws.migrationhub#PolicyErrorException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyErrorException of policy_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyErrorException" ->
-          `PolicyErrorException (Json_deserializers.policy_error_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -119,41 +131,25 @@ module AssociateDiscoveredResource = struct
 end
 
 module AssociateSourceResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -172,41 +168,25 @@ module AssociateSourceResource = struct
 end
 
 module CreateProgressUpdateStream = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -225,45 +205,26 @@ module CreateProgressUpdateStream = struct
 end
 
 module DeleteProgressUpdateStream = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -282,42 +243,25 @@ module DeleteProgressUpdateStream = struct
 end
 
 module DescribeApplicationState = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `PolicyErrorException _ -> "com.amazonaws.migrationhub#PolicyErrorException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyErrorException of policy_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyErrorException" ->
-          `PolicyErrorException (Json_deserializers.policy_error_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -336,39 +280,24 @@ module DescribeApplicationState = struct
 end
 
 module DescribeMigrationTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -387,45 +316,26 @@ module DescribeMigrationTask = struct
 end
 
 module DisassociateCreatedArtifact = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -444,45 +354,26 @@ module DisassociateCreatedArtifact = struct
 end
 
 module DisassociateDiscoveredResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -501,41 +392,25 @@ module DisassociateDiscoveredResource = struct
 end
 
 module DisassociateSourceResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -554,45 +429,26 @@ module DisassociateSourceResource = struct
 end
 
 module ImportMigrationTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -611,35 +467,23 @@ module ImportMigrationTask = struct
 end
 
 module ListApplicationStates = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -676,39 +520,24 @@ module ListApplicationStates = struct
 end
 
 module ListCreatedArtifacts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -745,39 +574,24 @@ module ListCreatedArtifacts = struct
 end
 
 module ListDiscoveredResources = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -816,35 +630,23 @@ module ListDiscoveredResources = struct
 end
 
 module ListMigrationTaskUpdates = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -883,42 +685,25 @@ module ListMigrationTaskUpdates = struct
 end
 
 module ListMigrationTasks = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `PolicyErrorException _ -> "com.amazonaws.migrationhub#PolicyErrorException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyErrorException of policy_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyErrorException" ->
-          `PolicyErrorException (Json_deserializers.policy_error_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -955,35 +740,23 @@ module ListMigrationTasks = struct
 end
 
 module ListProgressUpdateStreams = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1022,35 +795,23 @@ module ListProgressUpdateStreams = struct
 end
 
 module ListSourceResources = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1087,48 +848,21 @@ module ListSourceResources = struct
 end
 
 module NotifyApplicationState = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `PolicyErrorException _ -> "com.amazonaws.migrationhub#PolicyErrorException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyErrorException of policy_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "PolicyErrorException" ->
-          `PolicyErrorException (Json_deserializers.policy_error_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1147,45 +881,26 @@ module NotifyApplicationState = struct
 end
 
 module NotifyMigrationTaskState = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1204,45 +919,26 @@ module NotifyMigrationTaskState = struct
 end
 
 module PutResourceAttributes = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.migrationhub#AccessDeniedException"
-    | `DryRunOperation _ -> "com.amazonaws.migrationhub#DryRunOperation"
-    | `HomeRegionNotSetException _ -> "com.amazonaws.migrationhub#HomeRegionNotSetException"
-    | `InternalServerError _ -> "com.amazonaws.migrationhub#InternalServerError"
-    | `InvalidInputException _ -> "com.amazonaws.migrationhub#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.migrationhub#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.migrationhub#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.migrationhub#ThrottlingException"
-    | `UnauthorizedOperation _ -> "com.amazonaws.migrationhub#UnauthorizedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DryRunOperation" ->
-          `DryRunOperation (Json_deserializers.dry_run_operation_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnauthorizedOperation" ->
-          `UnauthorizedOperation (Json_deserializers.unauthorized_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

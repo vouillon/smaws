@@ -1,7 +1,13 @@
 open Types
 open Service_metadata
 
-module AddTagsToResource = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
+
   let error_to_string = function
     | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
     | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
@@ -23,6 +29,17 @@ module AddTagsToResource = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddTagsToResource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -41,27 +58,14 @@ module AddTagsToResource = struct
 end
 
 module CreateHapg = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -79,27 +83,14 @@ module CreateHapg = struct
 end
 
 module CreateHsm = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -117,27 +108,14 @@ module CreateHsm = struct
 end
 
 module CreateLunaClient = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -156,27 +134,14 @@ module CreateLunaClient = struct
 end
 
 module DeleteHapg = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -194,27 +159,14 @@ module DeleteHapg = struct
 end
 
 module DeleteHsm = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -232,27 +184,14 @@ module DeleteHsm = struct
 end
 
 module DeleteLunaClient = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -271,27 +210,14 @@ module DeleteLunaClient = struct
 end
 
 module DescribeHapg = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -309,27 +235,14 @@ module DescribeHapg = struct
 end
 
 module DescribeHsm = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -347,27 +260,14 @@ module DescribeHsm = struct
 end
 
 module DescribeLunaClient = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -386,27 +286,14 @@ module DescribeLunaClient = struct
 end
 
 module GetConfig = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -424,27 +311,14 @@ module GetConfig = struct
 end
 
 module ListAvailableZones = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -463,27 +337,14 @@ module ListAvailableZones = struct
 end
 
 module ListHapgs = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -501,27 +362,14 @@ module ListHapgs = struct
 end
 
 module ListHsms = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -539,27 +387,14 @@ module ListHsms = struct
 end
 
 module ListLunaClients = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -578,27 +413,14 @@ module ListLunaClients = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -617,27 +439,14 @@ module ListTagsForResource = struct
 end
 
 module ModifyHapg = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -655,27 +464,14 @@ module ModifyHapg = struct
 end
 
 module ModifyHsm = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -693,19 +489,17 @@ module ModifyHsm = struct
 end
 
 module ModifyLunaClient = struct
-  let error_to_string = function
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -724,27 +518,14 @@ module ModifyLunaClient = struct
 end
 
 module RemoveTagsFromResource = struct
-  let error_to_string = function
-    | `CloudHsmInternalException _ -> "com.amazonaws.cloudhsm#CloudHsmInternalException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsm#CloudHsmServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.cloudhsm#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmInternalException of cloud_hsm_internal_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmInternalException" ->
-          `CloudHsmInternalException
-            (Json_deserializers.cloud_hsm_internal_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

@@ -1174,139 +1174,147 @@ val make_acknowledge_job_output : ?status:job_status -> unit -> acknowledge_job_
 val make_acknowledge_job_input : nonce:nonce -> job_id:job_id -> unit -> acknowledge_job_input
 (** {1:operations Operations} *)
 
-module AcknowledgeJob : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNonceException of invalid_nonce_exception
     | `JobNotFoundException of job_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception
+    | `InvalidClientTokenException of invalid_client_token_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidTagsException of invalid_tags_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `InvalidActionDeclarationException of invalid_action_declaration_exception
+    | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
+    | `InvalidStageDeclarationException of invalid_stage_declaration_exception
+    | `InvalidStructureException of invalid_structure_exception
+    | `PipelineNameInUseException of pipeline_name_in_use_exception
+    | `WebhookNotFoundException of webhook_not_found_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `ActionTypeNotFoundException of action_type_not_found_exception
+    | `PipelineVersionNotFoundException of pipeline_version_not_found_exception
+    | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+    | `InvalidJobException of invalid_job_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ActionExecutionNotFoundException of action_execution_not_found_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ConcurrentPipelineExecutionsLimitExceededException of
+      concurrent_pipeline_executions_limit_exceeded_exception
+    | `ConditionNotOverridableException of condition_not_overridable_exception
+    | `ConflictException of conflict_exception
+    | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
+    | `ActionNotFoundException of action_not_found_exception
+    | `ApprovalAlreadyCompletedException of approval_already_completed_exception
+    | `InvalidApprovalTokenException of invalid_approval_token_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `OutputVariablesSizeExceededException of output_variables_size_exceeded_exception
+    | `InvalidWebhookAuthenticationParametersException of
+      invalid_webhook_authentication_parameters_exception
+    | `InvalidWebhookFilterPatternException of invalid_webhook_filter_pattern_exception
+    | `StageNotRetryableException of stage_not_retryable_exception
+    | `PipelineExecutionOutdatedException of pipeline_execution_outdated_exception
+    | `UnableToRollbackStageException of unable_to_rollback_stage_exception
+    | `DuplicatedStopRequestException of duplicated_stop_request_exception
+    | `PipelineExecutionNotStoppableException of pipeline_execution_not_stoppable_exception
+    | `RequestFailedException of request_failed_exception ]
 
-  val operation :
-    ( acknowledge_job_input,
-      acknowledge_job_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNonceException of invalid_nonce_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AcknowledgeJob : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNonceException of invalid_nonce_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (acknowledge_job_input, acknowledge_job_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     acknowledge_job_input ->
-    ( acknowledge_job_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNonceException of invalid_nonce_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (acknowledge_job_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     acknowledge_job_input ->
-    ( acknowledge_job_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNonceException of invalid_nonce_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (acknowledge_job_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about a specified job and whether that job has been received by the job \
    worker. Used for custom actions only."]
 
 module AcknowledgeThirdPartyJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidClientTokenException of invalid_client_token_exception
     | `InvalidNonceException of invalid_nonce_exception
     | `JobNotFoundException of job_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( acknowledge_third_party_job_input,
       acknowledge_third_party_job_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidNonceException of invalid_nonce_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     acknowledge_third_party_job_input ->
-    ( acknowledge_third_party_job_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidNonceException of invalid_nonce_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (acknowledge_third_party_job_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     acknowledge_third_party_job_input ->
     ( acknowledge_third_party_job_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidNonceException of invalid_nonce_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Confirms a job worker has received the specified job. Used for partner actions only."]
 
 module CreateCustomActionType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidTagsException of invalid_tags_exception
     | `LimitExceededException of limit_exceeded_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_custom_action_type_input,
       create_custom_action_type_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_action_type_input ->
-    ( create_custom_action_type_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_custom_action_type_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_custom_action_type_input ->
     ( create_custom_action_type_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1314,7 +1322,7 @@ end
    Services account. Only used for custom actions."]
 
 module CreatePipeline : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidActionDeclarationException of invalid_action_declaration_exception
@@ -1325,60 +1333,23 @@ module CreatePipeline : sig
     | `LimitExceededException of limit_exceeded_exception
     | `PipelineNameInUseException of pipeline_name_in_use_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_pipeline_input,
-      create_pipeline_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidActionDeclarationException of invalid_action_declaration_exception
-      | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
-      | `InvalidStageDeclarationException of invalid_stage_declaration_exception
-      | `InvalidStructureException of invalid_structure_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PipelineNameInUseException of pipeline_name_in_use_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_pipeline_input, create_pipeline_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_pipeline_input ->
-    ( create_pipeline_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidActionDeclarationException of invalid_action_declaration_exception
-      | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
-      | `InvalidStageDeclarationException of invalid_stage_declaration_exception
-      | `InvalidStructureException of invalid_structure_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PipelineNameInUseException of pipeline_name_in_use_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_pipeline_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_pipeline_input ->
-    ( create_pipeline_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidActionDeclarationException of invalid_action_declaration_exception
-      | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
-      | `InvalidStageDeclarationException of invalid_stage_declaration_exception
-      | `InvalidStructureException of invalid_structure_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PipelineNameInUseException of pipeline_name_in_use_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_pipeline_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a pipeline.\n\n\
@@ -1387,38 +1358,31 @@ end
    you must use [artifactStores]."]
 
 module DeleteCustomActionType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_custom_action_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_action_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_action_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1430,76 +1394,53 @@ end
    action, including the original string in the version field."]
 
 module DeletePipeline : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_pipeline_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_pipeline_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_pipeline_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_pipeline_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified pipeline."]
 
 module DeleteWebhook : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_webhook_input,
-      delete_webhook_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_webhook_input, delete_webhook_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_webhook_input ->
-    ( delete_webhook_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_webhook_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_webhook_input ->
-    ( delete_webhook_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_webhook_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a previously created webhook by name. Deleting the webhook stops CodePipeline from \
@@ -1508,38 +1449,31 @@ end
    calling PutWebhook with the same name, it will have a different URL."]
 
 module DeregisterWebhookWithThirdParty : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ValidationException of validation_exception
-    | `WebhookNotFoundException of webhook_not_found_exception ] ->
-    string
+    | `WebhookNotFoundException of webhook_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deregister_webhook_with_third_party_input,
       deregister_webhook_with_third_party_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ValidationException of validation_exception
-      | `WebhookNotFoundException of webhook_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_webhook_with_third_party_input ->
-    ( deregister_webhook_with_third_party_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ValidationException of validation_exception
-      | `WebhookNotFoundException of webhook_not_found_exception ] )
-    result
+    (deregister_webhook_with_third_party_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_webhook_with_third_party_input ->
     ( deregister_webhook_with_third_party_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ValidationException of validation_exception
-      | `WebhookNotFoundException of webhook_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1548,122 +1482,89 @@ end
    type of GitHub."]
 
 module DisableStageTransition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `StageNotFoundException of stage_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_stage_transition_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_stage_transition_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_stage_transition_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Prevents artifacts in a pipeline from transitioning to the next stage in the pipeline."]
 
 module EnableStageTransition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `StageNotFoundException of stage_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_stage_transition_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_stage_transition_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_stage_transition_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Enables artifacts in a pipeline to transition to a stage in a pipeline."]
 
 module GetActionType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActionTypeNotFoundException of action_type_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_action_type_input,
-      get_action_type_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_action_type_input, get_action_type_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_action_type_input ->
-    ( get_action_type_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_action_type_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_action_type_input ->
-    ( get_action_type_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_action_type_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about an action type created for an external provider, where the action is \
@@ -1671,39 +1572,26 @@ end
    integration model."]
 
 module GetJobDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `JobNotFoundException of job_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_job_details_input,
-      get_job_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_job_details_input, get_job_details_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_job_details_input ->
-    ( get_job_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_job_details_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_job_details_input ->
-    ( get_job_details_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_job_details_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about a job. Used for custom actions only.\n\n\
@@ -1712,43 +1600,27 @@ end
    output artifacts. This API also returns any secret values defined for the action."]
 
 module GetPipeline : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `PipelineVersionNotFoundException of pipeline_version_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_pipeline_input,
-      get_pipeline_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `PipelineVersionNotFoundException of pipeline_version_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_pipeline_input, get_pipeline_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_pipeline_input ->
-    ( get_pipeline_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `PipelineVersionNotFoundException of pipeline_version_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_pipeline_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_pipeline_input ->
-    ( get_pipeline_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `PipelineVersionNotFoundException of pipeline_version_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_pipeline_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the metadata, structure, stages, and actions of a pipeline. Can be used to return the \
@@ -1756,42 +1628,29 @@ end
    the pipeline structure with {!module-UpdatePipeline}."]
 
 module GetPipelineExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_pipeline_execution_input,
-      get_pipeline_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (get_pipeline_execution_input, get_pipeline_execution_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_pipeline_execution_input ->
-    ( get_pipeline_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_pipeline_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_pipeline_execution_input ->
     ( get_pipeline_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1799,38 +1658,28 @@ end
    pipeline execution ID, and the name, version, and status of the pipeline."]
 
 module GetPipelineState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_pipeline_state_input,
-      get_pipeline_state_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (get_pipeline_state_input, get_pipeline_state_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_pipeline_state_input ->
-    ( get_pipeline_state_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_pipeline_state_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_pipeline_state_input ->
     ( get_pipeline_state_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1839,46 +1688,33 @@ end
    information, such as the commit ID, for the current state."]
 
 module GetThirdPartyJobDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidClientTokenException of invalid_client_token_exception
     | `InvalidJobException of invalid_job_exception
     | `JobNotFoundException of job_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_third_party_job_details_input,
       get_third_party_job_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobException of invalid_job_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_third_party_job_details_input ->
-    ( get_third_party_job_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobException of invalid_job_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_third_party_job_details_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_third_party_job_details_input ->
     ( get_third_party_job_details_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobException of invalid_job_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1888,71 +1724,41 @@ end
    output artifacts. This API also returns any secret values defined for the action."]
 
 module ListActionExecutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_action_executions_input,
-      list_action_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_action_executions_input, list_action_executions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_action_executions_input ->
-    ( list_action_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_action_executions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_action_executions_input ->
     ( list_action_executions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_action_executions_input,
-      list_action_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_action_executions_input, list_action_executions_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_action_executions_input ->
-    ( list_action_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_action_executions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1963,59 +1769,39 @@ end
 [@@ocaml.doc "Lists the action executions that have occurred in a pipeline."]
 
 module ListActionTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_action_types_input,
-      list_action_types_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_action_types_input, list_action_types_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_action_types_input ->
-    ( list_action_types_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_action_types_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_action_types_input ->
     ( list_action_types_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_action_types_input,
-      list_action_types_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_action_types_input, list_action_types_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_action_types_input ->
-    ( list_action_types_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_action_types_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2026,56 +1812,39 @@ end
 [@@ocaml.doc "Gets a summary of all CodePipeline action types associated with your account."]
 
 module ListDeployActionExecutionTargets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActionExecutionNotFoundException of action_execution_not_found_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_deploy_action_execution_targets_input,
       list_deploy_action_execution_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionExecutionNotFoundException of action_execution_not_found_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_deploy_action_execution_targets_input ->
-    ( list_deploy_action_execution_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionExecutionNotFoundException of action_execution_not_found_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_deploy_action_execution_targets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_deploy_action_execution_targets_input ->
     ( list_deploy_action_execution_targets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionExecutionNotFoundException of action_execution_not_found_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_deploy_action_execution_targets_input,
       list_deploy_action_execution_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionExecutionNotFoundException of action_execution_not_found_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2083,14 +1852,7 @@ module ListDeployActionExecutionTargets : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_deploy_action_execution_targets_input ->
-    ( list_deploy_action_execution_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionExecutionNotFoundException of action_execution_not_found_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_deploy_action_execution_targets_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2101,51 +1863,38 @@ end
 [@@ocaml.doc "Lists the targets for the deploy action."]
 
 module ListPipelineExecutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_pipeline_executions_input,
       list_pipeline_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pipeline_executions_input ->
-    ( list_pipeline_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_pipeline_executions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_pipeline_executions_input ->
     ( list_pipeline_executions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_pipeline_executions_input,
       list_pipeline_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2153,13 +1902,7 @@ module ListPipelineExecutions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_pipeline_executions_input ->
-    ( list_pipeline_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_pipeline_executions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2173,59 +1916,35 @@ end
    operation returns all executions in the current pipeline version beginning on February 1, 2024."]
 
 module ListPipelines : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_pipelines_input,
-      list_pipelines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_pipelines_input, list_pipelines_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pipelines_input ->
-    ( list_pipelines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_pipelines_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_pipelines_input ->
-    ( list_pipelines_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_pipelines_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_pipelines_input,
-      list_pipelines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_pipelines_input, list_pipelines_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_pipelines_input ->
-    ( list_pipelines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_pipelines_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2236,71 +1955,41 @@ end
 [@@ocaml.doc "Gets a summary of all of the pipelines associated with your account."]
 
 module ListRuleExecutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_rule_executions_input,
-      list_rule_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_rule_executions_input, list_rule_executions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_rule_executions_input ->
-    ( list_rule_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_rule_executions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_rule_executions_input ->
     ( list_rule_executions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_rule_executions_input,
-      list_rule_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_rule_executions_input, list_rule_executions_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_rule_executions_input ->
-    ( list_rule_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_rule_executions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2312,39 +2001,26 @@ end
   "Lists the rule executions that have occurred in a pipeline configured for conditions with rules."]
 
 module ListRuleTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_rule_types_input,
-      list_rule_types_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_rule_types_input, list_rule_types_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_rule_types_input ->
-    ( list_rule_types_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_rule_types_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_rule_types_input ->
-    ( list_rule_types_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_rule_types_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Lists the rules for the condition. For more information about conditions, see {{: \
@@ -2356,71 +2032,41 @@ end
    rule reference}."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_tags_for_resource_input,
-      list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_tags_for_resource_input, list_tags_for_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
-    ( list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_tags_for_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
     ( list_tags_for_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_tags_for_resource_input,
-      list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_tags_for_resource_input, list_tags_for_resource_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
-    ( list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_tags_for_resource_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2431,59 +2077,35 @@ end
 [@@ocaml.doc "Gets the set of key-value pairs (metadata) that are used to manage the resource."]
 
 module ListWebhooks : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_webhooks_input,
-      list_webhooks_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_webhooks_input, list_webhooks_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_webhooks_input ->
-    ( list_webhooks_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_webhooks_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_webhooks_input ->
-    ( list_webhooks_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_webhooks_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_webhooks_input,
-      list_webhooks_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_webhooks_input, list_webhooks_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_webhooks_input ->
-    ( list_webhooks_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_webhooks_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2498,7 +2120,7 @@ end
   \  If a secret token was provided, it will be redacted in the response."]
 
 module OverrideStageCondition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentPipelineExecutionsLimitExceededException of
       concurrent_pipeline_executions_limit_exceeded_exception
@@ -2507,53 +2129,28 @@ module OverrideStageCondition : sig
     | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `StageNotFoundException of stage_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( override_stage_condition_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConditionNotOverridableException of condition_not_overridable_exception
-      | `ConflictException of conflict_exception
-      | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     override_stage_condition_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConditionNotOverridableException of condition_not_overridable_exception
-      | `ConflictException of conflict_exception
-      | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     override_stage_condition_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConditionNotOverridableException of condition_not_overridable_exception
-      | `ConflictException of conflict_exception
-      | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2564,39 +2161,26 @@ end
    }How do stage conditions work?}."]
 
 module PollForJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActionTypeNotFoundException of action_type_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( poll_for_jobs_input,
-      poll_for_jobs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (poll_for_jobs_input, poll_for_jobs_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     poll_for_jobs_input ->
-    ( poll_for_jobs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (poll_for_jobs_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     poll_for_jobs_input ->
-    ( poll_for_jobs_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (poll_for_jobs_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about any jobs for CodePipeline to act on. {!module-PollForJobs} is valid \
@@ -2607,38 +2191,31 @@ end
    output artifacts. This API also returns any secret values defined for the action."]
 
 module PollForThirdPartyJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActionTypeNotFoundException of action_type_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( poll_for_third_party_jobs_input,
       poll_for_third_party_jobs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     poll_for_third_party_jobs_input ->
-    ( poll_for_third_party_jobs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (poll_for_third_party_jobs_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     poll_for_third_party_jobs_input ->
     ( poll_for_third_party_jobs_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2649,107 +2226,63 @@ end
    output artifacts."]
 
 module PutActionRevision : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActionNotFoundException of action_not_found_exception
     | `ConcurrentPipelineExecutionsLimitExceededException of
       concurrent_pipeline_executions_limit_exceeded_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `StageNotFoundException of stage_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_action_revision_input,
-      put_action_revision_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionNotFoundException of action_not_found_exception
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (put_action_revision_input, put_action_revision_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_action_revision_input ->
-    ( put_action_revision_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionNotFoundException of action_not_found_exception
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (put_action_revision_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_action_revision_input ->
     ( put_action_revision_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionNotFoundException of action_not_found_exception
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Provides information to CodePipeline about new revisions to a source."]
 
 module PutApprovalResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActionNotFoundException of action_not_found_exception
     | `ApprovalAlreadyCompletedException of approval_already_completed_exception
     | `InvalidApprovalTokenException of invalid_approval_token_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `StageNotFoundException of stage_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_approval_result_input,
-      put_approval_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionNotFoundException of action_not_found_exception
-      | `ApprovalAlreadyCompletedException of approval_already_completed_exception
-      | `InvalidApprovalTokenException of invalid_approval_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (put_approval_result_input, put_approval_result_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_approval_result_input ->
-    ( put_approval_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionNotFoundException of action_not_found_exception
-      | `ApprovalAlreadyCompletedException of approval_already_completed_exception
-      | `InvalidApprovalTokenException of invalid_approval_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (put_approval_result_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_approval_result_input ->
     ( put_approval_result_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionNotFoundException of action_not_found_exception
-      | `ApprovalAlreadyCompletedException of approval_already_completed_exception
-      | `InvalidApprovalTokenException of invalid_approval_token_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2757,42 +2290,32 @@ end
    Approved and Rejected."]
 
 module PutJobFailureResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidJobStateException of invalid_job_state_exception
     | `JobNotFoundException of job_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_job_failure_result_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_job_failure_result_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_job_failure_result_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2800,46 +2323,33 @@ end
    actions only."]
 
 module PutJobSuccessResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidJobStateException of invalid_job_state_exception
     | `JobNotFoundException of job_not_found_exception
     | `OutputVariablesSizeExceededException of output_variables_size_exceeded_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_job_success_result_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `OutputVariablesSizeExceededException of output_variables_size_exceeded_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_job_success_result_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `OutputVariablesSizeExceededException of output_variables_size_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_job_success_result_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `OutputVariablesSizeExceededException of output_variables_size_exceeded_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2847,46 +2357,33 @@ end
    actions only."]
 
 module PutThirdPartyJobFailureResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidClientTokenException of invalid_client_token_exception
     | `InvalidJobStateException of invalid_job_state_exception
     | `JobNotFoundException of job_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_third_party_job_failure_result_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_third_party_job_failure_result_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_third_party_job_failure_result_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2894,46 +2391,33 @@ end
    for partner actions only."]
 
 module PutThirdPartyJobSuccessResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidClientTokenException of invalid_client_token_exception
     | `InvalidJobStateException of invalid_job_state_exception
     | `JobNotFoundException of job_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_third_party_job_success_result_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_third_party_job_success_result_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_third_party_job_success_result_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidClientTokenException of invalid_client_token_exception
-      | `InvalidJobStateException of invalid_job_state_exception
-      | `JobNotFoundException of job_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2941,7 +2425,7 @@ end
    for partner actions only."]
 
 module PutWebhook : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidTagsException of invalid_tags_exception
@@ -2951,57 +2435,21 @@ module PutWebhook : sig
     | `LimitExceededException of limit_exceeded_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_webhook_input,
-      put_webhook_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `InvalidWebhookAuthenticationParametersException of
-        invalid_webhook_authentication_parameters_exception
-      | `InvalidWebhookFilterPatternException of invalid_webhook_filter_pattern_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_webhook_input, put_webhook_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    put_webhook_input ->
-    ( put_webhook_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `InvalidWebhookAuthenticationParametersException of
-        invalid_webhook_authentication_parameters_exception
-      | `InvalidWebhookFilterPatternException of invalid_webhook_filter_pattern_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> put_webhook_input -> (put_webhook_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_webhook_input ->
-    ( put_webhook_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `InvalidWebhookAuthenticationParametersException of
-        invalid_webhook_authentication_parameters_exception
-      | `InvalidWebhookFilterPatternException of invalid_webhook_filter_pattern_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_webhook_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Defines a webhook and returns a unique webhook URL generated by CodePipeline. This URL can be \
@@ -3020,38 +2468,31 @@ end
   \   If a secret token was provided, it will be redacted in the response."]
 
 module RegisterWebhookWithThirdParty : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ValidationException of validation_exception
-    | `WebhookNotFoundException of webhook_not_found_exception ] ->
-    string
+    | `WebhookNotFoundException of webhook_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_webhook_with_third_party_input,
       register_webhook_with_third_party_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ValidationException of validation_exception
-      | `WebhookNotFoundException of webhook_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_webhook_with_third_party_input ->
-    ( register_webhook_with_third_party_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ValidationException of validation_exception
-      | `WebhookNotFoundException of webhook_not_found_exception ] )
-    result
+    (register_webhook_with_third_party_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_webhook_with_third_party_input ->
     ( register_webhook_with_third_party_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ValidationException of validation_exception
-      | `WebhookNotFoundException of webhook_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3059,7 +2500,7 @@ end
    to be detected."]
 
 module RetryStageExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentPipelineExecutionsLimitExceededException of
       concurrent_pipeline_executions_limit_exceeded_exception
@@ -3068,53 +2509,25 @@ module RetryStageExecution : sig
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `StageNotFoundException of stage_not_found_exception
     | `StageNotRetryableException of stage_not_retryable_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( retry_stage_execution_input,
-      retry_stage_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConflictException of conflict_exception
-      | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `StageNotRetryableException of stage_not_retryable_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (retry_stage_execution_input, retry_stage_execution_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     retry_stage_execution_input ->
-    ( retry_stage_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConflictException of conflict_exception
-      | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `StageNotRetryableException of stage_not_retryable_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (retry_stage_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     retry_stage_execution_input ->
     ( retry_stage_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConflictException of conflict_exception
-      | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `StageNotRetryableException of stage_not_retryable_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3127,7 +2540,7 @@ end
    all actions failed or some actions failed and some succeeded."]
 
 module RollbackStage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
@@ -3135,99 +2548,55 @@ module RollbackStage : sig
     | `PipelineNotFoundException of pipeline_not_found_exception
     | `StageNotFoundException of stage_not_found_exception
     | `UnableToRollbackStageException of unable_to_rollback_stage_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( rollback_stage_input,
-      rollback_stage_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineExecutionOutdatedException of pipeline_execution_outdated_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `UnableToRollbackStageException of unable_to_rollback_stage_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (rollback_stage_input, rollback_stage_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     rollback_stage_input ->
-    ( rollback_stage_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineExecutionOutdatedException of pipeline_execution_outdated_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `UnableToRollbackStageException of unable_to_rollback_stage_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (rollback_stage_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     rollback_stage_input ->
-    ( rollback_stage_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
-      | `PipelineExecutionOutdatedException of pipeline_execution_outdated_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `StageNotFoundException of stage_not_found_exception
-      | `UnableToRollbackStageException of unable_to_rollback_stage_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (rollback_stage_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Rolls back a stage execution."]
 
 module StartPipelineExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentPipelineExecutionsLimitExceededException of
       concurrent_pipeline_executions_limit_exceeded_exception
     | `ConflictException of conflict_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_pipeline_execution_input,
       start_pipeline_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConflictException of conflict_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_pipeline_execution_input ->
-    ( start_pipeline_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConflictException of conflict_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (start_pipeline_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_pipeline_execution_input ->
     ( start_pipeline_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentPipelineExecutionsLimitExceededException of
-        concurrent_pipeline_executions_limit_exceeded_exception
-      | `ConflictException of conflict_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3235,50 +2604,34 @@ end
    source location specified as part of the pipeline."]
 
 module StopPipelineExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DuplicatedStopRequestException of duplicated_stop_request_exception
     | `PipelineExecutionNotStoppableException of pipeline_execution_not_stoppable_exception
     | `PipelineNotFoundException of pipeline_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_pipeline_execution_input,
       stop_pipeline_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DuplicatedStopRequestException of duplicated_stop_request_exception
-      | `PipelineExecutionNotStoppableException of pipeline_execution_not_stoppable_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_pipeline_execution_input ->
-    ( stop_pipeline_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DuplicatedStopRequestException of duplicated_stop_request_exception
-      | `PipelineExecutionNotStoppableException of pipeline_execution_not_stoppable_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (stop_pipeline_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_pipeline_execution_input ->
     ( stop_pipeline_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DuplicatedStopRequestException of duplicated_stop_request_exception
-      | `PipelineExecutionNotStoppableException of pipeline_execution_not_stoppable_exception
-      | `PipelineNotFoundException of pipeline_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3289,146 +2642,86 @@ end
    pipeline execution is in a [Stopped] state."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidTagsException of invalid_tags_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_input,
-      tag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_input, tag_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (tag_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds to or modifies the tags of the given resource. Tags are metadata that can be used to \
    manage a resource."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidTagsException of invalid_tags_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( untag_resource_input,
-      untag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (untag_resource_input, untag_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (untag_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsException of invalid_tags_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes tags from an Amazon Web Services resource."]
 
 module UpdateActionType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActionTypeNotFoundException of action_type_not_found_exception
     | `RequestFailedException of request_failed_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_action_type_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `RequestFailedException of request_failed_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (update_action_type_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_action_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `RequestFailedException of request_failed_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_action_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActionTypeNotFoundException of action_type_not_found_exception
-      | `RequestFailedException of request_failed_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3438,55 +2731,30 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UpdatePipeline : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidActionDeclarationException of invalid_action_declaration_exception
     | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
     | `InvalidStageDeclarationException of invalid_stage_declaration_exception
     | `InvalidStructureException of invalid_structure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_pipeline_input,
-      update_pipeline_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidActionDeclarationException of invalid_action_declaration_exception
-      | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
-      | `InvalidStageDeclarationException of invalid_stage_declaration_exception
-      | `InvalidStructureException of invalid_structure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_pipeline_input, update_pipeline_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pipeline_input ->
-    ( update_pipeline_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidActionDeclarationException of invalid_action_declaration_exception
-      | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
-      | `InvalidStageDeclarationException of invalid_stage_declaration_exception
-      | `InvalidStructureException of invalid_structure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_pipeline_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_pipeline_input ->
-    ( update_pipeline_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidActionDeclarationException of invalid_action_declaration_exception
-      | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
-      | `InvalidStageDeclarationException of invalid_stage_declaration_exception
-      | `InvalidStructureException of invalid_structure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_pipeline_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the \

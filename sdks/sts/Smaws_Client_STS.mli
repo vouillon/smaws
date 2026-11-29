@@ -183,48 +183,52 @@ val make_assume_role_request :
   assume_role_request
 (** {1:operations Operations} *)
 
-module AssumeRole : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ExpiredTokenException of expired_token_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-    | `RegionDisabledException of region_disabled_exception ] ->
-    string
+    | `RegionDisabledException of region_disabled_exception
+    | `IDPRejectedClaimException of idp_rejected_claim_exception
+    | `InvalidIdentityTokenException of invalid_identity_token_exception
+    | `IDPCommunicationErrorException of idp_communication_error_exception
+    | `InvalidAuthorizationMessageException of invalid_authorization_message_exception
+    | `ExpiredTradeInTokenException of expired_trade_in_token_exception
+    | `JWTPayloadSizeExceededException of jwt_payload_size_exceeded_exception
+    | `OutboundWebIdentityFederationDisabledException of
+      outbound_web_identity_federation_disabled_exception
+    | `SessionDurationEscalationException of session_duration_escalation_exception ]
 
-  val operation :
-    ( assume_role_request,
-      assume_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AssumeRole : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ExpiredTokenException of expired_token_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `PackedPolicyTooLargeException of packed_policy_too_large_exception
+    | `RegionDisabledException of region_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (assume_role_request, assume_role_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     assume_role_request ->
-    ( assume_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    result
+    (assume_role_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     assume_role_request ->
-    ( assume_role_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (assume_role_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns a set of temporary security credentials that you can use to access Amazon Web Services \
@@ -309,54 +313,35 @@ end
    password (TOTP) that the MFA device produces."]
 
 module AssumeRoleWithSAML : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ExpiredTokenException of expired_token_exception
     | `IDPRejectedClaimException of idp_rejected_claim_exception
     | `InvalidIdentityTokenException of invalid_identity_token_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-    | `RegionDisabledException of region_disabled_exception ] ->
-    string
+    | `RegionDisabledException of region_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( assume_role_with_saml_request,
       assume_role_with_saml_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `IDPRejectedClaimException of idp_rejected_claim_exception
-      | `InvalidIdentityTokenException of invalid_identity_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     assume_role_with_saml_request ->
-    ( assume_role_with_saml_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `IDPRejectedClaimException of idp_rejected_claim_exception
-      | `InvalidIdentityTokenException of invalid_identity_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    result
+    (assume_role_with_saml_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     assume_role_with_saml_request ->
     ( assume_role_with_saml_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `IDPRejectedClaimException of idp_rejected_claim_exception
-      | `InvalidIdentityTokenException of invalid_identity_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -471,7 +456,7 @@ end
    Role for SAML 2.0 Federation} in the {i IAM User Guide}.}}"]
 
 module AssumeRoleWithWebIdentity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ExpiredTokenException of expired_token_exception
     | `IDPCommunicationErrorException of idp_communication_error_exception
@@ -479,50 +464,28 @@ module AssumeRoleWithWebIdentity : sig
     | `InvalidIdentityTokenException of invalid_identity_token_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-    | `RegionDisabledException of region_disabled_exception ] ->
-    string
+    | `RegionDisabledException of region_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( assume_role_with_web_identity_request,
       assume_role_with_web_identity_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `IDPCommunicationErrorException of idp_communication_error_exception
-      | `IDPRejectedClaimException of idp_rejected_claim_exception
-      | `InvalidIdentityTokenException of invalid_identity_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     assume_role_with_web_identity_request ->
-    ( assume_role_with_web_identity_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `IDPCommunicationErrorException of idp_communication_error_exception
-      | `IDPRejectedClaimException of idp_rejected_claim_exception
-      | `InvalidIdentityTokenException of invalid_identity_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    result
+    (assume_role_with_web_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     assume_role_with_web_identity_request ->
     ( assume_role_with_web_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `IDPCommunicationErrorException of idp_communication_error_exception
-      | `IDPRejectedClaimException of idp_rejected_claim_exception
-      | `InvalidIdentityTokenException of invalid_identity_token_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -639,39 +602,26 @@ end
    from these providers to get and use temporary security credentials.}}"]
 
 module AssumeRoot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ExpiredTokenException of expired_token_exception
-    | `RegionDisabledException of region_disabled_exception ] ->
-    string
+    | `RegionDisabledException of region_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( assume_root_request,
-      assume_root_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (assume_root_request, assume_root_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     assume_root_request ->
-    ( assume_root_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    result
+    (assume_root_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     assume_root_request ->
-    ( assume_root_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTokenException of expired_token_exception
-      | `RegionDisabledException of region_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (assume_root_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns a set of short term credentials you can use to perform privileged tasks on a member \
@@ -699,34 +649,30 @@ end
    }General examples} in the {i Organizations User Guide} for more information on SCPs."]
 
 module DecodeAuthorizationMessage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InvalidAuthorizationMessageException of invalid_authorization_message_exception ] ->
-    string
+    | `InvalidAuthorizationMessageException of invalid_authorization_message_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( decode_authorization_message_request,
       decode_authorization_message_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidAuthorizationMessageException of invalid_authorization_message_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     decode_authorization_message_request ->
-    ( decode_authorization_message_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidAuthorizationMessageException of invalid_authorization_message_exception ] )
-    result
+    (decode_authorization_message_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     decode_authorization_message_request ->
     ( decode_authorization_message_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidAuthorizationMessageException of invalid_authorization_message_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -754,25 +700,25 @@ end
    values of condition keys in the context of the user's request.}}"]
 
 module GetAccessKeyInfo : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_access_key_info_request,
-      get_access_key_info_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (get_access_key_info_request, get_access_key_info_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_access_key_info_request ->
-    (get_access_key_info_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_access_key_info_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_access_key_info_request ->
     ( get_access_key_info_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -798,25 +744,25 @@ end
    a deleted access key might return an error that the key doesn't exist."]
 
 module GetCallerIdentity : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_caller_identity_request,
-      get_caller_identity_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (get_caller_identity_request, get_caller_identity_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_caller_identity_request ->
-    (get_caller_identity_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_caller_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_caller_identity_request ->
     ( get_caller_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -829,42 +775,32 @@ end
    }I Am Not Authorized to Perform: iam:DeleteVirtualMFADevice} in the {i IAM User Guide}."]
 
 module GetDelegatedAccessToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ExpiredTradeInTokenException of expired_trade_in_token_exception
     | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-    | `RegionDisabledException of region_disabled_exception ] ->
-    string
+    | `RegionDisabledException of region_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_delegated_access_token_request,
       get_delegated_access_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTradeInTokenException of expired_trade_in_token_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_delegated_access_token_request ->
-    ( get_delegated_access_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTradeInTokenException of expired_trade_in_token_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    result
+    (get_delegated_access_token_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_delegated_access_token_request ->
     ( get_delegated_access_token_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ExpiredTradeInTokenException of expired_trade_in_token_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -874,42 +810,29 @@ end
    Services resources."]
 
 module GetFederationToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-    | `RegionDisabledException of region_disabled_exception ] ->
-    string
+    | `RegionDisabledException of region_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_federation_token_request,
-      get_federation_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    Smaws_Lib.Operation.t
+    (get_federation_token_request, get_federation_token_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_federation_token_request ->
-    ( get_federation_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ] )
-    result
+    (get_federation_token_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_federation_token_request ->
     ( get_federation_token_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PackedPolicyTooLargeException of packed_policy_too_large_exception
-      | `RegionDisabledException of region_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -994,32 +917,26 @@ end
    passed in the request takes precedence over the user tag."]
 
 module GetSessionToken : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `RegionDisabledException of region_disabled_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `RegionDisabledException of region_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_session_token_request,
-      get_session_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `RegionDisabledException of region_disabled_exception ]
-    )
-    Smaws_Lib.Operation.t
+    (get_session_token_request, get_session_token_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_session_token_request ->
-    ( get_session_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `RegionDisabledException of region_disabled_exception ]
-    )
-    result
+    (get_session_token_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_session_token_request ->
     ( get_session_token_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `RegionDisabledException of region_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1073,46 +990,33 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module GetWebIdentityToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `JWTPayloadSizeExceededException of jwt_payload_size_exceeded_exception
     | `OutboundWebIdentityFederationDisabledException of
       outbound_web_identity_federation_disabled_exception
-    | `SessionDurationEscalationException of session_duration_escalation_exception ] ->
-    string
+    | `SessionDurationEscalationException of session_duration_escalation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_web_identity_token_request,
       get_web_identity_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `JWTPayloadSizeExceededException of jwt_payload_size_exceeded_exception
-      | `OutboundWebIdentityFederationDisabledException of
-        outbound_web_identity_federation_disabled_exception
-      | `SessionDurationEscalationException of session_duration_escalation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_web_identity_token_request ->
-    ( get_web_identity_token_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `JWTPayloadSizeExceededException of jwt_payload_size_exceeded_exception
-      | `OutboundWebIdentityFederationDisabledException of
-        outbound_web_identity_federation_disabled_exception
-      | `SessionDurationEscalationException of session_duration_escalation_exception ] )
-    result
+    (get_web_identity_token_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_web_identity_token_request ->
     ( get_web_identity_token_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `JWTPayloadSizeExceededException of jwt_payload_size_exceeded_exception
-      | `OutboundWebIdentityFederationDisabledException of
-        outbound_web_identity_federation_disabled_exception
-      | `SessionDurationEscalationException of session_duration_escalation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

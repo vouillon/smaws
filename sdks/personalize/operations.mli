@@ -1,54 +1,53 @@
 open Types
 
-module CreateBatchInferenceJob : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `TooManyTagKeysException of too_many_tag_keys_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateBatchInferenceJob : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_batch_inference_job_request,
       create_batch_inference_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_batch_inference_job_request ->
-    ( create_batch_inference_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_batch_inference_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_batch_inference_job_request ->
     ( create_batch_inference_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -71,54 +70,35 @@ end
   \ You can't get batch recommendations with the Trending-Now or Next-Best-Action recipes."]
 
 module CreateBatchSegmentJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_batch_segment_job_request,
       create_batch_segment_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_batch_segment_job_request ->
-    ( create_batch_segment_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_batch_segment_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_batch_segment_job_request ->
     ( create_batch_segment_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -128,54 +108,32 @@ end
    recommendations and user segments}."]
 
 module CreateCampaign : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_campaign_request,
-      create_campaign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_campaign_request, create_campaign_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_campaign_request ->
-    ( create_campaign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_campaign_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_campaign_request ->
     ( create_campaign_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -231,54 +189,35 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteCampaign.html }DeleteCampaign}}}"]
 
 module CreateDataDeletionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_data_deletion_job_request,
       create_data_deletion_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_data_deletion_job_request ->
-    ( create_data_deletion_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_data_deletion_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_data_deletion_job_request ->
     ( create_data_deletion_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -319,55 +258,31 @@ end
    }DescribeDataDeletionJob}}}"]
 
 module CreateDataset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_dataset_request,
-      create_dataset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_dataset_request, create_dataset_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_request ->
-    ( create_dataset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_dataset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_request ->
-    ( create_dataset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_dataset_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an empty dataset and adds it to the specified dataset group. Use {{: \
@@ -395,54 +310,35 @@ end
    }DeleteDataset}}}"]
 
 module CreateDatasetExportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_dataset_export_job_request,
       create_dataset_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_export_job_request ->
-    ( create_dataset_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_dataset_export_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_export_job_request ->
     ( create_dataset_export_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -462,46 +358,30 @@ end
    CREATE FAILED, the response includes a [failureReason] key, which describes why the job failed."]
 
 module CreateDatasetGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_dataset_group_request,
-      create_dataset_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_dataset_group_request, create_dataset_group_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_group_request ->
-    ( create_dataset_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_dataset_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_group_request ->
     ( create_dataset_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -543,54 +423,35 @@ end
    }DeleteDatasetGroup}}}"]
 
 module CreateDatasetImportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_dataset_import_job_request,
       create_dataset_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_import_job_request ->
-    ( create_dataset_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_dataset_import_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_dataset_import_job_request ->
     ( create_dataset_import_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -628,54 +489,32 @@ end
    }DescribeDatasetImportJob}}}"]
 
 module CreateEventTracker : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_event_tracker_request,
-      create_event_tracker_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_event_tracker_request, create_event_tracker_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_event_tracker_request ->
-    ( create_event_tracker_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_event_tracker_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_event_tracker_request ->
     ( create_event_tracker_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -707,51 +546,29 @@ end
    }DeleteEventTracker}}}"]
 
 module CreateFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_filter_request,
-      create_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_filter_request, create_filter_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_filter_request ->
-    ( create_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_filter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_filter_request ->
-    ( create_filter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_filter_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a recommendation filter. For more information, see {{: \
@@ -759,50 +576,34 @@ end
    user segments}."]
 
 module CreateMetricAttribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_metric_attribution_request,
       create_metric_attribution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_metric_attribution_request ->
-    ( create_metric_attribution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_metric_attribution_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_metric_attribution_request ->
     ( create_metric_attribution_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -813,54 +614,32 @@ end
    }Measuring impact of recommendations}."]
 
 module CreateRecommender : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_recommender_request,
-      create_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_recommender_request, create_recommender_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_recommender_request ->
-    ( create_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_recommender_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_recommender_request ->
     ( create_recommender_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -913,43 +692,27 @@ end
    }DeleteRecommender}}}"]
 
 module CreateSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceAlreadyExistsException of resource_already_exists_exception ] ->
-    string
+    | `ResourceAlreadyExistsException of resource_already_exists_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_schema_request,
-      create_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_schema_request, create_schema_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_schema_request ->
-    ( create_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception ] )
-    result
+    (create_schema_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_schema_request ->
-    ( create_schema_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_schema_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an Amazon Personalize schema from the specified schema string. The schema you create \
@@ -967,54 +730,32 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteSchema.html }DeleteSchema}}}"]
 
 module CreateSolution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_solution_request,
-      create_solution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_solution_request, create_solution_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_solution_request ->
-    ( create_solution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_solution_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_solution_request ->
     ( create_solution_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1080,54 +821,35 @@ end
    }DescribeSolutionVersion}}}"]
 
 module CreateSolutionVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_solution_version_request,
       create_solution_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_solution_version_request ->
-    ( create_solution_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_solution_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_solution_version_request ->
     ( create_solution_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1160,42 +882,29 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_DeleteSolution.html }DeleteSolution}}}"]
 
 module DeleteCampaign : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_campaign_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_campaign_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_campaign_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_campaign_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1207,42 +916,29 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html }CreateCampaign}."]
 
 module DeleteDataset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_dataset_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_dataset_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_dataset_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_dataset_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1252,42 +948,32 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/delete-dataset.html }Deleting a dataset}."]
 
 module DeleteDatasetGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_dataset_group_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_dataset_group_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_dataset_group_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1297,42 +983,32 @@ end
    dataset group.}}"]
 
 module DeleteEventTracker : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_event_tracker_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_event_tracker_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_event_tracker_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1342,124 +1018,91 @@ end
    }CreateEventTracker}."]
 
 module DeleteFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_filter_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_filter_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_filter_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_filter_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a filter."]
 
 module DeleteMetricAttribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_metric_attribution_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_metric_attribution_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_metric_attribution_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a metric attribution."]
 
 module DeleteRecommender : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_recommender_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_recommender_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_recommender_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1468,42 +1111,29 @@ end
    }GetRecommendations} request."]
 
 module DeleteSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_schema_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_schema_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_schema_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_schema_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1512,42 +1142,29 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html }CreateSchema}."]
 
 module DeleteSolution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_solution_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_solution_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_solution_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_solution_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1561,75 +1178,58 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html }CreateSolution}."]
 
 module DescribeAlgorithm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_algorithm_request,
-      describe_algorithm_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_algorithm_request, describe_algorithm_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_algorithm_request ->
-    ( describe_algorithm_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_algorithm_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_algorithm_request ->
     ( describe_algorithm_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the given algorithm."]
 
 module DescribeBatchInferenceJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_batch_inference_job_request,
       describe_batch_inference_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_batch_inference_job_request ->
-    ( describe_batch_inference_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_batch_inference_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_batch_inference_job_request ->
     ( describe_batch_inference_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1638,38 +1238,31 @@ end
    the recommendations."]
 
 module DescribeBatchSegmentJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_batch_segment_job_request,
       describe_batch_segment_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_batch_segment_job_request ->
-    ( describe_batch_segment_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_batch_segment_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_batch_segment_job_request ->
     ( describe_batch_segment_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1677,38 +1270,28 @@ end
    input and output configurations, and the ARN of the solution version used to generate segments."]
 
 module DescribeCampaign : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_campaign_request,
-      describe_campaign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_campaign_request, describe_campaign_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_campaign_request ->
-    ( describe_campaign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_campaign_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_campaign_request ->
     ( describe_campaign_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1723,38 +1306,31 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html }CreateCampaign}."]
 
 module DescribeDataDeletionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_data_deletion_job_request,
       describe_data_deletion_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_data_deletion_job_request ->
-    ( describe_data_deletion_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_data_deletion_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_data_deletion_job_request ->
     ( describe_data_deletion_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1763,38 +1339,28 @@ end
    }CreateDataDeletionJob}, including the job status."]
 
 module DescribeDataset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_dataset_request,
-      describe_dataset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_dataset_request, describe_dataset_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_request ->
-    ( describe_dataset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_dataset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_request ->
     ( describe_dataset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1802,38 +1368,31 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html }CreateDataset}."]
 
 module DescribeDatasetExportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_dataset_export_job_request,
       describe_dataset_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_export_job_request ->
-    ( describe_dataset_export_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_dataset_export_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_export_job_request ->
     ( describe_dataset_export_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1842,38 +1401,31 @@ end
    }CreateDatasetExportJob}, including the export job status."]
 
 module DescribeDatasetGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_dataset_group_request,
       describe_dataset_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_group_request ->
-    ( describe_dataset_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_dataset_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_group_request ->
     ( describe_dataset_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1882,38 +1434,31 @@ end
    }CreateDatasetGroup}."]
 
 module DescribeDatasetImportJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_dataset_import_job_request,
       describe_dataset_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_import_job_request ->
-    ( describe_dataset_import_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_dataset_import_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_dataset_import_job_request ->
     ( describe_dataset_import_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1922,38 +1467,31 @@ end
    }CreateDatasetImportJob}, including the import job status."]
 
 module DescribeEventTracker : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_event_tracker_request,
       describe_event_tracker_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_event_tracker_request ->
-    ( describe_event_tracker_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_event_tracker_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_event_tracker_request ->
     ( describe_event_tracker_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1963,149 +1501,115 @@ end
    }CreateEventTracker}."]
 
 module DescribeFeatureTransformation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_feature_transformation_request,
       describe_feature_transformation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_feature_transformation_request ->
-    ( describe_feature_transformation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_feature_transformation_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_feature_transformation_request ->
     ( describe_feature_transformation_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the given feature transformation."]
 
 module DescribeFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_filter_request,
-      describe_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_filter_request, describe_filter_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_filter_request ->
-    ( describe_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_filter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_filter_request ->
     ( describe_filter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes a filter's properties."]
 
 module DescribeMetricAttribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_metric_attribution_request,
       describe_metric_attribution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_metric_attribution_request ->
-    ( describe_metric_attribution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_metric_attribution_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_metric_attribution_request ->
     ( describe_metric_attribution_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes a metric attribution."]
 
 module DescribeRecipe : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_recipe_request,
-      describe_recipe_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_recipe_request, describe_recipe_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_recipe_request ->
-    ( describe_recipe_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_recipe_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_recipe_request ->
     ( describe_recipe_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2123,38 +1627,28 @@ end
    }GetRecommendations} API."]
 
 module DescribeRecommender : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_recommender_request,
-      describe_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_recommender_request, describe_recommender_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_recommender_request ->
-    ( describe_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_recommender_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_recommender_request ->
     ( describe_recommender_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2172,38 +1666,28 @@ end
    }CreateRecommender}."]
 
 module DescribeSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_schema_request,
-      describe_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_schema_request, describe_schema_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_schema_request ->
-    ( describe_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_schema_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_schema_request ->
     ( describe_schema_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2211,38 +1695,28 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html }CreateSchema}."]
 
 module DescribeSolution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_solution_request,
-      describe_solution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_solution_request, describe_solution_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_solution_request ->
-    ( describe_solution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_solution_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_solution_request ->
     ( describe_solution_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2250,38 +1724,31 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html }CreateSolution}."]
 
 module DescribeSolutionVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_solution_version_request,
       describe_solution_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_solution_version_request ->
-    ( describe_solution_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_solution_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_solution_version_request ->
     ( describe_solution_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2289,87 +1756,65 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html }CreateSolution}"]
 
 module GetSolutionMetrics : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_solution_metrics_request,
-      get_solution_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_solution_metrics_request, get_solution_metrics_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_solution_metrics_request ->
-    ( get_solution_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_solution_metrics_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_solution_metrics_request ->
     ( get_solution_metrics_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets the metrics for the specified solution version."]
 
 module ListBatchInferenceJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_batch_inference_jobs_request,
       list_batch_inference_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_batch_inference_jobs_request ->
-    ( list_batch_inference_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_batch_inference_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_batch_inference_jobs_request ->
     ( list_batch_inference_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_batch_inference_jobs_request,
       list_batch_inference_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2377,12 +1822,7 @@ module ListBatchInferenceJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_batch_inference_jobs_request ->
-    ( list_batch_inference_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_batch_inference_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2394,46 +1834,37 @@ end
   "Gets a list of the batch inference jobs that have been performed off of a solution version."]
 
 module ListBatchSegmentJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_batch_segment_jobs_request,
       list_batch_segment_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_batch_segment_jobs_request ->
-    ( list_batch_segment_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_batch_segment_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_batch_segment_jobs_request ->
     ( list_batch_segment_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_batch_segment_jobs_request,
       list_batch_segment_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2441,12 +1872,7 @@ module ListBatchSegmentJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_batch_segment_jobs_request ->
-    ( list_batch_segment_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_batch_segment_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2459,59 +1885,37 @@ end
    you specify."]
 
 module ListCampaigns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_campaigns_request,
-      list_campaigns_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_campaigns_request, list_campaigns_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_campaigns_request ->
-    ( list_campaigns_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_campaigns_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_campaigns_request ->
-    ( list_campaigns_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_campaigns_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_campaigns_request,
-      list_campaigns_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_campaigns_request, list_campaigns_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_campaigns_request ->
-    ( list_campaigns_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_campaigns_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2526,38 +1930,31 @@ end
    {{: https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html }CreateCampaign}."]
 
 module ListDataDeletionJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_data_deletion_jobs_request,
       list_data_deletion_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_deletion_jobs_request ->
-    ( list_data_deletion_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_data_deletion_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_data_deletion_jobs_request ->
     ( list_data_deletion_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2568,46 +1965,37 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/delete-records.html }Deleting users}."]
 
 module ListDatasetExportJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_dataset_export_jobs_request,
       list_dataset_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_export_jobs_request ->
-    ( list_dataset_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_dataset_export_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_export_jobs_request ->
     ( list_dataset_export_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_dataset_export_jobs_request,
       list_dataset_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2615,12 +2003,7 @@ module ListDatasetExportJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_export_jobs_request ->
-    ( list_dataset_export_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_dataset_export_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2638,53 +2021,38 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html }CreateDataset}."]
 
 module ListDatasetGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_dataset_groups_request,
-      list_dataset_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_dataset_groups_request, list_dataset_groups_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_groups_request ->
-    ( list_dataset_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_dataset_groups_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_groups_request ->
     ( list_dataset_groups_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_dataset_groups_request,
-      list_dataset_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_dataset_groups_request, list_dataset_groups_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_groups_request ->
-    ( list_dataset_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_dataset_groups_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2699,46 +2067,37 @@ end
    }CreateDatasetGroup}."]
 
 module ListDatasetImportJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_dataset_import_jobs_request,
       list_dataset_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_import_jobs_request ->
-    ( list_dataset_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_dataset_import_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_import_jobs_request ->
     ( list_dataset_import_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_dataset_import_jobs_request,
       list_dataset_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2746,12 +2105,7 @@ module ListDatasetImportJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_dataset_import_jobs_request ->
-    ( list_dataset_import_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_dataset_import_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2769,59 +2123,35 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html }CreateDataset}."]
 
 module ListDatasets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_datasets_request,
-      list_datasets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_datasets_request, list_datasets_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_datasets_request ->
-    ( list_datasets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_datasets_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_datasets_request ->
-    ( list_datasets_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_datasets_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_datasets_request,
-      list_datasets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_datasets_request, list_datasets_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_datasets_request ->
-    ( list_datasets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_datasets_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2836,59 +2166,39 @@ end
    }CreateDataset}."]
 
 module ListEventTrackers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_event_trackers_request,
-      list_event_trackers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_event_trackers_request, list_event_trackers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_event_trackers_request ->
-    ( list_event_trackers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_event_trackers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_event_trackers_request ->
     ( list_event_trackers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_event_trackers_request,
-      list_event_trackers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_event_trackers_request, list_event_trackers_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_event_trackers_request ->
-    ( list_event_trackers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_event_trackers_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2904,59 +2214,35 @@ end
    }CreateEventTracker}."]
 
 module ListFilters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_filters_request,
-      list_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_filters_request, list_filters_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_filters_request ->
-    ( list_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_filters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_filters_request ->
-    ( list_filters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_filters_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_filters_request,
-      list_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_filters_request, list_filters_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_filters_request ->
-    ( list_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_filters_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2967,46 +2253,37 @@ end
 [@@ocaml.doc "Lists all filters that belong to a given dataset group."]
 
 module ListMetricAttributionMetrics : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_metric_attribution_metrics_request,
       list_metric_attribution_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_metric_attribution_metrics_request ->
-    ( list_metric_attribution_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_metric_attribution_metrics_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_metric_attribution_metrics_request ->
     ( list_metric_attribution_metrics_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_metric_attribution_metrics_request,
       list_metric_attribution_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3014,12 +2291,7 @@ module ListMetricAttributionMetrics : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_metric_attribution_metrics_request ->
-    ( list_metric_attribution_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_metric_attribution_metrics_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3030,46 +2302,37 @@ end
 [@@ocaml.doc "Lists the metrics for the metric attribution."]
 
 module ListMetricAttributions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_metric_attributions_request,
       list_metric_attributions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_metric_attributions_request ->
-    ( list_metric_attributions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_metric_attributions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_metric_attributions_request ->
     ( list_metric_attributions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_metric_attributions_request,
       list_metric_attributions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3077,12 +2340,7 @@ module ListMetricAttributions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_metric_attributions_request ->
-    ( list_metric_attributions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_metric_attributions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3093,59 +2351,35 @@ end
 [@@ocaml.doc "Lists metric attributions."]
 
 module ListRecipes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_recipes_request,
-      list_recipes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_recipes_request, list_recipes_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_recipes_request ->
-    ( list_recipes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_recipes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_recipes_request ->
-    ( list_recipes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_recipes_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_recipes_request,
-      list_recipes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_recipes_request, list_recipes_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_recipes_request ->
-    ( list_recipes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_recipes_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3158,59 +2392,39 @@ end
    including the recipe's Amazon Resource Name (ARN)."]
 
 module ListRecommenders : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_recommenders_request,
-      list_recommenders_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_recommenders_request, list_recommenders_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_recommenders_request ->
-    ( list_recommenders_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_recommenders_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_recommenders_request ->
     ( list_recommenders_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_recommenders_request,
-      list_recommenders_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_recommenders_request, list_recommenders_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_recommenders_request ->
-    ( list_recommenders_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_recommenders_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3227,53 +2441,34 @@ end
    }CreateRecommender}."]
 
 module ListSchemas : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_schemas_request,
-      list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_schemas_request, list_schemas_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_request ->
-    ( list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_schemas_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_request ->
-    ( list_schemas_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_schemas_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_schemas_request,
-      list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_schemas_request, list_schemas_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_request ->
-    ( list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_schemas_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3287,51 +2482,38 @@ end
    {{: https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html }CreateSchema}."]
 
 module ListSolutionVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_solution_versions_request,
       list_solution_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_solution_versions_request ->
-    ( list_solution_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_solution_versions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_solution_versions_request ->
     ( list_solution_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_solution_versions_request,
       list_solution_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3339,13 +2521,7 @@ module ListSolutionVersions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_solution_versions_request ->
-    ( list_solution_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_solution_versions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3359,59 +2535,37 @@ end
    properties for each solution version, including the Amazon Resource Name (ARN)."]
 
 module ListSolutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_solutions_request,
-      list_solutions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_solutions_request, list_solutions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_solutions_request ->
-    ( list_solutions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_solutions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_solutions_request ->
-    ( list_solutions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_solutions_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_solutions_request,
-      list_solutions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_solutions_request, list_solutions_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_solutions_request ->
-    ( list_solutions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_solutions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3427,42 +2581,32 @@ end
    }CreateSolution}."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3470,42 +2614,29 @@ end
    }tags} attached to a resource."]
 
 module StartRecommender : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_recommender_request,
-      start_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (start_recommender_request, start_recommender_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_recommender_request ->
-    ( start_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (start_recommender_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_recommender_request ->
     ( start_recommender_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3513,42 +2644,29 @@ end
    but resumes billing and automatic retraining for the recommender."]
 
 module StopRecommender : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( stop_recommender_request,
-      stop_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (stop_recommender_request, stop_recommender_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_recommender_request ->
-    ( stop_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (stop_recommender_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_recommender_request ->
     ( stop_recommender_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3556,42 +2674,32 @@ end
    retraining for the recommender."]
 
 module StopSolutionVersionCreation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_solution_version_creation_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_solution_version_creation_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_solution_version_creation_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3605,96 +2713,56 @@ end
    creation. You cannot resume creating a solution version once it has been stopped."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Add a list of tags to a resource."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagKeysException of too_many_tag_keys_exception ] ->
-    string
+    | `TooManyTagKeysException of too_many_tag_keys_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagKeysException of too_many_tag_keys_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagKeysException of too_many_tag_keys_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagKeysException of too_many_tag_keys_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes the specified tags that are attached to a resource. For more information, see {{: \
@@ -3702,42 +2770,29 @@ end
    Personalize resources}."]
 
 module UpdateCampaign : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_campaign_request,
-      update_campaign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_campaign_request, update_campaign_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_campaign_request ->
-    ( update_campaign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_campaign_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_campaign_request ->
     ( update_campaign_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3765,43 +2820,28 @@ end
    https://docs.aws.amazon.com/personalize/latest/dg/campaigns.html }Creating a campaign}."]
 
 module UpdateDataset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_dataset_request,
-      update_dataset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_dataset_request, update_dataset_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_dataset_request ->
-    ( update_dataset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_dataset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_dataset_request ->
-    ( update_dataset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_dataset_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Update a dataset to replace its schema with a new or existing one. For more information, see \
@@ -3809,87 +2849,61 @@ end
    dataset's schema}."]
 
 module UpdateMetricAttribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_metric_attribution_request,
       update_metric_attribution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_metric_attribution_request ->
-    ( update_metric_attribution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_metric_attribution_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_metric_attribution_request ->
     ( update_metric_attribution_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a metric attribution."]
 
 module UpdateRecommender : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_recommender_request,
-      update_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_recommender_request, update_recommender_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_recommender_request ->
-    ( update_recommender_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_recommender_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_recommender_request ->
     ( update_recommender_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3903,46 +2917,30 @@ end
    }DescribeRecommender} operation."]
 
 module UpdateSolution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_solution_request,
-      update_solution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_solution_request, update_solution_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_solution_request ->
-    ( update_solution_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_solution_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_solution_request ->
     ( update_solution_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

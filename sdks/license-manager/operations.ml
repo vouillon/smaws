@@ -1,7 +1,27 @@
 open Types
 open Service_metadata
 
-module AcceptGrant = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `EntitlementNotAllowedException of entitlement_not_allowed_exception
+    | `NoEntitlementsAllowedException of no_entitlements_allowed_exception
+    | `RedirectException of redirect_exception
+    | `UnsupportedDigitalSignatureMethodException of unsupported_digital_signature_method_exception
+    | `FilterLimitExceededException of filter_limit_exceeded_exception
+    | `FailedDependencyException of failed_dependency_exception
+    | `InvalidResourceStateException of invalid_resource_state_exception
+    | `LicenseUsageException of license_usage_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
     | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
@@ -12,6 +32,20 @@ module AcceptGrant = struct
         "com.amazonaws.licensemanager#ResourceLimitExceededException"
     | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
     | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
+    | `ConflictException _ -> "com.amazonaws.licensemanager#ConflictException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
+    | `EntitlementNotAllowedException _ ->
+        "com.amazonaws.licensemanager#EntitlementNotAllowedException"
+    | `NoEntitlementsAllowedException _ ->
+        "com.amazonaws.licensemanager#NoEntitlementsAllowedException"
+    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
+    | `UnsupportedDigitalSignatureMethodException _ ->
+        "com.amazonaws.licensemanager#UnsupportedDigitalSignatureMethodException"
+    | `FilterLimitExceededException _ -> "com.amazonaws.licensemanager#FilterLimitExceededException"
+    | `FailedDependencyException _ -> "com.amazonaws.licensemanager#FailedDependencyException"
+    | `InvalidResourceStateException _ ->
+        "com.amazonaws.licensemanager#InvalidResourceStateException"
+    | `LicenseUsageException _ -> "com.amazonaws.licensemanager#LicenseUsageException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -34,10 +68,58 @@ module AcceptGrant = struct
             (Json_deserializers.server_internal_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "EntitlementNotAllowedException" ->
+          `EntitlementNotAllowedException
+            (Json_deserializers.entitlement_not_allowed_exception_of_yojson tree path)
+      | _, "NoEntitlementsAllowedException" ->
+          `NoEntitlementsAllowedException
+            (Json_deserializers.no_entitlements_allowed_exception_of_yojson tree path)
+      | _, "RedirectException" ->
+          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
+      | _, "UnsupportedDigitalSignatureMethodException" ->
+          `UnsupportedDigitalSignatureMethodException
+            (Json_deserializers.unsupported_digital_signature_method_exception_of_yojson tree path)
+      | _, "FilterLimitExceededException" ->
+          `FilterLimitExceededException
+            (Json_deserializers.filter_limit_exceeded_exception_of_yojson tree path)
+      | _, "FailedDependencyException" ->
+          `FailedDependencyException
+            (Json_deserializers.failed_dependency_exception_of_yojson tree path)
+      | _, "InvalidResourceStateException" ->
+          `InvalidResourceStateException
+            (Json_deserializers.invalid_resource_state_exception_of_yojson tree path)
+      | _, "LicenseUsageException" ->
+          `LicenseUsageException (Json_deserializers.license_usage_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcceptGrant = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -55,44 +137,25 @@ module AcceptGrant = struct
 end
 
 module CheckInLicense = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `ConflictException _ -> "com.amazonaws.licensemanager#ConflictException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `ConflictException of conflict_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -111,59 +174,28 @@ module CheckInLicense = struct
 end
 
 module CheckoutBorrowLicense = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `EntitlementNotAllowedException _ ->
-        "com.amazonaws.licensemanager#EntitlementNotAllowedException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `NoEntitlementsAllowedException _ ->
-        "com.amazonaws.licensemanager#NoEntitlementsAllowedException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `UnsupportedDigitalSignatureMethodException _ ->
-        "com.amazonaws.licensemanager#UnsupportedDigitalSignatureMethodException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `EntitlementNotAllowedException of entitlement_not_allowed_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoEntitlementsAllowedException of no_entitlements_allowed_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `RedirectException of redirect_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `UnsupportedDigitalSignatureMethodException of unsupported_digital_signature_method_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "EntitlementNotAllowedException" ->
-          `EntitlementNotAllowedException
-            (Json_deserializers.entitlement_not_allowed_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoEntitlementsAllowedException" ->
-          `NoEntitlementsAllowedException
-            (Json_deserializers.no_entitlements_allowed_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "RedirectException" ->
-          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "UnsupportedDigitalSignatureMethodException" ->
-          `UnsupportedDigitalSignatureMethodException
-            (Json_deserializers.unsupported_digital_signature_method_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -182,54 +214,27 @@ module CheckoutBorrowLicense = struct
 end
 
 module CheckoutLicense = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `NoEntitlementsAllowedException _ ->
-        "com.amazonaws.licensemanager#NoEntitlementsAllowedException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `UnsupportedDigitalSignatureMethodException _ ->
-        "com.amazonaws.licensemanager#UnsupportedDigitalSignatureMethodException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoEntitlementsAllowedException of no_entitlements_allowed_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `RedirectException of redirect_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `UnsupportedDigitalSignatureMethodException of unsupported_digital_signature_method_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoEntitlementsAllowedException" ->
-          `NoEntitlementsAllowedException
-            (Json_deserializers.no_entitlements_allowed_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "RedirectException" ->
-          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "UnsupportedDigitalSignatureMethodException" ->
-          `UnsupportedDigitalSignatureMethodException
-            (Json_deserializers.unsupported_digital_signature_method_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -248,42 +253,24 @@ module CheckoutLicense = struct
 end
 
 module CreateGrant = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -301,42 +288,24 @@ module CreateGrant = struct
 end
 
 module CreateGrantVersion = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -355,40 +324,24 @@ module CreateGrantVersion = struct
 end
 
 module CreateLicense = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `RedirectException of redirect_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "RedirectException" ->
-          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -406,37 +359,23 @@ module CreateLicense = struct
 end
 
 module CreateLicenseAssetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -455,37 +394,23 @@ module CreateLicenseAssetGroup = struct
 end
 
 module CreateLicenseAssetRuleset = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -504,39 +429,23 @@ module CreateLicenseAssetRuleset = struct
 end
 
 module CreateLicenseConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -555,37 +464,23 @@ module CreateLicenseConfiguration = struct
 end
 
 module CreateLicenseConversionTaskForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -606,46 +501,25 @@ module CreateLicenseConversionTaskForResource = struct
 end
 
 module CreateLicenseManagerReportGenerator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -665,42 +539,25 @@ module CreateLicenseManagerReportGenerator = struct
 end
 
 module CreateLicenseVersion = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `ConflictException _ -> "com.amazonaws.licensemanager#ConflictException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `ConflictException of conflict_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `RedirectException of redirect_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "RedirectException" ->
-          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -719,44 +576,25 @@ module CreateLicenseVersion = struct
 end
 
 module CreateToken = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `RedirectException of redirect_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "RedirectException" ->
-          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -774,42 +612,24 @@ module CreateToken = struct
 end
 
 module DeleteGrant = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -827,43 +647,25 @@ module DeleteGrant = struct
 end
 
 module DeleteLicense = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `ConflictException _ -> "com.amazonaws.licensemanager#ConflictException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `ConflictException of conflict_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `RedirectException of redirect_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "RedirectException" ->
-          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -881,37 +683,23 @@ module DeleteLicense = struct
 end
 
 module DeleteLicenseAssetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -930,37 +718,23 @@ module DeleteLicenseAssetGroup = struct
 end
 
 module DeleteLicenseAssetRuleset = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -979,34 +753,22 @@ module DeleteLicenseAssetRuleset = struct
 end
 
 module DeleteLicenseConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1025,46 +787,25 @@ module DeleteLicenseConfiguration = struct
 end
 
 module DeleteLicenseManagerReportGenerator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1084,39 +825,24 @@ module DeleteLicenseManagerReportGenerator = struct
 end
 
 module DeleteToken = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `RedirectException _ -> "com.amazonaws.licensemanager#RedirectException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `RedirectException of redirect_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "RedirectException" ->
-          `RedirectException (Json_deserializers.redirect_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1134,41 +860,24 @@ module DeleteToken = struct
 end
 
 module ExtendLicenseConsumption = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1187,32 +896,22 @@ module ExtendLicenseConsumption = struct
 end
 
 module GetAccessToken = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1231,42 +930,24 @@ module GetAccessToken = struct
 end
 
 module GetGrant = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1284,37 +965,23 @@ module GetGrant = struct
 end
 
 module GetLicense = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1332,37 +999,23 @@ module GetLicense = struct
 end
 
 module GetLicenseAssetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1381,37 +1034,23 @@ module GetLicenseAssetGroup = struct
 end
 
 module GetLicenseAssetRuleset = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1430,34 +1069,22 @@ module GetLicenseAssetRuleset = struct
 end
 
 module GetLicenseConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1476,34 +1103,22 @@ module GetLicenseConfiguration = struct
 end
 
 module GetLicenseConversionTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1522,46 +1137,25 @@ module GetLicenseConversionTask = struct
 end
 
 module GetLicenseManagerReportGenerator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1581,37 +1175,23 @@ module GetLicenseManagerReportGenerator = struct
 end
 
 module GetLicenseUsage = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1630,29 +1210,21 @@ module GetLicenseUsage = struct
 end
 
 module GetServiceSettings = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1671,37 +1243,23 @@ module GetServiceSettings = struct
 end
 
 module ListAssetsForLicenseAssetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1720,38 +1278,23 @@ module ListAssetsForLicenseAssetGroup = struct
 end
 
 module ListAssociationsForLicenseConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `FilterLimitExceededException _ -> "com.amazonaws.licensemanager#FilterLimitExceededException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `FilterLimitExceededException of filter_limit_exceeded_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "FilterLimitExceededException" ->
-          `FilterLimitExceededException
-            (Json_deserializers.filter_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1772,42 +1315,24 @@ module ListAssociationsForLicenseConfiguration = struct
 end
 
 module ListDistributedGrants = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1826,34 +1351,22 @@ module ListDistributedGrants = struct
 end
 
 module ListFailuresForLicenseConfigurationOperations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1876,37 +1389,23 @@ module ListFailuresForLicenseConfigurationOperations = struct
 end
 
 module ListLicenseAssetGroups = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1925,37 +1424,23 @@ module ListLicenseAssetGroups = struct
 end
 
 module ListLicenseAssetRulesets = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1974,38 +1459,23 @@ module ListLicenseAssetRulesets = struct
 end
 
 module ListLicenseConfigurations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `FilterLimitExceededException _ -> "com.amazonaws.licensemanager#FilterLimitExceededException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `FilterLimitExceededException of filter_limit_exceeded_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "FilterLimitExceededException" ->
-          `FilterLimitExceededException
-            (Json_deserializers.filter_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2024,38 +1494,23 @@ module ListLicenseConfigurations = struct
 end
 
 module ListLicenseConfigurationsForOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `FilterLimitExceededException _ -> "com.amazonaws.licensemanager#FilterLimitExceededException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `FilterLimitExceededException of filter_limit_exceeded_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "FilterLimitExceededException" ->
-          `FilterLimitExceededException
-            (Json_deserializers.filter_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2076,34 +1531,22 @@ module ListLicenseConfigurationsForOrganization = struct
 end
 
 module ListLicenseConversionTasks = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2122,46 +1565,25 @@ module ListLicenseConversionTasks = struct
 end
 
 module ListLicenseManagerReportGenerators = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2181,34 +1603,22 @@ module ListLicenseManagerReportGenerators = struct
 end
 
 module ListLicenseSpecificationsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2228,34 +1638,22 @@ module ListLicenseSpecificationsForResource = struct
 end
 
 module ListLicenseVersions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2274,37 +1672,23 @@ module ListLicenseVersions = struct
 end
 
 module ListLicenses = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2322,42 +1706,24 @@ module ListLicenses = struct
 end
 
 module ListReceivedGrants = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2376,42 +1742,24 @@ module ListReceivedGrants = struct
 end
 
 module ListReceivedGrantsForOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2431,42 +1779,24 @@ module ListReceivedGrantsForOrganization = struct
 end
 
 module ListReceivedLicenses = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2485,42 +1815,24 @@ module ListReceivedLicenses = struct
 end
 
 module ListReceivedLicensesForOrganization = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2540,42 +1852,24 @@ module ListReceivedLicensesForOrganization = struct
 end
 
 module ListResourceInventory = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `FailedDependencyException _ -> "com.amazonaws.licensemanager#FailedDependencyException"
-    | `FilterLimitExceededException _ -> "com.amazonaws.licensemanager#FilterLimitExceededException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `FailedDependencyException of failed_dependency_exception
+    | `FilterLimitExceededException of filter_limit_exceeded_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "FailedDependencyException" ->
-          `FailedDependencyException
-            (Json_deserializers.failed_dependency_exception_of_yojson tree path)
-      | _, "FilterLimitExceededException" ->
-          `FilterLimitExceededException
-            (Json_deserializers.filter_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2594,37 +1888,23 @@ module ListResourceInventory = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2643,32 +1923,22 @@ module ListTagsForResource = struct
 end
 
 module ListTokens = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2686,38 +1956,23 @@ module ListTokens = struct
 end
 
 module ListUsageForLicenseConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `FilterLimitExceededException _ -> "com.amazonaws.licensemanager#FilterLimitExceededException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `FilterLimitExceededException of filter_limit_exceeded_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "FilterLimitExceededException" ->
-          `FilterLimitExceededException
-            (Json_deserializers.filter_limit_exceeded_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2737,42 +1992,24 @@ module ListUsageForLicenseConfiguration = struct
 end
 
 module RejectGrant = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2790,37 +2027,23 @@ module RejectGrant = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2838,37 +2061,23 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2886,37 +2095,23 @@ module UntagResource = struct
 end
 
 module UpdateLicenseAssetGroup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2935,37 +2130,23 @@ module UpdateLicenseAssetGroup = struct
 end
 
 module UpdateLicenseAssetRuleset = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2984,42 +2165,24 @@ module UpdateLicenseAssetRuleset = struct
 end
 
 module UpdateLicenseConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `ConflictException _ -> "com.amazonaws.licensemanager#ConflictException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `ConflictException of conflict_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3038,46 +2201,25 @@ module UpdateLicenseConfiguration = struct
 end
 
 module UpdateLicenseManagerReportGenerator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ResourceLimitExceededException _ ->
-        "com.amazonaws.licensemanager#ResourceLimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.licensemanager#ResourceNotFoundException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ResourceLimitExceededException of resource_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceLimitExceededException" ->
-          `ResourceLimitExceededException
-            (Json_deserializers.resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3097,45 +2239,25 @@ module UpdateLicenseManagerReportGenerator = struct
 end
 
 module UpdateLicenseSpecificationsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `ConflictException _ -> "com.amazonaws.licensemanager#ConflictException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `InvalidResourceStateException _ ->
-        "com.amazonaws.licensemanager#InvalidResourceStateException"
-    | `LicenseUsageException _ -> "com.amazonaws.licensemanager#LicenseUsageException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `ConflictException of conflict_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidResourceStateException of invalid_resource_state_exception
+    | `LicenseUsageException of license_usage_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "InvalidResourceStateException" ->
-          `InvalidResourceStateException
-            (Json_deserializers.invalid_resource_state_exception_of_yojson tree path)
-      | _, "LicenseUsageException" ->
-          `LicenseUsageException (Json_deserializers.license_usage_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3155,40 +2277,24 @@ module UpdateLicenseSpecificationsForResource = struct
 end
 
 module UpdateServiceSettings = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.licensemanager#AccessDeniedException"
-    | `AuthorizationException _ -> "com.amazonaws.licensemanager#AuthorizationException"
-    | `ConflictException _ -> "com.amazonaws.licensemanager#ConflictException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.licensemanager#InvalidParameterValueException"
-    | `RateLimitExceededException _ -> "com.amazonaws.licensemanager#RateLimitExceededException"
-    | `ServerInternalException _ -> "com.amazonaws.licensemanager#ServerInternalException"
-    | `ValidationException _ -> "com.amazonaws.licensemanager#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AuthorizationException of authorization_exception
+    | `ConflictException of conflict_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `RateLimitExceededException of rate_limit_exceeded_exception
+    | `ServerInternalException of server_internal_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AuthorizationException" ->
-          `AuthorizationException (Json_deserializers.authorization_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "RateLimitExceededException" ->
-          `RateLimitExceededException
-            (Json_deserializers.rate_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerInternalException" ->
-          `ServerInternalException
-            (Json_deserializers.server_internal_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

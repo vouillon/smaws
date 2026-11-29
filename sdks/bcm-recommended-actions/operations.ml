@@ -1,7 +1,14 @@
 open Types
 open Service_metadata
 
-module ListRecommendedActions = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.bcmrecommendedactions#AccessDeniedException"
     | `InternalServerException _ -> "com.amazonaws.bcmrecommendedactions#InternalServerException"
@@ -24,6 +31,18 @@ module ListRecommendedActions = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module ListRecommendedActions = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

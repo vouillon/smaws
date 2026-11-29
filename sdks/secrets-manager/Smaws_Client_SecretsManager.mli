@@ -420,67 +420,64 @@ val make_batch_get_secret_value_request :
   batch_get_secret_value_request
 (** {1:operations Operations} *)
 
-module BatchGetSecretValue : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DecryptionFailure of decryption_failure
     | `InternalServiceError of internal_service_error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `EncryptionFailure of encryption_failure
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `PreconditionNotMetException of precondition_not_met_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `PublicPolicyException of public_policy_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module BatchGetSecretValue : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DecryptionFailure of decryption_failure
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_secret_value_request,
       batch_get_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_secret_value_request ->
-    ( batch_get_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (batch_get_secret_value_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_secret_value_request ->
     ( batch_get_secret_value_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( batch_get_secret_value_request,
       batch_get_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -488,16 +485,7 @@ module BatchGetSecretValue : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     batch_get_secret_value_request ->
-    ( batch_get_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (batch_get_secret_value_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -525,46 +513,30 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module CancelRotateSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( cancel_rotate_secret_request,
-      cancel_rotate_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (cancel_rotate_secret_request, cancel_rotate_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_rotate_secret_request ->
-    ( cancel_rotate_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (cancel_rotate_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_rotate_secret_request ->
     ( cancel_rotate_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -589,7 +561,7 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module CreateSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DecryptionFailure of decryption_failure
     | `EncryptionFailure of encryption_failure
@@ -600,60 +572,23 @@ module CreateSecret : sig
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `PreconditionNotMetException of precondition_not_met_exception
     | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_secret_request,
-      create_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PreconditionNotMetException of precondition_not_met_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_secret_request, create_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_secret_request ->
-    ( create_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PreconditionNotMetException of precondition_not_met_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_secret_request ->
-    ( create_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PreconditionNotMetException of precondition_not_met_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_secret_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new secret. A {i secret} can be a password, a set of credentials such as a user name \
@@ -710,46 +645,33 @@ end
    }Mitigate the risks of using command-line tools to store Secrets Manager secrets}."]
 
 module DeleteResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_resource_policy_request,
       delete_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
-    ( delete_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_resource_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
     ( delete_resource_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -767,47 +689,28 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module DeleteSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_secret_request,
-      delete_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_secret_request, delete_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_secret_request ->
-    ( delete_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_secret_request ->
-    ( delete_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_secret_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a secret and all of its versions. You can specify a recovery window during which you \
@@ -844,42 +747,29 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module DescribeSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_secret_request,
-      describe_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_secret_request, describe_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_secret_request ->
-    ( describe_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_secret_request ->
     ( describe_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -896,42 +786,29 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module GetRandomPassword : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
-    | `InvalidRequestException of invalid_request_exception ] ->
-    string
+    | `InvalidRequestException of invalid_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_random_password_request,
-      get_random_password_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    Smaws_Lib.Operation.t
+    (get_random_password_request, get_random_password_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_random_password_request ->
-    ( get_random_password_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    result
+    (get_random_password_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_random_password_request ->
     ( get_random_password_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -947,46 +824,30 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module GetResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_resource_policy_request,
-      get_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_resource_policy_request, get_resource_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_request ->
-    ( get_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_resource_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_request ->
     ( get_resource_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1005,50 +866,31 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module GetSecretValue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DecryptionFailure of decryption_failure
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_secret_value_request,
-      get_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_secret_value_request, get_secret_value_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_secret_value_request ->
-    ( get_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_secret_value_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_secret_value_request ->
     ( get_secret_value_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1079,71 +921,37 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module ListSecrets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `InvalidRequestException of invalid_request_exception ] ->
-    string
+    | `InvalidRequestException of invalid_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_secrets_request,
-      list_secrets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_secrets_request, list_secrets_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_secrets_request ->
-    ( list_secrets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    result
+    (list_secrets_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_secrets_request ->
-    ( list_secrets_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_secrets_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_secrets_request,
-      list_secrets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_secrets_request, list_secrets_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_secrets_request ->
-    ( list_secrets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    result
-    Seq.t
+    (list_secrets_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1172,56 +980,39 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module ListSecretVersionIds : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_secret_version_ids_request,
       list_secret_version_ids_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_secret_version_ids_request ->
-    ( list_secret_version_ids_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_secret_version_ids_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_secret_version_ids_request ->
     ( list_secret_version_ids_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_secret_version_ids_request,
       list_secret_version_ids_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1229,14 +1020,7 @@ module ListSecretVersionIds : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_secret_version_ids_request ->
-    ( list_secret_version_ids_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_secret_version_ids_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1259,54 +1043,32 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module PutResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `PublicPolicyException of public_policy_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_resource_policy_request,
-      put_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PublicPolicyException of public_policy_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (put_resource_policy_request, put_resource_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_request ->
-    ( put_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PublicPolicyException of public_policy_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (put_resource_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_request ->
     ( put_resource_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PublicPolicyException of public_policy_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1328,7 +1090,7 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module PutSecretValue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DecryptionFailure of decryption_failure
     | `EncryptionFailure of encryption_failure
@@ -1337,53 +1099,25 @@ module PutSecretValue : sig
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_secret_value_request,
-      put_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (put_secret_value_request, put_secret_value_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_secret_value_request ->
-    ( put_secret_value_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (put_secret_value_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_secret_value_request ->
     ( put_secret_value_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1429,46 +1163,33 @@ end
    }Mitigate the risks of using command-line tools to store Secrets Manager secrets}."]
 
 module RemoveRegionsFromReplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_regions_from_replication_request,
       remove_regions_from_replication_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_regions_from_replication_request ->
-    ( remove_regions_from_replication_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (remove_regions_from_replication_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_regions_from_replication_request ->
     ( remove_regions_from_replication_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1486,46 +1207,33 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module ReplicateSecretToRegions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( replicate_secret_to_regions_request,
       replicate_secret_to_regions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     replicate_secret_to_regions_request ->
-    ( replicate_secret_to_regions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (replicate_secret_to_regions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     replicate_secret_to_regions_request ->
     ( replicate_secret_to_regions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1547,47 +1255,29 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module RestoreSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( restore_secret_request,
-      restore_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (restore_secret_request, restore_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_secret_request ->
-    ( restore_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (restore_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     restore_secret_request ->
-    ( restore_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (restore_secret_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Cancels the scheduled deletion of a secret by removing the [DeletedDate] time stamp. You can \
@@ -1603,47 +1293,28 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module RotateSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( rotate_secret_request,
-      rotate_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (rotate_secret_request, rotate_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     rotate_secret_request ->
-    ( rotate_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (rotate_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     rotate_secret_request ->
-    ( rotate_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (rotate_secret_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Configures and starts the asynchronous process of rotating the secret. For information about \
@@ -1675,46 +1346,33 @@ end
    } Permissions for rotation}."]
 
 module StopReplicationToReplica : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_replication_to_replica_request,
       stop_replication_to_replica_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_replication_to_replica_request ->
-    ( stop_replication_to_replica_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (stop_replication_to_replica_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_replication_to_replica_request ->
     ( stop_replication_to_replica_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1734,46 +1392,30 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_resource_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_resource_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1797,46 +1439,30 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1857,7 +1483,7 @@ end
    }Authentication and access control in Secrets Manager}."]
 
 module UpdateSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DecryptionFailure of decryption_failure
     | `EncryptionFailure of encryption_failure
@@ -1868,60 +1494,23 @@ module UpdateSecret : sig
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `PreconditionNotMetException of precondition_not_met_exception
     | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_secret_request,
-      update_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PreconditionNotMetException of precondition_not_met_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_secret_request, update_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_secret_request ->
-    ( update_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PreconditionNotMetException of precondition_not_met_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_secret_request ->
-    ( update_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DecryptionFailure of decryption_failure
-      | `EncryptionFailure of encryption_failure
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `PreconditionNotMetException of precondition_not_met_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_secret_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Modifies the details of a secret, including metadata and the secret value. To change the secret \
@@ -1970,50 +1559,34 @@ end
    }Mitigate the risks of using command-line tools to store Secrets Manager secrets}."]
 
 module UpdateSecretVersionStage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_secret_version_stage_request,
       update_secret_version_stage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_secret_version_stage_request ->
-    ( update_secret_version_stage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_secret_version_stage_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_secret_version_stage_request ->
     ( update_secret_version_stage_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2046,50 +1619,34 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module ValidateResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidRequestException of invalid_request_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( validate_resource_policy_request,
       validate_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     validate_resource_policy_request ->
-    ( validate_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (validate_resource_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     validate_resource_policy_request ->
     ( validate_resource_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

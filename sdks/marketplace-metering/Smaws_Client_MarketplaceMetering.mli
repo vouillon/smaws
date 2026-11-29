@@ -114,8 +114,8 @@ val make_batch_meter_usage_request :
   ?product_code:product_code -> usage_records:usage_record_list -> unit -> batch_meter_usage_request
 (** {1:operations Operations} *)
 
-module BatchMeterUsage : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DisabledApiException of disabled_api_exception
     | `InternalServiceErrorException of internal_service_error_exception
@@ -126,59 +126,54 @@ module BatchMeterUsage : sig
     | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
     | `InvalidUsageDimensionException of invalid_usage_dimension_exception
     | `ThrottlingException of throttling_exception
-    | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] ->
-    string
+    | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception
+    | `CustomerNotEntitledException of customer_not_entitled_exception
+    | `DuplicateRequestException of duplicate_request_exception
+    | `IdempotencyConflictException of idempotency_conflict_exception
+    | `InvalidEndpointRegionException of invalid_endpoint_region_exception
+    | `InvalidPublicKeyVersionException of invalid_public_key_version_exception
+    | `InvalidRegionException of invalid_region_exception
+    | `PlatformNotSupportedException of platform_not_supported_exception
+    | `ExpiredTokenException of expired_token_exception
+    | `InvalidTokenException of invalid_token_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module BatchMeterUsage : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DisabledApiException of disabled_api_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidCustomerIdentifierException of invalid_customer_identifier_exception
+    | `InvalidLicenseException of invalid_license_exception
+    | `InvalidProductCodeException of invalid_product_code_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
+    | `InvalidUsageDimensionException of invalid_usage_dimension_exception
+    | `ThrottlingException of throttling_exception
+    | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_meter_usage_request,
-      batch_meter_usage_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledApiException of disabled_api_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidCustomerIdentifierException of invalid_customer_identifier_exception
-      | `InvalidLicenseException of invalid_license_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
-      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
-      | `ThrottlingException of throttling_exception
-      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_meter_usage_request, batch_meter_usage_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_meter_usage_request ->
-    ( batch_meter_usage_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledApiException of disabled_api_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidCustomerIdentifierException of invalid_customer_identifier_exception
-      | `InvalidLicenseException of invalid_license_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
-      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
-      | `ThrottlingException of throttling_exception
-      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] )
-    result
+    (batch_meter_usage_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_meter_usage_request ->
     ( batch_meter_usage_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledApiException of disabled_api_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidCustomerIdentifierException of invalid_customer_identifier_exception
-      | `InvalidLicenseException of invalid_license_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
-      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
-      | `ThrottlingException of throttling_exception
-      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -213,7 +208,7 @@ end
    } BatchMeterUsage code example} in the {i Amazon Web Services Marketplace Seller Guide}."]
 
 module MeterUsage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CustomerNotEntitledException of customer_not_entitled_exception
     | `DuplicateRequestException of duplicate_request_exception
@@ -225,63 +220,23 @@ module MeterUsage : sig
     | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
     | `InvalidUsageDimensionException of invalid_usage_dimension_exception
     | `ThrottlingException of throttling_exception
-    | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] ->
-    string
+    | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( meter_usage_request,
-      meter_usage_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomerNotEntitledException of customer_not_entitled_exception
-      | `DuplicateRequestException of duplicate_request_exception
-      | `IdempotencyConflictException of idempotency_conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidEndpointRegionException of invalid_endpoint_region_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
-      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
-      | `ThrottlingException of throttling_exception
-      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (meter_usage_request, meter_usage_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     meter_usage_request ->
-    ( meter_usage_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomerNotEntitledException of customer_not_entitled_exception
-      | `DuplicateRequestException of duplicate_request_exception
-      | `IdempotencyConflictException of idempotency_conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidEndpointRegionException of invalid_endpoint_region_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
-      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
-      | `ThrottlingException of throttling_exception
-      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ] )
-    result
+    (meter_usage_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     meter_usage_request ->
-    ( meter_usage_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomerNotEntitledException of customer_not_entitled_exception
-      | `DuplicateRequestException of duplicate_request_exception
-      | `IdempotencyConflictException of idempotency_conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidEndpointRegionException of invalid_endpoint_region_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidUsageAllocationsException of invalid_usage_allocations_exception
-      | `InvalidUsageDimensionException of invalid_usage_dimension_exception
-      | `ThrottlingException of throttling_exception
-      | `TimestampOutOfBoundsException of timestamp_out_of_bounds_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (meter_usage_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "As a seller, your software hosted in the buyer's Amazon Web Services account uses this API \
@@ -336,7 +291,7 @@ end
    }MeterUsage Region support for Amazon ECS and Amazon EKS}."]
 
 module RegisterUsage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CustomerNotEntitledException of customer_not_entitled_exception
     | `DisabledApiException of disabled_api_exception
@@ -345,54 +300,23 @@ module RegisterUsage : sig
     | `InvalidPublicKeyVersionException of invalid_public_key_version_exception
     | `InvalidRegionException of invalid_region_exception
     | `PlatformNotSupportedException of platform_not_supported_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( register_usage_request,
-      register_usage_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomerNotEntitledException of customer_not_entitled_exception
-      | `DisabledApiException of disabled_api_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidPublicKeyVersionException of invalid_public_key_version_exception
-      | `InvalidRegionException of invalid_region_exception
-      | `PlatformNotSupportedException of platform_not_supported_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (register_usage_request, register_usage_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_usage_request ->
-    ( register_usage_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomerNotEntitledException of customer_not_entitled_exception
-      | `DisabledApiException of disabled_api_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidPublicKeyVersionException of invalid_public_key_version_exception
-      | `InvalidRegionException of invalid_region_exception
-      | `PlatformNotSupportedException of platform_not_supported_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (register_usage_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_usage_request ->
-    ( register_usage_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomerNotEntitledException of customer_not_entitled_exception
-      | `DisabledApiException of disabled_api_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidProductCodeException of invalid_product_code_exception
-      | `InvalidPublicKeyVersionException of invalid_public_key_version_exception
-      | `InvalidRegionException of invalid_region_exception
-      | `PlatformNotSupportedException of platform_not_supported_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (register_usage_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Paid container software products sold through Amazon Web Services Marketplace must integrate \
@@ -433,51 +357,30 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module ResolveCustomer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DisabledApiException of disabled_api_exception
     | `ExpiredTokenException of expired_token_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidTokenException of invalid_token_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( resolve_customer_request,
-      resolve_customer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledApiException of disabled_api_exception
-      | `ExpiredTokenException of expired_token_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidTokenException of invalid_token_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (resolve_customer_request, resolve_customer_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     resolve_customer_request ->
-    ( resolve_customer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledApiException of disabled_api_exception
-      | `ExpiredTokenException of expired_token_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidTokenException of invalid_token_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (resolve_customer_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     resolve_customer_request ->
-    ( resolve_customer_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledApiException of disabled_api_exception
-      | `ExpiredTokenException of expired_token_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidTokenException of invalid_token_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (resolve_customer_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{!module-ResolveCustomer} is called by a SaaS application during the registration process. When \

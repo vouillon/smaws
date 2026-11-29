@@ -776,43 +776,80 @@ val make_clone_receipt_rule_set_request :
   clone_receipt_rule_set_request
 (** {1:operations Operations} *)
 
-module CloneReceiptRuleSet : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsException of already_exists_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception
+    | `ConfigurationSetAlreadyExistsException of configuration_set_already_exists_exception
+    | `InvalidConfigurationSetException of invalid_configuration_set_exception
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `EventDestinationAlreadyExistsException of event_destination_already_exists_exception
+    | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
+    | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
+    | `InvalidSNSDestinationException of invalid_sns_destination_exception
+    | `InvalidTrackingOptionsException of invalid_tracking_options_exception
+    | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception
+    | `CustomVerificationEmailInvalidContentException of
+      custom_verification_email_invalid_content_exception
+    | `CustomVerificationEmailTemplateAlreadyExistsException of
+      custom_verification_email_template_already_exists_exception
+    | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
+    | `InvalidLambdaFunctionException of invalid_lambda_function_exception
+    | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
+    | `InvalidSnsTopicException of invalid_sns_topic_exception
+    | `RuleDoesNotExistException of rule_does_not_exist_exception
+    | `InvalidTemplateException of invalid_template_exception
+    | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception
+    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception
+    | `CannotDeleteException of cannot_delete_exception
+    | `CustomVerificationEmailTemplateDoesNotExistException of
+      custom_verification_email_template_does_not_exist_exception
+    | `TemplateDoesNotExistException of template_does_not_exist_exception
+    | `InvalidDeliveryOptionsException of invalid_delivery_options_exception
+    | `InvalidPolicyException of invalid_policy_exception
+    | `MessageRejected of message_rejected
+    | `AccountSendingPausedException of account_sending_paused_exception
+    | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
+    | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
+    | `ProductionAccessNotGrantedException of production_access_not_granted_exception
+    | `InvalidRenderingParameterException of invalid_rendering_parameter_exception
+    | `MissingRenderingAttributeException of missing_rendering_attribute_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CloneReceiptRuleSet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( clone_receipt_rule_set_request,
       clone_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     clone_receipt_rule_set_request ->
-    ( clone_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (clone_receipt_rule_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     clone_receipt_rule_set_request ->
     ( clone_receipt_rule_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -824,42 +861,32 @@ end
   \ You can execute this operation no more than once per second."]
 
 module CreateConfigurationSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetAlreadyExistsException of configuration_set_already_exists_exception
     | `InvalidConfigurationSetException of invalid_configuration_set_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_configuration_set_request,
       create_configuration_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetAlreadyExistsException of configuration_set_already_exists_exception
-      | `InvalidConfigurationSetException of invalid_configuration_set_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_set_request ->
-    ( create_configuration_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetAlreadyExistsException of configuration_set_already_exists_exception
-      | `InvalidConfigurationSetException of invalid_configuration_set_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_configuration_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_set_request ->
     ( create_configuration_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetAlreadyExistsException of configuration_set_already_exists_exception
-      | `InvalidConfigurationSetException of invalid_configuration_set_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -871,54 +898,35 @@ end
   \ You can execute this operation no more than once per second."]
 
 module CreateConfigurationSetEventDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `EventDestinationAlreadyExistsException of event_destination_already_exists_exception
     | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
     | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
     | `InvalidSNSDestinationException of invalid_sns_destination_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_configuration_set_event_destination_request,
       create_configuration_set_event_destination_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationAlreadyExistsException of event_destination_already_exists_exception
-      | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
-      | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
-      | `InvalidSNSDestinationException of invalid_sns_destination_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_set_event_destination_request ->
-    ( create_configuration_set_event_destination_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationAlreadyExistsException of event_destination_already_exists_exception
-      | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
-      | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
-      | `InvalidSNSDestinationException of invalid_sns_destination_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_configuration_set_event_destination_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_set_event_destination_request ->
     ( create_configuration_set_event_destination_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationAlreadyExistsException of event_destination_already_exists_exception
-      | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
-      | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
-      | `InvalidSNSDestinationException of invalid_sns_destination_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -934,42 +942,32 @@ end
   \ You can execute this operation no more than once per second."]
 
 module CreateConfigurationSetTrackingOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-    | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception ] ->
-    string
+    | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_configuration_set_tracking_options_request,
       create_configuration_set_tracking_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-      | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_set_tracking_options_request ->
-    ( create_configuration_set_tracking_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-      | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception ] )
-    result
+    (create_configuration_set_tracking_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_set_tracking_options_request ->
     ( create_configuration_set_tracking_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-      | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -982,54 +980,35 @@ end
    Developer Guide}."]
 
 module CreateCustomVerificationEmailTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CustomVerificationEmailInvalidContentException of
       custom_verification_email_invalid_content_exception
     | `CustomVerificationEmailTemplateAlreadyExistsException of
       custom_verification_email_template_already_exists_exception
     | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_custom_verification_email_template_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailInvalidContentException of
-        custom_verification_email_invalid_content_exception
-      | `CustomVerificationEmailTemplateAlreadyExistsException of
-        custom_verification_email_template_already_exists_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_verification_email_template_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailInvalidContentException of
-        custom_verification_email_invalid_content_exception
-      | `CustomVerificationEmailTemplateAlreadyExistsException of
-        custom_verification_email_template_already_exists_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_custom_verification_email_template_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailInvalidContentException of
-        custom_verification_email_invalid_content_exception
-      | `CustomVerificationEmailTemplateAlreadyExistsException of
-        custom_verification_email_template_already_exists_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1040,38 +1019,31 @@ end
   \ You can execute this operation no more than once per second."]
 
 module CreateReceiptFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsException of already_exists_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_receipt_filter_request,
       create_receipt_filter_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_receipt_filter_request ->
-    ( create_receipt_filter_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_receipt_filter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_receipt_filter_request ->
     ( create_receipt_filter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1082,7 +1054,7 @@ end
   \ You can execute this operation no more than once per second."]
 
 module CreateReceiptRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsException of already_exists_exception
     | `InvalidLambdaFunctionException of invalid_lambda_function_exception
@@ -1090,50 +1062,25 @@ module CreateReceiptRule : sig
     | `InvalidSnsTopicException of invalid_sns_topic_exception
     | `LimitExceededException of limit_exceeded_exception
     | `RuleDoesNotExistException of rule_does_not_exist_exception
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_receipt_rule_request,
-      create_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidLambdaFunctionException of invalid_lambda_function_exception
-      | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
-      | `InvalidSnsTopicException of invalid_sns_topic_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+    (create_receipt_rule_request, create_receipt_rule_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_receipt_rule_request ->
-    ( create_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidLambdaFunctionException of invalid_lambda_function_exception
-      | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
-      | `InvalidSnsTopicException of invalid_sns_topic_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (create_receipt_rule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_receipt_rule_request ->
     ( create_receipt_rule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidLambdaFunctionException of invalid_lambda_function_exception
-      | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
-      | `InvalidSnsTopicException of invalid_sns_topic_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1144,38 +1091,31 @@ end
   \ You can execute this operation no more than once per second."]
 
 module CreateReceiptRuleSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsException of already_exists_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_receipt_rule_set_request,
       create_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_receipt_rule_set_request ->
-    ( create_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_receipt_rule_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_receipt_rule_set_request ->
     ( create_receipt_rule_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1186,42 +1126,29 @@ end
   \ You can execute this operation no more than once per second."]
 
 module CreateTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsException of already_exists_exception
     | `InvalidTemplateException of invalid_template_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_template_request,
-      create_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidTemplateException of invalid_template_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_template_request, create_template_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_template_request ->
-    ( create_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidTemplateException of invalid_template_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_template_request ->
     ( create_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidTemplateException of invalid_template_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1232,34 +1159,30 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteConfigurationSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] ->
-    string
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_configuration_set_request,
       delete_configuration_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_set_request ->
-    ( delete_configuration_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
-    result
+    (delete_configuration_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_set_request ->
     ( delete_configuration_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1270,38 +1193,31 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteConfigurationSetEventDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-    | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception ] ->
-    string
+    | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_configuration_set_event_destination_request,
       delete_configuration_set_event_destination_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_set_event_destination_request ->
-    ( delete_configuration_set_event_destination_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception ] )
-    result
+    (delete_configuration_set_event_destination_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_set_event_destination_request ->
     ( delete_configuration_set_event_destination_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1313,38 +1229,31 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteConfigurationSetTrackingOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ] ->
-    string
+    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_configuration_set_tracking_options_request,
       delete_configuration_set_tracking_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_set_tracking_options_request ->
-    ( delete_configuration_set_tracking_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ] )
-    result
+    (delete_configuration_set_tracking_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_set_tracking_options_request ->
     ( delete_configuration_set_tracking_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1359,25 +1268,28 @@ end
    set to capture open and click events using the standard, Amazon SES-operated domains."]
 
 module DeleteCustomVerificationEmailTemplate : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_custom_verification_email_template_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_verification_email_template_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_verification_email_template_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1388,25 +1300,25 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteIdentity : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_identity_request,
-      delete_identity_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (delete_identity_request, delete_identity_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_identity_request ->
-    (delete_identity_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (delete_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_identity_request ->
     ( delete_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1415,25 +1327,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteIdentityPolicy : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_identity_policy_request,
       delete_identity_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_identity_policy_request ->
-    (delete_identity_policy_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (delete_identity_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_identity_policy_request ->
     ( delete_identity_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1449,25 +1364,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteReceiptFilter : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_receipt_filter_request,
       delete_receipt_filter_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_receipt_filter_request ->
-    (delete_receipt_filter_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (delete_receipt_filter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_receipt_filter_request ->
     ( delete_receipt_filter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1478,34 +1396,27 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteReceiptRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_receipt_rule_request,
-      delete_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_receipt_rule_request, delete_receipt_rule_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_receipt_rule_request ->
-    ( delete_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (delete_receipt_rule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_receipt_rule_request ->
     ( delete_receipt_rule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1516,32 +1427,29 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteReceiptRuleSet : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `CannotDeleteException of cannot_delete_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CannotDeleteException of cannot_delete_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_receipt_rule_set_request,
       delete_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `CannotDeleteException of cannot_delete_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_receipt_rule_set_request ->
-    ( delete_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `CannotDeleteException of cannot_delete_exception ]
-    )
-    result
+    (delete_receipt_rule_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_receipt_rule_set_request ->
     ( delete_receipt_rule_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `CannotDeleteException of cannot_delete_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1553,75 +1461,81 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DeleteTemplate : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_template_request,
-      delete_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (delete_template_request, delete_template_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_template_request ->
-    (delete_template_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (delete_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_template_request ->
     ( delete_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes an email template.\n\n You can execute this operation no more than once per second."]
 
 module DeleteVerifiedEmailAddress : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_verified_email_address_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_verified_email_address_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_verified_email_address_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deprecated. Use the {!module-DeleteIdentity} operation to delete email addresses and domains."]
 
 module DescribeActiveReceiptRuleSet : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_active_receipt_rule_set_request,
       describe_active_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_active_receipt_rule_set_request ->
-    (describe_active_receipt_rule_set_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (describe_active_receipt_rule_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_active_receipt_rule_set_request ->
     ( describe_active_receipt_rule_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1632,34 +1546,30 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DescribeConfigurationSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] ->
-    string
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_configuration_set_request,
       describe_configuration_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_set_request ->
-    ( describe_configuration_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
-    result
+    (describe_configuration_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_set_request ->
     ( describe_configuration_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1670,38 +1580,31 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DescribeReceiptRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `RuleDoesNotExistException of rule_does_not_exist_exception
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_receipt_rule_request,
       describe_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_receipt_rule_request ->
-    ( describe_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (describe_receipt_rule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_receipt_rule_request ->
     ( describe_receipt_rule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1712,34 +1615,30 @@ end
   \ You can execute this operation no more than once per second."]
 
 module DescribeReceiptRuleSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_receipt_rule_set_request,
       describe_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_receipt_rule_set_request ->
-    ( describe_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (describe_receipt_rule_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_receipt_rule_set_request ->
     ( describe_receipt_rule_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1750,25 +1649,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module GetAccountSendingEnabled : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       get_account_sending_enabled_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    (get_account_sending_enabled_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_account_sending_enabled_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( get_account_sending_enabled_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1776,38 +1678,31 @@ end
   \ You can execute this operation no more than once per second."]
 
 module GetCustomVerificationEmailTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CustomVerificationEmailTemplateDoesNotExistException of
-      custom_verification_email_template_does_not_exist_exception ] ->
-    string
+      custom_verification_email_template_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_custom_verification_email_template_request,
       get_custom_verification_email_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_custom_verification_email_template_request ->
-    ( get_custom_verification_email_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception ] )
-    result
+    (get_custom_verification_email_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_custom_verification_email_template_request ->
     ( get_custom_verification_email_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1818,25 +1713,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module GetIdentityDkimAttributes : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_identity_dkim_attributes_request,
       get_identity_dkim_attributes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_identity_dkim_attributes_request ->
-    (get_identity_dkim_attributes_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_identity_dkim_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_identity_dkim_attributes_request ->
     ( get_identity_dkim_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1858,27 +1756,28 @@ end
    }Amazon SES Developer Guide}."]
 
 module GetIdentityMailFromDomainAttributes : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_identity_mail_from_domain_attributes_request,
       get_identity_mail_from_domain_attributes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_identity_mail_from_domain_attributes_request ->
-    ( get_identity_mail_from_domain_attributes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    result
+    (get_identity_mail_from_domain_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_identity_mail_from_domain_attributes_request ->
     ( get_identity_mail_from_domain_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1887,25 +1786,28 @@ end
    attributes for up to 100 identities at a time."]
 
 module GetIdentityNotificationAttributes : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_identity_notification_attributes_request,
       get_identity_notification_attributes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_identity_notification_attributes_request ->
-    (get_identity_notification_attributes_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_identity_notification_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_identity_notification_attributes_request ->
     ( get_identity_notification_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1918,25 +1820,28 @@ end
    }Amazon SES Developer Guide}."]
 
 module GetIdentityPolicies : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_identity_policies_request,
       get_identity_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_identity_policies_request ->
-    (get_identity_policies_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_identity_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_identity_policies_request ->
     ( get_identity_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1952,25 +1857,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module GetIdentityVerificationAttributes : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_identity_verification_attributes_request,
       get_identity_verification_attributes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_identity_verification_attributes_request ->
-    (get_identity_verification_attributes_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_identity_verification_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_identity_verification_attributes_request ->
     ( get_identity_verification_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1991,51 +1899,52 @@ end
    for up to 100 identities at a time."]
 
 module GetSendQuota : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      get_send_quota_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (Smaws_Lib.Smithy_api.Types.unit_, get_send_quota_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    (get_send_quota_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_send_quota_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( get_send_quota_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
-    result
+    (get_send_quota_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Provides the sending limits for the Amazon SES account. \n\n\
   \ You can execute this operation no more than once per second."]
 
 module GetSendStatistics : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       get_send_statistics_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    (get_send_statistics_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_send_statistics_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( get_send_statistics_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2045,35 +1954,25 @@ end
   \ You can execute this operation no more than once per second."]
 
 module GetTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `TemplateDoesNotExistException of template_does_not_exist_exception ] ->
-    string
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_template_request,
-      get_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_template_request, get_template_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_template_request ->
-    ( get_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    result
+    (get_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_template_request ->
-    ( get_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_template_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Displays the template object (which includes the Subject line, HTML part and text part) for the \
@@ -2081,25 +1980,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module ListConfigurationSets : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_configuration_sets_request,
       list_configuration_sets_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_configuration_sets_request ->
-    (list_configuration_sets_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_configuration_sets_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_configuration_sets_request ->
     ( list_configuration_sets_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2116,33 +2018,34 @@ end
    NextToken element to retrieve additional results."]
 
 module ListCustomVerificationEmailTemplates : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_custom_verification_email_templates_request,
       list_custom_verification_email_templates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_custom_verification_email_templates_request ->
-    ( list_custom_verification_email_templates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    result
+    (list_custom_verification_email_templates_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_custom_verification_email_templates_request ->
     ( list_custom_verification_email_templates_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_custom_verification_email_templates_request,
       list_custom_verification_email_templates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2150,10 +2053,7 @@ module ListCustomVerificationEmailTemplates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_custom_verification_email_templates_request ->
-    ( list_custom_verification_email_templates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    result
-    Seq.t
+    (list_custom_verification_email_templates_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2167,39 +2067,36 @@ end
   \ You can execute this operation no more than once per second."]
 
 module ListIdentities : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_identities_request,
-      list_identities_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (list_identities_request, list_identities_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_identities_request ->
-    (list_identities_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_identities_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_identities_request ->
     ( list_identities_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_identities_request,
-      list_identities_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Paginator.t
+    (list_identities_request, list_identities_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_identities_request ->
-    (list_identities_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+    (list_identities_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2223,25 +2120,28 @@ end
    consistent results."]
 
 module ListIdentityPolicies : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_identity_policies_request,
       list_identity_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_identity_policies_request ->
-    (list_identity_policies_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_identity_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_identity_policies_request ->
     ( list_identity_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2257,25 +2157,25 @@ end
   \ You can execute this operation no more than once per second."]
 
 module ListReceiptFilters : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_receipt_filters_request,
-      list_receipt_filters_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (list_receipt_filters_request, list_receipt_filters_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_receipt_filters_request ->
-    (list_receipt_filters_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_receipt_filters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_receipt_filters_request ->
     ( list_receipt_filters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2287,25 +2187,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module ListReceiptRuleSets : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_receipt_rule_sets_request,
       list_receipt_rule_sets_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_receipt_rule_sets_request ->
-    (list_receipt_rule_sets_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_receipt_rule_sets_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_receipt_rule_sets_request ->
     ( list_receipt_rule_sets_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2319,26 +2222,24 @@ end
   \ You can execute this operation no more than once per second."]
 
 module ListTemplates : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_templates_request,
-      list_templates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (list_templates_request, list_templates_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_templates_request ->
-    (list_templates_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_templates_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_templates_request ->
-    ( list_templates_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
-    result
+    (list_templates_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Lists the email templates present in your Amazon SES account in the current Amazon Web Services \
@@ -2346,25 +2247,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module ListVerifiedEmailAddresses : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       list_verified_email_addresses_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    (list_verified_email_addresses_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_verified_email_addresses_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( list_verified_email_addresses_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2372,69 +2276,56 @@ end
    associated with your account."]
 
 module PutConfigurationSetDeliveryOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-    | `InvalidDeliveryOptionsException of invalid_delivery_options_exception ] ->
-    string
+    | `InvalidDeliveryOptionsException of invalid_delivery_options_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_configuration_set_delivery_options_request,
       put_configuration_set_delivery_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidDeliveryOptionsException of invalid_delivery_options_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_configuration_set_delivery_options_request ->
-    ( put_configuration_set_delivery_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidDeliveryOptionsException of invalid_delivery_options_exception ] )
-    result
+    (put_configuration_set_delivery_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_configuration_set_delivery_options_request ->
     ( put_configuration_set_delivery_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidDeliveryOptionsException of invalid_delivery_options_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Adds or updates the delivery options for a configuration set."]
 
 module PutIdentityPolicy : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidPolicyException of invalid_policy_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidPolicyException of invalid_policy_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_identity_policy_request,
-      put_identity_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidPolicyException of invalid_policy_exception ]
-    )
-    Smaws_Lib.Operation.t
+    (put_identity_policy_request, put_identity_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_identity_policy_request ->
-    ( put_identity_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidPolicyException of invalid_policy_exception ]
-    )
-    result
+    (put_identity_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_identity_policy_request ->
     ( put_identity_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidPolicyException of invalid_policy_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2449,38 +2340,31 @@ end
   \ You can execute this operation no more than once per second."]
 
 module ReorderReceiptRuleSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `RuleDoesNotExistException of rule_does_not_exist_exception
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( reorder_receipt_rule_set_request,
       reorder_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reorder_receipt_rule_set_request ->
-    ( reorder_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (reorder_receipt_rule_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reorder_receipt_rule_set_request ->
     ( reorder_receipt_rule_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2493,30 +2377,23 @@ end
   \ You can execute this operation no more than once per second."]
 
 module SendBounce : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `MessageRejected of message_rejected ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `MessageRejected of message_rejected ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( send_bounce_request,
-      send_bounce_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `MessageRejected of message_rejected ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (send_bounce_request, send_bounce_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_bounce_request ->
-    ( send_bounce_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `MessageRejected of message_rejected ] )
-    result
+    (send_bounce_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_bounce_request ->
-    ( send_bounce_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `MessageRejected of message_rejected ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (send_bounce_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Generates and sends a bounce message to the sender of an email you received through Amazon SES. \
@@ -2528,54 +2405,35 @@ end
   \ You can execute this operation no more than once per second."]
 
 module SendBulkTemplatedEmail : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountSendingPausedException of account_sending_paused_exception
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
     | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
     | `MessageRejected of message_rejected
-    | `TemplateDoesNotExistException of template_does_not_exist_exception ] ->
-    string
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( send_bulk_templated_email_request,
       send_bulk_templated_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_bulk_templated_email_request ->
-    ( send_bulk_templated_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    result
+    (send_bulk_templated_email_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_bulk_templated_email_request ->
     ( send_bulk_templated_email_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2602,54 +2460,35 @@ end
    account's maximum sending rate.}}"]
 
 module SendCustomVerificationEmail : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `CustomVerificationEmailTemplateDoesNotExistException of
       custom_verification_email_template_does_not_exist_exception
     | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
     | `MessageRejected of message_rejected
-    | `ProductionAccessNotGrantedException of production_access_not_granted_exception ] ->
-    string
+    | `ProductionAccessNotGrantedException of production_access_not_granted_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( send_custom_verification_email_request,
       send_custom_verification_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `ProductionAccessNotGrantedException of production_access_not_granted_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_custom_verification_email_request ->
-    ( send_custom_verification_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `ProductionAccessNotGrantedException of production_access_not_granted_exception ] )
-    result
+    (send_custom_verification_email_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_custom_verification_email_request ->
     ( send_custom_verification_email_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `ProductionAccessNotGrantedException of production_access_not_granted_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2663,51 +2502,29 @@ end
   \ You can execute this operation no more than once per second."]
 
 module SendEmail : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountSendingPausedException of account_sending_paused_exception
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
     | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-    | `MessageRejected of message_rejected ] ->
-    string
+    | `MessageRejected of message_rejected ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( send_email_request,
-      send_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (send_email_request, send_email_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_email_request ->
-    ( send_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected ] )
-    result
+    (send_email_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_email_request ->
-    ( send_email_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (send_email_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Composes an email message and immediately queues it for sending. To send email using this \
@@ -2735,51 +2552,30 @@ end
    Your Amazon SES Sending Limits} in the {i Amazon SES Developer Guide.}"]
 
 module SendRawEmail : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountSendingPausedException of account_sending_paused_exception
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
     | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-    | `MessageRejected of message_rejected ] ->
-    string
+    | `MessageRejected of message_rejected ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( send_raw_email_request,
-      send_raw_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected ] )
-    Smaws_Lib.Operation.t
+    (send_raw_email_request, send_raw_email_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_raw_email_request ->
-    ( send_raw_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected ] )
-    result
+    (send_raw_email_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_raw_email_request ->
-    ( send_raw_email_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (send_raw_email_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Composes an email message and immediately queues it for sending.\n\n\
@@ -2841,54 +2637,32 @@ end
    Sending Limits} in the {i Amazon SES Developer Guide.}}}"]
 
 module SendTemplatedEmail : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountSendingPausedException of account_sending_paused_exception
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
     | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
     | `MessageRejected of message_rejected
-    | `TemplateDoesNotExistException of template_does_not_exist_exception ] ->
-    string
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( send_templated_email_request,
-      send_templated_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+    (send_templated_email_request, send_templated_email_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_templated_email_request ->
-    ( send_templated_email_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    result
+    (send_templated_email_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_templated_email_request ->
     ( send_templated_email_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountSendingPausedException of account_sending_paused_exception
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
-      | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
-      | `MessageRejected of message_rejected
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2924,34 +2698,30 @@ end
    Guide}."]
 
 module SetActiveReceiptRuleSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_active_receipt_rule_set_request,
       set_active_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_active_receipt_rule_set_request ->
-    ( set_active_receipt_rule_set_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (set_active_receipt_rule_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_active_receipt_rule_set_request ->
     ( set_active_receipt_rule_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2964,25 +2734,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module SetIdentityDkimEnabled : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_identity_dkim_enabled_request,
       set_identity_dkim_enabled_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_identity_dkim_enabled_request ->
-    (set_identity_dkim_enabled_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (set_identity_dkim_enabled_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_identity_dkim_enabled_request ->
     ( set_identity_dkim_enabled_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3000,27 +2773,28 @@ end
    Developer Guide}."]
 
 module SetIdentityFeedbackForwardingEnabled : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_identity_feedback_forwarding_enabled_request,
       set_identity_feedback_forwarding_enabled_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_identity_feedback_forwarding_enabled_request ->
-    ( set_identity_feedback_forwarding_enabled_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    result
+    (set_identity_feedback_forwarding_enabled_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_identity_feedback_forwarding_enabled_request ->
     ( set_identity_feedback_forwarding_enabled_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3036,27 +2810,28 @@ end
    }Amazon SES Developer Guide}."]
 
 module SetIdentityHeadersInNotificationsEnabled : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_identity_headers_in_notifications_enabled_request,
       set_identity_headers_in_notifications_enabled_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_identity_headers_in_notifications_enabled_request ->
-    ( set_identity_headers_in_notifications_enabled_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    result
+    (set_identity_headers_in_notifications_enabled_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_identity_headers_in_notifications_enabled_request ->
     ( set_identity_headers_in_notifications_enabled_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3069,25 +2844,28 @@ end
    }Amazon SES Developer Guide}."]
 
 module SetIdentityMailFromDomain : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_identity_mail_from_domain_request,
       set_identity_mail_from_domain_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_identity_mail_from_domain_request ->
-    (set_identity_mail_from_domain_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (set_identity_mail_from_domain_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_identity_mail_from_domain_request ->
     ( set_identity_mail_from_domain_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3100,25 +2878,28 @@ end
   \  You can execute this operation no more than once per second."]
 
 module SetIdentityNotificationTopic : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_identity_notification_topic_request,
       set_identity_notification_topic_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_identity_notification_topic_request ->
-    (set_identity_notification_topic_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (set_identity_notification_topic_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_identity_notification_topic_request ->
     ( set_identity_notification_topic_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3134,38 +2915,31 @@ end
    }Amazon SES Developer Guide}."]
 
 module SetReceiptRulePosition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `RuleDoesNotExistException of rule_does_not_exist_exception
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_receipt_rule_position_request,
       set_receipt_rule_position_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_receipt_rule_position_request ->
-    ( set_receipt_rule_position_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (set_receipt_rule_position_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_receipt_rule_position_request ->
     ( set_receipt_rule_position_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3176,42 +2950,29 @@ end
   \ You can execute this operation no more than once per second."]
 
 module TestRenderTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidRenderingParameterException of invalid_rendering_parameter_exception
     | `MissingRenderingAttributeException of missing_rendering_attribute_exception
-    | `TemplateDoesNotExistException of template_does_not_exist_exception ] ->
-    string
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( test_render_template_request,
-      test_render_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidRenderingParameterException of invalid_rendering_parameter_exception
-      | `MissingRenderingAttributeException of missing_rendering_attribute_exception
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+    (test_render_template_request, test_render_template_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     test_render_template_request ->
-    ( test_render_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidRenderingParameterException of invalid_rendering_parameter_exception
-      | `MissingRenderingAttributeException of missing_rendering_attribute_exception
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    result
+    (test_render_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     test_render_template_request ->
     ( test_render_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidRenderingParameterException of invalid_rendering_parameter_exception
-      | `MissingRenderingAttributeException of missing_rendering_attribute_exception
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3220,25 +2981,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module UpdateAccountSendingEnabled : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_account_sending_enabled_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_account_sending_enabled_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_account_sending_enabled_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3250,50 +3014,34 @@ end
   \ You can execute this operation no more than once per second."]
 
 module UpdateConfigurationSetEventDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception
     | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
     | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
-    | `InvalidSNSDestinationException of invalid_sns_destination_exception ] ->
-    string
+    | `InvalidSNSDestinationException of invalid_sns_destination_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_configuration_set_event_destination_request,
       update_configuration_set_event_destination_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception
-      | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
-      | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
-      | `InvalidSNSDestinationException of invalid_sns_destination_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_event_destination_request ->
-    ( update_configuration_set_event_destination_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception
-      | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
-      | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
-      | `InvalidSNSDestinationException of invalid_sns_destination_exception ] )
-    result
+    (update_configuration_set_event_destination_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_event_destination_request ->
     ( update_configuration_set_event_destination_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception
-      | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
-      | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
-      | `InvalidSNSDestinationException of invalid_sns_destination_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3309,34 +3057,30 @@ end
   \  You can execute this operation no more than once per second."]
 
 module UpdateConfigurationSetReputationMetricsEnabled : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] ->
-    string
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_configuration_set_reputation_metrics_enabled_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_reputation_metrics_enabled_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_reputation_metrics_enabled_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3347,34 +3091,30 @@ end
   \ You can execute this operation no more than once per second."]
 
 module UpdateConfigurationSetSendingEnabled : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] ->
-    string
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_configuration_set_sending_enabled_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_sending_enabled_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_sending_enabled_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3386,42 +3126,32 @@ end
   \ You can execute this operation no more than once per second."]
 
 module UpdateConfigurationSetTrackingOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
     | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ] ->
-    string
+    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_configuration_set_tracking_options_request,
       update_configuration_set_tracking_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-      | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_tracking_options_request ->
-    ( update_configuration_set_tracking_options_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-      | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ] )
-    result
+    (update_configuration_set_tracking_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_set_tracking_options_request ->
     ( update_configuration_set_tracking_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
-      | `InvalidTrackingOptionsException of invalid_tracking_options_exception
-      | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3434,50 +3164,34 @@ end
    Developer Guide}."]
 
 module UpdateCustomVerificationEmailTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CustomVerificationEmailInvalidContentException of
       custom_verification_email_invalid_content_exception
     | `CustomVerificationEmailTemplateDoesNotExistException of
       custom_verification_email_template_does_not_exist_exception
-    | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception ] ->
-    string
+    | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_custom_verification_email_template_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailInvalidContentException of
-        custom_verification_email_invalid_content_exception
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_custom_verification_email_template_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailInvalidContentException of
-        custom_verification_email_invalid_content_exception
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_custom_verification_email_template_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CustomVerificationEmailInvalidContentException of
-        custom_verification_email_invalid_content_exception
-      | `CustomVerificationEmailTemplateDoesNotExistException of
-        custom_verification_email_template_does_not_exist_exception
-      | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3488,54 +3202,32 @@ end
   \ You can execute this operation no more than once per second."]
 
 module UpdateReceiptRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidLambdaFunctionException of invalid_lambda_function_exception
     | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
     | `InvalidSnsTopicException of invalid_sns_topic_exception
     | `LimitExceededException of limit_exceeded_exception
     | `RuleDoesNotExistException of rule_does_not_exist_exception
-    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] ->
-    string
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_receipt_rule_request,
-      update_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidLambdaFunctionException of invalid_lambda_function_exception
-      | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
-      | `InvalidSnsTopicException of invalid_sns_topic_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+    (update_receipt_rule_request, update_receipt_rule_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_receipt_rule_request ->
-    ( update_receipt_rule_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidLambdaFunctionException of invalid_lambda_function_exception
-      | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
-      | `InvalidSnsTopicException of invalid_sns_topic_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ] )
-    result
+    (update_receipt_rule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_receipt_rule_request ->
     ( update_receipt_rule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidLambdaFunctionException of invalid_lambda_function_exception
-      | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
-      | `InvalidSnsTopicException of invalid_sns_topic_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RuleDoesNotExistException of rule_does_not_exist_exception
-      | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3546,38 +3238,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module UpdateTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidTemplateException of invalid_template_exception
-    | `TemplateDoesNotExistException of template_does_not_exist_exception ] ->
-    string
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_template_request,
-      update_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTemplateException of invalid_template_exception
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    Smaws_Lib.Operation.t
+    (update_template_request, update_template_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_template_request ->
-    ( update_template_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTemplateException of invalid_template_exception
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ] )
-    result
+    (update_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_template_request ->
     ( update_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTemplateException of invalid_template_exception
-      | `TemplateDoesNotExistException of template_does_not_exist_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3588,25 +3270,25 @@ end
   \ You can execute this operation no more than once per second."]
 
 module VerifyDomainDkim : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( verify_domain_dkim_request,
-      verify_domain_dkim_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (verify_domain_dkim_request, verify_domain_dkim_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     verify_domain_dkim_request ->
-    (verify_domain_dkim_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (verify_domain_dkim_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     verify_domain_dkim_request ->
     ( verify_domain_dkim_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3635,25 +3317,28 @@ end
   \ You can execute this operation no more than once per second."]
 
 module VerifyDomainIdentity : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( verify_domain_identity_request,
       verify_domain_identity_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     verify_domain_identity_request ->
-    (verify_domain_identity_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (verify_domain_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     verify_domain_identity_request ->
     ( verify_domain_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3664,50 +3349,56 @@ end
   \ You can execute this operation no more than once per second."]
 
 module VerifyEmailAddress : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( verify_email_address_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     verify_email_address_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     verify_email_address_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deprecated. Use the {!module-VerifyEmailIdentity} operation to verify a new email address."]
 
 module VerifyEmailIdentity : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( verify_email_identity_request,
       verify_email_identity_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     verify_email_identity_request ->
-    (verify_email_identity_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (verify_email_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     verify_email_identity_request ->
     ( verify_email_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3721,7 +3412,7 @@ module Waiters : sig
   val identity_exists :
     ( get_identity_verification_attributes_request,
       get_identity_verification_attributes_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> GetIdentityVerificationAttributes.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_identity_exists :
@@ -3729,7 +3420,7 @@ module Waiters : sig
     max_wait:float ->
     get_identity_verification_attributes_request ->
     ( ( get_identity_verification_attributes_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+        ([> GetIdentityVerificationAttributes.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_identity_verification_attributes_response, 'error) Smaws_Lib.Waiter.failure )
     result

@@ -1,46 +1,62 @@
 open Types
 
-module CreateCertificateAuthority : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgsException of invalid_args_exception
     | `InvalidPolicyException of invalid_policy_exception
     | `InvalidTagException of invalid_tag_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `RequestInProgressException of request_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `PermissionAlreadyExistsException of permission_already_exists_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `LockoutPreventedException of lockout_prevented_exception
+    | `CertificateMismatchException of certificate_mismatch_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `MalformedCertificateException of malformed_certificate_exception
+    | `MalformedCSRException of malformed_csr_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `RequestAlreadyProcessedException of request_already_processed_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateCertificateAuthority : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgsException of invalid_args_exception
+    | `InvalidPolicyException of invalid_policy_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_certificate_authority_request,
       create_certificate_authority_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_certificate_authority_request ->
-    ( create_certificate_authority_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_certificate_authority_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_certificate_authority_request ->
     ( create_certificate_authority_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -65,54 +81,35 @@ end
    }Encrypting Your CRLs}."]
 
 module CreateCertificateAuthorityAuditReport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgsException of invalid_args_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `RequestFailedException of request_failed_exception
     | `RequestInProgressException of request_in_progress_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_certificate_authority_audit_report_request,
       create_certificate_authority_audit_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_certificate_authority_audit_report_request ->
-    ( create_certificate_authority_audit_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_certificate_authority_audit_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_certificate_authority_audit_report_request ->
     ( create_certificate_authority_audit_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -134,54 +131,32 @@ end
   \  You can generate a maximum of one report every 30 minutes."]
 
 module CreatePermission : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
     | `PermissionAlreadyExistsException of permission_already_exists_exception
     | `RequestFailedException of request_failed_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_permission_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PermissionAlreadyExistsException of permission_already_exists_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (create_permission_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_permission_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PermissionAlreadyExistsException of permission_already_exists_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_permission_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PermissionAlreadyExistsException of permission_already_exists_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -206,46 +181,33 @@ end
    Policy with Amazon Web Services Private CA}.}}"]
 
 module DeleteCertificateAuthority : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_certificate_authority_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_certificate_authority_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_certificate_authority_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -283,46 +245,30 @@ end
    restoration period and cannot be restored."]
 
 module DeletePermission : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `RequestFailedException of request_failed_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_permission_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_permission_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_permission_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_permission_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -349,54 +295,32 @@ end
    Policy with Amazon Web Services Private CA}.}}"]
 
 module DeletePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `LockoutPreventedException of lockout_prevented_exception
     | `RequestFailedException of request_failed_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LockoutPreventedException of lockout_prevented_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LockoutPreventedException of lockout_prevented_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LockoutPreventedException of lockout_prevented_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -429,38 +353,31 @@ end
    Cross-Account Access}.}}"]
 
 module DescribeCertificateAuthority : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_certificate_authority_request,
       describe_certificate_authority_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_certificate_authority_request ->
-    ( describe_certificate_authority_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_certificate_authority_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_certificate_authority_request ->
     ( describe_certificate_authority_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -480,42 +397,32 @@ end
    of time remaining in the CA's restoration period is also included in this action's output.}}"]
 
 module DescribeCertificateAuthorityAuditReport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgsException of invalid_args_exception
     | `InvalidArnException of invalid_arn_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_certificate_authority_audit_report_request,
       describe_certificate_authority_audit_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_certificate_authority_audit_report_request ->
-    ( describe_certificate_authority_audit_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_certificate_authority_audit_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_certificate_authority_audit_report_request ->
     ( describe_certificate_authority_audit_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -529,50 +436,31 @@ end
    }RevokeCertificate} action."]
 
 module GetCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `RequestFailedException of request_failed_exception
     | `RequestInProgressException of request_in_progress_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_certificate_request,
-      get_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_certificate_request, get_certificate_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_certificate_request ->
-    ( get_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_certificate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_certificate_request ->
     ( get_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -587,42 +475,32 @@ end
    about all of the certificates issued and revoked by your private CA."]
 
 module GetCertificateAuthorityCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_certificate_authority_certificate_request,
       get_certificate_authority_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_certificate_authority_certificate_request ->
-    ( get_certificate_authority_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_certificate_authority_certificate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_certificate_authority_certificate_request ->
     ( get_certificate_authority_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -632,50 +510,34 @@ end
    before it."]
 
 module GetCertificateAuthorityCsr : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `RequestFailedException of request_failed_exception
     | `RequestInProgressException of request_in_progress_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_certificate_authority_csr_request,
       get_certificate_authority_csr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_certificate_authority_csr_request ->
-    ( get_certificate_authority_csr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_certificate_authority_csr_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_certificate_authority_csr_request ->
     ( get_certificate_authority_csr_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -690,47 +552,28 @@ end
    string."]
 
 module GetPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `RequestFailedException of request_failed_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_policy_request,
-      get_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_policy_request, get_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_policy_request ->
-    ( get_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_policy_request ->
-    ( get_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_policy_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves the resource-based policy attached to a private CA. If either the private CA resource \
@@ -759,7 +602,7 @@ end
    Cross-Account Access}.}}"]
 
 module ImportCertificateAuthorityCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CertificateMismatchException of certificate_mismatch_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -769,56 +612,28 @@ module ImportCertificateAuthorityCertificate : sig
     | `MalformedCertificateException of malformed_certificate_exception
     | `RequestFailedException of request_failed_exception
     | `RequestInProgressException of request_in_progress_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( import_certificate_authority_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateMismatchException of certificate_mismatch_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `InvalidStateException of invalid_state_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_certificate_authority_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateMismatchException of certificate_mismatch_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `InvalidStateException of invalid_state_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     import_certificate_authority_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CertificateMismatchException of certificate_mismatch_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `InvalidStateException of invalid_state_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -868,54 +683,32 @@ end
    as critical not contained on the preceding list of allowed extensions."]
 
 module IssueCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgsException of invalid_args_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedCSRException of malformed_csr_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( issue_certificate_request,
-      issue_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCSRException of malformed_csr_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (issue_certificate_request, issue_certificate_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     issue_certificate_request ->
-    ( issue_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCSRException of malformed_csr_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (issue_certificate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     issue_certificate_request ->
     ( issue_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCSRException of malformed_csr_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -928,41 +721,36 @@ end
    certificates that you issue by using Amazon Web Services Private CA."]
 
 module ListCertificateAuthorities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_certificate_authorities_request,
       list_certificate_authorities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_certificate_authorities_request ->
-    ( list_certificate_authorities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_certificate_authorities_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_certificate_authorities_request ->
     ( list_certificate_authorities_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_certificate_authorities_request,
       list_certificate_authorities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -970,11 +758,7 @@ module ListCertificateAuthorities : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_certificate_authorities_request ->
-    ( list_certificate_authorities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_certificate_authorities_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -988,77 +772,42 @@ end
    }CreateCertificateAuthority} action."]
 
 module ListPermissions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidStateException of invalid_state_exception
     | `RequestFailedException of request_failed_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_permissions_request,
-      list_permissions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_permissions_request, list_permissions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_permissions_request ->
-    ( list_permissions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_permissions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_permissions_request ->
     ( list_permissions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_permissions_request,
-      list_permissions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_permissions_request, list_permissions_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_permissions_request ->
-    ( list_permissions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_permissions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1089,71 +838,35 @@ end
    Policy with Amazon Web Services Private CA}.}}"]
 
 module ListTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `RequestFailedException of request_failed_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_tags_request,
-      list_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_tags_request, list_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_tags_request ->
-    ( list_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> list_tags_request -> (list_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_request ->
-    ( list_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_tags_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_tags_request,
-      list_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_tags_request, list_tags_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_tags_request ->
-    ( list_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1171,7 +884,7 @@ end
    }UntagCertificateAuthority} action to remove tags."]
 
 module PutPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArnException of invalid_arn_exception
@@ -1179,50 +892,25 @@ module PutPolicy : sig
     | `InvalidStateException of invalid_state_exception
     | `LockoutPreventedException of lockout_prevented_exception
     | `RequestFailedException of request_failed_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LockoutPreventedException of lockout_prevented_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (put_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LockoutPreventedException of lockout_prevented_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LockoutPreventedException of lockout_prevented_exception
-      | `RequestFailedException of request_failed_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1254,42 +942,32 @@ end
    Cross-Account Access}.}}"]
 
 module RestoreCertificateAuthority : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( restore_certificate_authority_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_certificate_authority_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     restore_certificate_authority_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1315,7 +993,7 @@ end
    ended."]
 
 module RevokeCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArnException of invalid_arn_exception
@@ -1325,56 +1003,28 @@ module RevokeCertificate : sig
     | `RequestAlreadyProcessedException of request_already_processed_exception
     | `RequestFailedException of request_failed_exception
     | `RequestInProgressException of request_in_progress_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( revoke_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RequestAlreadyProcessedException of request_already_processed_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     revoke_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RequestAlreadyProcessedException of request_already_processed_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     revoke_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RequestAlreadyProcessedException of request_already_processed_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1399,50 +1049,34 @@ end
   \  You cannot revoke a root CA self-signed certificate."]
 
 module TagCertificateAuthority : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `InvalidTagException of invalid_tag_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( tag_certificate_authority_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_certificate_authority_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_certificate_authority_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1464,46 +1098,33 @@ end
    }Attaching tags to a CA at the time of creation}."]
 
 module UntagCertificateAuthority : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidStateException of invalid_state_exception
     | `InvalidTagException of invalid_tag_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( untag_certificate_authority_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_certificate_authority_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_certificate_authority_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1517,54 +1138,35 @@ end
    to see what tags are associated with your CA."]
 
 module UpdateCertificateAuthority : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgsException of invalid_args_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidPolicyException of invalid_policy_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_certificate_authority_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_certificate_authority_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_certificate_authority_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidPolicyException of invalid_policy_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1581,10 +1183,7 @@ module Waiters : sig
   val audit_report_created :
     ( describe_certificate_authority_audit_report_request,
       describe_certificate_authority_audit_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgsException of invalid_args_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> DescribeCertificateAuthorityAuditReport.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_audit_report_created :
@@ -1592,12 +1191,7 @@ module Waiters : sig
     max_wait:float ->
     describe_certificate_authority_audit_report_request ->
     ( ( describe_certificate_authority_audit_report_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InvalidArgsException of invalid_args_exception
-         | `InvalidArnException of invalid_arn_exception
-         | `ResourceNotFoundException of resource_not_found_exception ]
-         as
-         'error)
+        ([> DescribeCertificateAuthorityAuditReport.errors ] as 'error)
         * Smaws_Lib.Response.metadata )
       result,
       (describe_certificate_authority_audit_report_response, 'error) Smaws_Lib.Waiter.failure )
@@ -1610,12 +1204,7 @@ module Waiters : sig
   val certificate_issued :
     ( get_certificate_request,
       get_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> GetCertificate.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_certificate_issued :
@@ -1623,15 +1212,7 @@ module Waiters : sig
     max_wait:float ->
     get_certificate_request ->
     ( ( get_certificate_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InvalidArnException of invalid_arn_exception
-         | `InvalidStateException of invalid_state_exception
-         | `RequestFailedException of request_failed_exception
-         | `RequestInProgressException of request_in_progress_exception
-         | `ResourceNotFoundException of resource_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetCertificate.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_certificate_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -1643,12 +1224,7 @@ module Waiters : sig
   val certificate_authority_csr_created :
     ( get_certificate_authority_csr_request,
       get_certificate_authority_csr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidStateException of invalid_state_exception
-      | `RequestFailedException of request_failed_exception
-      | `RequestInProgressException of request_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> GetCertificateAuthorityCsr.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_certificate_authority_csr_created :
@@ -1656,15 +1232,7 @@ module Waiters : sig
     max_wait:float ->
     get_certificate_authority_csr_request ->
     ( ( get_certificate_authority_csr_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InvalidArnException of invalid_arn_exception
-         | `InvalidStateException of invalid_state_exception
-         | `RequestFailedException of request_failed_exception
-         | `RequestInProgressException of request_in_progress_exception
-         | `ResourceNotFoundException of resource_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetCertificateAuthorityCsr.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_certificate_authority_csr_response, 'error) Smaws_Lib.Waiter.failure )
     result

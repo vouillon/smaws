@@ -1,107 +1,93 @@
 open Types
 
-module AddApplicationCloudWatchLoggingOption : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `CodeValidationException of code_validation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `ResourceProvisionedThroughputExceededException of
+      resource_provisioned_throughput_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `UnableToDetectSchemaException of unable_to_detect_schema_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AddApplicationCloudWatchLoggingOption : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_application_cloud_watch_logging_option_request,
       add_application_cloud_watch_logging_option_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_application_cloud_watch_logging_option_request ->
-    ( add_application_cloud_watch_logging_option_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (add_application_cloud_watch_logging_option_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_application_cloud_watch_logging_option_request ->
     ( add_application_cloud_watch_logging_option_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Adds an Amazon CloudWatch log stream to monitor application configuration errors."]
 
 module AddApplicationInput : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CodeValidationException of code_validation_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_application_input_request,
       add_application_input_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_application_input_request ->
-    ( add_application_input_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (add_application_input_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_application_input_request ->
     ( add_application_input_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -114,50 +100,34 @@ end
    find the current application version."]
 
 module AddApplicationInputProcessingConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_application_input_processing_configuration_request,
       add_application_input_processing_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_application_input_processing_configuration_request ->
-    ( add_application_input_processing_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (add_application_input_processing_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_application_input_processing_configuration_request ->
     ( add_application_input_processing_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -168,50 +138,34 @@ end
    processor available is {{: https://docs.aws.amazon.com/lambda/ }Amazon Lambda}."]
 
 module AddApplicationOutput : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_application_output_request,
       add_application_output_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_application_output_request ->
-    ( add_application_output_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (add_application_output_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_application_output_request ->
     ( add_application_output_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -228,50 +182,34 @@ end
    find the current application version."]
 
 module AddApplicationReferenceDataSource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_application_reference_data_source_request,
       add_application_reference_data_source_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_application_reference_data_source_request ->
-    ( add_application_reference_data_source_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (add_application_reference_data_source_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_application_reference_data_source_request ->
     ( add_application_reference_data_source_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -283,50 +221,34 @@ end
    resulting in-application table."]
 
 module AddApplicationVpcConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_application_vpc_configuration_request,
       add_application_vpc_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_application_vpc_configuration_request ->
-    ( add_application_vpc_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (add_application_vpc_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_application_vpc_configuration_request ->
     ( add_application_vpc_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -340,7 +262,7 @@ end
    your VPC.}}"]
 
 module CreateApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CodeValidationException of code_validation_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -349,53 +271,25 @@ module CreateApplication : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_application_request,
-      create_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_application_request, create_application_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_application_request ->
-    ( create_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_application_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_application_request ->
     ( create_application_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -405,42 +299,32 @@ end
    Application}."]
 
 module CreateApplicationPresignedUrl : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_application_presigned_url_request,
       create_application_presigned_url_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_application_presigned_url_request ->
-    ( create_application_presigned_url_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_application_presigned_url_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_application_presigned_url_request ->
     ( create_application_presigned_url_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -457,7 +341,7 @@ end
    service returns an HTTP 403 Forbidden error."]
 
 module CreateApplicationSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
@@ -465,103 +349,59 @@ module CreateApplicationSnapshot : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_application_snapshot_request,
       create_application_snapshot_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_application_snapshot_request ->
-    ( create_application_snapshot_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (create_application_snapshot_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_application_snapshot_request ->
     ( create_application_snapshot_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a snapshot of the application's state data."]
 
 module DeleteApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_application_request,
-      delete_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_application_request, delete_application_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_request ->
-    ( delete_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_application_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_request ->
     ( delete_application_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -569,153 +409,102 @@ end
    and deletes the application."]
 
 module DeleteApplicationCloudWatchLoggingOption : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_cloud_watch_logging_option_request,
       delete_application_cloud_watch_logging_option_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_cloud_watch_logging_option_request ->
-    ( delete_application_cloud_watch_logging_option_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_application_cloud_watch_logging_option_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_cloud_watch_logging_option_request ->
     ( delete_application_cloud_watch_logging_option_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes an Amazon CloudWatch log stream from an SQL-based Kinesis Data Analytics application."]
 
 module DeleteApplicationInputProcessingConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_input_processing_configuration_request,
       delete_application_input_processing_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_input_processing_configuration_request ->
-    ( delete_application_input_processing_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_application_input_processing_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_input_processing_configuration_request ->
     ( delete_application_input_processing_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an {!Types.type-input_processing_configuration} from an input."]
 
 module DeleteApplicationOutput : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_output_request,
       delete_application_output_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_output_request ->
-    ( delete_application_output_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_application_output_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_output_request ->
     ( delete_application_output_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -724,50 +513,34 @@ end
    corresponding in-application stream to the external output destination."]
 
 module DeleteApplicationReferenceDataSource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_reference_data_source_request,
       delete_application_reference_data_source_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_reference_data_source_request ->
-    ( delete_application_reference_data_source_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_application_reference_data_source_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_reference_data_source_request ->
     ( delete_application_reference_data_source_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -777,144 +550,96 @@ end
    table that you created using the {!module-AddApplicationReferenceDataSource} operation."]
 
 module DeleteApplicationSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_snapshot_request,
       delete_application_snapshot_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_snapshot_request ->
-    ( delete_application_snapshot_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (delete_application_snapshot_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_snapshot_request ->
     ( delete_application_snapshot_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a snapshot of application state."]
 
 module DeleteApplicationVpcConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_vpc_configuration_request,
       delete_application_vpc_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_vpc_configuration_request ->
-    ( delete_application_vpc_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_application_vpc_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_vpc_configuration_request ->
     ( delete_application_vpc_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes a VPC configuration from a Managed Service for Apache Flink application."]
 
 module DescribeApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_application_request,
-      describe_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_application_request, describe_application_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_application_request ->
-    ( describe_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_application_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_application_request ->
     ( describe_application_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -923,42 +648,32 @@ end
    {!module-ListApplications} operation."]
 
 module DescribeApplicationOperation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_application_operation_request,
       describe_application_operation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_application_operation_request ->
-    ( describe_application_operation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_application_operation_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_application_operation_request ->
     ( describe_application_operation_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -967,83 +682,63 @@ end
   \  This operation is supported only for Managed Service for Apache Flink."]
 
 module DescribeApplicationSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_application_snapshot_request,
       describe_application_snapshot_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_application_snapshot_request ->
-    ( describe_application_snapshot_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_application_snapshot_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_application_snapshot_request ->
     ( describe_application_snapshot_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about a snapshot of application state data."]
 
 module DescribeApplicationVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_application_version_request,
       describe_application_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_application_version_request ->
-    ( describe_application_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (describe_application_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_application_version_request ->
     ( describe_application_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1052,7 +747,7 @@ end
   \  This operation is supported only for Managed Service for Apache Flink."]
 
 module DiscoverInputSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
@@ -1060,50 +755,28 @@ module DiscoverInputSchema : sig
       resource_provisioned_throughput_exceeded_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `UnableToDetectSchemaException of unable_to_detect_schema_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( discover_input_schema_request,
       discover_input_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceProvisionedThroughputExceededException of
-        resource_provisioned_throughput_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `UnableToDetectSchemaException of unable_to_detect_schema_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     discover_input_schema_request ->
-    ( discover_input_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceProvisionedThroughputExceededException of
-        resource_provisioned_throughput_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `UnableToDetectSchemaException of unable_to_detect_schema_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (discover_input_schema_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     discover_input_schema_request ->
     ( discover_input_schema_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceProvisionedThroughputExceededException of
-        resource_provisioned_throughput_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `UnableToDetectSchemaException of unable_to_detect_schema_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1116,51 +789,38 @@ end
    operation to infer a schema and show it in the console user interface."]
 
 module ListApplicationOperations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_application_operations_request,
       list_application_operations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_application_operations_request ->
-    ( list_application_operations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (list_application_operations_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_application_operations_request ->
     ( list_application_operations_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_application_operations_request,
       list_application_operations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1168,13 +828,7 @@ module ListApplicationOperations : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_application_operations_request ->
-    ( list_application_operations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (list_application_operations_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1190,46 +844,37 @@ end
   \  This operation is supported only for Managed Service for Apache Flink."]
 
 module ListApplicationSnapshots : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_application_snapshots_request,
       list_application_snapshots_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_application_snapshots_request ->
-    ( list_application_snapshots_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (list_application_snapshots_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_application_snapshots_request ->
     ( list_application_snapshots_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_application_snapshots_request,
       list_application_snapshots_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1237,12 +882,7 @@ module ListApplicationSnapshots : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_application_snapshots_request ->
-    ( list_application_snapshots_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (list_application_snapshots_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1253,51 +893,38 @@ end
 [@@ocaml.doc "Lists information about the current application snapshots."]
 
 module ListApplicationVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_application_versions_request,
       list_application_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_application_versions_request ->
-    ( list_application_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (list_application_versions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_application_versions_request ->
     ( list_application_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_application_versions_request,
       list_application_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1305,13 +932,7 @@ module ListApplicationVersions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_application_versions_request ->
-    ( list_application_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (list_application_versions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1327,51 +948,37 @@ end
   \  This operation is supported only for Managed Service for Apache Flink."]
 
 module ListApplications : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_applications_request,
-      list_applications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ]
-    )
-    Smaws_Lib.Operation.t
+    (list_applications_request, list_applications_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_applications_request ->
-    ( list_applications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ]
-    )
-    result
+    (list_applications_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_applications_request ->
     ( list_applications_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_applications_request,
-      list_applications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ]
-    )
-    Smaws_Lib.Paginator.t
+    (list_applications_request, list_applications_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_applications_request ->
-    ( list_applications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ]
-    )
-    result
-    Seq.t
+    (list_applications_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1387,42 +994,32 @@ end
    {!module-DescribeApplication}."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1430,54 +1027,32 @@ end
    https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html }Using Tagging}."]
 
 module RollbackApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( rollback_application_request,
-      rollback_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (rollback_application_request, rollback_application_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     rollback_application_request ->
-    ( rollback_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (rollback_application_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     rollback_application_request ->
     ( rollback_application_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1490,50 +1065,31 @@ end
    request."]
 
 module StartApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_application_request,
-      start_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (start_application_request, start_application_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_application_request ->
-    ( start_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (start_application_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_application_request ->
     ( start_application_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1541,54 +1097,32 @@ end
    application, you must exclusively call this operation to start your application."]
 
 module StopApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidRequestException of invalid_request_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( stop_application_request,
-      stop_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (stop_application_request, stop_application_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_application_request ->
-    ( stop_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (stop_application_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_application_request ->
     ( stop_application_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1600,51 +1134,29 @@ end
    {!Types.type-stop_application_request.force} is set to [true]."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds one or more key-value tags to a Managed Service for Apache Flink application. Note that \
@@ -1653,51 +1165,30 @@ end
    https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html }Using Tagging}."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes one or more tags from a Managed Service for Apache Flink application. For more \
@@ -1705,7 +1196,7 @@ end
    }Using Tagging}."]
 
 module UpdateApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CodeValidationException of code_validation_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -1714,53 +1205,25 @@ module UpdateApplication : sig
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_application_request,
-      update_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_application_request, update_application_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_application_request ->
-    ( update_application_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_application_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_application_request ->
     ( update_application_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CodeValidationException of code_validation_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1770,50 +1233,34 @@ end
    you update your application."]
 
 module UpdateApplicationMaintenanceConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_application_maintenance_configuration_request,
       update_application_maintenance_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_application_maintenance_configuration_request ->
-    ( update_application_maintenance_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (update_application_maintenance_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_application_maintenance_configuration_request ->
     ( update_application_maintenance_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

@@ -53,104 +53,85 @@ val make_create_home_region_control_request :
   create_home_region_control_request
 (** {1:operations Operations} *)
 
-module CreateHomeRegionControl : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateHomeRegionControl : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_home_region_control_request,
       create_home_region_control_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_home_region_control_request ->
-    ( create_home_region_control_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_home_region_control_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_home_region_control_request ->
     ( create_home_region_control_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "This API sets up the home region for the calling account only."]
 
 module DeleteHomeRegionControl : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_home_region_control_request,
       delete_home_region_control_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_home_region_control_request ->
-    ( delete_home_region_control_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_home_region_control_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_home_region_control_request ->
     ( delete_home_region_control_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -158,61 +139,40 @@ end
    does not delete discovery or migration tracking data in the home region."]
 
 module DescribeHomeRegionControls : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_home_region_controls_request,
       describe_home_region_controls_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_home_region_controls_request ->
-    ( describe_home_region_controls_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_home_region_controls_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_home_region_controls_request ->
     ( describe_home_region_controls_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_home_region_controls_request,
       describe_home_region_controls_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -220,15 +180,7 @@ module DescribeHomeRegionControls : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_home_region_controls_request ->
-    ( describe_home_region_controls_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_home_region_controls_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -240,51 +192,30 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module GetHomeRegion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_home_region_request,
-      get_home_region_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_home_region_request, get_home_region_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_home_region_request ->
-    ( get_home_region_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_home_region_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_home_region_request ->
-    ( get_home_region_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_home_region_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the calling account\226\128\153s home region, if configured. This API is used by other \

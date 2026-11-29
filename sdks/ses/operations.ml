@@ -3,11 +3,99 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module CloneReceiptRuleSet = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception
+    | `ConfigurationSetAlreadyExistsException of configuration_set_already_exists_exception
+    | `InvalidConfigurationSetException of invalid_configuration_set_exception
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `EventDestinationAlreadyExistsException of event_destination_already_exists_exception
+    | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
+    | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
+    | `InvalidSNSDestinationException of invalid_sns_destination_exception
+    | `InvalidTrackingOptionsException of invalid_tracking_options_exception
+    | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception
+    | `CustomVerificationEmailInvalidContentException of
+      custom_verification_email_invalid_content_exception
+    | `CustomVerificationEmailTemplateAlreadyExistsException of
+      custom_verification_email_template_already_exists_exception
+    | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
+    | `InvalidLambdaFunctionException of invalid_lambda_function_exception
+    | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
+    | `InvalidSnsTopicException of invalid_sns_topic_exception
+    | `RuleDoesNotExistException of rule_does_not_exist_exception
+    | `InvalidTemplateException of invalid_template_exception
+    | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception
+    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception
+    | `CannotDeleteException of cannot_delete_exception
+    | `CustomVerificationEmailTemplateDoesNotExistException of
+      custom_verification_email_template_does_not_exist_exception
+    | `TemplateDoesNotExistException of template_does_not_exist_exception
+    | `InvalidDeliveryOptionsException of invalid_delivery_options_exception
+    | `InvalidPolicyException of invalid_policy_exception
+    | `MessageRejected of message_rejected
+    | `AccountSendingPausedException of account_sending_paused_exception
+    | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
+    | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
+    | `ProductionAccessNotGrantedException of production_access_not_granted_exception
+    | `InvalidRenderingParameterException of invalid_rendering_parameter_exception
+    | `MissingRenderingAttributeException of missing_rendering_attribute_exception ]
+
   let error_to_string = function
     | `AlreadyExistsException _ -> "com.amazonaws.ses#AlreadyExistsException"
     | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
     | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
+    | `ConfigurationSetAlreadyExistsException _ ->
+        "com.amazonaws.ses#ConfigurationSetAlreadyExistsException"
+    | `InvalidConfigurationSetException _ -> "com.amazonaws.ses#InvalidConfigurationSetException"
+    | `ConfigurationSetDoesNotExistException _ ->
+        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
+    | `EventDestinationAlreadyExistsException _ ->
+        "com.amazonaws.ses#EventDestinationAlreadyExistsException"
+    | `InvalidCloudWatchDestinationException _ ->
+        "com.amazonaws.ses#InvalidCloudWatchDestinationException"
+    | `InvalidFirehoseDestinationException _ ->
+        "com.amazonaws.ses#InvalidFirehoseDestinationException"
+    | `InvalidSNSDestinationException _ -> "com.amazonaws.ses#InvalidSNSDestinationException"
+    | `InvalidTrackingOptionsException _ -> "com.amazonaws.ses#InvalidTrackingOptionsException"
+    | `TrackingOptionsAlreadyExistsException _ ->
+        "com.amazonaws.ses#TrackingOptionsAlreadyExistsException"
+    | `CustomVerificationEmailInvalidContentException _ ->
+        "com.amazonaws.ses#CustomVerificationEmailInvalidContentException"
+    | `CustomVerificationEmailTemplateAlreadyExistsException _ ->
+        "com.amazonaws.ses#CustomVerificationEmailTemplateAlreadyExistsException"
+    | `FromEmailAddressNotVerifiedException _ ->
+        "com.amazonaws.ses#FromEmailAddressNotVerifiedException"
+    | `InvalidLambdaFunctionException _ -> "com.amazonaws.ses#InvalidLambdaFunctionException"
+    | `InvalidS3ConfigurationException _ -> "com.amazonaws.ses#InvalidS3ConfigurationException"
+    | `InvalidSnsTopicException _ -> "com.amazonaws.ses#InvalidSnsTopicException"
+    | `RuleDoesNotExistException _ -> "com.amazonaws.ses#RuleDoesNotExistException"
+    | `InvalidTemplateException _ -> "com.amazonaws.ses#InvalidTemplateException"
+    | `EventDestinationDoesNotExistException _ ->
+        "com.amazonaws.ses#EventDestinationDoesNotExistException"
+    | `TrackingOptionsDoesNotExistException _ ->
+        "com.amazonaws.ses#TrackingOptionsDoesNotExistException"
+    | `CannotDeleteException _ -> "com.amazonaws.ses#CannotDeleteException"
+    | `CustomVerificationEmailTemplateDoesNotExistException _ ->
+        "com.amazonaws.ses#CustomVerificationEmailTemplateDoesNotExistException"
+    | `TemplateDoesNotExistException _ -> "com.amazonaws.ses#TemplateDoesNotExistException"
+    | `InvalidDeliveryOptionsException _ -> "com.amazonaws.ses#InvalidDeliveryOptionsException"
+    | `InvalidPolicyException _ -> "com.amazonaws.ses#InvalidPolicyException"
+    | `MessageRejected _ -> "com.amazonaws.ses#MessageRejected"
+    | `AccountSendingPausedException _ -> "com.amazonaws.ses#AccountSendingPausedException"
+    | `ConfigurationSetSendingPausedException _ ->
+        "com.amazonaws.ses#ConfigurationSetSendingPausedException"
+    | `MailFromDomainNotVerifiedException _ ->
+        "com.amazonaws.ses#MailFromDomainNotVerifiedException"
+    | `ProductionAccessNotGrantedException _ ->
+        "com.amazonaws.ses#ProductionAccessNotGrantedException"
+    | `InvalidRenderingParameterException _ ->
+        "com.amazonaws.ses#InvalidRenderingParameterException"
+    | `MissingRenderingAttributeException _ ->
+        "com.amazonaws.ses#MissingRenderingAttributeException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -33,33 +121,6 @@ module CloneReceiptRuleSet = struct
         with
         | Ok s -> `RuleSetDoesNotExistException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : clone_receipt_rule_set_request) -> [])
-      ~input_serializer:(fun (request : clone_receipt_rule_set_request) ->
-        clone_receipt_rule_set_request_to_query [] request)
-      ~action:"CloneReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~output_deserializer:clone_receipt_rule_set_response_of_xml ~error_deserializer
-
-  let request context (request : clone_receipt_rule_set_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : clone_receipt_rule_set_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateConfigurationSet = struct
-  let error_to_string = function
-    | `ConfigurationSetAlreadyExistsException _ ->
-        "com.amazonaws.ses#ConfigurationSetAlreadyExistsException"
-    | `InvalidConfigurationSetException _ -> "com.amazonaws.ses#InvalidConfigurationSetException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "ConfigurationSetAlreadyExists" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -74,46 +135,6 @@ module CreateConfigurationSet = struct
         with
         | Ok s -> `InvalidConfigurationSetException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_configuration_set_request) -> [])
-      ~input_serializer:(fun (request : create_configuration_set_request) ->
-        create_configuration_set_request_to_query [] request)
-      ~action:"CreateConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~output_deserializer:create_configuration_set_response_of_xml ~error_deserializer
-
-  let request context (request : create_configuration_set_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_configuration_set_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateConfigurationSetEventDestination = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `EventDestinationAlreadyExistsException _ ->
-        "com.amazonaws.ses#EventDestinationAlreadyExistsException"
-    | `InvalidCloudWatchDestinationException _ ->
-        "com.amazonaws.ses#InvalidCloudWatchDestinationException"
-    | `InvalidFirehoseDestinationException _ ->
-        "com.amazonaws.ses#InvalidFirehoseDestinationException"
-    | `InvalidSNSDestinationException _ -> "com.amazonaws.ses#InvalidSNSDestinationException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "ConfigurationSetDoesNotExist" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -149,50 +170,6 @@ module CreateConfigurationSetEventDestination = struct
         with
         | Ok s -> `InvalidSNSDestinationException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_configuration_set_event_destination_request) -> [])
-      ~input_serializer:(fun (request : create_configuration_set_event_destination_request) ->
-        create_configuration_set_event_destination_request_to_query [] request)
-      ~action:"CreateConfigurationSetEventDestination"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~output_deserializer:create_configuration_set_event_destination_response_of_xml
-      ~error_deserializer
-
-  let request context (request : create_configuration_set_event_destination_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_configuration_set_event_destination_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateConfigurationSetTrackingOptions = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `InvalidTrackingOptionsException _ -> "com.amazonaws.ses#InvalidTrackingOptionsException"
-    | `TrackingOptionsAlreadyExistsException _ ->
-        "com.amazonaws.ses#TrackingOptionsAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "InvalidTrackingOptions" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -207,38 +184,6 @@ module CreateConfigurationSetTrackingOptions = struct
         with
         | Ok s -> `TrackingOptionsAlreadyExistsException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_configuration_set_tracking_options_request) -> [])
-      ~input_serializer:(fun (request : create_configuration_set_tracking_options_request) ->
-        create_configuration_set_tracking_options_request_to_query [] request)
-      ~action:"CreateConfigurationSetTrackingOptions"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~output_deserializer:create_configuration_set_tracking_options_response_of_xml
-      ~error_deserializer
-
-  let request context (request : create_configuration_set_tracking_options_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_configuration_set_tracking_options_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateCustomVerificationEmailTemplate = struct
-  let error_to_string = function
-    | `CustomVerificationEmailInvalidContentException _ ->
-        "com.amazonaws.ses#CustomVerificationEmailInvalidContentException"
-    | `CustomVerificationEmailTemplateAlreadyExistsException _ ->
-        "com.amazonaws.ses#CustomVerificationEmailTemplateAlreadyExistsException"
-    | `FromEmailAddressNotVerifiedException _ ->
-        "com.amazonaws.ses#FromEmailAddressNotVerifiedException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "CustomVerificationEmailInvalidContent" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -259,90 +204,6 @@ module CreateCustomVerificationEmailTemplate = struct
             ~structParser:from_email_address_not_verified_exception_of_xml
         with
         | Ok s -> `FromEmailAddressNotVerifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_custom_verification_email_template_request) -> [])
-      ~input_serializer:(fun (request : create_custom_verification_email_template_request) ->
-        create_custom_verification_email_template_request_to_query [] request)
-      ~action:"CreateCustomVerificationEmailTemplate"
-      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : create_custom_verification_email_template_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_custom_verification_email_template_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateReceiptFilter = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.ses#AlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_receipt_filter_request) -> [])
-      ~input_serializer:(fun (request : create_receipt_filter_request) ->
-        create_receipt_filter_request_to_query [] request)
-      ~action:"CreateReceiptFilter" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
-      ~service ~output_deserializer:create_receipt_filter_response_of_xml ~error_deserializer
-
-  let request context (request : create_receipt_filter_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_receipt_filter_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateReceiptRule = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.ses#AlreadyExistsException"
-    | `InvalidLambdaFunctionException _ -> "com.amazonaws.ses#InvalidLambdaFunctionException"
-    | `InvalidS3ConfigurationException _ -> "com.amazonaws.ses#InvalidS3ConfigurationException"
-    | `InvalidSnsTopicException _ -> "com.amazonaws.ses#InvalidSnsTopicException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | `RuleDoesNotExistException _ -> "com.amazonaws.ses#RuleDoesNotExistException"
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "InvalidLambdaFunction" -> (
         match
@@ -365,13 +226,6 @@ module CreateReceiptRule = struct
         with
         | Ok s -> `InvalidSnsTopicException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "RuleDoesNotExist" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -379,13 +233,314 @@ module CreateReceiptRule = struct
         with
         | Ok s -> `RuleDoesNotExistException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleSetDoesNotExist" -> (
+    | "InvalidTemplate" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
+            ~structParser:invalid_template_exception_of_xml
         with
-        | Ok s -> `RuleSetDoesNotExistException s
+        | Ok s -> `InvalidTemplateException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "EventDestinationDoesNotExist" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:event_destination_does_not_exist_exception_of_xml
+        with
+        | Ok s -> `EventDestinationDoesNotExistException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TrackingOptionsDoesNotExistException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:tracking_options_does_not_exist_exception_of_xml
+        with
+        | Ok s -> `TrackingOptionsDoesNotExistException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CannotDelete" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:cannot_delete_exception_of_xml
+        with
+        | Ok s -> `CannotDeleteException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CustomVerificationEmailTemplateDoesNotExist" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:custom_verification_email_template_does_not_exist_exception_of_xml
+        with
+        | Ok s -> `CustomVerificationEmailTemplateDoesNotExistException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TemplateDoesNotExist" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:template_does_not_exist_exception_of_xml
+        with
+        | Ok s -> `TemplateDoesNotExistException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidDeliveryOptions" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_delivery_options_exception_of_xml
+        with
+        | Ok s -> `InvalidDeliveryOptionsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidPolicy" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_policy_exception_of_xml
+        with
+        | Ok s -> `InvalidPolicyException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "MessageRejected" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:message_rejected_of_xml
+        with
+        | Ok s -> `MessageRejected s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "AccountSendingPausedException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:account_sending_paused_exception_of_xml
+        with
+        | Ok s -> `AccountSendingPausedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ConfigurationSetSendingPausedException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:configuration_set_sending_paused_exception_of_xml
+        with
+        | Ok s -> `ConfigurationSetSendingPausedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "MailFromDomainNotVerifiedException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:mail_from_domain_not_verified_exception_of_xml
+        with
+        | Ok s -> `MailFromDomainNotVerifiedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ProductionAccessNotGranted" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:production_access_not_granted_exception_of_xml
+        with
+        | Ok s -> `ProductionAccessNotGrantedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidRenderingParameter" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_rendering_parameter_exception_of_xml
+        with
+        | Ok s -> `InvalidRenderingParameterException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "MissingRenderingAttribute" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:missing_rendering_attribute_exception_of_xml
+        with
+        | Ok s -> `MissingRenderingAttributeException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module CloneReceiptRuleSet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : clone_receipt_rule_set_request) -> [])
+      ~input_serializer:(fun (request : clone_receipt_rule_set_request) ->
+        clone_receipt_rule_set_request_to_query [] request)
+      ~action:"CloneReceiptRuleSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:clone_receipt_rule_set_response_of_xml ~error_deserializer
+
+  let request context (request : clone_receipt_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : clone_receipt_rule_set_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateConfigurationSet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetAlreadyExistsException of configuration_set_already_exists_exception
+    | `InvalidConfigurationSetException of invalid_configuration_set_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_configuration_set_request) -> [])
+      ~input_serializer:(fun (request : create_configuration_set_request) ->
+        create_configuration_set_request_to_query [] request)
+      ~action:"CreateConfigurationSet" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:create_configuration_set_response_of_xml ~error_deserializer
+
+  let request context (request : create_configuration_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_configuration_set_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateConfigurationSetEventDestination = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `EventDestinationAlreadyExistsException of event_destination_already_exists_exception
+    | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
+    | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
+    | `InvalidSNSDestinationException of invalid_sns_destination_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_configuration_set_event_destination_request) -> [])
+      ~input_serializer:(fun (request : create_configuration_set_event_destination_request) ->
+        create_configuration_set_event_destination_request_to_query [] request)
+      ~action:"CreateConfigurationSetEventDestination"
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
+      ~output_deserializer:create_configuration_set_event_destination_response_of_xml
+      ~error_deserializer
+
+  let request context (request : create_configuration_set_event_destination_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_configuration_set_event_destination_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateConfigurationSetTrackingOptions = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `InvalidTrackingOptionsException of invalid_tracking_options_exception
+    | `TrackingOptionsAlreadyExistsException of tracking_options_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_configuration_set_tracking_options_request) -> [])
+      ~input_serializer:(fun (request : create_configuration_set_tracking_options_request) ->
+        create_configuration_set_tracking_options_request_to_query [] request)
+      ~action:"CreateConfigurationSetTrackingOptions"
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
+      ~output_deserializer:create_configuration_set_tracking_options_response_of_xml
+      ~error_deserializer
+
+  let request context (request : create_configuration_set_tracking_options_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_configuration_set_tracking_options_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateCustomVerificationEmailTemplate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CustomVerificationEmailInvalidContentException of
+      custom_verification_email_invalid_content_exception
+    | `CustomVerificationEmailTemplateAlreadyExistsException of
+      custom_verification_email_template_already_exists_exception
+    | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_custom_verification_email_template_request) -> [])
+      ~input_serializer:(fun (request : create_custom_verification_email_template_request) ->
+        create_custom_verification_email_template_request_to_query [] request)
+      ~action:"CreateCustomVerificationEmailTemplate"
+      ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : create_custom_verification_email_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_custom_verification_email_template_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateReceiptFilter = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_receipt_filter_request) -> [])
+      ~input_serializer:(fun (request : create_receipt_filter_request) ->
+        create_receipt_filter_request_to_query [] request)
+      ~action:"CreateReceiptFilter" ~xmlNamespace:"http://ses.amazonaws.com/doc/2010-12-01/"
+      ~service ~output_deserializer:create_receipt_filter_response_of_xml ~error_deserializer
+
+  let request context (request : create_receipt_filter_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_receipt_filter_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateReceiptRule = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `InvalidLambdaFunctionException of invalid_lambda_function_exception
+    | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
+    | `InvalidSnsTopicException of invalid_sns_topic_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RuleDoesNotExistException of rule_does_not_exist_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -404,27 +559,16 @@ module CreateReceiptRule = struct
 end
 
 module CreateReceiptRuleSet = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.ses#AlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -443,35 +587,17 @@ module CreateReceiptRuleSet = struct
 end
 
 module CreateTemplate = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.ses#AlreadyExistsException"
-    | `InvalidTemplateException _ -> "com.amazonaws.ses#InvalidTemplateException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `InvalidTemplateException of invalid_template_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidTemplate" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_template_exception_of_xml
-        with
-        | Ok s -> `InvalidTemplateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -490,20 +616,15 @@ module CreateTemplate = struct
 end
 
 module DeleteConfigurationSet = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -522,29 +643,16 @@ module DeleteConfigurationSet = struct
 end
 
 module DeleteConfigurationSetEventDestination = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `EventDestinationDoesNotExistException _ ->
-        "com.amazonaws.ses#EventDestinationDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EventDestinationDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:event_destination_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `EventDestinationDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -565,29 +673,16 @@ module DeleteConfigurationSetEventDestination = struct
 end
 
 module DeleteConfigurationSetTrackingOptions = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `TrackingOptionsDoesNotExistException _ ->
-        "com.amazonaws.ses#TrackingOptionsDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrackingOptionsDoesNotExistException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tracking_options_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `TrackingOptionsDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -608,9 +703,11 @@ module DeleteConfigurationSetTrackingOptions = struct
 end
 
 module DeleteCustomVerificationEmailTemplate = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -630,9 +727,11 @@ module DeleteCustomVerificationEmailTemplate = struct
 end
 
 module DeleteIdentity = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -651,9 +750,11 @@ module DeleteIdentity = struct
 end
 
 module DeleteIdentityPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -672,9 +773,11 @@ module DeleteIdentityPolicy = struct
 end
 
 module DeleteReceiptFilter = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -693,19 +796,15 @@ module DeleteReceiptFilter = struct
 end
 
 module DeleteReceiptRule = struct
-  let error_to_string = function
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RuleSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -724,19 +823,14 @@ module DeleteReceiptRule = struct
 end
 
 module DeleteReceiptRuleSet = struct
-  let error_to_string = function
-    | `CannotDeleteException _ -> "com.amazonaws.ses#CannotDeleteException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CannotDeleteException of cannot_delete_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CannotDelete" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cannot_delete_exception_of_xml
-        with
-        | Ok s -> `CannotDeleteException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -755,9 +849,11 @@ module DeleteReceiptRuleSet = struct
 end
 
 module DeleteTemplate = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -776,9 +872,11 @@ module DeleteTemplate = struct
 end
 
 module DeleteVerifiedEmailAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -798,9 +896,11 @@ module DeleteVerifiedEmailAddress = struct
 end
 
 module DescribeActiveReceiptRuleSet = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -820,20 +920,15 @@ module DescribeActiveReceiptRuleSet = struct
 end
 
 module DescribeConfigurationSet = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -852,27 +947,16 @@ module DescribeConfigurationSet = struct
 end
 
 module DescribeReceiptRule = struct
-  let error_to_string = function
-    | `RuleDoesNotExistException _ -> "com.amazonaws.ses#RuleDoesNotExistException"
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RuleDoesNotExistException of rule_does_not_exist_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RuleDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -891,19 +975,15 @@ module DescribeReceiptRule = struct
 end
 
 module DescribeReceiptRuleSet = struct
-  let error_to_string = function
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RuleSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -922,9 +1002,11 @@ module DescribeReceiptRuleSet = struct
 end
 
 module GetAccountSendingEnabled = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -943,20 +1025,16 @@ module GetAccountSendingEnabled = struct
 end
 
 module GetCustomVerificationEmailTemplate = struct
-  let error_to_string = function
-    | `CustomVerificationEmailTemplateDoesNotExistException _ ->
-        "com.amazonaws.ses#CustomVerificationEmailTemplateDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CustomVerificationEmailTemplateDoesNotExistException of
+      custom_verification_email_template_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CustomVerificationEmailTemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:custom_verification_email_template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `CustomVerificationEmailTemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -977,9 +1055,11 @@ module GetCustomVerificationEmailTemplate = struct
 end
 
 module GetIdentityDkimAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -998,9 +1078,11 @@ module GetIdentityDkimAttributes = struct
 end
 
 module GetIdentityMailFromDomainAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1021,9 +1103,11 @@ module GetIdentityMailFromDomainAttributes = struct
 end
 
 module GetIdentityNotificationAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1043,9 +1127,11 @@ module GetIdentityNotificationAttributes = struct
 end
 
 module GetIdentityPolicies = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1064,9 +1150,11 @@ module GetIdentityPolicies = struct
 end
 
 module GetIdentityVerificationAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1086,9 +1174,11 @@ module GetIdentityVerificationAttributes = struct
 end
 
 module GetSendQuota = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1107,9 +1197,11 @@ module GetSendQuota = struct
 end
 
 module GetSendStatistics = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1128,19 +1220,15 @@ module GetSendStatistics = struct
 end
 
 module GetTemplate = struct
-  let error_to_string = function
-    | `TemplateDoesNotExistException _ -> "com.amazonaws.ses#TemplateDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `TemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1159,9 +1247,11 @@ module GetTemplate = struct
 end
 
 module ListConfigurationSets = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1180,9 +1270,11 @@ module ListConfigurationSets = struct
 end
 
 module ListCustomVerificationEmailTemplates = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1220,9 +1312,11 @@ module ListCustomVerificationEmailTemplates = struct
 end
 
 module ListIdentities = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1259,9 +1353,11 @@ module ListIdentities = struct
 end
 
 module ListIdentityPolicies = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1280,9 +1376,11 @@ module ListIdentityPolicies = struct
 end
 
 module ListReceiptFilters = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1301,9 +1399,11 @@ module ListReceiptFilters = struct
 end
 
 module ListReceiptRuleSets = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1322,9 +1422,11 @@ module ListReceiptRuleSets = struct
 end
 
 module ListTemplates = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1343,9 +1445,11 @@ module ListTemplates = struct
 end
 
 module ListVerifiedEmailAddresses = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1365,28 +1469,16 @@ module ListVerifiedEmailAddresses = struct
 end
 
 module PutConfigurationSetDeliveryOptions = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `InvalidDeliveryOptionsException _ -> "com.amazonaws.ses#InvalidDeliveryOptionsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `InvalidDeliveryOptionsException of invalid_delivery_options_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDeliveryOptions" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_delivery_options_exception_of_xml
-        with
-        | Ok s -> `InvalidDeliveryOptionsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1407,19 +1499,14 @@ module PutConfigurationSetDeliveryOptions = struct
 end
 
 module PutIdentityPolicy = struct
-  let error_to_string = function
-    | `InvalidPolicyException _ -> "com.amazonaws.ses#InvalidPolicyException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidPolicyException of invalid_policy_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidPolicy" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_policy_exception_of_xml
-        with
-        | Ok s -> `InvalidPolicyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1438,27 +1525,16 @@ module PutIdentityPolicy = struct
 end
 
 module ReorderReceiptRuleSet = struct
-  let error_to_string = function
-    | `RuleDoesNotExistException _ -> "com.amazonaws.ses#RuleDoesNotExistException"
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RuleDoesNotExistException of rule_does_not_exist_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RuleDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1477,19 +1553,13 @@ module ReorderReceiptRuleSet = struct
 end
 
 module SendBounce = struct
-  let error_to_string = function
-    | `MessageRejected _ -> "com.amazonaws.ses#MessageRejected"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `MessageRejected of message_rejected ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "MessageRejected" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:message_rejected_of_xml
-        with
-        | Ok s -> `MessageRejected s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1508,62 +1578,20 @@ module SendBounce = struct
 end
 
 module SendBulkTemplatedEmail = struct
-  let error_to_string = function
-    | `AccountSendingPausedException _ -> "com.amazonaws.ses#AccountSendingPausedException"
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `ConfigurationSetSendingPausedException _ ->
-        "com.amazonaws.ses#ConfigurationSetSendingPausedException"
-    | `MailFromDomainNotVerifiedException _ ->
-        "com.amazonaws.ses#MailFromDomainNotVerifiedException"
-    | `MessageRejected _ -> "com.amazonaws.ses#MessageRejected"
-    | `TemplateDoesNotExistException _ -> "com.amazonaws.ses#TemplateDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountSendingPausedException of account_sending_paused_exception
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
+    | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
+    | `MessageRejected of message_rejected
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_sending_paused_exception_of_xml
-        with
-        | Ok s -> `AccountSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_sending_paused_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MailFromDomainNotVerifiedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:mail_from_domain_not_verified_exception_of_xml
-        with
-        | Ok s -> `MailFromDomainNotVerifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MessageRejected" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:message_rejected_of_xml
-        with
-        | Ok s -> `MessageRejected s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `TemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1582,55 +1610,20 @@ module SendBulkTemplatedEmail = struct
 end
 
 module SendCustomVerificationEmail = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `CustomVerificationEmailTemplateDoesNotExistException _ ->
-        "com.amazonaws.ses#CustomVerificationEmailTemplateDoesNotExistException"
-    | `FromEmailAddressNotVerifiedException _ ->
-        "com.amazonaws.ses#FromEmailAddressNotVerifiedException"
-    | `MessageRejected _ -> "com.amazonaws.ses#MessageRejected"
-    | `ProductionAccessNotGrantedException _ ->
-        "com.amazonaws.ses#ProductionAccessNotGrantedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `CustomVerificationEmailTemplateDoesNotExistException of
+      custom_verification_email_template_does_not_exist_exception
+    | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception
+    | `MessageRejected of message_rejected
+    | `ProductionAccessNotGrantedException of production_access_not_granted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CustomVerificationEmailTemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:custom_verification_email_template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `CustomVerificationEmailTemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "FromEmailAddressNotVerified" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:from_email_address_not_verified_exception_of_xml
-        with
-        | Ok s -> `FromEmailAddressNotVerifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MessageRejected" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:message_rejected_of_xml
-        with
-        | Ok s -> `MessageRejected s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ProductionAccessNotGranted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:production_access_not_granted_exception_of_xml
-        with
-        | Ok s -> `ProductionAccessNotGrantedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1650,54 +1643,19 @@ module SendCustomVerificationEmail = struct
 end
 
 module SendEmail = struct
-  let error_to_string = function
-    | `AccountSendingPausedException _ -> "com.amazonaws.ses#AccountSendingPausedException"
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `ConfigurationSetSendingPausedException _ ->
-        "com.amazonaws.ses#ConfigurationSetSendingPausedException"
-    | `MailFromDomainNotVerifiedException _ ->
-        "com.amazonaws.ses#MailFromDomainNotVerifiedException"
-    | `MessageRejected _ -> "com.amazonaws.ses#MessageRejected"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountSendingPausedException of account_sending_paused_exception
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
+    | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
+    | `MessageRejected of message_rejected ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_sending_paused_exception_of_xml
-        with
-        | Ok s -> `AccountSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_sending_paused_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MailFromDomainNotVerifiedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:mail_from_domain_not_verified_exception_of_xml
-        with
-        | Ok s -> `MailFromDomainNotVerifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MessageRejected" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:message_rejected_of_xml
-        with
-        | Ok s -> `MessageRejected s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1716,54 +1674,19 @@ module SendEmail = struct
 end
 
 module SendRawEmail = struct
-  let error_to_string = function
-    | `AccountSendingPausedException _ -> "com.amazonaws.ses#AccountSendingPausedException"
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `ConfigurationSetSendingPausedException _ ->
-        "com.amazonaws.ses#ConfigurationSetSendingPausedException"
-    | `MailFromDomainNotVerifiedException _ ->
-        "com.amazonaws.ses#MailFromDomainNotVerifiedException"
-    | `MessageRejected _ -> "com.amazonaws.ses#MessageRejected"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountSendingPausedException of account_sending_paused_exception
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
+    | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
+    | `MessageRejected of message_rejected ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_sending_paused_exception_of_xml
-        with
-        | Ok s -> `AccountSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_sending_paused_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MailFromDomainNotVerifiedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:mail_from_domain_not_verified_exception_of_xml
-        with
-        | Ok s -> `MailFromDomainNotVerifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MessageRejected" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:message_rejected_of_xml
-        with
-        | Ok s -> `MessageRejected s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1782,62 +1705,20 @@ module SendRawEmail = struct
 end
 
 module SendTemplatedEmail = struct
-  let error_to_string = function
-    | `AccountSendingPausedException _ -> "com.amazonaws.ses#AccountSendingPausedException"
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `ConfigurationSetSendingPausedException _ ->
-        "com.amazonaws.ses#ConfigurationSetSendingPausedException"
-    | `MailFromDomainNotVerifiedException _ ->
-        "com.amazonaws.ses#MailFromDomainNotVerifiedException"
-    | `MessageRejected _ -> "com.amazonaws.ses#MessageRejected"
-    | `TemplateDoesNotExistException _ -> "com.amazonaws.ses#TemplateDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountSendingPausedException of account_sending_paused_exception
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `ConfigurationSetSendingPausedException of configuration_set_sending_paused_exception
+    | `MailFromDomainNotVerifiedException of mail_from_domain_not_verified_exception
+    | `MessageRejected of message_rejected
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_sending_paused_exception_of_xml
-        with
-        | Ok s -> `AccountSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConfigurationSetSendingPausedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_sending_paused_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetSendingPausedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MailFromDomainNotVerifiedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:mail_from_domain_not_verified_exception_of_xml
-        with
-        | Ok s -> `MailFromDomainNotVerifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MessageRejected" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:message_rejected_of_xml
-        with
-        | Ok s -> `MessageRejected s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `TemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1856,19 +1737,15 @@ module SendTemplatedEmail = struct
 end
 
 module SetActiveReceiptRuleSet = struct
-  let error_to_string = function
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RuleSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1887,9 +1764,11 @@ module SetActiveReceiptRuleSet = struct
 end
 
 module SetIdentityDkimEnabled = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1908,9 +1787,11 @@ module SetIdentityDkimEnabled = struct
 end
 
 module SetIdentityFeedbackForwardingEnabled = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1931,9 +1812,11 @@ module SetIdentityFeedbackForwardingEnabled = struct
 end
 
 module SetIdentityHeadersInNotificationsEnabled = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1955,9 +1838,11 @@ module SetIdentityHeadersInNotificationsEnabled = struct
 end
 
 module SetIdentityMailFromDomain = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1977,9 +1862,11 @@ module SetIdentityMailFromDomain = struct
 end
 
 module SetIdentityNotificationTopic = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1999,27 +1886,16 @@ module SetIdentityNotificationTopic = struct
 end
 
 module SetReceiptRulePosition = struct
-  let error_to_string = function
-    | `RuleDoesNotExistException _ -> "com.amazonaws.ses#RuleDoesNotExistException"
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RuleDoesNotExistException of rule_does_not_exist_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RuleDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2038,37 +1914,17 @@ module SetReceiptRulePosition = struct
 end
 
 module TestRenderTemplate = struct
-  let error_to_string = function
-    | `InvalidRenderingParameterException _ ->
-        "com.amazonaws.ses#InvalidRenderingParameterException"
-    | `MissingRenderingAttributeException _ ->
-        "com.amazonaws.ses#MissingRenderingAttributeException"
-    | `TemplateDoesNotExistException _ -> "com.amazonaws.ses#TemplateDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidRenderingParameterException of invalid_rendering_parameter_exception
+    | `MissingRenderingAttributeException of missing_rendering_attribute_exception
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidRenderingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_rendering_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidRenderingParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingRenderingAttribute" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_rendering_attribute_exception_of_xml
-        with
-        | Ok s -> `MissingRenderingAttributeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `TemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2087,9 +1943,11 @@ module TestRenderTemplate = struct
 end
 
 module UpdateAccountSendingEnabled = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2109,55 +1967,19 @@ module UpdateAccountSendingEnabled = struct
 end
 
 module UpdateConfigurationSetEventDestination = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `EventDestinationDoesNotExistException _ ->
-        "com.amazonaws.ses#EventDestinationDoesNotExistException"
-    | `InvalidCloudWatchDestinationException _ ->
-        "com.amazonaws.ses#InvalidCloudWatchDestinationException"
-    | `InvalidFirehoseDestinationException _ ->
-        "com.amazonaws.ses#InvalidFirehoseDestinationException"
-    | `InvalidSNSDestinationException _ -> "com.amazonaws.ses#InvalidSNSDestinationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `EventDestinationDoesNotExistException of event_destination_does_not_exist_exception
+    | `InvalidCloudWatchDestinationException of invalid_cloud_watch_destination_exception
+    | `InvalidFirehoseDestinationException of invalid_firehose_destination_exception
+    | `InvalidSNSDestinationException of invalid_sns_destination_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EventDestinationDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:event_destination_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `EventDestinationDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidCloudWatchDestination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_cloud_watch_destination_exception_of_xml
-        with
-        | Ok s -> `InvalidCloudWatchDestinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidFirehoseDestination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_firehose_destination_exception_of_xml
-        with
-        | Ok s -> `InvalidFirehoseDestinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSNSDestination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_sns_destination_exception_of_xml
-        with
-        | Ok s -> `InvalidSNSDestinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2178,20 +2000,15 @@ module UpdateConfigurationSetEventDestination = struct
 end
 
 module UpdateConfigurationSetReputationMetricsEnabled = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2213,20 +2030,15 @@ module UpdateConfigurationSetReputationMetricsEnabled = struct
 end
 
 module UpdateConfigurationSetSendingEnabled = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2246,37 +2058,17 @@ module UpdateConfigurationSetSendingEnabled = struct
 end
 
 module UpdateConfigurationSetTrackingOptions = struct
-  let error_to_string = function
-    | `ConfigurationSetDoesNotExistException _ ->
-        "com.amazonaws.ses#ConfigurationSetDoesNotExistException"
-    | `InvalidTrackingOptionsException _ -> "com.amazonaws.ses#InvalidTrackingOptionsException"
-    | `TrackingOptionsDoesNotExistException _ ->
-        "com.amazonaws.ses#TrackingOptionsDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConfigurationSetDoesNotExistException of configuration_set_does_not_exist_exception
+    | `InvalidTrackingOptionsException of invalid_tracking_options_exception
+    | `TrackingOptionsDoesNotExistException of tracking_options_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConfigurationSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:configuration_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `ConfigurationSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidTrackingOptions" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_tracking_options_exception_of_xml
-        with
-        | Ok s -> `InvalidTrackingOptionsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrackingOptionsDoesNotExistException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tracking_options_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `TrackingOptionsDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2297,38 +2089,19 @@ module UpdateConfigurationSetTrackingOptions = struct
 end
 
 module UpdateCustomVerificationEmailTemplate = struct
-  let error_to_string = function
-    | `CustomVerificationEmailInvalidContentException _ ->
-        "com.amazonaws.ses#CustomVerificationEmailInvalidContentException"
-    | `CustomVerificationEmailTemplateDoesNotExistException _ ->
-        "com.amazonaws.ses#CustomVerificationEmailTemplateDoesNotExistException"
-    | `FromEmailAddressNotVerifiedException _ ->
-        "com.amazonaws.ses#FromEmailAddressNotVerifiedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CustomVerificationEmailInvalidContentException of
+      custom_verification_email_invalid_content_exception
+    | `CustomVerificationEmailTemplateDoesNotExistException of
+      custom_verification_email_template_does_not_exist_exception
+    | `FromEmailAddressNotVerifiedException of from_email_address_not_verified_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CustomVerificationEmailInvalidContent" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:custom_verification_email_invalid_content_exception_of_xml
-        with
-        | Ok s -> `CustomVerificationEmailInvalidContentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CustomVerificationEmailTemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:custom_verification_email_template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `CustomVerificationEmailTemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "FromEmailAddressNotVerified" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:from_email_address_not_verified_exception_of_xml
-        with
-        | Ok s -> `FromEmailAddressNotVerifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2348,59 +2121,20 @@ module UpdateCustomVerificationEmailTemplate = struct
 end
 
 module UpdateReceiptRule = struct
-  let error_to_string = function
-    | `InvalidLambdaFunctionException _ -> "com.amazonaws.ses#InvalidLambdaFunctionException"
-    | `InvalidS3ConfigurationException _ -> "com.amazonaws.ses#InvalidS3ConfigurationException"
-    | `InvalidSnsTopicException _ -> "com.amazonaws.ses#InvalidSnsTopicException"
-    | `LimitExceededException _ -> "com.amazonaws.ses#LimitExceededException"
-    | `RuleDoesNotExistException _ -> "com.amazonaws.ses#RuleDoesNotExistException"
-    | `RuleSetDoesNotExistException _ -> "com.amazonaws.ses#RuleSetDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidLambdaFunctionException of invalid_lambda_function_exception
+    | `InvalidS3ConfigurationException of invalid_s3_configuration_exception
+    | `InvalidSnsTopicException of invalid_sns_topic_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RuleDoesNotExistException of rule_does_not_exist_exception
+    | `RuleSetDoesNotExistException of rule_set_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidLambdaFunction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_lambda_function_exception_of_xml
-        with
-        | Ok s -> `InvalidLambdaFunctionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidS3Configuration" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_s3_configuration_exception_of_xml
-        with
-        | Ok s -> `InvalidS3ConfigurationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSnsTopic" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_sns_topic_exception_of_xml
-        with
-        | Ok s -> `InvalidSnsTopicException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleSetDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_set_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `RuleSetDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2419,27 +2153,16 @@ module UpdateReceiptRule = struct
 end
 
 module UpdateTemplate = struct
-  let error_to_string = function
-    | `InvalidTemplateException _ -> "com.amazonaws.ses#InvalidTemplateException"
-    | `TemplateDoesNotExistException _ -> "com.amazonaws.ses#TemplateDoesNotExistException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidTemplateException of invalid_template_exception
+    | `TemplateDoesNotExistException of template_does_not_exist_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidTemplate" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_template_exception_of_xml
-        with
-        | Ok s -> `InvalidTemplateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TemplateDoesNotExist" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:template_does_not_exist_exception_of_xml
-        with
-        | Ok s -> `TemplateDoesNotExistException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2458,9 +2181,11 @@ module UpdateTemplate = struct
 end
 
 module VerifyDomainDkim = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2479,9 +2204,11 @@ module VerifyDomainDkim = struct
 end
 
 module VerifyDomainIdentity = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2500,9 +2227,11 @@ module VerifyDomainIdentity = struct
 end
 
 module VerifyEmailAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2521,9 +2250,11 @@ module VerifyEmailAddress = struct
 end
 
 module VerifyEmailIdentity = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

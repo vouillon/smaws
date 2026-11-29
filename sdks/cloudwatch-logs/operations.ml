@@ -1,12 +1,50 @@
 open Types
 open Service_metadata
 
-module AssociateKmsKey = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `DataAlreadyAcceptedException of data_already_accepted_exception
+    | `InvalidSequenceTokenException of invalid_sequence_token_exception
+    | `UnrecognizedClientException of unrecognized_client_exception
+    | `MalformedQueryException of malformed_query_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
   let error_to_string = function
     | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
     | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
     | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
     | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
+    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
+    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
+    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
+    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
+    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
+    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
+    | `ServiceQuotaExceededException _ ->
+        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
+    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
+    | `ResourceAlreadyExistsException _ ->
+        "com.amazonaws.cloudwatchlogs#ResourceAlreadyExistsException"
+    | `DataAlreadyAcceptedException _ -> "com.amazonaws.cloudwatchlogs#DataAlreadyAcceptedException"
+    | `InvalidSequenceTokenException _ ->
+        "com.amazonaws.cloudwatchlogs#InvalidSequenceTokenException"
+    | `UnrecognizedClientException _ -> "com.amazonaws.cloudwatchlogs#UnrecognizedClientException"
+    | `MalformedQueryException _ -> "com.amazonaws.cloudwatchlogs#MalformedQueryException"
+    | `TooManyTagsException _ -> "com.amazonaws.cloudwatchlogs#TooManyTagsException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -23,10 +61,64 @@ module AssociateKmsKey = struct
       | _, "ServiceUnavailableException" ->
           `ServiceUnavailableException
             (Json_deserializers.service_unavailable_exception_of_yojson tree path)
+      | _, "AccessDeniedException" ->
+          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
+      | _, "InternalServerException" ->
+          `InternalServerException
+            (Json_deserializers.internal_server_exception_of_yojson tree path)
+      | _, "ThrottlingException" ->
+          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "InvalidOperationException" ->
+          `InvalidOperationException
+            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "ResourceAlreadyExistsException" ->
+          `ResourceAlreadyExistsException
+            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
+      | _, "DataAlreadyAcceptedException" ->
+          `DataAlreadyAcceptedException
+            (Json_deserializers.data_already_accepted_exception_of_yojson tree path)
+      | _, "InvalidSequenceTokenException" ->
+          `InvalidSequenceTokenException
+            (Json_deserializers.invalid_sequence_token_exception_of_yojson tree path)
+      | _, "UnrecognizedClientException" ->
+          `UnrecognizedClientException
+            (Json_deserializers.unrecognized_client_exception_of_yojson tree path)
+      | _, "MalformedQueryException" ->
+          `MalformedQueryException
+            (Json_deserializers.malformed_query_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateKmsKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -45,32 +137,22 @@ module AssociateKmsKey = struct
 end
 
 module AssociateSourceToS3TableIntegration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -90,31 +172,21 @@ module AssociateSourceToS3TableIntegration = struct
 end
 
 module CancelExportTask = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -133,33 +205,22 @@ module CancelExportTask = struct
 end
 
 module CancelImportTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -178,40 +239,24 @@ module CancelImportTask = struct
 end
 
 module CreateDelivery = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -229,39 +274,23 @@ module CreateDelivery = struct
 end
 
 module CreateExportTask = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchlogs#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -280,39 +309,24 @@ module CreateExportTask = struct
 end
 
 module CreateImportTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -331,34 +345,22 @@ module CreateImportTask = struct
 end
 
 module CreateLogAnomalyDetector = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -377,35 +379,22 @@ module CreateLogAnomalyDetector = struct
 end
 
 module CreateLogGroup = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchlogs#ResourceAlreadyExistsException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -424,32 +413,21 @@ module CreateLogGroup = struct
 end
 
 module CreateLogStream = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchlogs#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -468,37 +446,23 @@ module CreateLogStream = struct
 end
 
 module CreateLookupTable = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchlogs#ResourceAlreadyExistsException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -517,40 +481,24 @@ module CreateLookupTable = struct
 end
 
 module CreateScheduledQuery = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -569,31 +517,21 @@ module CreateScheduledQuery = struct
 end
 
 module DeleteAccountPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -612,31 +550,21 @@ module DeleteAccountPolicy = struct
 end
 
 module DeleteDataProtectionPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -655,37 +583,23 @@ module DeleteDataProtectionPolicy = struct
 end
 
 module DeleteDelivery = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -704,37 +618,23 @@ module DeleteDelivery = struct
 end
 
 module DeleteDeliveryDestination = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -753,29 +653,21 @@ module DeleteDeliveryDestination = struct
 end
 
 module DeleteDeliveryDestinationPolicy = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -794,37 +686,23 @@ module DeleteDeliveryDestinationPolicy = struct
 end
 
 module DeleteDeliverySource = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -843,31 +721,21 @@ module DeleteDeliverySource = struct
 end
 
 module DeleteDestination = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -886,34 +754,22 @@ module DeleteDestination = struct
 end
 
 module DeleteIndexPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -932,30 +788,21 @@ module DeleteIndexPolicy = struct
 end
 
 module DeleteIntegration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -974,31 +821,21 @@ module DeleteIntegration = struct
 end
 
 module DeleteLogAnomalyDetector = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1017,34 +854,22 @@ module DeleteLogAnomalyDetector = struct
 end
 
 module DeleteLogGroup = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1063,34 +888,22 @@ module DeleteLogGroup = struct
 end
 
 module DeleteLogStream = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1109,30 +922,21 @@ module DeleteLogStream = struct
 end
 
 module DeleteLookupTable = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1151,31 +955,21 @@ module DeleteLookupTable = struct
 end
 
 module DeleteMetricFilter = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1194,27 +988,20 @@ module DeleteMetricFilter = struct
 end
 
 module DeleteQueryDefinition = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1233,31 +1020,21 @@ module DeleteQueryDefinition = struct
 end
 
 module DeleteResourcePolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1276,31 +1053,21 @@ module DeleteResourcePolicy = struct
 end
 
 module DeleteRetentionPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1319,32 +1086,22 @@ module DeleteRetentionPolicy = struct
 end
 
 module DeleteScheduledQuery = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1363,31 +1120,21 @@ module DeleteScheduledQuery = struct
 end
 
 module DeleteSubscriptionFilter = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1406,41 +1153,24 @@ module DeleteSubscriptionFilter = struct
 end
 
 module DeleteSyslogConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1459,35 +1189,22 @@ module DeleteSyslogConfiguration = struct
 end
 
 module DeleteTransformer = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1506,31 +1223,21 @@ module DeleteTransformer = struct
 end
 
 module DescribeAccountPolicies = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1549,29 +1256,21 @@ module DescribeAccountPolicies = struct
 end
 
 module DescribeConfigurationTemplates = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1610,30 +1309,21 @@ module DescribeConfigurationTemplates = struct
 end
 
 module DescribeDeliveries = struct
-  let error_to_string = function
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1670,30 +1360,21 @@ module DescribeDeliveries = struct
 end
 
 module DescribeDeliveryDestinations = struct
-  let error_to_string = function
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1732,30 +1413,21 @@ module DescribeDeliveryDestinations = struct
 end
 
 module DescribeDeliverySources = struct
-  let error_to_string = function
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1794,23 +1466,19 @@ module DescribeDeliverySources = struct
 end
 
 module DescribeDestinations = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1847,23 +1515,19 @@ module DescribeDestinations = struct
 end
 
 module DescribeExportTasks = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1882,34 +1546,22 @@ module DescribeExportTasks = struct
 end
 
 module DescribeFieldIndexes = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1928,33 +1580,22 @@ module DescribeFieldIndexes = struct
 end
 
 module DescribeImportTaskBatches = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1973,33 +1614,22 @@ module DescribeImportTaskBatches = struct
 end
 
 module DescribeImportTasks = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2018,34 +1648,22 @@ module DescribeImportTasks = struct
 end
 
 module DescribeIndexPolicies = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2064,23 +1682,19 @@ module DescribeIndexPolicies = struct
 end
 
 module DescribeLogGroups = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2117,27 +1731,20 @@ module DescribeLogGroups = struct
 end
 
 module DescribeLogStreams = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2174,30 +1781,21 @@ module DescribeLogStreams = struct
 end
 
 module DescribeLookupTables = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2216,27 +1814,20 @@ module DescribeLookupTables = struct
 end
 
 module DescribeMetricFilters = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2275,27 +1866,20 @@ module DescribeMetricFilters = struct
 end
 
 module DescribeQueries = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2314,23 +1898,19 @@ module DescribeQueries = struct
 end
 
 module DescribeQueryDefinitions = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2349,23 +1929,19 @@ module DescribeQueryDefinitions = struct
 end
 
 module DescribeResourcePolicies = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2384,27 +1960,20 @@ module DescribeResourcePolicies = struct
 end
 
 module DescribeSubscriptionFilters = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2443,31 +2012,21 @@ module DescribeSubscriptionFilters = struct
 end
 
 module DisassociateKmsKey = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2486,32 +2045,22 @@ module DisassociateKmsKey = struct
 end
 
 module DisassociateSourceFromS3TableIntegration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2532,27 +2081,20 @@ module DisassociateSourceFromS3TableIntegration = struct
 end
 
 module FilterLogEvents = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2586,31 +2128,21 @@ module FilterLogEvents = struct
 end
 
 module GetDataProtectionPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2629,34 +2161,22 @@ module GetDataProtectionPolicy = struct
 end
 
 module GetDelivery = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2674,34 +2194,22 @@ module GetDelivery = struct
 end
 
 module GetDeliveryDestination = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2720,26 +2228,20 @@ module GetDeliveryDestination = struct
 end
 
 module GetDeliveryDestinationPolicy = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2758,34 +2260,22 @@ module GetDeliveryDestinationPolicy = struct
 end
 
 module GetDeliverySource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2804,27 +2294,20 @@ module GetDeliverySource = struct
 end
 
 module GetIntegration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2842,31 +2325,21 @@ module GetIntegration = struct
 end
 
 module GetLogAnomalyDetector = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2885,27 +2358,20 @@ module GetLogAnomalyDetector = struct
 end
 
 module GetLogEvents = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2941,31 +2407,21 @@ module GetLogEvents = struct
 end
 
 module GetLogFields = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2983,30 +2439,21 @@ module GetLogFields = struct
 end
 
 module GetLogGroupFields = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3025,33 +2472,22 @@ module GetLogGroupFields = struct
 end
 
 module GetLogObject = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3069,30 +2505,21 @@ module GetLogObject = struct
 end
 
 module GetLogRecord = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3110,30 +2537,21 @@ module GetLogRecord = struct
 end
 
 module GetLookupTable = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3152,27 +2570,20 @@ module GetLookupTable = struct
 end
 
 module GetQueryResults = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3191,32 +2602,22 @@ module GetQueryResults = struct
 end
 
 module GetScheduledQuery = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3235,32 +2636,22 @@ module GetScheduledQuery = struct
 end
 
 module GetScheduledQueryHistory = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3299,31 +2690,21 @@ module GetScheduledQueryHistory = struct
 end
 
 module GetTransformer = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3341,26 +2722,20 @@ module GetTransformer = struct
 end
 
 module ListAggregateLogGroupSummaries = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3399,31 +2774,21 @@ module ListAggregateLogGroupSummaries = struct
 end
 
 module ListAnomalies = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3459,23 +2824,19 @@ module ListAnomalies = struct
 end
 
 module ListIntegrations = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3494,31 +2855,21 @@ module ListIntegrations = struct
 end
 
 module ListLogAnomalyDetectors = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3557,23 +2908,19 @@ module ListLogAnomalyDetectors = struct
 end
 
 module ListLogGroups = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3591,30 +2938,21 @@ module ListLogGroups = struct
 end
 
 module ListLogGroupsForQuery = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3653,28 +2991,21 @@ module ListLogGroupsForQuery = struct
 end
 
 module ListScheduledQueries = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3711,32 +3042,22 @@ module ListScheduledQueries = struct
 end
 
 module ListSourcesForS3TableIntegration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3776,37 +3097,23 @@ module ListSourcesForS3TableIntegration = struct
 end
 
 module ListSyslogConfigurations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3825,27 +3132,20 @@ module ListSyslogConfigurations = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3864,23 +3164,19 @@ module ListTagsForResource = struct
 end
 
 module ListTagsLogGroup = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3899,30 +3195,21 @@ module ListTagsLogGroup = struct
 end
 
 module PutAccountPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3941,38 +3228,23 @@ module PutAccountPolicy = struct
 end
 
 module PutBearerTokenAuthentication = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3991,34 +3263,22 @@ module PutBearerTokenAuthentication = struct
 end
 
 module PutDataProtectionPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4037,37 +3297,23 @@ module PutDataProtectionPolicy = struct
 end
 
 module PutDeliveryDestination = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4086,29 +3332,21 @@ module PutDeliveryDestination = struct
 end
 
 module PutDeliveryDestinationPolicy = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4127,37 +3365,23 @@ module PutDeliveryDestinationPolicy = struct
 end
 
 module PutDeliverySource = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cloudwatchlogs#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4176,27 +3400,20 @@ module PutDeliverySource = struct
 end
 
 module PutDestination = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4214,27 +3431,20 @@ module PutDestination = struct
 end
 
 module PutDestinationPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4253,34 +3463,22 @@ module PutDestinationPolicy = struct
 end
 
 module PutIndexPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4299,29 +3497,21 @@ module PutIndexPolicy = struct
 end
 
 module PutIntegration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4339,40 +3529,23 @@ module PutIntegration = struct
 end
 
 module PutLogEvents = struct
-  let error_to_string = function
-    | `DataAlreadyAcceptedException _ -> "com.amazonaws.cloudwatchlogs#DataAlreadyAcceptedException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `InvalidSequenceTokenException _ ->
-        "com.amazonaws.cloudwatchlogs#InvalidSequenceTokenException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `UnrecognizedClientException _ -> "com.amazonaws.cloudwatchlogs#UnrecognizedClientException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataAlreadyAcceptedException of data_already_accepted_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSequenceTokenException of invalid_sequence_token_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `UnrecognizedClientException of unrecognized_client_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataAlreadyAcceptedException" ->
-          `DataAlreadyAcceptedException
-            (Json_deserializers.data_already_accepted_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSequenceTokenException" ->
-          `InvalidSequenceTokenException
-            (Json_deserializers.invalid_sequence_token_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "UnrecognizedClientException" ->
-          `UnrecognizedClientException
-            (Json_deserializers.unrecognized_client_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4390,38 +3563,23 @@ module PutLogEvents = struct
 end
 
 module PutLogGroupDeletionProtection = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4440,38 +3598,23 @@ module PutLogGroupDeletionProtection = struct
 end
 
 module PutMetricFilter = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4490,30 +3633,21 @@ module PutMetricFilter = struct
 end
 
 module PutQueryDefinition = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4532,34 +3666,22 @@ module PutQueryDefinition = struct
 end
 
 module PutResourcePolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4578,31 +3700,21 @@ module PutResourcePolicy = struct
 end
 
 module PutRetentionPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4621,38 +3733,23 @@ module PutRetentionPolicy = struct
 end
 
 module PutSubscriptionFilter = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4671,41 +3768,24 @@ module PutSubscriptionFilter = struct
 end
 
 module PutSyslogConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4724,38 +3804,23 @@ module PutSyslogConfiguration = struct
 end
 
 module PutTransformer = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4774,33 +3839,22 @@ module PutTransformer = struct
 end
 
 module StartLiveTail = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4818,34 +3872,22 @@ module StartLiveTail = struct
 end
 
 module StartQuery = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchlogs#LimitExceededException"
-    | `MalformedQueryException _ -> "com.amazonaws.cloudwatchlogs#MalformedQueryException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedQueryException of malformed_query_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MalformedQueryException" ->
-          `MalformedQueryException
-            (Json_deserializers.malformed_query_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4863,27 +3905,20 @@ module StartQuery = struct
 end
 
 module StopQuery = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4901,23 +3936,19 @@ module StopQuery = struct
 end
 
 module TagLogGroup = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4936,30 +3967,21 @@ module TagLogGroup = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `TooManyTagsException _ -> "com.amazonaws.cloudwatchlogs#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4978,23 +4000,19 @@ module TagResource = struct
 end
 
 module TestMetricFilter = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5013,27 +4031,20 @@ module TestMetricFilter = struct
 end
 
 module TestTransformer = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudwatchlogs#InvalidOperationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5052,19 +4063,18 @@ module TestTransformer = struct
 end
 
 module UntagLogGroup = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5083,27 +4093,20 @@ module UntagLogGroup = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5122,31 +4125,21 @@ module UntagResource = struct
 end
 
 module UpdateAnomaly = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5165,35 +4158,23 @@ module UpdateAnomaly = struct
 end
 
 module UpdateDeliveryConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5212,31 +4193,21 @@ module UpdateDeliveryConfiguration = struct
 end
 
 module UpdateLogAnomalyDetector = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `OperationAbortedException _ -> "com.amazonaws.cloudwatchlogs#OperationAbortedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationAbortedException of operation_aborted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationAbortedException" ->
-          `OperationAbortedException
-            (Json_deserializers.operation_aborted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5255,33 +4226,22 @@ module UpdateLogAnomalyDetector = struct
 end
 
 module UpdateLookupTable = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudwatchlogs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.cloudwatchlogs#ServiceUnavailableException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5300,35 +4260,23 @@ module UpdateLookupTable = struct
 end
 
 module UpdateScheduledQuery = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudwatchlogs#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.cloudwatchlogs#ConflictException"
-    | `InternalServerException _ -> "com.amazonaws.cloudwatchlogs#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchlogs#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudwatchlogs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.cloudwatchlogs#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

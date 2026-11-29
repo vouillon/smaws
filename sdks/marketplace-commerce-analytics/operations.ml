@@ -1,7 +1,11 @@
 open Types
 open Service_metadata
 
-module GenerateDataSet = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
+
   let error_to_string = function
     | `MarketplaceCommerceAnalyticsException _ ->
         "com.amazonaws.marketplacecommerceanalytics#MarketplaceCommerceAnalyticsException"
@@ -16,6 +20,15 @@ module GenerateDataSet = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module GenerateDataSet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -33,20 +46,12 @@ module GenerateDataSet = struct
 end
 
 module StartSupportDataExport = struct
-  let error_to_string = function
-    | `MarketplaceCommerceAnalyticsException _ ->
-        "com.amazonaws.marketplacecommerceanalytics#MarketplaceCommerceAnalyticsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "MarketplaceCommerceAnalyticsException" ->
-          `MarketplaceCommerceAnalyticsException
-            (Json_deserializers.marketplace_commerce_analytics_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

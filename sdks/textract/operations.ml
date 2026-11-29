@@ -1,7 +1,28 @@
 open Types
 open Service_metadata
 
-module AnalyzeDocument = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `HumanLoopQuotaExceededException of human_loop_quota_exceeded_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception
+    | `ConflictException of conflict_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `InvalidJobIdException of invalid_job_id_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
     | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
@@ -14,6 +35,15 @@ module AnalyzeDocument = struct
         "com.amazonaws.textract#ProvisionedThroughputExceededException"
     | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
     | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
+    | `ConflictException _ -> "com.amazonaws.textract#ConflictException"
+    | `IdempotentParameterMismatchException _ ->
+        "com.amazonaws.textract#IdempotentParameterMismatchException"
+    | `LimitExceededException _ -> "com.amazonaws.textract#LimitExceededException"
+    | `ServiceQuotaExceededException _ -> "com.amazonaws.textract#ServiceQuotaExceededException"
+    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
+    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
+    | `InvalidJobIdException _ -> "com.amazonaws.textract#InvalidJobIdException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -44,10 +74,53 @@ module AnalyzeDocument = struct
       | _, "UnsupportedDocumentException" ->
           `UnsupportedDocumentException
             (Json_deserializers.unsupported_document_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "IdempotentParameterMismatchException" ->
+          `IdempotentParameterMismatchException
+            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "InvalidKMSKeyException" ->
+          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "InvalidJobIdException" ->
+          `InvalidJobIdException (Json_deserializers.invalid_job_id_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AnalyzeDocument = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `HumanLoopQuotaExceededException of human_loop_quota_exceeded_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -66,48 +139,26 @@ module AnalyzeDocument = struct
 end
 
 module AnalyzeExpense = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
-    | `DocumentTooLargeException _ -> "com.amazonaws.textract#DocumentTooLargeException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BadDocumentException" ->
-          `BadDocumentException (Json_deserializers.bad_document_exception_of_yojson tree path)
-      | _, "DocumentTooLargeException" ->
-          `DocumentTooLargeException
-            (Json_deserializers.document_too_large_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedDocumentException" ->
-          `UnsupportedDocumentException
-            (Json_deserializers.unsupported_document_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -125,48 +176,26 @@ module AnalyzeExpense = struct
 end
 
 module AnalyzeID = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
-    | `DocumentTooLargeException _ -> "com.amazonaws.textract#DocumentTooLargeException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BadDocumentException" ->
-          `BadDocumentException (Json_deserializers.bad_document_exception_of_yojson tree path)
-      | _, "DocumentTooLargeException" ->
-          `DocumentTooLargeException
-            (Json_deserializers.document_too_large_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedDocumentException" ->
-          `UnsupportedDocumentException
-            (Json_deserializers.unsupported_document_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -184,51 +213,27 @@ module AnalyzeID = struct
 end
 
 module CreateAdapter = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.textract#ConflictException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.textract#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.textract#LimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.textract#ServiceQuotaExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -246,62 +251,30 @@ module CreateAdapter = struct
 end
 
 module CreateAdapterVersion = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.textract#ConflictException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.textract#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `LimitExceededException _ -> "com.amazonaws.textract#LimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.textract#ServiceQuotaExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -320,43 +293,25 @@ module CreateAdapterVersion = struct
 end
 
 module DeleteAdapter = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.textract#ConflictException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -374,43 +329,25 @@ module DeleteAdapter = struct
 end
 
 module DeleteAdapterVersion = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.textract#ConflictException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -429,48 +366,26 @@ module DeleteAdapterVersion = struct
 end
 
 module DetectDocumentText = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
-    | `DocumentTooLargeException _ -> "com.amazonaws.textract#DocumentTooLargeException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BadDocumentException" ->
-          `BadDocumentException (Json_deserializers.bad_document_exception_of_yojson tree path)
-      | _, "DocumentTooLargeException" ->
-          `DocumentTooLargeException
-            (Json_deserializers.document_too_large_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedDocumentException" ->
-          `UnsupportedDocumentException
-            (Json_deserializers.unsupported_document_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -489,40 +404,24 @@ module DetectDocumentText = struct
 end
 
 module GetAdapter = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -540,40 +439,24 @@ module GetAdapter = struct
 end
 
 module GetAdapterVersion = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -592,43 +475,25 @@ module GetAdapterVersion = struct
 end
 
 module GetDocumentAnalysis = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidJobIdException _ -> "com.amazonaws.textract#InvalidJobIdException"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidJobIdException of invalid_job_id_exception
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidJobIdException" ->
-          `InvalidJobIdException (Json_deserializers.invalid_job_id_exception_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -647,43 +512,25 @@ module GetDocumentAnalysis = struct
 end
 
 module GetDocumentTextDetection = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidJobIdException _ -> "com.amazonaws.textract#InvalidJobIdException"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidJobIdException of invalid_job_id_exception
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidJobIdException" ->
-          `InvalidJobIdException (Json_deserializers.invalid_job_id_exception_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -702,43 +549,25 @@ module GetDocumentTextDetection = struct
 end
 
 module GetExpenseAnalysis = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidJobIdException _ -> "com.amazonaws.textract#InvalidJobIdException"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidJobIdException of invalid_job_id_exception
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidJobIdException" ->
-          `InvalidJobIdException (Json_deserializers.invalid_job_id_exception_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -757,43 +586,25 @@ module GetExpenseAnalysis = struct
 end
 
 module GetLendingAnalysis = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidJobIdException _ -> "com.amazonaws.textract#InvalidJobIdException"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidJobIdException of invalid_job_id_exception
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidJobIdException" ->
-          `InvalidJobIdException (Json_deserializers.invalid_job_id_exception_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -812,43 +623,25 @@ module GetLendingAnalysis = struct
 end
 
 module GetLendingAnalysisSummary = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidJobIdException _ -> "com.amazonaws.textract#InvalidJobIdException"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidJobIdException of invalid_job_id_exception
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidJobIdException" ->
-          `InvalidJobIdException (Json_deserializers.invalid_job_id_exception_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -867,36 +660,23 @@ module GetLendingAnalysisSummary = struct
 end
 
 module ListAdapters = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -931,40 +711,24 @@ module ListAdapters = struct
 end
 
 module ListAdapterVersions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1001,40 +765,24 @@ module ListAdapterVersions = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1053,59 +801,29 @@ module ListTagsForResource = struct
 end
 
 module StartDocumentAnalysis = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
-    | `DocumentTooLargeException _ -> "com.amazonaws.textract#DocumentTooLargeException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.textract#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `LimitExceededException _ -> "com.amazonaws.textract#LimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BadDocumentException" ->
-          `BadDocumentException (Json_deserializers.bad_document_exception_of_yojson tree path)
-      | _, "DocumentTooLargeException" ->
-          `DocumentTooLargeException
-            (Json_deserializers.document_too_large_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedDocumentException" ->
-          `UnsupportedDocumentException
-            (Json_deserializers.unsupported_document_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1124,59 +842,29 @@ module StartDocumentAnalysis = struct
 end
 
 module StartDocumentTextDetection = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
-    | `DocumentTooLargeException _ -> "com.amazonaws.textract#DocumentTooLargeException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.textract#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `LimitExceededException _ -> "com.amazonaws.textract#LimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BadDocumentException" ->
-          `BadDocumentException (Json_deserializers.bad_document_exception_of_yojson tree path)
-      | _, "DocumentTooLargeException" ->
-          `DocumentTooLargeException
-            (Json_deserializers.document_too_large_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedDocumentException" ->
-          `UnsupportedDocumentException
-            (Json_deserializers.unsupported_document_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1195,59 +883,29 @@ module StartDocumentTextDetection = struct
 end
 
 module StartExpenseAnalysis = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
-    | `DocumentTooLargeException _ -> "com.amazonaws.textract#DocumentTooLargeException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.textract#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `LimitExceededException _ -> "com.amazonaws.textract#LimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BadDocumentException" ->
-          `BadDocumentException (Json_deserializers.bad_document_exception_of_yojson tree path)
-      | _, "DocumentTooLargeException" ->
-          `DocumentTooLargeException
-            (Json_deserializers.document_too_large_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedDocumentException" ->
-          `UnsupportedDocumentException
-            (Json_deserializers.unsupported_document_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1266,59 +924,29 @@ module StartExpenseAnalysis = struct
 end
 
 module StartLendingAnalysis = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `BadDocumentException _ -> "com.amazonaws.textract#BadDocumentException"
-    | `DocumentTooLargeException _ -> "com.amazonaws.textract#DocumentTooLargeException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.textract#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidKMSKeyException _ -> "com.amazonaws.textract#InvalidKMSKeyException"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `InvalidS3ObjectException _ -> "com.amazonaws.textract#InvalidS3ObjectException"
-    | `LimitExceededException _ -> "com.amazonaws.textract#LimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `UnsupportedDocumentException _ -> "com.amazonaws.textract#UnsupportedDocumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BadDocumentException" ->
-          `BadDocumentException (Json_deserializers.bad_document_exception_of_yojson tree path)
-      | _, "DocumentTooLargeException" ->
-          `DocumentTooLargeException
-            (Json_deserializers.document_too_large_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidKMSKeyException" ->
-          `InvalidKMSKeyException (Json_deserializers.invalid_kms_key_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3ObjectException" ->
-          `InvalidS3ObjectException
-            (Json_deserializers.invalid_s3_object_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedDocumentException" ->
-          `UnsupportedDocumentException
-            (Json_deserializers.unsupported_document_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1337,44 +965,25 @@ module StartLendingAnalysis = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.textract#ServiceQuotaExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1392,40 +1001,24 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1443,43 +1036,25 @@ module UntagResource = struct
 end
 
 module UpdateAdapter = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.textract#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.textract#ConflictException"
-    | `InternalServerError _ -> "com.amazonaws.textract#InternalServerError"
-    | `InvalidParameterException _ -> "com.amazonaws.textract#InvalidParameterException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.textract#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.textract#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.textract#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.textract#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

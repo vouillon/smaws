@@ -1,7 +1,18 @@
 open Types
 open Service_metadata
 
-module CreateEnvironmentEC2 = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `ConcurrentAccessException of concurrent_access_exception ]
+
   let error_to_string = function
     | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
     | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
@@ -10,6 +21,7 @@ module CreateEnvironmentEC2 = struct
     | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
     | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
     | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
+    | `ConcurrentAccessException _ -> "com.amazonaws.cloud9#ConcurrentAccessException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -30,10 +42,34 @@ module CreateEnvironmentEC2 = struct
       | _, "TooManyRequestsException" ->
           `TooManyRequestsException
             (Json_deserializers.too_many_requests_exception_of_yojson tree path)
+      | _, "ConcurrentAccessException" ->
+          `ConcurrentAccessException
+            (Json_deserializers.concurrent_access_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateEnvironmentEC2 = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -52,38 +88,24 @@ module CreateEnvironmentEC2 = struct
 end
 
 module CreateEnvironmentMembership = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -102,38 +124,24 @@ module CreateEnvironmentMembership = struct
 end
 
 module DeleteEnvironment = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -152,38 +160,24 @@ module DeleteEnvironment = struct
 end
 
 module DeleteEnvironmentMembership = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -202,38 +196,24 @@ module DeleteEnvironmentMembership = struct
 end
 
 module DescribeEnvironmentMemberships = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -269,38 +249,24 @@ module DescribeEnvironmentMemberships = struct
 end
 
 module DescribeEnvironmentStatus = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -319,38 +285,24 @@ module DescribeEnvironmentStatus = struct
 end
 
 module DescribeEnvironments = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -369,38 +321,24 @@ module DescribeEnvironments = struct
 end
 
 module ListEnvironments = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -433,25 +371,20 @@ module ListEnvironments = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -470,29 +403,21 @@ module ListTagsForResource = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConcurrentAccessException _ -> "com.amazonaws.cloud9#ConcurrentAccessException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConcurrentAccessException" ->
-          `ConcurrentAccessException
-            (Json_deserializers.concurrent_access_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -510,29 +435,21 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConcurrentAccessException _ -> "com.amazonaws.cloud9#ConcurrentAccessException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConcurrentAccessException" ->
-          `ConcurrentAccessException
-            (Json_deserializers.concurrent_access_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -550,38 +467,24 @@ module UntagResource = struct
 end
 
 module UpdateEnvironment = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -600,38 +503,24 @@ module UpdateEnvironment = struct
 end
 
 module UpdateEnvironmentMembership = struct
-  let error_to_string = function
-    | `BadRequestException _ -> "com.amazonaws.cloud9#BadRequestException"
-    | `ConflictException _ -> "com.amazonaws.cloud9#ConflictException"
-    | `ForbiddenException _ -> "com.amazonaws.cloud9#ForbiddenException"
-    | `InternalServerErrorException _ -> "com.amazonaws.cloud9#InternalServerErrorException"
-    | `LimitExceededException _ -> "com.amazonaws.cloud9#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.cloud9#NotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.cloud9#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerErrorException of internal_server_error_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequestException" ->
-          `BadRequestException (Json_deserializers.bad_request_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerErrorException" ->
-          `InternalServerErrorException
-            (Json_deserializers.internal_server_error_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

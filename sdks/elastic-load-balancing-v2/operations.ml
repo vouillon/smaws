@@ -3,7 +3,69 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AddListenerCertificates = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `TooManyCertificatesException of too_many_certificates_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `RuleNotFoundException of rule_not_found_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception
+    | `InvalidRevocationContentException of invalid_revocation_content_exception
+    | `RevocationContentNotFoundException of revocation_content_not_found_exception
+    | `TooManyTrustStoreRevocationEntriesException of
+      too_many_trust_store_revocation_entries_exception
+    | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
+    | `DuplicateListenerException of duplicate_listener_exception
+    | `IncompatibleProtocolsException of incompatible_protocols_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
+    | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
+    | `TargetGroupAssociationLimitException of target_group_association_limit_exception
+    | `TooManyActionsException of too_many_actions_exception
+    | `TooManyListenersException of too_many_listeners_exception
+    | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
+    | `TooManyTargetsException of too_many_targets_exception
+    | `TooManyUniqueTargetGroupsPerLoadBalancerException of
+      too_many_unique_target_groups_per_load_balancer_exception
+    | `TrustStoreNotReadyException of trust_store_not_ready_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception
+    | `AllocationIdNotFoundException of allocation_id_not_found_exception
+    | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
+    | `DuplicateLoadBalancerNameException of duplicate_load_balancer_name_exception
+    | `InvalidSchemeException of invalid_scheme_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `SubnetNotFoundException of subnet_not_found_exception
+    | `TooManyLoadBalancersException of too_many_load_balancers_exception
+    | `PriorityInUseException of priority_in_use_exception
+    | `TooManyRulesException of too_many_rules_exception
+    | `TooManyTargetGroupsException of too_many_target_groups_exception
+    | `DuplicateTargetGroupNameException of duplicate_target_group_name_exception
+    | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
+    | `DuplicateTrustStoreNameException of duplicate_trust_store_name_exception
+    | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
+    | `TooManyTrustStoresException of too_many_trust_stores_exception
+    | `DeleteAssociationSameAccountException of delete_association_same_account_exception
+    | `TrustStoreAssociationNotFoundException of trust_store_association_not_found_exception
+    | `TrustStoreInUseException of trust_store_in_use_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `HealthUnavailableException of health_unavailable_exception
+    | `RevocationIdNotFoundException of revocation_id_not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `CapacityDecreaseRequestsLimitExceededException of
+      capacity_decrease_requests_limit_exceeded_exception
+    | `CapacityReservationPendingException of capacity_reservation_pending_exception
+    | `CapacityUnitsLimitExceededException of capacity_units_limit_exceeded_exception
+    | `InsufficientCapacityException of insufficient_capacity_exception
+    | `PriorRequestNotCompleteException of prior_request_not_complete_exception ]
+
   let error_to_string = function
     | `CertificateNotFoundException _ ->
         "com.amazonaws.elasticloadbalancingv2#CertificateNotFoundException"
@@ -11,6 +73,100 @@ module AddListenerCertificates = struct
         "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
     | `TooManyCertificatesException _ ->
         "com.amazonaws.elasticloadbalancingv2#TooManyCertificatesException"
+    | `DuplicateTagKeysException _ ->
+        "com.amazonaws.elasticloadbalancingv2#DuplicateTagKeysException"
+    | `LoadBalancerNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
+    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
+    | `TargetGroupNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
+    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
+    | `TrustStoreNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
+    | `InvalidRevocationContentException _ ->
+        "com.amazonaws.elasticloadbalancingv2#InvalidRevocationContentException"
+    | `RevocationContentNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#RevocationContentNotFoundException"
+    | `TooManyTrustStoreRevocationEntriesException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TooManyTrustStoreRevocationEntriesException"
+    | `ALPNPolicyNotSupportedException _ ->
+        "com.amazonaws.elasticloadbalancingv2#ALPNPolicyNotSupportedException"
+    | `DuplicateListenerException _ ->
+        "com.amazonaws.elasticloadbalancingv2#DuplicateListenerException"
+    | `IncompatibleProtocolsException _ ->
+        "com.amazonaws.elasticloadbalancingv2#IncompatibleProtocolsException"
+    | `InvalidConfigurationRequestException _ ->
+        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
+    | `InvalidLoadBalancerActionException _ ->
+        "com.amazonaws.elasticloadbalancingv2#InvalidLoadBalancerActionException"
+    | `SSLPolicyNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#SSLPolicyNotFoundException"
+    | `TargetGroupAssociationLimitException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TargetGroupAssociationLimitException"
+    | `TooManyActionsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyActionsException"
+    | `TooManyListenersException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TooManyListenersException"
+    | `TooManyRegistrationsForTargetIdException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TooManyRegistrationsForTargetIdException"
+    | `TooManyTargetsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTargetsException"
+    | `TooManyUniqueTargetGroupsPerLoadBalancerException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TooManyUniqueTargetGroupsPerLoadBalancerException"
+    | `TrustStoreNotReadyException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotReadyException"
+    | `UnsupportedProtocolException _ ->
+        "com.amazonaws.elasticloadbalancingv2#UnsupportedProtocolException"
+    | `AllocationIdNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#AllocationIdNotFoundException"
+    | `AvailabilityZoneNotSupportedException _ ->
+        "com.amazonaws.elasticloadbalancingv2#AvailabilityZoneNotSupportedException"
+    | `DuplicateLoadBalancerNameException _ ->
+        "com.amazonaws.elasticloadbalancingv2#DuplicateLoadBalancerNameException"
+    | `InvalidSchemeException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidSchemeException"
+    | `InvalidSecurityGroupException _ ->
+        "com.amazonaws.elasticloadbalancingv2#InvalidSecurityGroupException"
+    | `InvalidSubnetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidSubnetException"
+    | `OperationNotPermittedException _ ->
+        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
+    | `ResourceInUseException _ -> "com.amazonaws.elasticloadbalancingv2#ResourceInUseException"
+    | `SubnetNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#SubnetNotFoundException"
+    | `TooManyLoadBalancersException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TooManyLoadBalancersException"
+    | `PriorityInUseException _ -> "com.amazonaws.elasticloadbalancingv2#PriorityInUseException"
+    | `TooManyRulesException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyRulesException"
+    | `TooManyTargetGroupsException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TooManyTargetGroupsException"
+    | `DuplicateTargetGroupNameException _ ->
+        "com.amazonaws.elasticloadbalancingv2#DuplicateTargetGroupNameException"
+    | `CaCertificatesBundleNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#CaCertificatesBundleNotFoundException"
+    | `DuplicateTrustStoreNameException _ ->
+        "com.amazonaws.elasticloadbalancingv2#DuplicateTrustStoreNameException"
+    | `InvalidCaCertificatesBundleException _ ->
+        "com.amazonaws.elasticloadbalancingv2#InvalidCaCertificatesBundleException"
+    | `TooManyTrustStoresException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TooManyTrustStoresException"
+    | `DeleteAssociationSameAccountException _ ->
+        "com.amazonaws.elasticloadbalancingv2#DeleteAssociationSameAccountException"
+    | `TrustStoreAssociationNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#TrustStoreAssociationNotFoundException"
+    | `TrustStoreInUseException _ -> "com.amazonaws.elasticloadbalancingv2#TrustStoreInUseException"
+    | `InvalidTargetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidTargetException"
+    | `HealthUnavailableException _ ->
+        "com.amazonaws.elasticloadbalancingv2#HealthUnavailableException"
+    | `RevocationIdNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#RevocationIdNotFoundException"
+    | `ResourceNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancingv2#ResourceNotFoundException"
+    | `CapacityDecreaseRequestsLimitExceededException _ ->
+        "com.amazonaws.elasticloadbalancingv2#CapacityDecreaseRequestsLimitExceededException"
+    | `CapacityReservationPendingException _ ->
+        "com.amazonaws.elasticloadbalancingv2#CapacityReservationPendingException"
+    | `CapacityUnitsLimitExceededException _ ->
+        "com.amazonaws.elasticloadbalancingv2#CapacityUnitsLimitExceededException"
+    | `InsufficientCapacityException _ ->
+        "com.amazonaws.elasticloadbalancingv2#InsufficientCapacityException"
+    | `PriorRequestNotCompleteException _ ->
+        "com.amazonaws.elasticloadbalancingv2#PriorRequestNotCompleteException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -36,55 +192,12 @@ module AddListenerCertificates = struct
         with
         | Ok s -> `TooManyCertificatesException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_listener_certificates_input) -> [])
-      ~input_serializer:(fun (request : add_listener_certificates_input) ->
-        add_listener_certificates_input_to_query [] request)
-      ~action:"AddListenerCertificates"
-      ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/" ~service
-      ~output_deserializer:add_listener_certificates_output_of_xml ~error_deserializer
-
-  let request context (request : add_listener_certificates_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_listener_certificates_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AddTags = struct
-  let error_to_string = function
-    | `DuplicateTagKeysException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateTagKeysException"
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "DuplicateTagKeys" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:duplicate_tag_keys_exception_of_xml
         with
         | Ok s -> `DuplicateTagKeysException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "LoadBalancerNotFound" -> (
         match
@@ -121,36 +234,6 @@ module AddTags = struct
         with
         | Ok s -> `TrustStoreNotFoundException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_tags_input) -> [])
-      ~input_serializer:(fun (request : add_tags_input) -> add_tags_input_to_query [] request)
-      ~action:"AddTags" ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/"
-      ~service ~output_deserializer:add_tags_output_of_xml ~error_deserializer
-
-  let request context (request : add_tags_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_tags_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AddTrustStoreRevocations = struct
-  let error_to_string = function
-    | `InvalidRevocationContentException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidRevocationContentException"
-    | `RevocationContentNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#RevocationContentNotFoundException"
-    | `TooManyTrustStoreRevocationEntriesException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyTrustStoreRevocationEntriesException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "InvalidRevocationContent" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -172,87 +255,12 @@ module AddTrustStoreRevocations = struct
         with
         | Ok s -> `TooManyTrustStoreRevocationEntriesException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_trust_store_revocations_input) -> [])
-      ~input_serializer:(fun (request : add_trust_store_revocations_input) ->
-        add_trust_store_revocations_input_to_query [] request)
-      ~action:"AddTrustStoreRevocations"
-      ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/" ~service
-      ~output_deserializer:add_trust_store_revocations_output_of_xml ~error_deserializer
-
-  let request context (request : add_trust_store_revocations_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_trust_store_revocations_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateListener = struct
-  let error_to_string = function
-    | `ALPNPolicyNotSupportedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ALPNPolicyNotSupportedException"
-    | `CertificateNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CertificateNotFoundException"
-    | `DuplicateListenerException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateListenerException"
-    | `IncompatibleProtocolsException _ ->
-        "com.amazonaws.elasticloadbalancingv2#IncompatibleProtocolsException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `InvalidLoadBalancerActionException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidLoadBalancerActionException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `SSLPolicyNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#SSLPolicyNotFoundException"
-    | `TargetGroupAssociationLimitException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupAssociationLimitException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TooManyActionsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyActionsException"
-    | `TooManyCertificatesException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyCertificatesException"
-    | `TooManyListenersException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyListenersException"
-    | `TooManyRegistrationsForTargetIdException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyRegistrationsForTargetIdException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
-    | `TooManyTargetsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTargetsException"
-    | `TooManyUniqueTargetGroupsPerLoadBalancerException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyUniqueTargetGroupsPerLoadBalancerException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | `TrustStoreNotReadyException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotReadyException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancingv2#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "ALPNPolicyNotFound" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:alpn_policy_not_supported_exception_of_xml
         with
         | Ok s -> `ALPNPolicyNotSupportedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CertificateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:certificate_not_found_exception_of_xml
-        with
-        | Ok s -> `CertificateNotFoundException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "DuplicateListener" -> (
         match
@@ -282,13 +290,6 @@ module CreateListener = struct
         with
         | Ok s -> `InvalidLoadBalancerActionException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "SSLPolicyNotFound" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -303,26 +304,12 @@ module CreateListener = struct
         with
         | Ok s -> `TargetGroupAssociationLimitException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "TooManyActions" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:too_many_actions_exception_of_xml
         with
         | Ok s -> `TooManyActionsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyCertificates" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_certificates_exception_of_xml
-        with
-        | Ok s -> `TooManyCertificatesException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "TooManyListeners" -> (
         match
@@ -338,13 +325,6 @@ module CreateListener = struct
         with
         | Ok s -> `TooManyRegistrationsForTargetIdException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTags" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
-        with
-        | Ok s -> `TooManyTagsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "TooManyTargets" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -358,13 +338,6 @@ module CreateListener = struct
             ~structParser:too_many_unique_target_groups_per_load_balancer_exception_of_xml
         with
         | Ok s -> `TooManyUniqueTargetGroupsPerLoadBalancerException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "TrustStoreNotReady" -> (
         match
@@ -380,51 +353,6 @@ module CreateListener = struct
         with
         | Ok s -> `UnsupportedProtocolException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_listener_input) -> [])
-      ~input_serializer:(fun (request : create_listener_input) ->
-        create_listener_input_to_query [] request)
-      ~action:"CreateListener"
-      ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/" ~service
-      ~output_deserializer:create_listener_output_of_xml ~error_deserializer
-
-  let request context (request : create_listener_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_listener_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateLoadBalancer = struct
-  let error_to_string = function
-    | `AllocationIdNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#AllocationIdNotFoundException"
-    | `AvailabilityZoneNotSupportedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#AvailabilityZoneNotSupportedException"
-    | `DuplicateLoadBalancerNameException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateLoadBalancerNameException"
-    | `DuplicateTagKeysException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateTagKeysException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `InvalidSchemeException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidSchemeException"
-    | `InvalidSecurityGroupException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidSecurityGroupException"
-    | `InvalidSubnetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidSubnetException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.elasticloadbalancingv2#ResourceInUseException"
-    | `SubnetNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#SubnetNotFoundException"
-    | `TooManyLoadBalancersException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyLoadBalancersException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "AllocationIdNotFound" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -445,20 +373,6 @@ module CreateLoadBalancer = struct
             ~structParser:duplicate_load_balancer_name_exception_of_xml
         with
         | Ok s -> `DuplicateLoadBalancerNameException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateTagKeys" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_tag_keys_exception_of_xml
-        with
-        | Ok s -> `DuplicateTagKeysException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "InvalidScheme" -> (
         match
@@ -509,13 +423,313 @@ module CreateLoadBalancer = struct
         with
         | Ok s -> `TooManyLoadBalancersException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTags" -> (
+    | "PriorityInUse" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
+            ~structParser:priority_in_use_exception_of_xml
         with
-        | Ok s -> `TooManyTagsException s
+        | Ok s -> `PriorityInUseException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyRules" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_rules_exception_of_xml
+        with
+        | Ok s -> `TooManyRulesException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyTargetGroups" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_target_groups_exception_of_xml
+        with
+        | Ok s -> `TooManyTargetGroupsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DuplicateTargetGroupName" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:duplicate_target_group_name_exception_of_xml
+        with
+        | Ok s -> `DuplicateTargetGroupNameException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CaCertificatesBundleNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:ca_certificates_bundle_not_found_exception_of_xml
+        with
+        | Ok s -> `CaCertificatesBundleNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DuplicateTrustStoreName" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:duplicate_trust_store_name_exception_of_xml
+        with
+        | Ok s -> `DuplicateTrustStoreNameException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidCaCertificatesBundle" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_ca_certificates_bundle_exception_of_xml
+        with
+        | Ok s -> `InvalidCaCertificatesBundleException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyTrustStores" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_trust_stores_exception_of_xml
+        with
+        | Ok s -> `TooManyTrustStoresException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DeleteAssociationSameAccount" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:delete_association_same_account_exception_of_xml
+        with
+        | Ok s -> `DeleteAssociationSameAccountException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "AssociationNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:trust_store_association_not_found_exception_of_xml
+        with
+        | Ok s -> `TrustStoreAssociationNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TrustStoreInUse" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:trust_store_in_use_exception_of_xml
+        with
+        | Ok s -> `TrustStoreInUseException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidTarget" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_target_exception_of_xml
+        with
+        | Ok s -> `InvalidTargetException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "HealthUnavailable" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:health_unavailable_exception_of_xml
+        with
+        | Ok s -> `HealthUnavailableException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "RevocationIdNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:revocation_id_not_found_exception_of_xml
+        with
+        | Ok s -> `RevocationIdNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_not_found_exception_of_xml
+        with
+        | Ok s -> `ResourceNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CapacityDecreaseRequestLimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:capacity_decrease_requests_limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `CapacityDecreaseRequestsLimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CapacityReservationPending" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:capacity_reservation_pending_exception_of_xml
+        with
+        | Ok s -> `CapacityReservationPendingException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CapacityUnitsLimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:capacity_units_limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `CapacityUnitsLimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InsufficientCapacity" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:insufficient_capacity_exception_of_xml
+        with
+        | Ok s -> `InsufficientCapacityException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "PriorRequestNotComplete" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:prior_request_not_complete_exception_of_xml
+        with
+        | Ok s -> `PriorRequestNotCompleteException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AddListenerCertificates = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `TooManyCertificatesException of too_many_certificates_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_listener_certificates_input) -> [])
+      ~input_serializer:(fun (request : add_listener_certificates_input) ->
+        add_listener_certificates_input_to_query [] request)
+      ~action:"AddListenerCertificates"
+      ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/" ~service
+      ~output_deserializer:add_listener_certificates_output_of_xml ~error_deserializer
+
+  let request context (request : add_listener_certificates_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_listener_certificates_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AddTags = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `RuleNotFoundException of rule_not_found_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_tags_input) -> [])
+      ~input_serializer:(fun (request : add_tags_input) -> add_tags_input_to_query [] request)
+      ~action:"AddTags" ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/"
+      ~service ~output_deserializer:add_tags_output_of_xml ~error_deserializer
+
+  let request context (request : add_tags_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_tags_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AddTrustStoreRevocations = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidRevocationContentException of invalid_revocation_content_exception
+    | `RevocationContentNotFoundException of revocation_content_not_found_exception
+    | `TooManyTrustStoreRevocationEntriesException of
+      too_many_trust_store_revocation_entries_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_trust_store_revocations_input) -> [])
+      ~input_serializer:(fun (request : add_trust_store_revocations_input) ->
+        add_trust_store_revocations_input_to_query [] request)
+      ~action:"AddTrustStoreRevocations"
+      ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/" ~service
+      ~output_deserializer:add_trust_store_revocations_output_of_xml ~error_deserializer
+
+  let request context (request : add_trust_store_revocations_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_trust_store_revocations_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateListener = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `DuplicateListenerException of duplicate_listener_exception
+    | `IncompatibleProtocolsException of incompatible_protocols_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
+    | `TargetGroupAssociationLimitException of target_group_association_limit_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyActionsException of too_many_actions_exception
+    | `TooManyCertificatesException of too_many_certificates_exception
+    | `TooManyListenersException of too_many_listeners_exception
+    | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TooManyTargetsException of too_many_targets_exception
+    | `TooManyUniqueTargetGroupsPerLoadBalancerException of
+      too_many_unique_target_groups_per_load_balancer_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception
+    | `TrustStoreNotReadyException of trust_store_not_ready_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_listener_input) -> [])
+      ~input_serializer:(fun (request : create_listener_input) ->
+        create_listener_input_to_query [] request)
+      ~action:"CreateListener"
+      ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/" ~service
+      ~output_deserializer:create_listener_output_of_xml ~error_deserializer
+
+  let request context (request : create_listener_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_listener_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateLoadBalancer = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AllocationIdNotFoundException of allocation_id_not_found_exception
+    | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
+    | `DuplicateLoadBalancerNameException of duplicate_load_balancer_name_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSchemeException of invalid_scheme_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `SubnetNotFoundException of subnet_not_found_exception
+    | `TooManyLoadBalancersException of too_many_load_balancers_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -535,141 +749,30 @@ module CreateLoadBalancer = struct
 end
 
 module CreateRule = struct
-  let error_to_string = function
-    | `IncompatibleProtocolsException _ ->
-        "com.amazonaws.elasticloadbalancingv2#IncompatibleProtocolsException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `InvalidLoadBalancerActionException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidLoadBalancerActionException"
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `PriorityInUseException _ -> "com.amazonaws.elasticloadbalancingv2#PriorityInUseException"
-    | `TargetGroupAssociationLimitException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupAssociationLimitException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TooManyActionsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyActionsException"
-    | `TooManyRegistrationsForTargetIdException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyRegistrationsForTargetIdException"
-    | `TooManyRulesException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyRulesException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
-    | `TooManyTargetGroupsException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyTargetGroupsException"
-    | `TooManyTargetsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTargetsException"
-    | `TooManyUniqueTargetGroupsPerLoadBalancerException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyUniqueTargetGroupsPerLoadBalancerException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancingv2#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `IncompatibleProtocolsException of incompatible_protocols_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `PriorityInUseException of priority_in_use_exception
+    | `TargetGroupAssociationLimitException of target_group_association_limit_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyActionsException of too_many_actions_exception
+    | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
+    | `TooManyRulesException of too_many_rules_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TooManyTargetGroupsException of too_many_target_groups_exception
+    | `TooManyTargetsException of too_many_targets_exception
+    | `TooManyUniqueTargetGroupsPerLoadBalancerException of
+      too_many_unique_target_groups_per_load_balancer_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "IncompatibleProtocols" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:incompatible_protocols_exception_of_xml
-        with
-        | Ok s -> `IncompatibleProtocolsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidLoadBalancerAction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_load_balancer_action_exception_of_xml
-        with
-        | Ok s -> `InvalidLoadBalancerActionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PriorityInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:priority_in_use_exception_of_xml
-        with
-        | Ok s -> `PriorityInUseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupAssociationLimit" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_association_limit_exception_of_xml
-        with
-        | Ok s -> `TargetGroupAssociationLimitException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyActions" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_actions_exception_of_xml
-        with
-        | Ok s -> `TooManyActionsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyRegistrationsForTargetId" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_registrations_for_target_id_exception_of_xml
-        with
-        | Ok s -> `TooManyRegistrationsForTargetIdException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyRules" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_rules_exception_of_xml
-        with
-        | Ok s -> `TooManyRulesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTags" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
-        with
-        | Ok s -> `TooManyTagsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTargetGroups" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_target_groups_exception_of_xml
-        with
-        | Ok s -> `TooManyTargetGroupsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTargets" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_targets_exception_of_xml
-        with
-        | Ok s -> `TooManyTargetsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyUniqueTargetGroupsPerLoadBalancer" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_unique_target_groups_per_load_balancer_exception_of_xml
-        with
-        | Ok s -> `TooManyUniqueTargetGroupsPerLoadBalancerException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -687,46 +790,18 @@ module CreateRule = struct
 end
 
 module CreateTargetGroup = struct
-  let error_to_string = function
-    | `DuplicateTargetGroupNameException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateTargetGroupNameException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
-    | `TooManyTargetGroupsException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyTargetGroupsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DuplicateTargetGroupNameException of duplicate_target_group_name_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TooManyTargetGroupsException of too_many_target_groups_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DuplicateTargetGroupName" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_target_group_name_exception_of_xml
-        with
-        | Ok s -> `DuplicateTargetGroupNameException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTags" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
-        with
-        | Ok s -> `TooManyTagsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTargetGroups" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_target_groups_exception_of_xml
-        with
-        | Ok s -> `TooManyTargetGroupsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -746,64 +821,20 @@ module CreateTargetGroup = struct
 end
 
 module CreateTrustStore = struct
-  let error_to_string = function
-    | `CaCertificatesBundleNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CaCertificatesBundleNotFoundException"
-    | `DuplicateTagKeysException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateTagKeysException"
-    | `DuplicateTrustStoreNameException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateTrustStoreNameException"
-    | `InvalidCaCertificatesBundleException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidCaCertificatesBundleException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
-    | `TooManyTrustStoresException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyTrustStoresException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `DuplicateTrustStoreNameException of duplicate_trust_store_name_exception
+    | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TooManyTrustStoresException of too_many_trust_stores_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CaCertificatesBundleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:ca_certificates_bundle_not_found_exception_of_xml
-        with
-        | Ok s -> `CaCertificatesBundleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateTagKeys" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_tag_keys_exception_of_xml
-        with
-        | Ok s -> `DuplicateTagKeysException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateTrustStoreName" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_trust_store_name_exception_of_xml
-        with
-        | Ok s -> `DuplicateTrustStoreNameException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidCaCertificatesBundle" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_ca_certificates_bundle_exception_of_xml
-        with
-        | Ok s -> `InvalidCaCertificatesBundleException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTags" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
-        with
-        | Ok s -> `TooManyTagsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTrustStores" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_trust_stores_exception_of_xml
-        with
-        | Ok s -> `TooManyTrustStoresException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -823,28 +854,16 @@ module CreateTrustStore = struct
 end
 
 module DeleteListener = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `ResourceInUseException _ -> "com.amazonaws.elasticloadbalancingv2#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_exception_of_xml
-        with
-        | Ok s -> `ResourceInUseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -864,37 +883,17 @@ module DeleteListener = struct
 end
 
 module DeleteLoadBalancer = struct
-  let error_to_string = function
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.elasticloadbalancingv2#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotPermitted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_permitted_exception_of_xml
-        with
-        | Ok s -> `OperationNotPermittedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_exception_of_xml
-        with
-        | Ok s -> `ResourceInUseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -914,28 +913,16 @@ module DeleteLoadBalancer = struct
 end
 
 module DeleteRule = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
-    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RuleNotFoundException of rule_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationNotPermitted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_permitted_exception_of_xml
-        with
-        | Ok s -> `OperationNotPermittedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_not_found_exception_of_xml
-        with
-        | Ok s -> `RuleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -953,38 +940,17 @@ module DeleteRule = struct
 end
 
 module DeleteSharedTrustStoreAssociation = struct
-  let error_to_string = function
-    | `DeleteAssociationSameAccountException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DeleteAssociationSameAccountException"
-    | `TrustStoreAssociationNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreAssociationNotFoundException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DeleteAssociationSameAccountException of delete_association_same_account_exception
+    | `TrustStoreAssociationNotFoundException of trust_store_association_not_found_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DeleteAssociationSameAccount" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_association_same_account_exception_of_xml
-        with
-        | Ok s -> `DeleteAssociationSameAccountException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "AssociationNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_association_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreAssociationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1004,19 +970,14 @@ module DeleteSharedTrustStoreAssociation = struct
 end
 
 module DeleteTargetGroup = struct
-  let error_to_string = function
-    | `ResourceInUseException _ -> "com.amazonaws.elasticloadbalancingv2#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_in_use_exception_of_xml
-        with
-        | Ok s -> `ResourceInUseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1036,28 +997,16 @@ module DeleteTargetGroup = struct
 end
 
 module DeleteTrustStore = struct
-  let error_to_string = function
-    | `TrustStoreInUseException _ -> "com.amazonaws.elasticloadbalancingv2#TrustStoreInUseException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TrustStoreInUseException of trust_store_in_use_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TrustStoreInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_in_use_exception_of_xml
-        with
-        | Ok s -> `TrustStoreInUseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1077,28 +1026,16 @@ module DeleteTrustStore = struct
 end
 
 module DeregisterTargets = struct
-  let error_to_string = function
-    | `InvalidTargetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidTargetException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidTargetException of invalid_target_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidTarget" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_target_exception_of_xml
-        with
-        | Ok s -> `InvalidTargetException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1118,9 +1055,11 @@ module DeregisterTargets = struct
 end
 
 module DescribeAccountLimits = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1158,20 +1097,15 @@ module DescribeAccountLimits = struct
 end
 
 module DescribeCapacityReservation = struct
-  let error_to_string = function
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1191,20 +1125,15 @@ module DescribeCapacityReservation = struct
 end
 
 module DescribeListenerAttributes = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1224,20 +1153,15 @@ module DescribeListenerAttributes = struct
 end
 
 module DescribeListenerCertificates = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1277,38 +1201,17 @@ module DescribeListenerCertificates = struct
 end
 
 module DescribeListeners = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancingv2#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1346,20 +1249,15 @@ module DescribeListeners = struct
 end
 
 module DescribeLoadBalancerAttributes = struct
-  let error_to_string = function
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1379,20 +1277,15 @@ module DescribeLoadBalancerAttributes = struct
 end
 
 module DescribeLoadBalancers = struct
-  let error_to_string = function
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1430,37 +1323,17 @@ module DescribeLoadBalancers = struct
 end
 
 module DescribeRules = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancingv2#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `RuleNotFoundException of rule_not_found_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_not_found_exception_of_xml
-        with
-        | Ok s -> `RuleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1497,20 +1370,15 @@ module DescribeRules = struct
 end
 
 module DescribeSSLPolicies = struct
-  let error_to_string = function
-    | `SSLPolicyNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#SSLPolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `SSLPolicyNotFoundException of ssl_policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "SSLPolicyNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:ssl_policy_not_found_exception_of_xml
-        with
-        | Ok s -> `SSLPolicyNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1530,55 +1398,19 @@ module DescribeSSLPolicies = struct
 end
 
 module DescribeTags = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `RuleNotFoundException of rule_not_found_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_not_found_exception_of_xml
-        with
-        | Ok s -> `RuleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1598,20 +1430,15 @@ module DescribeTags = struct
 end
 
 module DescribeTargetGroupAttributes = struct
-  let error_to_string = function
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1631,29 +1458,16 @@ module DescribeTargetGroupAttributes = struct
 end
 
 module DescribeTargetGroups = struct
-  let error_to_string = function
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1691,37 +1505,17 @@ module DescribeTargetGroups = struct
 end
 
 module DescribeTargetHealth = struct
-  let error_to_string = function
-    | `HealthUnavailableException _ ->
-        "com.amazonaws.elasticloadbalancingv2#HealthUnavailableException"
-    | `InvalidTargetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidTargetException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `HealthUnavailableException of health_unavailable_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "HealthUnavailable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:health_unavailable_exception_of_xml
-        with
-        | Ok s -> `HealthUnavailableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidTarget" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_target_exception_of_xml
-        with
-        | Ok s -> `InvalidTargetException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1741,20 +1535,15 @@ module DescribeTargetHealth = struct
 end
 
 module DescribeTrustStoreAssociations = struct
-  let error_to_string = function
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1794,29 +1583,16 @@ module DescribeTrustStoreAssociations = struct
 end
 
 module DescribeTrustStoreRevocations = struct
-  let error_to_string = function
-    | `RevocationIdNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#RevocationIdNotFoundException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RevocationIdNotFoundException of revocation_id_not_found_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RevocationIdNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:revocation_id_not_found_exception_of_xml
-        with
-        | Ok s -> `RevocationIdNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1856,20 +1632,15 @@ module DescribeTrustStoreRevocations = struct
 end
 
 module DescribeTrustStores = struct
-  let error_to_string = function
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1907,20 +1678,15 @@ module DescribeTrustStores = struct
 end
 
 module GetResourcePolicy = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1940,20 +1706,15 @@ module GetResourcePolicy = struct
 end
 
 module GetTrustStoreCaCertificatesBundle = struct
-  let error_to_string = function
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1973,29 +1734,16 @@ module GetTrustStoreCaCertificatesBundle = struct
 end
 
 module GetTrustStoreRevocationContent = struct
-  let error_to_string = function
-    | `RevocationIdNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#RevocationIdNotFoundException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RevocationIdNotFoundException of revocation_id_not_found_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RevocationIdNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:revocation_id_not_found_exception_of_xml
-        with
-        | Ok s -> `RevocationIdNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2015,83 +1763,23 @@ module GetTrustStoreRevocationContent = struct
 end
 
 module ModifyCapacityReservation = struct
-  let error_to_string = function
-    | `CapacityDecreaseRequestsLimitExceededException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CapacityDecreaseRequestsLimitExceededException"
-    | `CapacityReservationPendingException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CapacityReservationPendingException"
-    | `CapacityUnitsLimitExceededException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CapacityUnitsLimitExceededException"
-    | `InsufficientCapacityException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InsufficientCapacityException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
-    | `PriorRequestNotCompleteException _ ->
-        "com.amazonaws.elasticloadbalancingv2#PriorRequestNotCompleteException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CapacityDecreaseRequestsLimitExceededException of
+      capacity_decrease_requests_limit_exceeded_exception
+    | `CapacityReservationPendingException of capacity_reservation_pending_exception
+    | `CapacityUnitsLimitExceededException of capacity_units_limit_exceeded_exception
+    | `InsufficientCapacityException of insufficient_capacity_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `PriorRequestNotCompleteException of prior_request_not_complete_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CapacityDecreaseRequestLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:capacity_decrease_requests_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `CapacityDecreaseRequestsLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CapacityReservationPending" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:capacity_reservation_pending_exception_of_xml
-        with
-        | Ok s -> `CapacityReservationPendingException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CapacityUnitsLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:capacity_units_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `CapacityUnitsLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientCapacity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_capacity_exception_of_xml
-        with
-        | Ok s -> `InsufficientCapacityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotPermitted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_permitted_exception_of_xml
-        with
-        | Ok s -> `OperationNotPermittedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PriorRequestNotComplete" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:prior_request_not_complete_exception_of_xml
-        with
-        | Ok s -> `PriorRequestNotCompleteException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2111,20 +1799,15 @@ module ModifyCapacityReservation = struct
 end
 
 module ModifyIpPools = struct
-  let error_to_string = function
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2144,180 +1827,34 @@ module ModifyIpPools = struct
 end
 
 module ModifyListener = struct
-  let error_to_string = function
-    | `ALPNPolicyNotSupportedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ALPNPolicyNotSupportedException"
-    | `CertificateNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CertificateNotFoundException"
-    | `DuplicateListenerException _ ->
-        "com.amazonaws.elasticloadbalancingv2#DuplicateListenerException"
-    | `IncompatibleProtocolsException _ ->
-        "com.amazonaws.elasticloadbalancingv2#IncompatibleProtocolsException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `InvalidLoadBalancerActionException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidLoadBalancerActionException"
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `SSLPolicyNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#SSLPolicyNotFoundException"
-    | `TargetGroupAssociationLimitException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupAssociationLimitException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TooManyActionsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyActionsException"
-    | `TooManyCertificatesException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyCertificatesException"
-    | `TooManyListenersException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyListenersException"
-    | `TooManyRegistrationsForTargetIdException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyRegistrationsForTargetIdException"
-    | `TooManyTargetsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTargetsException"
-    | `TooManyUniqueTargetGroupsPerLoadBalancerException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyUniqueTargetGroupsPerLoadBalancerException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | `TrustStoreNotReadyException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotReadyException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancingv2#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `DuplicateListenerException of duplicate_listener_exception
+    | `IncompatibleProtocolsException of incompatible_protocols_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
+    | `TargetGroupAssociationLimitException of target_group_association_limit_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyActionsException of too_many_actions_exception
+    | `TooManyCertificatesException of too_many_certificates_exception
+    | `TooManyListenersException of too_many_listeners_exception
+    | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
+    | `TooManyTargetsException of too_many_targets_exception
+    | `TooManyUniqueTargetGroupsPerLoadBalancerException of
+      too_many_unique_target_groups_per_load_balancer_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception
+    | `TrustStoreNotReadyException of trust_store_not_ready_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ALPNPolicyNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:alpn_policy_not_supported_exception_of_xml
-        with
-        | Ok s -> `ALPNPolicyNotSupportedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CertificateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:certificate_not_found_exception_of_xml
-        with
-        | Ok s -> `CertificateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateListener" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_listener_exception_of_xml
-        with
-        | Ok s -> `DuplicateListenerException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "IncompatibleProtocols" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:incompatible_protocols_exception_of_xml
-        with
-        | Ok s -> `IncompatibleProtocolsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidLoadBalancerAction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_load_balancer_action_exception_of_xml
-        with
-        | Ok s -> `InvalidLoadBalancerActionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SSLPolicyNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:ssl_policy_not_found_exception_of_xml
-        with
-        | Ok s -> `SSLPolicyNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupAssociationLimit" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_association_limit_exception_of_xml
-        with
-        | Ok s -> `TargetGroupAssociationLimitException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyActions" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_actions_exception_of_xml
-        with
-        | Ok s -> `TooManyActionsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyCertificates" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_certificates_exception_of_xml
-        with
-        | Ok s -> `TooManyCertificatesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyListeners" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_listeners_exception_of_xml
-        with
-        | Ok s -> `TooManyListenersException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyRegistrationsForTargetId" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_registrations_for_target_id_exception_of_xml
-        with
-        | Ok s -> `TooManyRegistrationsForTargetIdException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTargets" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_targets_exception_of_xml
-        with
-        | Ok s -> `TooManyTargetsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyUniqueTargetGroupsPerLoadBalancer" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_unique_target_groups_per_load_balancer_exception_of_xml
-        with
-        | Ok s -> `TooManyUniqueTargetGroupsPerLoadBalancerException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotReady" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_ready_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotReadyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2337,29 +1874,16 @@ module ModifyListener = struct
 end
 
 module ModifyListenerAttributes = struct
-  let error_to_string = function
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2379,29 +1903,16 @@ module ModifyListenerAttributes = struct
 end
 
 module ModifyLoadBalancerAttributes = struct
-  let error_to_string = function
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2421,107 +1932,26 @@ module ModifyLoadBalancerAttributes = struct
 end
 
 module ModifyRule = struct
-  let error_to_string = function
-    | `IncompatibleProtocolsException _ ->
-        "com.amazonaws.elasticloadbalancingv2#IncompatibleProtocolsException"
-    | `InvalidLoadBalancerActionException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidLoadBalancerActionException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
-    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
-    | `TargetGroupAssociationLimitException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupAssociationLimitException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TooManyActionsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyActionsException"
-    | `TooManyRegistrationsForTargetIdException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyRegistrationsForTargetIdException"
-    | `TooManyTargetsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTargetsException"
-    | `TooManyUniqueTargetGroupsPerLoadBalancerException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyUniqueTargetGroupsPerLoadBalancerException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancingv2#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `IncompatibleProtocolsException of incompatible_protocols_exception
+    | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RuleNotFoundException of rule_not_found_exception
+    | `TargetGroupAssociationLimitException of target_group_association_limit_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyActionsException of too_many_actions_exception
+    | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
+    | `TooManyTargetsException of too_many_targets_exception
+    | `TooManyUniqueTargetGroupsPerLoadBalancerException of
+      too_many_unique_target_groups_per_load_balancer_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "IncompatibleProtocols" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:incompatible_protocols_exception_of_xml
-        with
-        | Ok s -> `IncompatibleProtocolsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidLoadBalancerAction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_load_balancer_action_exception_of_xml
-        with
-        | Ok s -> `InvalidLoadBalancerActionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotPermitted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_permitted_exception_of_xml
-        with
-        | Ok s -> `OperationNotPermittedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_not_found_exception_of_xml
-        with
-        | Ok s -> `RuleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupAssociationLimit" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_association_limit_exception_of_xml
-        with
-        | Ok s -> `TargetGroupAssociationLimitException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyActions" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_actions_exception_of_xml
-        with
-        | Ok s -> `TooManyActionsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyRegistrationsForTargetId" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_registrations_for_target_id_exception_of_xml
-        with
-        | Ok s -> `TooManyRegistrationsForTargetIdException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTargets" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_targets_exception_of_xml
-        with
-        | Ok s -> `TooManyTargetsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyUniqueTargetGroupsPerLoadBalancer" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_unique_target_groups_per_load_balancer_exception_of_xml
-        with
-        | Ok s -> `TooManyUniqueTargetGroupsPerLoadBalancerException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2539,29 +1969,16 @@ module ModifyRule = struct
 end
 
 module ModifyTargetGroup = struct
-  let error_to_string = function
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2581,29 +1998,16 @@ module ModifyTargetGroup = struct
 end
 
 module ModifyTargetGroupAttributes = struct
-  let error_to_string = function
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2623,38 +2027,17 @@ module ModifyTargetGroupAttributes = struct
 end
 
 module ModifyTrustStore = struct
-  let error_to_string = function
-    | `CaCertificatesBundleNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CaCertificatesBundleNotFoundException"
-    | `InvalidCaCertificatesBundleException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidCaCertificatesBundleException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
+    | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CaCertificatesBundleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:ca_certificates_bundle_not_found_exception_of_xml
-        with
-        | Ok s -> `CaCertificatesBundleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidCaCertificatesBundle" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_ca_certificates_bundle_exception_of_xml
-        with
-        | Ok s -> `InvalidCaCertificatesBundleException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2674,45 +2057,18 @@ module ModifyTrustStore = struct
 end
 
 module RegisterTargets = struct
-  let error_to_string = function
-    | `InvalidTargetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidTargetException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TooManyRegistrationsForTargetIdException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TooManyRegistrationsForTargetIdException"
-    | `TooManyTargetsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTargetsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidTargetException of invalid_target_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
+    | `TooManyTargetsException of too_many_targets_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidTarget" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_target_exception_of_xml
-        with
-        | Ok s -> `InvalidTargetException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyRegistrationsForTargetId" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_registrations_for_target_id_exception_of_xml
-        with
-        | Ok s -> `TooManyRegistrationsForTargetIdException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTargets" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_targets_exception_of_xml
-        with
-        | Ok s -> `TooManyTargetsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2732,29 +2088,16 @@ module RegisterTargets = struct
 end
 
 module RemoveListenerCertificates = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotPermitted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_permitted_exception_of_xml
-        with
-        | Ok s -> `OperationNotPermittedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2774,63 +2117,20 @@ module RemoveListenerCertificates = struct
 end
 
 module RemoveTags = struct
-  let error_to_string = function
-    | `ListenerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#ListenerNotFoundException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
-    | `TargetGroupNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TargetGroupNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancingv2#TooManyTagsException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `RuleNotFoundException of rule_not_found_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_not_found_exception_of_xml
-        with
-        | Ok s -> `RuleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TargetGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:target_group_not_found_exception_of_xml
-        with
-        | Ok s -> `TargetGroupNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTags" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
-        with
-        | Ok s -> `TooManyTagsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2848,29 +2148,16 @@ module RemoveTags = struct
 end
 
 module RemoveTrustStoreRevocations = struct
-  let error_to_string = function
-    | `RevocationIdNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#RevocationIdNotFoundException"
-    | `TrustStoreNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#TrustStoreNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `RevocationIdNotFoundException of revocation_id_not_found_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "RevocationIdNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:revocation_id_not_found_exception_of_xml
-        with
-        | Ok s -> `RevocationIdNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TrustStoreNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:trust_store_not_found_exception_of_xml
-        with
-        | Ok s -> `TrustStoreNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2890,37 +2177,17 @@ module RemoveTrustStoreRevocations = struct
 end
 
 module SetIpAddressType = struct
-  let error_to_string = function
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `InvalidSubnetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidSubnetException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_exception_of_xml
-        with
-        | Ok s -> `InvalidSubnetException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2940,36 +2207,17 @@ module SetIpAddressType = struct
 end
 
 module SetRulePriorities = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#OperationNotPermittedException"
-    | `PriorityInUseException _ -> "com.amazonaws.elasticloadbalancingv2#PriorityInUseException"
-    | `RuleNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#RuleNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `PriorityInUseException of priority_in_use_exception
+    | `RuleNotFoundException of rule_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationNotPermitted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_permitted_exception_of_xml
-        with
-        | Ok s -> `OperationNotPermittedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PriorityInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:priority_in_use_exception_of_xml
-        with
-        | Ok s -> `PriorityInUseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "RuleNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:rule_not_found_exception_of_xml
-        with
-        | Ok s -> `RuleNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2989,38 +2237,17 @@ module SetRulePriorities = struct
 end
 
 module SetSecurityGroups = struct
-  let error_to_string = function
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `InvalidSecurityGroupException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidSecurityGroupException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurityGroup" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_group_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityGroupException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3040,72 +2267,21 @@ module SetSecurityGroups = struct
 end
 
 module SetSubnets = struct
-  let error_to_string = function
-    | `AllocationIdNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#AllocationIdNotFoundException"
-    | `AvailabilityZoneNotSupportedException _ ->
-        "com.amazonaws.elasticloadbalancingv2#AvailabilityZoneNotSupportedException"
-    | `CapacityReservationPendingException _ ->
-        "com.amazonaws.elasticloadbalancingv2#CapacityReservationPendingException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancingv2#InvalidConfigurationRequestException"
-    | `InvalidSubnetException _ -> "com.amazonaws.elasticloadbalancingv2#InvalidSubnetException"
-    | `LoadBalancerNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancingv2#LoadBalancerNotFoundException"
-    | `SubnetNotFoundException _ -> "com.amazonaws.elasticloadbalancingv2#SubnetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AllocationIdNotFoundException of allocation_id_not_found_exception
+    | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
+    | `CapacityReservationPendingException of capacity_reservation_pending_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `SubnetNotFoundException of subnet_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AllocationIdNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:allocation_id_not_found_exception_of_xml
-        with
-        | Ok s -> `AllocationIdNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "AvailabilityZoneNotSupported" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:availability_zone_not_supported_exception_of_xml
-        with
-        | Ok s -> `AvailabilityZoneNotSupportedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CapacityReservationPending" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:capacity_reservation_pending_exception_of_xml
-        with
-        | Ok s -> `CapacityReservationPendingException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_exception_of_xml
-        with
-        | Ok s -> `InvalidSubnetException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubnetNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subnet_not_found_exception_of_xml
-        with
-        | Ok s -> `SubnetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

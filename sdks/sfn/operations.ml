@@ -1,7 +1,43 @@
 open Types
 open Service_metadata
 
-module CreateActivity = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActivityAlreadyExists of activity_already_exists
+    | `ActivityLimitExceeded of activity_limit_exceeded
+    | `InvalidEncryptionConfiguration of invalid_encryption_configuration
+    | `InvalidName of invalid_name
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `TooManyTags of too_many_tags
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `InvalidDefinition of invalid_definition
+    | `InvalidLoggingConfiguration of invalid_logging_configuration
+    | `InvalidTracingConfiguration of invalid_tracing_configuration
+    | `StateMachineAlreadyExists of state_machine_already_exists
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineLimitExceeded of state_machine_limit_exceeded
+    | `StateMachineTypeNotSupported of state_machine_type_not_supported
+    | `ValidationException of validation_exception
+    | `ResourceNotFound of resource_not_found
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ActivityDoesNotExist of activity_does_not_exist
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `StateMachineDoesNotExist of state_machine_does_not_exist
+    | `ActivityWorkerLimitExceeded of activity_worker_limit_exceeded
+    | `InvalidToken of invalid_token
+    | `ExecutionLimitExceeded of execution_limit_exceeded
+    | `ExecutionNotRedrivable of execution_not_redrivable
+    | `TaskDoesNotExist of task_does_not_exist
+    | `TaskTimedOut of task_timed_out
+    | `InvalidOutput of invalid_output
+    | `ExecutionAlreadyExists of execution_already_exists
+    | `InvalidExecutionInput of invalid_execution_input
+    | `MissingRequiredParameter of missing_required_parameter ]
+
   let error_to_string = function
     | `ActivityAlreadyExists _ -> "com.amazonaws.sfn#ActivityAlreadyExists"
     | `ActivityLimitExceeded _ -> "com.amazonaws.sfn#ActivityLimitExceeded"
@@ -10,6 +46,32 @@ module CreateActivity = struct
     | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
     | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
     | `TooManyTags _ -> "com.amazonaws.sfn#TooManyTags"
+    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
+    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
+    | `InvalidDefinition _ -> "com.amazonaws.sfn#InvalidDefinition"
+    | `InvalidLoggingConfiguration _ -> "com.amazonaws.sfn#InvalidLoggingConfiguration"
+    | `InvalidTracingConfiguration _ -> "com.amazonaws.sfn#InvalidTracingConfiguration"
+    | `StateMachineAlreadyExists _ -> "com.amazonaws.sfn#StateMachineAlreadyExists"
+    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
+    | `StateMachineLimitExceeded _ -> "com.amazonaws.sfn#StateMachineLimitExceeded"
+    | `StateMachineTypeNotSupported _ -> "com.amazonaws.sfn#StateMachineTypeNotSupported"
+    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
+    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
+    | `ServiceQuotaExceededException _ -> "com.amazonaws.sfn#ServiceQuotaExceededException"
+    | `ActivityDoesNotExist _ -> "com.amazonaws.sfn#ActivityDoesNotExist"
+    | `ExecutionDoesNotExist _ -> "com.amazonaws.sfn#ExecutionDoesNotExist"
+    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
+    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
+    | `ActivityWorkerLimitExceeded _ -> "com.amazonaws.sfn#ActivityWorkerLimitExceeded"
+    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
+    | `ExecutionLimitExceeded _ -> "com.amazonaws.sfn#ExecutionLimitExceeded"
+    | `ExecutionNotRedrivable _ -> "com.amazonaws.sfn#ExecutionNotRedrivable"
+    | `TaskDoesNotExist _ -> "com.amazonaws.sfn#TaskDoesNotExist"
+    | `TaskTimedOut _ -> "com.amazonaws.sfn#TaskTimedOut"
+    | `InvalidOutput _ -> "com.amazonaws.sfn#InvalidOutput"
+    | `ExecutionAlreadyExists _ -> "com.amazonaws.sfn#ExecutionAlreadyExists"
+    | `InvalidExecutionInput _ -> "com.amazonaws.sfn#InvalidExecutionInput"
+    | `MissingRequiredParameter _ -> "com.amazonaws.sfn#MissingRequiredParameter"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -28,10 +90,89 @@ module CreateActivity = struct
       | _, "KmsThrottlingException" ->
           `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
       | _, "TooManyTags" -> `TooManyTags (Json_deserializers.too_many_tags_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
+      | _, "InvalidDefinition" ->
+          `InvalidDefinition (Json_deserializers.invalid_definition_of_yojson tree path)
+      | _, "InvalidLoggingConfiguration" ->
+          `InvalidLoggingConfiguration
+            (Json_deserializers.invalid_logging_configuration_of_yojson tree path)
+      | _, "InvalidTracingConfiguration" ->
+          `InvalidTracingConfiguration
+            (Json_deserializers.invalid_tracing_configuration_of_yojson tree path)
+      | _, "StateMachineAlreadyExists" ->
+          `StateMachineAlreadyExists
+            (Json_deserializers.state_machine_already_exists_of_yojson tree path)
+      | _, "StateMachineDeleting" ->
+          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
+      | _, "StateMachineLimitExceeded" ->
+          `StateMachineLimitExceeded
+            (Json_deserializers.state_machine_limit_exceeded_of_yojson tree path)
+      | _, "StateMachineTypeNotSupported" ->
+          `StateMachineTypeNotSupported
+            (Json_deserializers.state_machine_type_not_supported_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ResourceNotFound" ->
+          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "ActivityDoesNotExist" ->
+          `ActivityDoesNotExist (Json_deserializers.activity_does_not_exist_of_yojson tree path)
+      | _, "ExecutionDoesNotExist" ->
+          `ExecutionDoesNotExist (Json_deserializers.execution_does_not_exist_of_yojson tree path)
+      | _, "KmsInvalidStateException" ->
+          `KmsInvalidStateException
+            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
+      | _, "StateMachineDoesNotExist" ->
+          `StateMachineDoesNotExist
+            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
+      | _, "ActivityWorkerLimitExceeded" ->
+          `ActivityWorkerLimitExceeded
+            (Json_deserializers.activity_worker_limit_exceeded_of_yojson tree path)
+      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
+      | _, "ExecutionLimitExceeded" ->
+          `ExecutionLimitExceeded (Json_deserializers.execution_limit_exceeded_of_yojson tree path)
+      | _, "ExecutionNotRedrivable" ->
+          `ExecutionNotRedrivable (Json_deserializers.execution_not_redrivable_of_yojson tree path)
+      | _, "TaskDoesNotExist" ->
+          `TaskDoesNotExist (Json_deserializers.task_does_not_exist_of_yojson tree path)
+      | _, "TaskTimedOut" -> `TaskTimedOut (Json_deserializers.task_timed_out_of_yojson tree path)
+      | _, "InvalidOutput" -> `InvalidOutput (Json_deserializers.invalid_output_of_yojson tree path)
+      | _, "ExecutionAlreadyExists" ->
+          `ExecutionAlreadyExists (Json_deserializers.execution_already_exists_of_yojson tree path)
+      | _, "InvalidExecutionInput" ->
+          `InvalidExecutionInput (Json_deserializers.invalid_execution_input_of_yojson tree path)
+      | _, "MissingRequiredParameter" ->
+          `MissingRequiredParameter
+            (Json_deserializers.missing_required_parameter_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateActivity = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActivityAlreadyExists of activity_already_exists
+    | `ActivityLimitExceeded of activity_limit_exceeded
+    | `InvalidEncryptionConfiguration of invalid_encryption_configuration
+    | `InvalidName of invalid_name
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `TooManyTags of too_many_tags ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -49,64 +190,32 @@ module CreateActivity = struct
 end
 
 module CreateStateMachine = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidDefinition _ -> "com.amazonaws.sfn#InvalidDefinition"
-    | `InvalidEncryptionConfiguration _ -> "com.amazonaws.sfn#InvalidEncryptionConfiguration"
-    | `InvalidLoggingConfiguration _ -> "com.amazonaws.sfn#InvalidLoggingConfiguration"
-    | `InvalidName _ -> "com.amazonaws.sfn#InvalidName"
-    | `InvalidTracingConfiguration _ -> "com.amazonaws.sfn#InvalidTracingConfiguration"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `StateMachineAlreadyExists _ -> "com.amazonaws.sfn#StateMachineAlreadyExists"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `StateMachineLimitExceeded _ -> "com.amazonaws.sfn#StateMachineLimitExceeded"
-    | `StateMachineTypeNotSupported _ -> "com.amazonaws.sfn#StateMachineTypeNotSupported"
-    | `TooManyTags _ -> "com.amazonaws.sfn#TooManyTags"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `InvalidDefinition of invalid_definition
+    | `InvalidEncryptionConfiguration of invalid_encryption_configuration
+    | `InvalidLoggingConfiguration of invalid_logging_configuration
+    | `InvalidName of invalid_name
+    | `InvalidTracingConfiguration of invalid_tracing_configuration
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `StateMachineAlreadyExists of state_machine_already_exists
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineLimitExceeded of state_machine_limit_exceeded
+    | `StateMachineTypeNotSupported of state_machine_type_not_supported
+    | `TooManyTags of too_many_tags
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidDefinition" ->
-          `InvalidDefinition (Json_deserializers.invalid_definition_of_yojson tree path)
-      | _, "InvalidEncryptionConfiguration" ->
-          `InvalidEncryptionConfiguration
-            (Json_deserializers.invalid_encryption_configuration_of_yojson tree path)
-      | _, "InvalidLoggingConfiguration" ->
-          `InvalidLoggingConfiguration
-            (Json_deserializers.invalid_logging_configuration_of_yojson tree path)
-      | _, "InvalidName" -> `InvalidName (Json_deserializers.invalid_name_of_yojson tree path)
-      | _, "InvalidTracingConfiguration" ->
-          `InvalidTracingConfiguration
-            (Json_deserializers.invalid_tracing_configuration_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "StateMachineAlreadyExists" ->
-          `StateMachineAlreadyExists
-            (Json_deserializers.state_machine_already_exists_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "StateMachineLimitExceeded" ->
-          `StateMachineLimitExceeded
-            (Json_deserializers.state_machine_limit_exceeded_of_yojson tree path)
-      | _, "StateMachineTypeNotSupported" ->
-          `StateMachineTypeNotSupported
-            (Json_deserializers.state_machine_type_not_supported_of_yojson tree path)
-      | _, "TooManyTags" -> `TooManyTags (Json_deserializers.too_many_tags_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -125,35 +234,24 @@ module CreateStateMachine = struct
 end
 
 module CreateStateMachineAlias = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidName _ -> "com.amazonaws.sfn#InvalidName"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.sfn#ServiceQuotaExceededException"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `InvalidName of invalid_name
+    | `ResourceNotFound of resource_not_found
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `StateMachineDeleting of state_machine_deleting
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidName" -> `InvalidName (Json_deserializers.invalid_name_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -172,17 +270,16 @@ module CreateStateMachineAlias = struct
 end
 
 module DeleteActivity = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidArn of invalid_arn ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -200,20 +297,19 @@ module DeleteActivity = struct
 end
 
 module DeleteStateMachine = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -232,26 +328,21 @@ module DeleteStateMachine = struct
 end
 
 module DeleteStateMachineAlias = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -270,23 +361,20 @@ module DeleteStateMachineAlias = struct
 end
 
 module DeleteStateMachineVersion = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -305,20 +393,19 @@ module DeleteStateMachineVersion = struct
 end
 
 module DescribeActivity = struct
-  let error_to_string = function
-    | `ActivityDoesNotExist _ -> "com.amazonaws.sfn#ActivityDoesNotExist"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActivityDoesNotExist of activity_does_not_exist
+    | `InvalidArn of invalid_arn ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActivityDoesNotExist" ->
-          `ActivityDoesNotExist (Json_deserializers.activity_does_not_exist_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -336,31 +423,22 @@ module DescribeActivity = struct
 end
 
 module DescribeExecution = struct
-  let error_to_string = function
-    | `ExecutionDoesNotExist _ -> "com.amazonaws.sfn#ExecutionDoesNotExist"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `InvalidArn of invalid_arn
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExecutionDoesNotExist" ->
-          `ExecutionDoesNotExist (Json_deserializers.execution_does_not_exist_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -379,20 +457,19 @@ module DescribeExecution = struct
 end
 
 module DescribeMapRun = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -410,32 +487,22 @@ module DescribeMapRun = struct
 end
 
 module DescribeStateMachine = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `StateMachineDoesNotExist of state_machine_does_not_exist ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "StateMachineDoesNotExist" ->
-          `StateMachineDoesNotExist
-            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -454,23 +521,20 @@ module DescribeStateMachine = struct
 end
 
 module DescribeStateMachineAlias = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -489,31 +553,22 @@ module DescribeStateMachineAlias = struct
 end
 
 module DescribeStateMachineForExecution = struct
-  let error_to_string = function
-    | `ExecutionDoesNotExist _ -> "com.amazonaws.sfn#ExecutionDoesNotExist"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `InvalidArn of invalid_arn
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExecutionDoesNotExist" ->
-          `ExecutionDoesNotExist (Json_deserializers.execution_does_not_exist_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -532,35 +587,23 @@ module DescribeStateMachineForExecution = struct
 end
 
 module GetActivityTask = struct
-  let error_to_string = function
-    | `ActivityDoesNotExist _ -> "com.amazonaws.sfn#ActivityDoesNotExist"
-    | `ActivityWorkerLimitExceeded _ -> "com.amazonaws.sfn#ActivityWorkerLimitExceeded"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActivityDoesNotExist of activity_does_not_exist
+    | `ActivityWorkerLimitExceeded of activity_worker_limit_exceeded
+    | `InvalidArn of invalid_arn
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActivityDoesNotExist" ->
-          `ActivityDoesNotExist (Json_deserializers.activity_does_not_exist_of_yojson tree path)
-      | _, "ActivityWorkerLimitExceeded" ->
-          `ActivityWorkerLimitExceeded
-            (Json_deserializers.activity_worker_limit_exceeded_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -578,33 +621,23 @@ module GetActivityTask = struct
 end
 
 module GetExecutionHistory = struct
-  let error_to_string = function
-    | `ExecutionDoesNotExist _ -> "com.amazonaws.sfn#ExecutionDoesNotExist"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `InvalidArn of invalid_arn
+    | `InvalidToken of invalid_token
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExecutionDoesNotExist" ->
-          `ExecutionDoesNotExist (Json_deserializers.execution_does_not_exist_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -641,17 +674,16 @@ module GetExecutionHistory = struct
 end
 
 module ListActivities = struct
-  let error_to_string = function
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -686,33 +718,23 @@ module ListActivities = struct
 end
 
 module ListExecutions = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
-    | `StateMachineTypeNotSupported _ -> "com.amazonaws.sfn#StateMachineTypeNotSupported"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `InvalidToken of invalid_token
+    | `ResourceNotFound of resource_not_found
+    | `StateMachineDoesNotExist of state_machine_does_not_exist
+    | `StateMachineTypeNotSupported of state_machine_type_not_supported
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "StateMachineDoesNotExist" ->
-          `StateMachineDoesNotExist
-            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
-      | _, "StateMachineTypeNotSupported" ->
-          `StateMachineTypeNotSupported
-            (Json_deserializers.state_machine_type_not_supported_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -747,22 +769,20 @@ module ListExecutions = struct
 end
 
 module ListMapRuns = struct
-  let error_to_string = function
-    | `ExecutionDoesNotExist _ -> "com.amazonaws.sfn#ExecutionDoesNotExist"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `InvalidArn of invalid_arn
+    | `InvalidToken of invalid_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExecutionDoesNotExist" ->
-          `ExecutionDoesNotExist (Json_deserializers.execution_does_not_exist_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -797,29 +817,22 @@ module ListMapRuns = struct
 end
 
 module ListStateMachineAliases = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `InvalidToken of invalid_token
+    | `ResourceNotFound of resource_not_found
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineDoesNotExist of state_machine_does_not_exist ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "StateMachineDoesNotExist" ->
-          `StateMachineDoesNotExist
-            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -838,22 +851,20 @@ module ListStateMachineAliases = struct
 end
 
 module ListStateMachineVersions = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `InvalidToken of invalid_token
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -872,17 +883,16 @@ module ListStateMachineVersions = struct
 end
 
 module ListStateMachines = struct
-  let error_to_string = function
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -919,20 +929,19 @@ module ListStateMachines = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -951,34 +960,23 @@ module ListTagsForResource = struct
 end
 
 module PublishStateMachineVersion = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.sfn#ServiceQuotaExceededException"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineDoesNotExist of state_machine_does_not_exist
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "StateMachineDoesNotExist" ->
-          `StateMachineDoesNotExist
-            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -997,29 +995,22 @@ module PublishStateMachineVersion = struct
 end
 
 module RedriveExecution = struct
-  let error_to_string = function
-    | `ExecutionDoesNotExist _ -> "com.amazonaws.sfn#ExecutionDoesNotExist"
-    | `ExecutionLimitExceeded _ -> "com.amazonaws.sfn#ExecutionLimitExceeded"
-    | `ExecutionNotRedrivable _ -> "com.amazonaws.sfn#ExecutionNotRedrivable"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `ExecutionLimitExceeded of execution_limit_exceeded
+    | `ExecutionNotRedrivable of execution_not_redrivable
+    | `InvalidArn of invalid_arn
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExecutionDoesNotExist" ->
-          `ExecutionDoesNotExist (Json_deserializers.execution_does_not_exist_of_yojson tree path)
-      | _, "ExecutionLimitExceeded" ->
-          `ExecutionLimitExceeded (Json_deserializers.execution_limit_exceeded_of_yojson tree path)
-      | _, "ExecutionNotRedrivable" ->
-          `ExecutionNotRedrivable (Json_deserializers.execution_not_redrivable_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1037,33 +1028,23 @@ module RedriveExecution = struct
 end
 
 module SendTaskFailure = struct
-  let error_to_string = function
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `TaskDoesNotExist _ -> "com.amazonaws.sfn#TaskDoesNotExist"
-    | `TaskTimedOut _ -> "com.amazonaws.sfn#TaskTimedOut"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidToken of invalid_token
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `TaskDoesNotExist of task_does_not_exist
+    | `TaskTimedOut of task_timed_out ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "TaskDoesNotExist" ->
-          `TaskDoesNotExist (Json_deserializers.task_does_not_exist_of_yojson tree path)
-      | _, "TaskTimedOut" -> `TaskTimedOut (Json_deserializers.task_timed_out_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1081,22 +1062,20 @@ module SendTaskFailure = struct
 end
 
 module SendTaskHeartbeat = struct
-  let error_to_string = function
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | `TaskDoesNotExist _ -> "com.amazonaws.sfn#TaskDoesNotExist"
-    | `TaskTimedOut _ -> "com.amazonaws.sfn#TaskTimedOut"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidToken of invalid_token
+    | `TaskDoesNotExist of task_does_not_exist
+    | `TaskTimedOut of task_timed_out ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _, "TaskDoesNotExist" ->
-          `TaskDoesNotExist (Json_deserializers.task_does_not_exist_of_yojson tree path)
-      | _, "TaskTimedOut" -> `TaskTimedOut (Json_deserializers.task_timed_out_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1115,35 +1094,24 @@ module SendTaskHeartbeat = struct
 end
 
 module SendTaskSuccess = struct
-  let error_to_string = function
-    | `InvalidOutput _ -> "com.amazonaws.sfn#InvalidOutput"
-    | `InvalidToken _ -> "com.amazonaws.sfn#InvalidToken"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `TaskDoesNotExist _ -> "com.amazonaws.sfn#TaskDoesNotExist"
-    | `TaskTimedOut _ -> "com.amazonaws.sfn#TaskTimedOut"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidOutput of invalid_output
+    | `InvalidToken of invalid_token
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `TaskDoesNotExist of task_does_not_exist
+    | `TaskTimedOut of task_timed_out ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidOutput" -> `InvalidOutput (Json_deserializers.invalid_output_of_yojson tree path)
-      | _, "InvalidToken" -> `InvalidToken (Json_deserializers.invalid_token_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "TaskDoesNotExist" ->
-          `TaskDoesNotExist (Json_deserializers.task_does_not_exist_of_yojson tree path)
-      | _, "TaskTimedOut" -> `TaskTimedOut (Json_deserializers.task_timed_out_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1161,49 +1129,28 @@ module SendTaskSuccess = struct
 end
 
 module StartExecution = struct
-  let error_to_string = function
-    | `ExecutionAlreadyExists _ -> "com.amazonaws.sfn#ExecutionAlreadyExists"
-    | `ExecutionLimitExceeded _ -> "com.amazonaws.sfn#ExecutionLimitExceeded"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidExecutionInput _ -> "com.amazonaws.sfn#InvalidExecutionInput"
-    | `InvalidName _ -> "com.amazonaws.sfn#InvalidName"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExecutionAlreadyExists of execution_already_exists
+    | `ExecutionLimitExceeded of execution_limit_exceeded
+    | `InvalidArn of invalid_arn
+    | `InvalidExecutionInput of invalid_execution_input
+    | `InvalidName of invalid_name
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineDoesNotExist of state_machine_does_not_exist
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExecutionAlreadyExists" ->
-          `ExecutionAlreadyExists (Json_deserializers.execution_already_exists_of_yojson tree path)
-      | _, "ExecutionLimitExceeded" ->
-          `ExecutionLimitExceeded (Json_deserializers.execution_limit_exceeded_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidExecutionInput" ->
-          `InvalidExecutionInput (Json_deserializers.invalid_execution_input_of_yojson tree path)
-      | _, "InvalidName" -> `InvalidName (Json_deserializers.invalid_name_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "StateMachineDoesNotExist" ->
-          `StateMachineDoesNotExist
-            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1221,44 +1168,26 @@ module StartExecution = struct
 end
 
 module StartSyncExecution = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidExecutionInput _ -> "com.amazonaws.sfn#InvalidExecutionInput"
-    | `InvalidName _ -> "com.amazonaws.sfn#InvalidName"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
-    | `StateMachineTypeNotSupported _ -> "com.amazonaws.sfn#StateMachineTypeNotSupported"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `InvalidExecutionInput of invalid_execution_input
+    | `InvalidName of invalid_name
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineDoesNotExist of state_machine_does_not_exist
+    | `StateMachineTypeNotSupported of state_machine_type_not_supported ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidExecutionInput" ->
-          `InvalidExecutionInput (Json_deserializers.invalid_execution_input_of_yojson tree path)
-      | _, "InvalidName" -> `InvalidName (Json_deserializers.invalid_name_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "StateMachineDoesNotExist" ->
-          `StateMachineDoesNotExist
-            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
-      | _, "StateMachineTypeNotSupported" ->
-          `StateMachineTypeNotSupported
-            (Json_deserializers.state_machine_type_not_supported_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1277,34 +1206,23 @@ module StartSyncExecution = struct
 end
 
 module StopExecution = struct
-  let error_to_string = function
-    | `ExecutionDoesNotExist _ -> "com.amazonaws.sfn#ExecutionDoesNotExist"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsInvalidStateException _ -> "com.amazonaws.sfn#KmsInvalidStateException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `InvalidArn of invalid_arn
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExecutionDoesNotExist" ->
-          `ExecutionDoesNotExist (Json_deserializers.execution_does_not_exist_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsInvalidStateException" ->
-          `KmsInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1322,22 +1240,20 @@ module StopExecution = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `TooManyTags _ -> "com.amazonaws.sfn#TooManyTags"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found
+    | `TooManyTags of too_many_tags ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "TooManyTags" -> `TooManyTags (Json_deserializers.too_many_tags_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1355,26 +1271,21 @@ module TagResource = struct
 end
 
 module TestState = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidDefinition _ -> "com.amazonaws.sfn#InvalidDefinition"
-    | `InvalidExecutionInput _ -> "com.amazonaws.sfn#InvalidExecutionInput"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `InvalidDefinition of invalid_definition
+    | `InvalidExecutionInput of invalid_execution_input
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidDefinition" ->
-          `InvalidDefinition (Json_deserializers.invalid_definition_of_yojson tree path)
-      | _, "InvalidExecutionInput" ->
-          `InvalidExecutionInput (Json_deserializers.invalid_execution_input_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1392,20 +1303,19 @@ module TestState = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1423,23 +1333,20 @@ module UntagResource = struct
 end
 
 module UpdateMapRun = struct
-  let error_to_string = function
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1457,60 +1364,30 @@ module UpdateMapRun = struct
 end
 
 module UpdateStateMachine = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `InvalidDefinition _ -> "com.amazonaws.sfn#InvalidDefinition"
-    | `InvalidEncryptionConfiguration _ -> "com.amazonaws.sfn#InvalidEncryptionConfiguration"
-    | `InvalidLoggingConfiguration _ -> "com.amazonaws.sfn#InvalidLoggingConfiguration"
-    | `InvalidTracingConfiguration _ -> "com.amazonaws.sfn#InvalidTracingConfiguration"
-    | `KmsAccessDeniedException _ -> "com.amazonaws.sfn#KmsAccessDeniedException"
-    | `KmsThrottlingException _ -> "com.amazonaws.sfn#KmsThrottlingException"
-    | `MissingRequiredParameter _ -> "com.amazonaws.sfn#MissingRequiredParameter"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.sfn#ServiceQuotaExceededException"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `StateMachineDoesNotExist _ -> "com.amazonaws.sfn#StateMachineDoesNotExist"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `InvalidDefinition of invalid_definition
+    | `InvalidEncryptionConfiguration of invalid_encryption_configuration
+    | `InvalidLoggingConfiguration of invalid_logging_configuration
+    | `InvalidTracingConfiguration of invalid_tracing_configuration
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `MissingRequiredParameter of missing_required_parameter
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineDoesNotExist of state_machine_does_not_exist
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "InvalidDefinition" ->
-          `InvalidDefinition (Json_deserializers.invalid_definition_of_yojson tree path)
-      | _, "InvalidEncryptionConfiguration" ->
-          `InvalidEncryptionConfiguration
-            (Json_deserializers.invalid_encryption_configuration_of_yojson tree path)
-      | _, "InvalidLoggingConfiguration" ->
-          `InvalidLoggingConfiguration
-            (Json_deserializers.invalid_logging_configuration_of_yojson tree path)
-      | _, "InvalidTracingConfiguration" ->
-          `InvalidTracingConfiguration
-            (Json_deserializers.invalid_tracing_configuration_of_yojson tree path)
-      | _, "KmsAccessDeniedException" ->
-          `KmsAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KmsThrottlingException" ->
-          `KmsThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "MissingRequiredParameter" ->
-          `MissingRequiredParameter
-            (Json_deserializers.missing_required_parameter_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "StateMachineDoesNotExist" ->
-          `StateMachineDoesNotExist
-            (Json_deserializers.state_machine_does_not_exist_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1529,29 +1406,22 @@ module UpdateStateMachine = struct
 end
 
 module UpdateStateMachineAlias = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.sfn#ConflictException"
-    | `InvalidArn _ -> "com.amazonaws.sfn#InvalidArn"
-    | `ResourceNotFound _ -> "com.amazonaws.sfn#ResourceNotFound"
-    | `StateMachineDeleting _ -> "com.amazonaws.sfn#StateMachineDeleting"
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `ResourceNotFound of resource_not_found
+    | `StateMachineDeleting of state_machine_deleting
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidArn" -> `InvalidArn (Json_deserializers.invalid_arn_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _, "StateMachineDeleting" ->
-          `StateMachineDeleting (Json_deserializers.state_machine_deleting_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1570,18 +1440,16 @@ module UpdateStateMachineAlias = struct
 end
 
 module ValidateStateMachineDefinition = struct
-  let error_to_string = function
-    | `ValidationException _ -> "com.amazonaws.sfn#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

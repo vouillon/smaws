@@ -3,13 +3,50 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AssociateDatasetKmsKey = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConflictException of conflict_exception
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsKeyDisabledException of kms_key_disabled_exception
+    | `KmsKeyNotFoundException of kms_key_not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceConflict of resource_conflict
+    | `ResourceNotFound of resource_not_found
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception
+    | `InvalidNextToken of invalid_next_token
+    | `LimitExceededException of limit_exceeded_exception
+    | `DashboardNotFoundError of dashboard_not_found_error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `DashboardInvalidInputError of dashboard_invalid_input_error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidFormatFault of invalid_format_fault ]
+
   let error_to_string = function
     | `ConflictException _ -> "com.amazonaws.cloudwatch#ConflictException"
     | `KmsAccessDeniedException _ -> "com.amazonaws.cloudwatch#KmsAccessDeniedException"
     | `KmsKeyDisabledException _ -> "com.amazonaws.cloudwatch#KmsKeyDisabledException"
     | `KmsKeyNotFoundException _ -> "com.amazonaws.cloudwatch#KmsKeyNotFoundException"
     | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
+    | `ResourceConflict _ -> "com.amazonaws.cloudwatch#ResourceConflict"
+    | `ResourceNotFound _ -> "com.amazonaws.cloudwatch#ResourceNotFound"
+    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
+    | `InvalidParameterCombinationException _ ->
+        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
+    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
+    | `MissingRequiredParameterException _ ->
+        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
+    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
+    | `LimitExceededException _ -> "com.amazonaws.cloudwatch#LimitExceededException"
+    | `DashboardNotFoundError _ -> "com.amazonaws.cloudwatch#DashboardNotFoundError"
+    | `LimitExceededFault _ -> "com.amazonaws.cloudwatch#LimitExceededFault"
+    | `DashboardInvalidInputError _ -> "com.amazonaws.cloudwatch#DashboardInvalidInputError"
+    | `ConcurrentModificationException _ ->
+        "com.amazonaws.cloudwatch#ConcurrentModificationException"
+    | `InvalidFormatFault _ -> "com.amazonaws.cloudwatch#InvalidFormatFault"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -49,54 +86,6 @@ module AssociateDatasetKmsKey = struct
         with
         | Ok s -> `ResourceNotFoundException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : associate_dataset_kms_key_input) -> [])
-      ~input_serializer:(fun (request : associate_dataset_kms_key_input) ->
-        associate_dataset_kms_key_input_to_query [] request)
-      ~action:"AssociateDatasetKmsKey"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service
-      ~output_deserializer:associate_dataset_kms_key_output_of_xml ~error_deserializer
-
-  let request context (request : associate_dataset_kms_key_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : associate_dataset_kms_key_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAlarmMuteRule = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_alarm_mute_rule_input) -> [])
-      ~input_serializer:(fun (request : delete_alarm_mute_rule_input) ->
-        delete_alarm_mute_rule_input_to_query [] request)
-      ~action:"DeleteAlarmMuteRule" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_alarm_mute_rule_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_alarm_mute_rule_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAlarms = struct
-  let error_to_string = function
-    | `ResourceConflict _ -> "com.amazonaws.cloudwatch#ResourceConflict"
-    | `ResourceNotFound _ -> "com.amazonaws.cloudwatch#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "ResourceConflict" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -111,37 +100,6 @@ module DeleteAlarms = struct
         with
         | Ok s -> `ResourceNotFound s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_alarms_input) -> [])
-      ~input_serializer:(fun (request : delete_alarms_input) ->
-        delete_alarms_input_to_query [] request)
-      ~action:"DeleteAlarms" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_alarms_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_alarms_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAnomalyDetector = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "InternalServiceError" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -170,13 +128,150 @@ module DeleteAnomalyDetector = struct
         with
         | Ok s -> `MissingRequiredParameterException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
+    | "InvalidNextToken" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
+            ~structParser:invalid_next_token_of_xml
         with
-        | Ok s -> `ResourceNotFoundException s
+        | Ok s -> `InvalidNextToken s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "LimitExceededException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `LimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "LimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:limit_exceeded_fault_of_xml
+        with
+        | Ok s -> `LimitExceededFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidParameterInput" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:dashboard_invalid_input_error_of_xml
+        with
+        | Ok s -> `DashboardInvalidInputError s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ConcurrentModificationException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:concurrent_modification_exception_of_xml
+        with
+        | Ok s -> `ConcurrentModificationException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidFormat" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_format_fault_of_xml
+        with
+        | Ok s -> `InvalidFormatFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AssociateDatasetKmsKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConflictException of conflict_exception
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsKeyDisabledException of kms_key_disabled_exception
+    | `KmsKeyNotFoundException of kms_key_not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : associate_dataset_kms_key_input) -> [])
+      ~input_serializer:(fun (request : associate_dataset_kms_key_input) ->
+        associate_dataset_kms_key_input_to_query [] request)
+      ~action:"AssociateDatasetKmsKey"
+      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service
+      ~output_deserializer:associate_dataset_kms_key_output_of_xml ~error_deserializer
+
+  let request context (request : associate_dataset_kms_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : associate_dataset_kms_key_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAlarmMuteRule = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_alarm_mute_rule_input) -> [])
+      ~input_serializer:(fun (request : delete_alarm_mute_rule_input) ->
+        delete_alarm_mute_rule_input_to_query [] request)
+      ~action:"DeleteAlarmMuteRule" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_alarm_mute_rule_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_alarm_mute_rule_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAlarms = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceConflict of resource_conflict
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_alarms_input) -> [])
+      ~input_serializer:(fun (request : delete_alarms_input) ->
+        delete_alarms_input_to_query [] request)
+      ~action:"DeleteAlarms" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_alarms_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_alarms_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAnomalyDetector = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -196,35 +291,17 @@ module DeleteAnomalyDetector = struct
 end
 
 module DeleteDashboards = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatch#ConflictException"
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConflictException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:conflict_exception_of_xml
-        with
-        | Ok s -> `ConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -243,28 +320,16 @@ module DeleteDashboards = struct
 end
 
 module DeleteInsightRules = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -283,36 +348,17 @@ module DeleteInsightRules = struct
 end
 
 module DeleteMetricStream = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -331,27 +377,16 @@ module DeleteMetricStream = struct
 end
 
 module DescribeAlarmContributors = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -371,19 +406,13 @@ module DescribeAlarmContributors = struct
 end
 
 module DescribeAlarmHistory = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -420,19 +449,13 @@ module DescribeAlarmHistory = struct
 end
 
 module DescribeAlarms = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -465,9 +488,11 @@ module DescribeAlarms = struct
 end
 
 module DescribeAlarmsForMetric = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -487,44 +512,18 @@ module DescribeAlarmsForMetric = struct
 end
 
 module DescribeAnomalyDetectors = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidNextToken of invalid_next_token
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterCombination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_combination_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterCombinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -564,19 +563,13 @@ module DescribeAnomalyDetectors = struct
 end
 
 module DescribeInsightRules = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -610,9 +603,11 @@ module DescribeInsightRules = struct
 end
 
 module DisableAlarmActions = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -632,28 +627,16 @@ module DisableAlarmActions = struct
 end
 
 module DisableInsightRules = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -672,27 +655,16 @@ module DisableInsightRules = struct
 end
 
 module DisassociateDatasetKmsKey = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatch#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConflictException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:conflict_exception_of_xml
-        with
-        | Ok s -> `ConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -712,9 +684,11 @@ module DisassociateDatasetKmsKey = struct
 end
 
 module EnableAlarmActions = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -734,36 +708,17 @@ module EnableAlarmActions = struct
 end
 
 module EnableInsightRules = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatch#LimitExceededException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -782,19 +737,15 @@ module EnableInsightRules = struct
 end
 
 module GetAlarmMuteRule = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -813,11 +764,13 @@ module GetAlarmMuteRule = struct
 end
 
 module GetDashboard = struct
-  let error_to_string = function
-    | `DashboardNotFoundError _ -> "com.amazonaws.cloudwatch#DashboardNotFoundError"
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DashboardNotFoundError of dashboard_not_found_error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
@@ -828,21 +781,10 @@ module GetDashboard = struct
         with
         | Ok s -> `DashboardNotFoundError s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+    | _ -> (
+        match (Errors.error_deserializer error ~body : Errors.t) with
+        | #errors as e -> (e :> [> errors ])
+        | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error)
 
   let operation =
     Smaws_Lib.Protocols.AwsQuery.operation
@@ -860,19 +802,15 @@ module GetDashboard = struct
 end
 
 module GetDataset = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -890,36 +828,17 @@ module GetDataset = struct
 end
 
 module GetInsightRuleReport = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -938,19 +857,13 @@ module GetInsightRuleReport = struct
 end
 
 module GetMetricData = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -983,45 +896,18 @@ module GetMetricData = struct
 end
 
 module GetMetricStatistics = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterCombination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_combination_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterCombinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1040,53 +926,19 @@ module GetMetricStatistics = struct
 end
 
 module GetMetricStream = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterCombination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_combination_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterCombinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1105,9 +957,11 @@ module GetMetricStream = struct
 end
 
 module GetMetricWidgetImage = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1126,9 +980,11 @@ module GetMetricWidgetImage = struct
 end
 
 module GetOTelEnrichment = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1147,27 +1003,16 @@ module GetOTelEnrichment = struct
 end
 
 module ListAlarmMuteRules = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1204,27 +1049,16 @@ module ListAlarmMuteRules = struct
 end
 
 module ListDashboards = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1260,36 +1094,17 @@ module ListDashboards = struct
 end
 
 module ListManagedInsightRules = struct
-  let error_to_string = function
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidNextToken of invalid_next_token
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1326,44 +1141,18 @@ module ListManagedInsightRules = struct
 end
 
 module ListMetricStreams = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidNextToken _ -> "com.amazonaws.cloudwatch#InvalidNextToken"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidNextToken of invalid_next_token
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidNextToken" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_next_token_of_xml
-        with
-        | Ok s -> `InvalidNextToken s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1397,27 +1186,16 @@ module ListMetricStreams = struct
 end
 
 module ListMetrics = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1450,35 +1228,17 @@ module ListMetrics = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1497,19 +1257,13 @@ module ListTagsForResource = struct
 end
 
 module PutAlarmMuteRule = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.cloudwatch#LimitExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1529,53 +1283,19 @@ module PutAlarmMuteRule = struct
 end
 
 module PutAnomalyDetector = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatch#LimitExceededException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterCombination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_combination_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterCombinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1594,19 +1314,13 @@ module PutAnomalyDetector = struct
 end
 
 module PutCompositeAlarm = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.cloudwatch#LimitExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1626,35 +1340,17 @@ module PutCompositeAlarm = struct
 end
 
 module PutDashboard = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudwatch#ConflictException"
-    | `DashboardInvalidInputError _ -> "com.amazonaws.cloudwatch#DashboardInvalidInputError"
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConflictException of conflict_exception
+    | `DashboardInvalidInputError of dashboard_invalid_input_error
+    | `InternalServiceFault of internal_service_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConflictException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:conflict_exception_of_xml
-        with
-        | Ok s -> `ConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:dashboard_invalid_input_error_of_xml
-        with
-        | Ok s -> `DashboardInvalidInputError s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1673,36 +1369,17 @@ module PutDashboard = struct
 end
 
 module PutInsightRule = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatch#LimitExceededException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1721,27 +1398,16 @@ module PutInsightRule = struct
 end
 
 module PutLogAlarm = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.cloudwatch#LimitExceededFault"
-    | `ResourceConflict _ -> "com.amazonaws.cloudwatch#ResourceConflict"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ResourceConflict of resource_conflict ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_conflict_of_xml
-        with
-        | Ok s -> `ResourceConflict s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1760,28 +1426,16 @@ module PutLogAlarm = struct
 end
 
 module PutManagedInsightRules = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1801,19 +1455,13 @@ module PutManagedInsightRules = struct
 end
 
 module PutMetricAlarm = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.cloudwatch#LimitExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `LimitExceededFault of limit_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_fault_of_xml
-        with
-        | Ok s -> `LimitExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1833,45 +1481,18 @@ module PutMetricAlarm = struct
 end
 
 module PutMetricData = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterCombination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_combination_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterCombinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1891,54 +1512,19 @@ module PutMetricData = struct
 end
 
 module PutMetricStream = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatch#ConcurrentModificationException"
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudwatch#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModificationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterCombination" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_combination_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterCombinationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1957,27 +1543,16 @@ module PutMetricStream = struct
 end
 
 module SetAlarmState = struct
-  let error_to_string = function
-    | `InvalidFormatFault _ -> "com.amazonaws.cloudwatch#InvalidFormatFault"
-    | `ResourceNotFound _ -> "com.amazonaws.cloudwatch#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidFormatFault of invalid_format_fault
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidFormat" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_format_fault_of_xml
-        with
-        | Ok s -> `InvalidFormatFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_of_xml
-        with
-        | Ok s -> `ResourceNotFound s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1997,36 +1572,17 @@ module SetAlarmState = struct
 end
 
 module StartMetricStreams = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2045,9 +1601,11 @@ module StartMetricStreams = struct
 end
 
 module StartOTelEnrichment = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2066,36 +1624,17 @@ module StartOTelEnrichment = struct
 end
 
 module StopMetricStreams = struct
-  let error_to_string = function
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `MissingRequiredParameterException _ ->
-        "com.amazonaws.cloudwatch#MissingRequiredParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MissingRequiredParameterException of missing_required_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MissingParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:missing_required_parameter_exception_of_xml
-        with
-        | Ok s -> `MissingRequiredParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2114,9 +1653,11 @@ module StopMetricStreams = struct
 end
 
 module StopOTelEnrichment = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2135,52 +1676,19 @@ module StopOTelEnrichment = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatch#ConcurrentModificationException"
-    | `ConflictException _ -> "com.amazonaws.cloudwatch#ConflictException"
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModificationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConflictException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:conflict_exception_of_xml
-        with
-        | Ok s -> `ConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2199,52 +1707,19 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatch#ConcurrentModificationException"
-    | `ConflictException _ -> "com.amazonaws.cloudwatch#ConflictException"
-    | `InternalServiceFault _ -> "com.amazonaws.cloudwatch#InternalServiceFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.cloudwatch#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceFault of internal_service_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModificationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConflictException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:conflict_exception_of_xml
-        with
-        | Ok s -> `ConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalServiceError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_service_fault_of_xml
-        with
-        | Ok s -> `InternalServiceFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameterValue" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

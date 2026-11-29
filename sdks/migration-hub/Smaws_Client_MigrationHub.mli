@@ -232,8 +232,8 @@ val make_associate_created_artifact_request :
   associate_created_artifact_request
 (** {1:operations Operations} *)
 
-module AssociateCreatedArtifact : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -243,56 +243,48 @@ module AssociateCreatedArtifact : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation
+    | `PolicyErrorException of policy_error_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AssociateCreatedArtifact : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DryRunOperation of dry_run_operation
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_created_artifact_request,
       associate_created_artifact_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_created_artifact_request ->
-    ( associate_created_artifact_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (associate_created_artifact_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_created_artifact_request ->
     ( associate_created_artifact_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -306,7 +298,7 @@ end
    the AWS resource behind the created artifact are, AMI's, EC2 instance, or DMS endpoint, etc.}}"]
 
 module AssociateDiscoveredResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -317,66 +309,35 @@ module AssociateDiscoveredResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_discovered_resource_request,
       associate_discovered_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_discovered_resource_request ->
-    ( associate_discovered_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (associate_discovered_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_discovered_resource_request ->
     ( associate_discovered_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Associates a discovered resource ID from Application Discovery Service with a migration task."]
 
 module AssociateSourceResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -385,53 +346,28 @@ module AssociateSourceResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_source_resource_request,
       associate_source_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_source_resource_request ->
-    ( associate_source_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (associate_source_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_source_resource_request ->
     ( associate_source_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -439,7 +375,7 @@ end
    source server, an application, or a migration wave."]
 
 module CreateProgressUpdateStream : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -448,53 +384,28 @@ module CreateProgressUpdateStream : sig
     | `InvalidInputException of invalid_input_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_progress_update_stream_request,
       create_progress_update_stream_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_progress_update_stream_request ->
-    ( create_progress_update_stream_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (create_progress_update_stream_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_progress_update_stream_request ->
     ( create_progress_update_stream_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -504,7 +415,7 @@ end
    it does not need to be unique for each AWS account because it is scoped to the AWS account."]
 
 module DeleteProgressUpdateStream : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -514,56 +425,28 @@ module DeleteProgressUpdateStream : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_progress_update_stream_request,
       delete_progress_update_stream_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_progress_update_stream_request ->
-    ( delete_progress_update_stream_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (delete_progress_update_stream_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_progress_update_stream_request ->
     ( delete_progress_update_stream_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -584,7 +467,7 @@ end
    stream).}}"]
 
 module DescribeApplicationState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `HomeRegionNotSetException of home_region_not_set_exception
@@ -593,59 +476,34 @@ module DescribeApplicationState : sig
     | `PolicyErrorException of policy_error_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_application_state_request,
       describe_application_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_application_state_request ->
-    ( describe_application_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_application_state_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_application_state_request ->
     ( describe_application_state_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets the migration status of an application."]
 
 module DescribeMigrationTask : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `HomeRegionNotSetException of home_region_not_set_exception
@@ -653,56 +511,34 @@ module DescribeMigrationTask : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_migration_task_request,
       describe_migration_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_migration_task_request ->
-    ( describe_migration_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_migration_task_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_migration_task_request ->
     ( describe_migration_task_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a list of all attributes associated with a specific migration task."]
 
 module DisassociateCreatedArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -712,56 +548,28 @@ module DisassociateCreatedArtifact : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_created_artifact_request,
       disassociate_created_artifact_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_created_artifact_request ->
-    ( disassociate_created_artifact_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (disassociate_created_artifact_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_created_artifact_request ->
     ( disassociate_created_artifact_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -775,7 +583,7 @@ end
    resource behind the created artifact are, AMI's, EC2 instance, or RDS instance, etc.}}"]
 
 module DisassociateDiscoveredResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -785,63 +593,35 @@ module DisassociateDiscoveredResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_discovered_resource_request,
       disassociate_discovered_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_discovered_resource_request ->
-    ( disassociate_discovered_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (disassociate_discovered_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_discovered_resource_request ->
     ( disassociate_discovered_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Disassociate an Application Discovery Service discovered resource from a migration task."]
 
 module DisassociateSourceResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -850,59 +630,34 @@ module DisassociateSourceResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_source_resource_request,
       disassociate_source_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_source_resource_request ->
-    ( disassociate_source_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (disassociate_source_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_source_resource_request ->
     ( disassociate_source_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes the association between a source resource and a migration task."]
 
 module ImportMigrationTask : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -912,56 +667,25 @@ module ImportMigrationTask : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( import_migration_task_request,
-      import_migration_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    Smaws_Lib.Operation.t
+    (import_migration_task_request, import_migration_task_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_migration_task_request ->
-    ( import_migration_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (import_migration_task_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     import_migration_task_request ->
     ( import_migration_task_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -971,66 +695,41 @@ end
    migration tool must first register the migration task with Migration Hub."]
 
 module ListApplicationStates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `HomeRegionNotSetException of home_region_not_set_exception
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_application_states_request,
       list_application_states_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_application_states_request ->
-    ( list_application_states_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_application_states_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_application_states_request ->
     ( list_application_states_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_application_states_request,
       list_application_states_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1038,16 +737,7 @@ module ListApplicationStates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_application_states_request ->
-    ( list_application_states_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_application_states_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1061,7 +751,7 @@ end
    statuses for those applications will be returned."]
 
 module ListCreatedArtifacts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `HomeRegionNotSetException of home_region_not_set_exception
@@ -1069,63 +759,34 @@ module ListCreatedArtifacts : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_created_artifacts_request,
       list_created_artifacts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_created_artifacts_request ->
-    ( list_created_artifacts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_created_artifacts_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_created_artifacts_request ->
     ( list_created_artifacts_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_created_artifacts_request,
       list_created_artifacts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1133,17 +794,7 @@ module ListCreatedArtifacts : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_created_artifacts_request ->
-    ( list_created_artifacts_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_created_artifacts_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1160,7 +811,7 @@ end
    {!module-AssociateCreatedArtifact} API.} {- Lists created artifacts in a paginated interface.}}"]
 
 module ListDiscoveredResources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `HomeRegionNotSetException of home_region_not_set_exception
@@ -1168,63 +819,34 @@ module ListDiscoveredResources : sig
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_discovered_resources_request,
       list_discovered_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_discovered_resources_request ->
-    ( list_discovered_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_discovered_resources_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_discovered_resources_request ->
     ( list_discovered_resources_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_discovered_resources_request,
       list_discovered_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1232,17 +854,7 @@ module ListDiscoveredResources : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_discovered_resources_request ->
-    ( list_discovered_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_discovered_resources_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1253,66 +865,41 @@ end
 [@@ocaml.doc "Lists discovered resources associated with the given {!Types.type-migration_task}."]
 
 module ListMigrationTaskUpdates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_migration_task_updates_request,
       list_migration_task_updates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_migration_task_updates_request ->
-    ( list_migration_task_updates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_migration_task_updates_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_migration_task_updates_request ->
     ( list_migration_task_updates_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_migration_task_updates_request,
       list_migration_task_updates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1320,16 +907,7 @@ module ListMigrationTaskUpdates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_migration_task_updates_request ->
-    ( list_migration_task_updates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_migration_task_updates_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1343,7 +921,7 @@ end
    {!Types.type-list_migration_task_updates_request.progress_update_stream}."]
 
 module ListMigrationTasks : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `HomeRegionNotSetException of home_region_not_set_exception
@@ -1352,86 +930,36 @@ module ListMigrationTasks : sig
     | `PolicyErrorException of policy_error_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_migration_tasks_request,
-      list_migration_tasks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_migration_tasks_request, list_migration_tasks_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_migration_tasks_request ->
-    ( list_migration_tasks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_migration_tasks_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_migration_tasks_request ->
     ( list_migration_tasks_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_migration_tasks_request,
-      list_migration_tasks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_migration_tasks_request, list_migration_tasks_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_migration_tasks_request ->
-    ( list_migration_tasks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_migration_tasks_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1448,66 +976,41 @@ end
    paginated interface.}}"]
 
 module ListProgressUpdateStreams : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `HomeRegionNotSetException of home_region_not_set_exception
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_progress_update_streams_request,
       list_progress_update_streams_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_progress_update_streams_request ->
-    ( list_progress_update_streams_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_progress_update_streams_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_progress_update_streams_request ->
     ( list_progress_update_streams_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_progress_update_streams_request,
       list_progress_update_streams_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1515,16 +1018,7 @@ module ListProgressUpdateStreams : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_progress_update_streams_request ->
-    ( list_progress_update_streams_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_progress_update_streams_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1535,83 +1029,43 @@ end
 [@@ocaml.doc "Lists progress update streams associated with the user account making this call."]
 
 module ListSourceResources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_source_resources_request,
-      list_source_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_source_resources_request, list_source_resources_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_source_resources_request ->
-    ( list_source_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_source_resources_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_source_resources_request ->
     ( list_source_resources_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_source_resources_request,
-      list_source_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_source_resources_request, list_source_resources_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_source_resources_request ->
-    ( list_source_resources_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_source_resources_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1625,7 +1079,7 @@ end
    {!Types.type-list_source_resources_request.progress_update_stream}."]
 
 module NotifyApplicationState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -1636,59 +1090,28 @@ module NotifyApplicationState : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( notify_application_state_request,
       notify_application_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     notify_application_state_request ->
-    ( notify_application_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (notify_application_state_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     notify_application_state_request ->
     ( notify_application_state_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyErrorException of policy_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1698,7 +1121,7 @@ end
    {!Types.type-notify_application_state_request.status}: [NOT_STARTED | IN_PROGRESS | COMPLETED]."]
 
 module NotifyMigrationTaskState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -1708,56 +1131,28 @@ module NotifyMigrationTaskState : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( notify_migration_task_state_request,
       notify_migration_task_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     notify_migration_task_state_request ->
-    ( notify_migration_task_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (notify_migration_task_state_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     notify_migration_task_state_request ->
     ( notify_migration_task_state_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1772,7 +1167,7 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module PutResourceAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DryRunOperation of dry_run_operation
@@ -1782,56 +1177,28 @@ module PutResourceAttributes : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
-    | `UnauthorizedOperation of unauthorized_operation ] ->
-    string
+    | `UnauthorizedOperation of unauthorized_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_resource_attributes_request,
       put_resource_attributes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_attributes_request ->
-    ( put_resource_attributes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ] )
-    result
+    (put_resource_attributes_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_resource_attributes_request ->
     ( put_resource_attributes_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DryRunOperation of dry_run_operation
-      | `HomeRegionNotSetException of home_region_not_set_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `UnauthorizedOperation of unauthorized_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

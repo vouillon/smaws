@@ -1,7 +1,25 @@
 open Types
 open Service_metadata
 
-module CreateParallelData = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedDisplayLanguageCodeException of unsupported_display_language_code_exception
+    | `InvalidFilterException of invalid_filter_exception
+    | `UnsupportedLanguagePairException of unsupported_language_pair_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `DetectedLanguageLowConfidenceException of detected_language_low_confidence_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception ]
+
   let error_to_string = function
     | `ConcurrentModificationException _ ->
         "com.amazonaws.translate#ConcurrentModificationException"
@@ -12,6 +30,16 @@ module CreateParallelData = struct
     | `LimitExceededException _ -> "com.amazonaws.translate#LimitExceededException"
     | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
     | `TooManyTagsException _ -> "com.amazonaws.translate#TooManyTagsException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
+    | `UnsupportedDisplayLanguageCodeException _ ->
+        "com.amazonaws.translate#UnsupportedDisplayLanguageCodeException"
+    | `InvalidFilterException _ -> "com.amazonaws.translate#InvalidFilterException"
+    | `UnsupportedLanguagePairException _ ->
+        "com.amazonaws.translate#UnsupportedLanguagePairException"
+    | `ServiceUnavailableException _ -> "com.amazonaws.translate#ServiceUnavailableException"
+    | `DetectedLanguageLowConfidenceException _ ->
+        "com.amazonaws.translate#DetectedLanguageLowConfidenceException"
+    | `TextSizeLimitExceededException _ -> "com.amazonaws.translate#TextSizeLimitExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -37,10 +65,52 @@ module CreateParallelData = struct
             (Json_deserializers.too_many_requests_exception_of_yojson tree path)
       | _, "TooManyTagsException" ->
           `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "UnsupportedDisplayLanguageCodeException" ->
+          `UnsupportedDisplayLanguageCodeException
+            (Json_deserializers.unsupported_display_language_code_exception_of_yojson tree path)
+      | _, "InvalidFilterException" ->
+          `InvalidFilterException (Json_deserializers.invalid_filter_exception_of_yojson tree path)
+      | _, "UnsupportedLanguagePairException" ->
+          `UnsupportedLanguagePairException
+            (Json_deserializers.unsupported_language_pair_exception_of_yojson tree path)
+      | _, "ServiceUnavailableException" ->
+          `ServiceUnavailableException
+            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
+      | _, "DetectedLanguageLowConfidenceException" ->
+          `DetectedLanguageLowConfidenceException
+            (Json_deserializers.detected_language_low_confidence_exception_of_yojson tree path)
+      | _, "TextSizeLimitExceededException" ->
+          `TextSizeLimitExceededException
+            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateParallelData = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -59,32 +129,21 @@ module CreateParallelData = struct
 end
 
 module DeleteParallelData = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.translate#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -103,31 +162,21 @@ module DeleteParallelData = struct
 end
 
 module DeleteTerminology = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -146,27 +195,20 @@ module DeleteTerminology = struct
 end
 
 module DescribeTextTranslationJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -185,31 +227,21 @@ module DescribeTextTranslationJob = struct
 end
 
 module GetParallelData = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -228,31 +260,21 @@ module GetParallelData = struct
 end
 
 module GetTerminology = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -270,38 +292,23 @@ module GetTerminology = struct
 end
 
 module ImportTerminology = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.translate#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.translate#LimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | `TooManyTagsException _ -> "com.amazonaws.translate#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -320,32 +327,21 @@ module ImportTerminology = struct
 end
 
 module ListLanguages = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | `UnsupportedDisplayLanguageCodeException _ ->
-        "com.amazonaws.translate#UnsupportedDisplayLanguageCodeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedDisplayLanguageCodeException of unsupported_display_language_code_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedDisplayLanguageCodeException" ->
-          `UnsupportedDisplayLanguageCodeException
-            (Json_deserializers.unsupported_display_language_code_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -378,27 +374,20 @@ module ListLanguages = struct
 end
 
 module ListParallelData = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -432,27 +421,20 @@ module ListParallelData = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -471,27 +453,20 @@ module ListTagsForResource = struct
 end
 
 module ListTerminologies = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -525,30 +500,21 @@ module ListTerminologies = struct
 end
 
 module ListTextTranslationJobs = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidFilterException _ -> "com.amazonaws.translate#InvalidFilterException"
-    | `InvalidRequestException _ -> "com.amazonaws.translate#InvalidRequestException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidFilterException of invalid_filter_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidFilterException" ->
-          `InvalidFilterException (Json_deserializers.invalid_filter_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -584,40 +550,23 @@ module ListTextTranslationJobs = struct
 end
 
 module StartTextTranslationJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `InvalidRequestException _ -> "com.amazonaws.translate#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | `UnsupportedLanguagePairException _ ->
-        "com.amazonaws.translate#UnsupportedLanguagePairException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedLanguagePairException of unsupported_language_pair_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedLanguagePairException" ->
-          `UnsupportedLanguagePairException
-            (Json_deserializers.unsupported_language_pair_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -636,27 +585,20 @@ module StartTextTranslationJob = struct
 end
 
 module StopTextTranslationJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -675,35 +617,22 @@ module StopTextTranslationJob = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.translate#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.translate#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -721,43 +650,24 @@ module TagResource = struct
 end
 
 module TranslateDocument = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.translate#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.translate#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.translate#ServiceUnavailableException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | `UnsupportedLanguagePairException _ ->
-        "com.amazonaws.translate#UnsupportedLanguagePairException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedLanguagePairException of unsupported_language_pair_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedLanguagePairException" ->
-          `UnsupportedLanguagePairException
-            (Json_deserializers.unsupported_language_pair_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -776,49 +686,25 @@ module TranslateDocument = struct
 end
 
 module TranslateText = struct
-  let error_to_string = function
-    | `DetectedLanguageLowConfidenceException _ ->
-        "com.amazonaws.translate#DetectedLanguageLowConfidenceException"
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.translate#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `ServiceUnavailableException _ -> "com.amazonaws.translate#ServiceUnavailableException"
-    | `TextSizeLimitExceededException _ -> "com.amazonaws.translate#TextSizeLimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | `UnsupportedLanguagePairException _ ->
-        "com.amazonaws.translate#UnsupportedLanguagePairException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DetectedLanguageLowConfidenceException of detected_language_low_confidence_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedLanguagePairException of unsupported_language_pair_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DetectedLanguageLowConfidenceException" ->
-          `DetectedLanguageLowConfidenceException
-            (Json_deserializers.detected_language_low_confidence_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TextSizeLimitExceededException" ->
-          `TextSizeLimitExceededException
-            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedLanguagePairException" ->
-          `UnsupportedLanguagePairException
-            (Json_deserializers.unsupported_language_pair_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -836,32 +722,21 @@ module TranslateText = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.translate#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -879,46 +754,25 @@ module UntagResource = struct
 end
 
 module UpdateParallelData = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.translate#ConcurrentModificationException"
-    | `ConflictException _ -> "com.amazonaws.translate#ConflictException"
-    | `InternalServerException _ -> "com.amazonaws.translate#InternalServerException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.translate#InvalidParameterValueException"
-    | `InvalidRequestException _ -> "com.amazonaws.translate#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.translate#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.translate#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.translate#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

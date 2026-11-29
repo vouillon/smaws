@@ -1,11 +1,35 @@
 open Types
 open Service_metadata
 
-module CancelCluster = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `KMSRequestFailedException of kms_request_failed_exception
+    | `InvalidAddressException of invalid_address_exception
+    | `UnsupportedAddressException of unsupported_address_exception
+    | `Ec2RequestFailedException of ec2_request_failed_exception
+    | `InvalidInputCombinationException of invalid_input_combination_exception
+    | `ClusterLimitExceededException of cluster_limit_exceeded_exception
+    | `ConflictException of conflict_exception
+    | `ReturnShippingLabelAlreadyExistsException of return_shipping_label_already_exists_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
   let error_to_string = function
     | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
     | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
     | `KMSRequestFailedException _ -> "com.amazonaws.snowball#KMSRequestFailedException"
+    | `InvalidAddressException _ -> "com.amazonaws.snowball#InvalidAddressException"
+    | `UnsupportedAddressException _ -> "com.amazonaws.snowball#UnsupportedAddressException"
+    | `Ec2RequestFailedException _ -> "com.amazonaws.snowball#Ec2RequestFailedException"
+    | `InvalidInputCombinationException _ ->
+        "com.amazonaws.snowball#InvalidInputCombinationException"
+    | `ClusterLimitExceededException _ -> "com.amazonaws.snowball#ClusterLimitExceededException"
+    | `ConflictException _ -> "com.amazonaws.snowball#ConflictException"
+    | `ReturnShippingLabelAlreadyExistsException _ ->
+        "com.amazonaws.snowball#ReturnShippingLabelAlreadyExistsException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -19,10 +43,50 @@ module CancelCluster = struct
       | _, "KMSRequestFailedException" ->
           `KMSRequestFailedException
             (Json_deserializers.kms_request_failed_exception_of_yojson tree path)
+      | _, "InvalidAddressException" ->
+          `InvalidAddressException
+            (Json_deserializers.invalid_address_exception_of_yojson tree path)
+      | _, "UnsupportedAddressException" ->
+          `UnsupportedAddressException
+            (Json_deserializers.unsupported_address_exception_of_yojson tree path)
+      | _, "Ec2RequestFailedException" ->
+          `Ec2RequestFailedException
+            (Json_deserializers.ec2_request_failed_exception_of_yojson tree path)
+      | _, "InvalidInputCombinationException" ->
+          `InvalidInputCombinationException
+            (Json_deserializers.invalid_input_combination_exception_of_yojson tree path)
+      | _, "ClusterLimitExceededException" ->
+          `ClusterLimitExceededException
+            (Json_deserializers.cluster_limit_exceeded_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "ReturnShippingLabelAlreadyExistsException" ->
+          `ReturnShippingLabelAlreadyExistsException
+            (Json_deserializers.return_shipping_label_already_exists_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CancelCluster = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `KMSRequestFailedException of kms_request_failed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -40,27 +104,20 @@ module CancelCluster = struct
 end
 
 module CancelJob = struct
-  let error_to_string = function
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | `KMSRequestFailedException _ -> "com.amazonaws.snowball#KMSRequestFailedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `KMSRequestFailedException of kms_request_failed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _, "KMSRequestFailedException" ->
-          `KMSRequestFailedException
-            (Json_deserializers.kms_request_failed_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -78,23 +135,19 @@ module CancelJob = struct
 end
 
 module CreateAddress = struct
-  let error_to_string = function
-    | `InvalidAddressException _ -> "com.amazonaws.snowball#InvalidAddressException"
-    | `UnsupportedAddressException _ -> "com.amazonaws.snowball#UnsupportedAddressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAddressException of invalid_address_exception
+    | `UnsupportedAddressException of unsupported_address_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAddressException" ->
-          `InvalidAddressException
-            (Json_deserializers.invalid_address_exception_of_yojson tree path)
-      | _, "UnsupportedAddressException" ->
-          `UnsupportedAddressException
-            (Json_deserializers.unsupported_address_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -112,32 +165,21 @@ module CreateAddress = struct
 end
 
 module CreateCluster = struct
-  let error_to_string = function
-    | `Ec2RequestFailedException _ -> "com.amazonaws.snowball#Ec2RequestFailedException"
-    | `InvalidInputCombinationException _ ->
-        "com.amazonaws.snowball#InvalidInputCombinationException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | `KMSRequestFailedException _ -> "com.amazonaws.snowball#KMSRequestFailedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `Ec2RequestFailedException of ec2_request_failed_exception
+    | `InvalidInputCombinationException of invalid_input_combination_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `KMSRequestFailedException of kms_request_failed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "Ec2RequestFailedException" ->
-          `Ec2RequestFailedException
-            (Json_deserializers.ec2_request_failed_exception_of_yojson tree path)
-      | _, "InvalidInputCombinationException" ->
-          `InvalidInputCombinationException
-            (Json_deserializers.invalid_input_combination_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _, "KMSRequestFailedException" ->
-          `KMSRequestFailedException
-            (Json_deserializers.kms_request_failed_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -155,36 +197,22 @@ module CreateCluster = struct
 end
 
 module CreateJob = struct
-  let error_to_string = function
-    | `ClusterLimitExceededException _ -> "com.amazonaws.snowball#ClusterLimitExceededException"
-    | `Ec2RequestFailedException _ -> "com.amazonaws.snowball#Ec2RequestFailedException"
-    | `InvalidInputCombinationException _ ->
-        "com.amazonaws.snowball#InvalidInputCombinationException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | `KMSRequestFailedException _ -> "com.amazonaws.snowball#KMSRequestFailedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterLimitExceededException of cluster_limit_exceeded_exception
+    | `Ec2RequestFailedException of ec2_request_failed_exception
+    | `InvalidInputCombinationException of invalid_input_combination_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `KMSRequestFailedException of kms_request_failed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterLimitExceededException" ->
-          `ClusterLimitExceededException
-            (Json_deserializers.cluster_limit_exceeded_exception_of_yojson tree path)
-      | _, "Ec2RequestFailedException" ->
-          `Ec2RequestFailedException
-            (Json_deserializers.ec2_request_failed_exception_of_yojson tree path)
-      | _, "InvalidInputCombinationException" ->
-          `InvalidInputCombinationException
-            (Json_deserializers.invalid_input_combination_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _, "KMSRequestFailedException" ->
-          `KMSRequestFailedException
-            (Json_deserializers.kms_request_failed_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -202,19 +230,17 @@ module CreateJob = struct
 end
 
 module CreateLongTermPricing = struct
-  let error_to_string = function
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -233,36 +259,23 @@ module CreateLongTermPricing = struct
 end
 
 module CreateReturnShippingLabel = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.snowball#ConflictException"
-    | `InvalidInputCombinationException _ ->
-        "com.amazonaws.snowball#InvalidInputCombinationException"
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | `ReturnShippingLabelAlreadyExistsException _ ->
-        "com.amazonaws.snowball#ReturnShippingLabelAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidInputCombinationException of invalid_input_combination_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `ReturnShippingLabelAlreadyExistsException of return_shipping_label_already_exists_exception
+    ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidInputCombinationException" ->
-          `InvalidInputCombinationException
-            (Json_deserializers.invalid_input_combination_exception_of_yojson tree path)
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _, "ReturnShippingLabelAlreadyExistsException" ->
-          `ReturnShippingLabelAlreadyExistsException
-            (Json_deserializers.return_shipping_label_already_exists_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -281,19 +294,17 @@ module CreateReturnShippingLabel = struct
 end
 
 module DescribeAddress = struct
-  let error_to_string = function
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -311,23 +322,19 @@ module DescribeAddress = struct
 end
 
 module DescribeAddresses = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -364,19 +371,17 @@ module DescribeAddresses = struct
 end
 
 module DescribeCluster = struct
-  let error_to_string = function
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -394,19 +399,17 @@ module DescribeCluster = struct
 end
 
 module DescribeJob = struct
-  let error_to_string = function
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -424,26 +427,20 @@ module DescribeJob = struct
 end
 
 module DescribeReturnShippingLabel = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.snowball#ConflictException"
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -462,23 +459,19 @@ module DescribeReturnShippingLabel = struct
 end
 
 module GetJobManifest = struct
-  let error_to_string = function
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -496,23 +489,19 @@ module GetJobManifest = struct
 end
 
 module GetJobUnlockCode = struct
-  let error_to_string = function
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -531,12 +520,13 @@ module GetJobUnlockCode = struct
 end
 
 module GetSnowballUsage = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -555,23 +545,19 @@ module GetSnowballUsage = struct
 end
 
 module GetSoftwareUpdates = struct
-  let error_to_string = function
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -590,23 +576,19 @@ module GetSoftwareUpdates = struct
 end
 
 module ListClusterJobs = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -642,19 +624,18 @@ module ListClusterJobs = struct
 end
 
 module ListClusters = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -689,23 +670,19 @@ module ListClusters = struct
 end
 
 module ListCompatibleImages = struct
-  let error_to_string = function
-    | `Ec2RequestFailedException _ -> "com.amazonaws.snowball#Ec2RequestFailedException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `Ec2RequestFailedException of ec2_request_failed_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "Ec2RequestFailedException" ->
-          `Ec2RequestFailedException
-            (Json_deserializers.ec2_request_failed_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -742,19 +719,18 @@ module ListCompatibleImages = struct
 end
 
 module ListJobs = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -789,23 +765,19 @@ module ListJobs = struct
 end
 
 module ListLongTermPricing = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -842,19 +814,17 @@ module ListLongTermPricing = struct
 end
 
 module ListPickupLocations = struct
-  let error_to_string = function
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -888,23 +858,19 @@ module ListPickupLocations = struct
 end
 
 module ListServiceVersions = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.snowball#InvalidNextTokenException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -923,36 +889,22 @@ module ListServiceVersions = struct
 end
 
 module UpdateCluster = struct
-  let error_to_string = function
-    | `Ec2RequestFailedException _ -> "com.amazonaws.snowball#Ec2RequestFailedException"
-    | `InvalidInputCombinationException _ ->
-        "com.amazonaws.snowball#InvalidInputCombinationException"
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | `KMSRequestFailedException _ -> "com.amazonaws.snowball#KMSRequestFailedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `Ec2RequestFailedException of ec2_request_failed_exception
+    | `InvalidInputCombinationException of invalid_input_combination_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `KMSRequestFailedException of kms_request_failed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "Ec2RequestFailedException" ->
-          `Ec2RequestFailedException
-            (Json_deserializers.ec2_request_failed_exception_of_yojson tree path)
-      | _, "InvalidInputCombinationException" ->
-          `InvalidInputCombinationException
-            (Json_deserializers.invalid_input_combination_exception_of_yojson tree path)
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _, "KMSRequestFailedException" ->
-          `KMSRequestFailedException
-            (Json_deserializers.kms_request_failed_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -970,40 +922,23 @@ module UpdateCluster = struct
 end
 
 module UpdateJob = struct
-  let error_to_string = function
-    | `ClusterLimitExceededException _ -> "com.amazonaws.snowball#ClusterLimitExceededException"
-    | `Ec2RequestFailedException _ -> "com.amazonaws.snowball#Ec2RequestFailedException"
-    | `InvalidInputCombinationException _ ->
-        "com.amazonaws.snowball#InvalidInputCombinationException"
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | `KMSRequestFailedException _ -> "com.amazonaws.snowball#KMSRequestFailedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterLimitExceededException of cluster_limit_exceeded_exception
+    | `Ec2RequestFailedException of ec2_request_failed_exception
+    | `InvalidInputCombinationException of invalid_input_combination_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception
+    | `KMSRequestFailedException of kms_request_failed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterLimitExceededException" ->
-          `ClusterLimitExceededException
-            (Json_deserializers.cluster_limit_exceeded_exception_of_yojson tree path)
-      | _, "Ec2RequestFailedException" ->
-          `Ec2RequestFailedException
-            (Json_deserializers.ec2_request_failed_exception_of_yojson tree path)
-      | _, "InvalidInputCombinationException" ->
-          `InvalidInputCombinationException
-            (Json_deserializers.invalid_input_combination_exception_of_yojson tree path)
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _, "KMSRequestFailedException" ->
-          `KMSRequestFailedException
-            (Json_deserializers.kms_request_failed_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1021,23 +956,19 @@ module UpdateJob = struct
 end
 
 module UpdateJobShipmentState = struct
-  let error_to_string = function
-    | `InvalidJobStateException _ -> "com.amazonaws.snowball#InvalidJobStateException"
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1056,19 +987,17 @@ module UpdateJobShipmentState = struct
 end
 
 module UpdateLongTermPricing = struct
-  let error_to_string = function
-    | `InvalidResourceException _ -> "com.amazonaws.snowball#InvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidResourceException of invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidResourceException" ->
-          `InvalidResourceException
-            (Json_deserializers.invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

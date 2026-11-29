@@ -3,174 +3,13 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module DatetimeOffsets = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ComplexError of complex_error
+    | `CustomCodeError of custom_code_error
+    | `InvalidGreeting of invalid_greeting ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
-      ~action:"DatetimeOffsets" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:datetime_offsets_output_of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module EmptyInputAndEmptyOutput = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : empty_input_and_empty_output_input) -> [])
-      ~input_serializer:(fun (request : empty_input_and_empty_output_input) ->
-        empty_input_and_empty_output_input_to_query [] request)
-      ~action:"EmptyInputAndEmptyOutput" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:empty_input_and_empty_output_output_of_xml ~error_deserializer
-
-  let request context (request : empty_input_and_empty_output_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : empty_input_and_empty_output_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module EndpointOperation = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
-      ~action:"EndpointOperation" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module EndpointWithHostLabelOperation = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : host_label_input) -> [])
-      ~input_serializer:(fun (request : host_label_input) -> host_label_input_to_query [] request)
-      ~action:"EndpointWithHostLabelOperation" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : host_label_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : host_label_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module FlattenedXmlMap = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
-      ~action:"FlattenedXmlMap" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:flattened_xml_map_output_of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module FlattenedXmlMapWithXmlName = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
-      ~action:"FlattenedXmlMapWithXmlName" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:flattened_xml_map_with_xml_name_output_of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module FlattenedXmlMapWithXmlNamespace = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
-      ~action:"FlattenedXmlMapWithXmlNamespace" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:flattened_xml_map_with_xml_namespace_output_of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module FractionalSeconds = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
-      ~action:"FractionalSeconds" ~xmlNamespace:"https://example.com/" ~service
-      ~output_deserializer:fractional_seconds_output_of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GreetingWithErrors = struct
   let error_to_string = function
     | `ComplexError _ -> "aws.protocoltests.query#ComplexError"
     | `CustomCodeError _ -> "aws.protocoltests.query#CustomCodeError"
@@ -201,6 +40,202 @@ module GreetingWithErrors = struct
         | Ok s -> `InvalidGreeting s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module DatetimeOffsets = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"DatetimeOffsets" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:datetime_offsets_output_of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module EmptyInputAndEmptyOutput = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : empty_input_and_empty_output_input) -> [])
+      ~input_serializer:(fun (request : empty_input_and_empty_output_input) ->
+        empty_input_and_empty_output_input_to_query [] request)
+      ~action:"EmptyInputAndEmptyOutput" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:empty_input_and_empty_output_output_of_xml ~error_deserializer
+
+  let request context (request : empty_input_and_empty_output_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : empty_input_and_empty_output_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module EndpointOperation = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"EndpointOperation" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module EndpointWithHostLabelOperation = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : host_label_input) -> [])
+      ~input_serializer:(fun (request : host_label_input) -> host_label_input_to_query [] request)
+      ~action:"EndpointWithHostLabelOperation" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : host_label_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : host_label_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module FlattenedXmlMap = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"FlattenedXmlMap" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:flattened_xml_map_output_of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module FlattenedXmlMapWithXmlName = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"FlattenedXmlMapWithXmlName" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:flattened_xml_map_with_xml_name_output_of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module FlattenedXmlMapWithXmlNamespace = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"FlattenedXmlMapWithXmlNamespace" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:flattened_xml_map_with_xml_namespace_output_of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module FractionalSeconds = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"FractionalSeconds" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:fractional_seconds_output_of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GreetingWithErrors = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ComplexError of complex_error
+    | `CustomCodeError of custom_code_error
+    | `InvalidGreeting of invalid_greeting ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    Errors.error_deserializer error ~body
 
   let operation =
     Smaws_Lib.Protocols.AwsQuery.operation
@@ -218,9 +253,11 @@ module GreetingWithErrors = struct
 end
 
 module HostWithPathOperation = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -239,9 +276,11 @@ module HostWithPathOperation = struct
 end
 
 module IgnoresWrappingXmlName = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -260,9 +299,11 @@ module IgnoresWrappingXmlName = struct
 end
 
 module NestedStructures = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -281,9 +322,11 @@ module NestedStructures = struct
 end
 
 module NoInputAndNoOutput = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -302,9 +345,11 @@ module NoInputAndNoOutput = struct
 end
 
 module NoInputAndOutput = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -323,9 +368,11 @@ module NoInputAndOutput = struct
 end
 
 module PutWithContentEncoding = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -344,9 +391,11 @@ module PutWithContentEncoding = struct
 end
 
 module QueryIdempotencyTokenAutoFill = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -365,9 +414,11 @@ module QueryIdempotencyTokenAutoFill = struct
 end
 
 module QueryLists = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -385,9 +436,11 @@ module QueryLists = struct
 end
 
 module QueryMaps = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -405,9 +458,11 @@ module QueryMaps = struct
 end
 
 module QueryTimestamps = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -426,9 +481,11 @@ module QueryTimestamps = struct
 end
 
 module RecursiveXmlShapes = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -447,9 +504,11 @@ module RecursiveXmlShapes = struct
 end
 
 module SimpleInputParams = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -468,9 +527,11 @@ module SimpleInputParams = struct
 end
 
 module SimpleScalarXmlProperties = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -489,9 +550,11 @@ module SimpleScalarXmlProperties = struct
 end
 
 module XmlBlobs = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -510,9 +573,11 @@ module XmlBlobs = struct
 end
 
 module XmlEmptyBlobs = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -531,9 +596,11 @@ module XmlEmptyBlobs = struct
 end
 
 module XmlEmptyLists = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -552,9 +619,11 @@ module XmlEmptyLists = struct
 end
 
 module XmlEmptyMaps = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -573,9 +642,11 @@ module XmlEmptyMaps = struct
 end
 
 module XmlEnums = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -594,9 +665,11 @@ module XmlEnums = struct
 end
 
 module XmlIntEnums = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -615,9 +688,11 @@ module XmlIntEnums = struct
 end
 
 module XmlLists = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -636,9 +711,11 @@ module XmlLists = struct
 end
 
 module XmlMaps = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -657,9 +734,11 @@ module XmlMaps = struct
 end
 
 module XmlMapsXmlName = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -678,9 +757,11 @@ module XmlMapsXmlName = struct
 end
 
 module XmlNamespaces = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -699,9 +780,11 @@ module XmlNamespaces = struct
 end
 
 module XmlTimestamps = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

@@ -1,12 +1,54 @@
 open Types
 open Service_metadata
 
-module CreateConnection = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceUnavailableException of resource_unavailable_exception
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception
+    | `SyncConfigurationStillExistsException of sync_configuration_still_exists_exception
+    | `UnsupportedProviderTypeException of unsupported_provider_type_exception
+    | `ConflictException of conflict_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `UpdateOutOfSyncException of update_out_of_sync_exception
+    | `RetryLatestCommitFailedException of retry_latest_commit_failed_exception
+    | `SyncBlockerDoesNotExistException of sync_blocker_does_not_exist_exception ]
+
   let error_to_string = function
     | `LimitExceededException _ -> "com.amazonaws.codestarconnections#LimitExceededException"
     | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
     | `ResourceUnavailableException _ ->
         "com.amazonaws.codestarconnections#ResourceUnavailableException"
+    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
+    | `ConcurrentModificationException _ ->
+        "com.amazonaws.codestarconnections#ConcurrentModificationException"
+    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
+    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
+    | `ResourceAlreadyExistsException _ ->
+        "com.amazonaws.codestarconnections#ResourceAlreadyExistsException"
+    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
+    | `SyncConfigurationStillExistsException _ ->
+        "com.amazonaws.codestarconnections#SyncConfigurationStillExistsException"
+    | `UnsupportedProviderTypeException _ ->
+        "com.amazonaws.codestarconnections#UnsupportedProviderTypeException"
+    | `ConflictException _ -> "com.amazonaws.codestarconnections#ConflictException"
+    | `UnsupportedOperationException _ ->
+        "com.amazonaws.codestarconnections#UnsupportedOperationException"
+    | `ConditionalCheckFailedException _ ->
+        "com.amazonaws.codestarconnections#ConditionalCheckFailedException"
+    | `UpdateOutOfSyncException _ -> "com.amazonaws.codestarconnections#UpdateOutOfSyncException"
+    | `RetryLatestCommitFailedException _ ->
+        "com.amazonaws.codestarconnections#RetryLatestCommitFailedException"
+    | `SyncBlockerDoesNotExistException _ ->
+        "com.amazonaws.codestarconnections#SyncBlockerDoesNotExistException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -19,10 +61,65 @@ module CreateConnection = struct
       | _, "ResourceUnavailableException" ->
           `ResourceUnavailableException
             (Json_deserializers.resource_unavailable_exception_of_yojson tree path)
+      | _, "AccessDeniedException" ->
+          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
+      | _, "ConcurrentModificationException" ->
+          `ConcurrentModificationException
+            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
+      | _, "InternalServerException" ->
+          `InternalServerException
+            (Json_deserializers.internal_server_exception_of_yojson tree path)
+      | _, "InvalidInputException" ->
+          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
+      | _, "ResourceAlreadyExistsException" ->
+          `ResourceAlreadyExistsException
+            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
+      | _, "ThrottlingException" ->
+          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "SyncConfigurationStillExistsException" ->
+          `SyncConfigurationStillExistsException
+            (Json_deserializers.sync_configuration_still_exists_exception_of_yojson tree path)
+      | _, "UnsupportedProviderTypeException" ->
+          `UnsupportedProviderTypeException
+            (Json_deserializers.unsupported_provider_type_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "UnsupportedOperationException" ->
+          `UnsupportedOperationException
+            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
+      | _, "ConditionalCheckFailedException" ->
+          `ConditionalCheckFailedException
+            (Json_deserializers.conditional_check_failed_exception_of_yojson tree path)
+      | _, "UpdateOutOfSyncException" ->
+          `UpdateOutOfSyncException
+            (Json_deserializers.update_out_of_sync_exception_of_yojson tree path)
+      | _, "RetryLatestCommitFailedException" ->
+          `RetryLatestCommitFailedException
+            (Json_deserializers.retry_latest_commit_failed_exception_of_yojson tree path)
+      | _, "SyncBlockerDoesNotExistException" ->
+          `SyncBlockerDoesNotExistException
+            (Json_deserializers.sync_blocker_does_not_exist_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateConnection = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceUnavailableException of resource_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -40,18 +137,17 @@ module CreateConnection = struct
 end
 
 module CreateHost = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.codestarconnections#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -69,41 +165,24 @@ module CreateHost = struct
 end
 
 module CreateRepositoryLink = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codestarconnections#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.codestarconnections#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.codestarconnections#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -122,41 +201,24 @@ module CreateRepositoryLink = struct
 end
 
 module CreateSyncConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codestarconnections#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.codestarconnections#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.codestarconnections#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -175,19 +237,18 @@ module CreateSyncConfiguration = struct
 end
 
 module DeleteConnection = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -205,24 +266,19 @@ module DeleteConnection = struct
 end
 
 module DeleteHost = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ResourceUnavailableException _ ->
-        "com.amazonaws.codestarconnections#ResourceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceUnavailableException of resource_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourceUnavailableException" ->
-          `ResourceUnavailableException
-            (Json_deserializers.resource_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -240,47 +296,25 @@ module DeleteHost = struct
 end
 
 module DeleteRepositoryLink = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codestarconnections#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `SyncConfigurationStillExistsException _ ->
-        "com.amazonaws.codestarconnections#SyncConfigurationStillExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | `UnsupportedProviderTypeException _ ->
-        "com.amazonaws.codestarconnections#UnsupportedProviderTypeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `SyncConfigurationStillExistsException of sync_configuration_still_exists_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedProviderTypeException of unsupported_provider_type_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "SyncConfigurationStillExistsException" ->
-          `SyncConfigurationStillExistsException
-            (Json_deserializers.sync_configuration_still_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedProviderTypeException" ->
-          `UnsupportedProviderTypeException
-            (Json_deserializers.unsupported_provider_type_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -299,36 +333,23 @@ module DeleteRepositoryLink = struct
 end
 
 module DeleteSyncConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codestarconnections#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.codestarconnections#LimitExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -347,24 +368,19 @@ module DeleteSyncConfiguration = struct
 end
 
 module GetConnection = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ResourceUnavailableException _ ->
-        "com.amazonaws.codestarconnections#ResourceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceUnavailableException of resource_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourceUnavailableException" ->
-          `ResourceUnavailableException
-            (Json_deserializers.resource_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -382,24 +398,19 @@ module GetConnection = struct
 end
 
 module GetHost = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ResourceUnavailableException _ ->
-        "com.amazonaws.codestarconnections#ResourceUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceUnavailableException of resource_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourceUnavailableException" ->
-          `ResourceUnavailableException
-            (Json_deserializers.resource_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -417,37 +428,23 @@ module GetHost = struct
 end
 
 module GetRepositoryLink = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codestarconnections#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -466,32 +463,22 @@ module GetRepositoryLink = struct
 end
 
 module GetRepositorySyncStatus = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -510,32 +497,22 @@ module GetRepositorySyncStatus = struct
 end
 
 module GetResourceSyncStatus = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -554,32 +531,22 @@ module GetResourceSyncStatus = struct
 end
 
 module GetSyncBlockerSummary = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -598,32 +565,22 @@ module GetSyncBlockerSummary = struct
 end
 
 module GetSyncConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -642,19 +599,18 @@ module GetSyncConfiguration = struct
 end
 
 module ListConnections = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -687,12 +643,13 @@ module ListConnections = struct
 end
 
 module ListHosts = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -724,37 +681,23 @@ module ListHosts = struct
 end
 
 module ListRepositoryLinks = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codestarconnections#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -788,32 +731,22 @@ module ListRepositoryLinks = struct
 end
 
 module ListRepositorySyncDefinitions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -832,32 +765,22 @@ module ListRepositorySyncDefinitions = struct
 end
 
 module ListSyncConfigurations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -891,19 +814,18 @@ module ListSyncConfigurations = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -922,22 +844,19 @@ module ListTagsForResource = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.codestarconnections#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -955,19 +874,18 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -985,32 +903,21 @@ module UntagResource = struct
 end
 
 module UpdateHost = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.codestarconnections#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ResourceUnavailableException _ ->
-        "com.amazonaws.codestarconnections#ResourceUnavailableException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.codestarconnections#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceUnavailableException of resource_unavailable_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourceUnavailableException" ->
-          `ResourceUnavailableException
-            (Json_deserializers.resource_unavailable_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1028,41 +935,24 @@ module UpdateHost = struct
 end
 
 module UpdateRepositoryLink = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConditionalCheckFailedException _ ->
-        "com.amazonaws.codestarconnections#ConditionalCheckFailedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | `UpdateOutOfSyncException _ -> "com.amazonaws.codestarconnections#UpdateOutOfSyncException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `UpdateOutOfSyncException of update_out_of_sync_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConditionalCheckFailedException" ->
-          `ConditionalCheckFailedException
-            (Json_deserializers.conditional_check_failed_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UpdateOutOfSyncException" ->
-          `UpdateOutOfSyncException
-            (Json_deserializers.update_out_of_sync_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1081,42 +971,24 @@ module UpdateRepositoryLink = struct
 end
 
 module UpdateSyncBlocker = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `RetryLatestCommitFailedException _ ->
-        "com.amazonaws.codestarconnections#RetryLatestCommitFailedException"
-    | `SyncBlockerDoesNotExistException _ ->
-        "com.amazonaws.codestarconnections#SyncBlockerDoesNotExistException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `RetryLatestCommitFailedException of retry_latest_commit_failed_exception
+    | `SyncBlockerDoesNotExistException of sync_blocker_does_not_exist_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "RetryLatestCommitFailedException" ->
-          `RetryLatestCommitFailedException
-            (Json_deserializers.retry_latest_commit_failed_exception_of_yojson tree path)
-      | _, "SyncBlockerDoesNotExistException" ->
-          `SyncBlockerDoesNotExistException
-            (Json_deserializers.sync_blocker_does_not_exist_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1135,41 +1007,24 @@ module UpdateSyncBlocker = struct
 end
 
 module UpdateSyncConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.codestarconnections#AccessDeniedException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codestarconnections#ConcurrentModificationException"
-    | `InternalServerException _ -> "com.amazonaws.codestarconnections#InternalServerException"
-    | `InvalidInputException _ -> "com.amazonaws.codestarconnections#InvalidInputException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codestarconnections#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.codestarconnections#ThrottlingException"
-    | `UpdateOutOfSyncException _ -> "com.amazonaws.codestarconnections#UpdateOutOfSyncException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `UpdateOutOfSyncException of update_out_of_sync_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UpdateOutOfSyncException" ->
-          `UpdateOutOfSyncException
-            (Json_deserializers.update_out_of_sync_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

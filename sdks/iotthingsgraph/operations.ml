@@ -1,12 +1,26 @@
 open Types
 open Service_metadata
 
-module AssociateEntityToThing = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
   let error_to_string = function
     | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
     | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
     | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
     | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
+    | `LimitExceededException _ -> "com.amazonaws.iotthingsgraph#LimitExceededException"
+    | `ResourceAlreadyExistsException _ ->
+        "com.amazonaws.iotthingsgraph#ResourceAlreadyExistsException"
+    | `ResourceInUseException _ -> "com.amazonaws.iotthingsgraph#ResourceInUseException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -22,10 +36,35 @@ module AssociateEntityToThing = struct
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "ResourceAlreadyExistsException" ->
+          `ResourceAlreadyExistsException
+            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
+      | _, "ResourceInUseException" ->
+          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateEntityToThing = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -44,34 +83,22 @@ module AssociateEntityToThing = struct
 end
 
 module CreateFlowTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.iotthingsgraph#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.iotthingsgraph#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -90,34 +117,22 @@ module CreateFlowTemplate = struct
 end
 
 module CreateSystemInstance = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.iotthingsgraph#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.iotthingsgraph#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -136,31 +151,21 @@ module CreateSystemInstance = struct
 end
 
 module CreateSystemTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.iotthingsgraph#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -179,29 +184,21 @@ module CreateSystemTemplate = struct
 end
 
 module DeleteFlowTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.iotthingsgraph#ResourceInUseException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -220,22 +217,19 @@ module DeleteFlowTemplate = struct
 end
 
 module DeleteNamespace = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -254,29 +248,21 @@ module DeleteNamespace = struct
 end
 
 module DeleteSystemInstance = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.iotthingsgraph#ResourceInUseException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -295,29 +281,21 @@ module DeleteSystemInstance = struct
 end
 
 module DeleteSystemTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.iotthingsgraph#ResourceInUseException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -336,33 +314,22 @@ module DeleteSystemTemplate = struct
 end
 
 module DeploySystemInstance = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.iotthingsgraph#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -381,30 +348,21 @@ module DeploySystemInstance = struct
 end
 
 module DeprecateFlowTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -423,30 +381,21 @@ module DeprecateFlowTemplate = struct
 end
 
 module DeprecateSystemTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -465,30 +414,21 @@ module DeprecateSystemTemplate = struct
 end
 
 module DescribeNamespace = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -507,30 +447,21 @@ module DescribeNamespace = struct
 end
 
 module DissociateEntityFromThing = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -549,30 +480,21 @@ module DissociateEntityFromThing = struct
 end
 
 module GetEntities = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -590,30 +512,21 @@ module GetEntities = struct
 end
 
 module GetFlowTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -632,30 +545,21 @@ module GetFlowTemplate = struct
 end
 
 module GetFlowTemplateRevisions = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -694,26 +598,20 @@ module GetFlowTemplateRevisions = struct
 end
 
 module GetNamespaceDeletionStatus = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -732,30 +630,21 @@ module GetNamespaceDeletionStatus = struct
 end
 
 module GetSystemInstance = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -774,30 +663,21 @@ module GetSystemInstance = struct
 end
 
 module GetSystemTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -816,30 +696,21 @@ module GetSystemTemplate = struct
 end
 
 module GetSystemTemplateRevisions = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -878,30 +749,21 @@ module GetSystemTemplateRevisions = struct
 end
 
 module GetUploadStatus = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -920,30 +782,21 @@ module GetUploadStatus = struct
 end
 
 module ListFlowExecutionMessages = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -982,31 +835,21 @@ module ListFlowExecutionMessages = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.iotthingsgraph#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1043,26 +886,20 @@ module ListTagsForResource = struct
 end
 
 module SearchEntities = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1098,30 +935,21 @@ module SearchEntities = struct
 end
 
 module SearchFlowExecutions = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1158,26 +986,20 @@ module SearchFlowExecutions = struct
 end
 
 module SearchFlowTemplates = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1214,26 +1036,20 @@ module SearchFlowTemplates = struct
 end
 
 module SearchSystemInstances = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1272,26 +1088,20 @@ module SearchSystemInstances = struct
 end
 
 module SearchSystemTemplates = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1330,30 +1140,21 @@ module SearchSystemTemplates = struct
 end
 
 module SearchThings = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1388,31 +1189,21 @@ module SearchThings = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.iotthingsgraph#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1430,33 +1221,22 @@ module TagResource = struct
 end
 
 module UndeploySystemInstance = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.iotthingsgraph#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1475,31 +1255,21 @@ module UndeploySystemInstance = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.iotthingsgraph#ResourceAlreadyExistsException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1517,30 +1287,21 @@ module UntagResource = struct
 end
 
 module UpdateFlowTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1559,30 +1320,21 @@ module UpdateFlowTemplate = struct
 end
 
 module UpdateSystemTemplate = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotthingsgraph#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1601,26 +1353,20 @@ module UpdateSystemTemplate = struct
 end
 
 module UploadEntityDefinitions = struct
-  let error_to_string = function
-    | `InternalFailureException _ -> "com.amazonaws.iotthingsgraph#InternalFailureException"
-    | `InvalidRequestException _ -> "com.amazonaws.iotthingsgraph#InvalidRequestException"
-    | `ThrottlingException _ -> "com.amazonaws.iotthingsgraph#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

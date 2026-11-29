@@ -1,12 +1,21 @@
 open Types
 open Service_metadata
 
-module ActivatePipeline = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `TaskNotFoundException of task_not_found_exception ]
+
   let error_to_string = function
     | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
     | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
     | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
     | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
+    | `TaskNotFoundException _ -> "com.amazonaws.datapipeline#TaskNotFoundException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -22,10 +31,30 @@ module ActivatePipeline = struct
       | _, "PipelineNotFoundException" ->
           `PipelineNotFoundException
             (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
+      | _, "TaskNotFoundException" ->
+          `TaskNotFoundException (Json_deserializers.task_not_found_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module ActivatePipeline = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -43,30 +72,21 @@ module ActivatePipeline = struct
 end
 
 module AddTags = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -84,22 +104,19 @@ module AddTags = struct
 end
 
 module CreatePipeline = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -117,30 +134,21 @@ module CreatePipeline = struct
 end
 
 module DeactivatePipeline = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -159,26 +167,20 @@ module DeactivatePipeline = struct
 end
 
 module DeletePipeline = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -197,30 +199,21 @@ module DeletePipeline = struct
 end
 
 module DescribeObjects = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -256,30 +249,21 @@ module DescribeObjects = struct
 end
 
 module DescribePipelines = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -298,33 +282,16 @@ module DescribePipelines = struct
 end
 
 module EvaluateExpression = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | `TaskNotFoundException _ -> "com.amazonaws.datapipeline#TaskNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `TaskNotFoundException of task_not_found_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "TaskNotFoundException" ->
-          `TaskNotFoundException (Json_deserializers.task_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -343,30 +310,21 @@ module EvaluateExpression = struct
 end
 
 module GetPipelineDefinition = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -385,22 +343,19 @@ module GetPipelineDefinition = struct
 end
 
 module ListPipelines = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -435,25 +390,20 @@ module ListPipelines = struct
 end
 
 module PollForTask = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `TaskNotFoundException _ -> "com.amazonaws.datapipeline#TaskNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `TaskNotFoundException of task_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TaskNotFoundException" ->
-          `TaskNotFoundException (Json_deserializers.task_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -471,30 +421,21 @@ module PollForTask = struct
 end
 
 module PutPipelineDefinition = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -513,30 +454,21 @@ module PutPipelineDefinition = struct
 end
 
 module QueryObjects = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -571,30 +503,21 @@ module QueryObjects = struct
 end
 
 module RemoveTags = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -612,33 +535,16 @@ module RemoveTags = struct
 end
 
 module ReportTaskProgress = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | `TaskNotFoundException _ -> "com.amazonaws.datapipeline#TaskNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `TaskNotFoundException of task_not_found_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "TaskNotFoundException" ->
-          `TaskNotFoundException (Json_deserializers.task_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -657,22 +563,19 @@ module ReportTaskProgress = struct
 end
 
 module ReportTaskRunnerHeartbeat = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -691,30 +594,21 @@ module ReportTaskRunnerHeartbeat = struct
 end
 
 module SetStatus = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -733,33 +627,16 @@ module SetStatus = struct
 end
 
 module SetTaskStatus = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | `TaskNotFoundException _ -> "com.amazonaws.datapipeline#TaskNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `TaskNotFoundException of task_not_found_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "TaskNotFoundException" ->
-          `TaskNotFoundException (Json_deserializers.task_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -777,30 +654,21 @@ module SetTaskStatus = struct
 end
 
 module ValidatePipelineDefinition = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.datapipeline#InternalServiceError"
-    | `InvalidRequestException _ -> "com.amazonaws.datapipeline#InvalidRequestException"
-    | `PipelineDeletedException _ -> "com.amazonaws.datapipeline#PipelineDeletedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.datapipeline#PipelineNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `PipelineDeletedException of pipeline_deleted_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "PipelineDeletedException" ->
-          `PipelineDeletedException
-            (Json_deserializers.pipeline_deleted_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

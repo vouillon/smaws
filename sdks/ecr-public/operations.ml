@@ -1,13 +1,64 @@
 open Types
 open Service_metadata
 
-module BatchCheckLayerAvailability = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RegistryNotFoundException of registry_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception
+    | `EmptyUploadException of empty_upload_exception
+    | `InvalidLayerException of invalid_layer_exception
+    | `LayerAlreadyExistsException of layer_already_exists_exception
+    | `LayerPartTooSmallException of layer_part_too_small_exception
+    | `UploadNotFoundException of upload_not_found_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RepositoryAlreadyExistsException of repository_already_exists_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `RepositoryNotEmptyException of repository_not_empty_exception
+    | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
+    | `ImageNotFoundException of image_not_found_exception
+    | `RepositoryCatalogDataNotFoundException of repository_catalog_data_not_found_exception
+    | `ImageAlreadyExistsException of image_already_exists_exception
+    | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
+    | `ImageTagAlreadyExistsException of image_tag_already_exists_exception
+    | `LayersNotFoundException of layers_not_found_exception
+    | `ReferencedImagesNotFoundException of referenced_images_not_found_exception
+    | `InvalidLayerPartException of invalid_layer_part_exception ]
+
   let error_to_string = function
     | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
     | `RegistryNotFoundException _ -> "com.amazonaws.ecrpublic#RegistryNotFoundException"
     | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
     | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
     | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
+    | `EmptyUploadException _ -> "com.amazonaws.ecrpublic#EmptyUploadException"
+    | `InvalidLayerException _ -> "com.amazonaws.ecrpublic#InvalidLayerException"
+    | `LayerAlreadyExistsException _ -> "com.amazonaws.ecrpublic#LayerAlreadyExistsException"
+    | `LayerPartTooSmallException _ -> "com.amazonaws.ecrpublic#LayerPartTooSmallException"
+    | `UploadNotFoundException _ -> "com.amazonaws.ecrpublic#UploadNotFoundException"
+    | `InvalidTagParameterException _ -> "com.amazonaws.ecrpublic#InvalidTagParameterException"
+    | `LimitExceededException _ -> "com.amazonaws.ecrpublic#LimitExceededException"
+    | `RepositoryAlreadyExistsException _ ->
+        "com.amazonaws.ecrpublic#RepositoryAlreadyExistsException"
+    | `TooManyTagsException _ -> "com.amazonaws.ecrpublic#TooManyTagsException"
+    | `RepositoryNotEmptyException _ -> "com.amazonaws.ecrpublic#RepositoryNotEmptyException"
+    | `RepositoryPolicyNotFoundException _ ->
+        "com.amazonaws.ecrpublic#RepositoryPolicyNotFoundException"
+    | `ImageNotFoundException _ -> "com.amazonaws.ecrpublic#ImageNotFoundException"
+    | `RepositoryCatalogDataNotFoundException _ ->
+        "com.amazonaws.ecrpublic#RepositoryCatalogDataNotFoundException"
+    | `ImageAlreadyExistsException _ -> "com.amazonaws.ecrpublic#ImageAlreadyExistsException"
+    | `ImageDigestDoesNotMatchException _ ->
+        "com.amazonaws.ecrpublic#ImageDigestDoesNotMatchException"
+    | `ImageTagAlreadyExistsException _ -> "com.amazonaws.ecrpublic#ImageTagAlreadyExistsException"
+    | `LayersNotFoundException _ -> "com.amazonaws.ecrpublic#LayersNotFoundException"
+    | `ReferencedImagesNotFoundException _ ->
+        "com.amazonaws.ecrpublic#ReferencedImagesNotFoundException"
+    | `InvalidLayerPartException _ -> "com.amazonaws.ecrpublic#InvalidLayerPartException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -26,10 +77,81 @@ module BatchCheckLayerAvailability = struct
       | _, "UnsupportedCommandException" ->
           `UnsupportedCommandException
             (Json_deserializers.unsupported_command_exception_of_yojson tree path)
+      | _, "EmptyUploadException" ->
+          `EmptyUploadException (Json_deserializers.empty_upload_exception_of_yojson tree path)
+      | _, "InvalidLayerException" ->
+          `InvalidLayerException (Json_deserializers.invalid_layer_exception_of_yojson tree path)
+      | _, "LayerAlreadyExistsException" ->
+          `LayerAlreadyExistsException
+            (Json_deserializers.layer_already_exists_exception_of_yojson tree path)
+      | _, "LayerPartTooSmallException" ->
+          `LayerPartTooSmallException
+            (Json_deserializers.layer_part_too_small_exception_of_yojson tree path)
+      | _, "UploadNotFoundException" ->
+          `UploadNotFoundException
+            (Json_deserializers.upload_not_found_exception_of_yojson tree path)
+      | _, "InvalidTagParameterException" ->
+          `InvalidTagParameterException
+            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "RepositoryAlreadyExistsException" ->
+          `RepositoryAlreadyExistsException
+            (Json_deserializers.repository_already_exists_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "RepositoryNotEmptyException" ->
+          `RepositoryNotEmptyException
+            (Json_deserializers.repository_not_empty_exception_of_yojson tree path)
+      | _, "RepositoryPolicyNotFoundException" ->
+          `RepositoryPolicyNotFoundException
+            (Json_deserializers.repository_policy_not_found_exception_of_yojson tree path)
+      | _, "ImageNotFoundException" ->
+          `ImageNotFoundException (Json_deserializers.image_not_found_exception_of_yojson tree path)
+      | _, "RepositoryCatalogDataNotFoundException" ->
+          `RepositoryCatalogDataNotFoundException
+            (Json_deserializers.repository_catalog_data_not_found_exception_of_yojson tree path)
+      | _, "ImageAlreadyExistsException" ->
+          `ImageAlreadyExistsException
+            (Json_deserializers.image_already_exists_exception_of_yojson tree path)
+      | _, "ImageDigestDoesNotMatchException" ->
+          `ImageDigestDoesNotMatchException
+            (Json_deserializers.image_digest_does_not_match_exception_of_yojson tree path)
+      | _, "ImageTagAlreadyExistsException" ->
+          `ImageTagAlreadyExistsException
+            (Json_deserializers.image_tag_already_exists_exception_of_yojson tree path)
+      | _, "LayersNotFoundException" ->
+          `LayersNotFoundException
+            (Json_deserializers.layers_not_found_exception_of_yojson tree path)
+      | _, "ReferencedImagesNotFoundException" ->
+          `ReferencedImagesNotFoundException
+            (Json_deserializers.referenced_images_not_found_exception_of_yojson tree path)
+      | _, "InvalidLayerPartException" ->
+          `InvalidLayerPartException
+            (Json_deserializers.invalid_layer_part_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module BatchCheckLayerAvailability = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RegistryNotFoundException of registry_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -48,30 +170,21 @@ module BatchCheckLayerAvailability = struct
 end
 
 module BatchDeleteImage = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -90,52 +203,27 @@ module BatchDeleteImage = struct
 end
 
 module CompleteLayerUpload = struct
-  let error_to_string = function
-    | `EmptyUploadException _ -> "com.amazonaws.ecrpublic#EmptyUploadException"
-    | `InvalidLayerException _ -> "com.amazonaws.ecrpublic#InvalidLayerException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `LayerAlreadyExistsException _ -> "com.amazonaws.ecrpublic#LayerAlreadyExistsException"
-    | `LayerPartTooSmallException _ -> "com.amazonaws.ecrpublic#LayerPartTooSmallException"
-    | `RegistryNotFoundException _ -> "com.amazonaws.ecrpublic#RegistryNotFoundException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | `UploadNotFoundException _ -> "com.amazonaws.ecrpublic#UploadNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EmptyUploadException of empty_upload_exception
+    | `InvalidLayerException of invalid_layer_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LayerAlreadyExistsException of layer_already_exists_exception
+    | `LayerPartTooSmallException of layer_part_too_small_exception
+    | `RegistryNotFoundException of registry_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception
+    | `UploadNotFoundException of upload_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EmptyUploadException" ->
-          `EmptyUploadException (Json_deserializers.empty_upload_exception_of_yojson tree path)
-      | _, "InvalidLayerException" ->
-          `InvalidLayerException (Json_deserializers.invalid_layer_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LayerAlreadyExistsException" ->
-          `LayerAlreadyExistsException
-            (Json_deserializers.layer_already_exists_exception_of_yojson tree path)
-      | _, "LayerPartTooSmallException" ->
-          `LayerPartTooSmallException
-            (Json_deserializers.layer_part_too_small_exception_of_yojson tree path)
-      | _, "RegistryNotFoundException" ->
-          `RegistryNotFoundException
-            (Json_deserializers.registry_not_found_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _, "UploadNotFoundException" ->
-          `UploadNotFoundException
-            (Json_deserializers.upload_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -154,41 +242,24 @@ module CompleteLayerUpload = struct
 end
 
 module CreateRepository = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.ecrpublic#InvalidTagParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecrpublic#LimitExceededException"
-    | `RepositoryAlreadyExistsException _ ->
-        "com.amazonaws.ecrpublic#RepositoryAlreadyExistsException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `TooManyTagsException _ -> "com.amazonaws.ecrpublic#TooManyTagsException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RepositoryAlreadyExistsException of repository_already_exists_exception
+    | `ServerException of server_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RepositoryAlreadyExistsException" ->
-          `RepositoryAlreadyExistsException
-            (Json_deserializers.repository_already_exists_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -207,34 +278,22 @@ module CreateRepository = struct
 end
 
 module DeleteRepository = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotEmptyException _ -> "com.amazonaws.ecrpublic#RepositoryNotEmptyException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotEmptyException of repository_not_empty_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotEmptyException" ->
-          `RepositoryNotEmptyException
-            (Json_deserializers.repository_not_empty_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -253,35 +312,22 @@ module DeleteRepository = struct
 end
 
 module DeleteRepositoryPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `RepositoryPolicyNotFoundException _ ->
-        "com.amazonaws.ecrpublic#RepositoryPolicyNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "RepositoryPolicyNotFoundException" ->
-          `RepositoryPolicyNotFoundException
-            (Json_deserializers.repository_policy_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -300,33 +346,22 @@ module DeleteRepositoryPolicy = struct
 end
 
 module DescribeImages = struct
-  let error_to_string = function
-    | `ImageNotFoundException _ -> "com.amazonaws.ecrpublic#ImageNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ImageNotFoundException of image_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ImageNotFoundException" ->
-          `ImageNotFoundException (Json_deserializers.image_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -362,30 +397,21 @@ module DescribeImages = struct
 end
 
 module DescribeImageTags = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -422,26 +448,20 @@ module DescribeImageTags = struct
 end
 
 module DescribeRegistries = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -478,30 +498,21 @@ module DescribeRegistries = struct
 end
 
 module DescribeRepositories = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -538,26 +549,20 @@ module DescribeRepositories = struct
 end
 
 module GetAuthorizationToken = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -576,22 +581,19 @@ module GetAuthorizationToken = struct
 end
 
 module GetRegistryCatalogData = struct
-  let error_to_string = function
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -610,35 +612,22 @@ module GetRegistryCatalogData = struct
 end
 
 module GetRepositoryCatalogData = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryCatalogDataNotFoundException _ ->
-        "com.amazonaws.ecrpublic#RepositoryCatalogDataNotFoundException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryCatalogDataNotFoundException of repository_catalog_data_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryCatalogDataNotFoundException" ->
-          `RepositoryCatalogDataNotFoundException
-            (Json_deserializers.repository_catalog_data_not_found_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -657,35 +646,22 @@ module GetRepositoryCatalogData = struct
 end
 
 module GetRepositoryPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `RepositoryPolicyNotFoundException _ ->
-        "com.amazonaws.ecrpublic#RepositoryPolicyNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "RepositoryPolicyNotFoundException" ->
-          `RepositoryPolicyNotFoundException
-            (Json_deserializers.repository_policy_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -704,34 +680,22 @@ module GetRepositoryPolicy = struct
 end
 
 module InitiateLayerUpload = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RegistryNotFoundException _ -> "com.amazonaws.ecrpublic#RegistryNotFoundException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RegistryNotFoundException of registry_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RegistryNotFoundException" ->
-          `RegistryNotFoundException
-            (Json_deserializers.registry_not_found_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -750,30 +714,21 @@ module InitiateLayerUpload = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -792,59 +747,28 @@ module ListTagsForResource = struct
 end
 
 module PutImage = struct
-  let error_to_string = function
-    | `ImageAlreadyExistsException _ -> "com.amazonaws.ecrpublic#ImageAlreadyExistsException"
-    | `ImageDigestDoesNotMatchException _ ->
-        "com.amazonaws.ecrpublic#ImageDigestDoesNotMatchException"
-    | `ImageTagAlreadyExistsException _ -> "com.amazonaws.ecrpublic#ImageTagAlreadyExistsException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `LayersNotFoundException _ -> "com.amazonaws.ecrpublic#LayersNotFoundException"
-    | `LimitExceededException _ -> "com.amazonaws.ecrpublic#LimitExceededException"
-    | `ReferencedImagesNotFoundException _ ->
-        "com.amazonaws.ecrpublic#ReferencedImagesNotFoundException"
-    | `RegistryNotFoundException _ -> "com.amazonaws.ecrpublic#RegistryNotFoundException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ImageAlreadyExistsException of image_already_exists_exception
+    | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
+    | `ImageTagAlreadyExistsException of image_tag_already_exists_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LayersNotFoundException of layers_not_found_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ReferencedImagesNotFoundException of referenced_images_not_found_exception
+    | `RegistryNotFoundException of registry_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ImageAlreadyExistsException" ->
-          `ImageAlreadyExistsException
-            (Json_deserializers.image_already_exists_exception_of_yojson tree path)
-      | _, "ImageDigestDoesNotMatchException" ->
-          `ImageDigestDoesNotMatchException
-            (Json_deserializers.image_digest_does_not_match_exception_of_yojson tree path)
-      | _, "ImageTagAlreadyExistsException" ->
-          `ImageTagAlreadyExistsException
-            (Json_deserializers.image_tag_already_exists_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LayersNotFoundException" ->
-          `LayersNotFoundException
-            (Json_deserializers.layers_not_found_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ReferencedImagesNotFoundException" ->
-          `ReferencedImagesNotFoundException
-            (Json_deserializers.referenced_images_not_found_exception_of_yojson tree path)
-      | _, "RegistryNotFoundException" ->
-          `RegistryNotFoundException
-            (Json_deserializers.registry_not_found_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -862,26 +786,20 @@ module PutImage = struct
 end
 
 module PutRegistryCatalogData = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -900,30 +818,21 @@ module PutRegistryCatalogData = struct
 end
 
 module PutRepositoryCatalogData = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -942,30 +851,21 @@ module PutRepositoryCatalogData = struct
 end
 
 module SetRepositoryPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -984,37 +884,23 @@ module SetRepositoryPolicy = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.ecrpublic#InvalidTagParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `TooManyTagsException _ -> "com.amazonaws.ecrpublic#TooManyTagsException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1032,37 +918,23 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.ecrpublic#InvalidTagParameterException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `TooManyTagsException _ -> "com.amazonaws.ecrpublic#TooManyTagsException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1080,45 +952,25 @@ module UntagResource = struct
 end
 
 module UploadLayerPart = struct
-  let error_to_string = function
-    | `InvalidLayerPartException _ -> "com.amazonaws.ecrpublic#InvalidLayerPartException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecrpublic#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecrpublic#LimitExceededException"
-    | `RegistryNotFoundException _ -> "com.amazonaws.ecrpublic#RegistryNotFoundException"
-    | `RepositoryNotFoundException _ -> "com.amazonaws.ecrpublic#RepositoryNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecrpublic#ServerException"
-    | `UnsupportedCommandException _ -> "com.amazonaws.ecrpublic#UnsupportedCommandException"
-    | `UploadNotFoundException _ -> "com.amazonaws.ecrpublic#UploadNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLayerPartException of invalid_layer_part_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RegistryNotFoundException of registry_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception
+    | `UploadNotFoundException of upload_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLayerPartException" ->
-          `InvalidLayerPartException
-            (Json_deserializers.invalid_layer_part_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RegistryNotFoundException" ->
-          `RegistryNotFoundException
-            (Json_deserializers.registry_not_found_exception_of_yojson tree path)
-      | _, "RepositoryNotFoundException" ->
-          `RepositoryNotFoundException
-            (Json_deserializers.repository_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedCommandException" ->
-          `UnsupportedCommandException
-            (Json_deserializers.unsupported_command_exception_of_yojson tree path)
-      | _, "UploadNotFoundException" ->
-          `UploadNotFoundException
-            (Json_deserializers.upload_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

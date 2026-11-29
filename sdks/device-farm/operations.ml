@@ -1,12 +1,35 @@
 open Types
 open Service_metadata
 
-module CreateDevicePool = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception
+    | `TagOperationException of tag_operation_exception
+    | `InternalServiceException of internal_service_exception
+    | `CannotDeleteException of cannot_delete_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `NotEligibleException of not_eligible_exception
+    | `IdempotencyException of idempotency_exception
+    | `TagPolicyException of tag_policy_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
   let error_to_string = function
     | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
     | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
     | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
     | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
+    | `TagOperationException _ -> "com.amazonaws.devicefarm#TagOperationException"
+    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
+    | `CannotDeleteException _ -> "com.amazonaws.devicefarm#CannotDeleteException"
+    | `InvalidOperationException _ -> "com.amazonaws.devicefarm#InvalidOperationException"
+    | `NotEligibleException _ -> "com.amazonaws.devicefarm#NotEligibleException"
+    | `IdempotencyException _ -> "com.amazonaws.devicefarm#IdempotencyException"
+    | `TagPolicyException _ -> "com.amazonaws.devicefarm#TagPolicyException"
+    | `TooManyTagsException _ -> "com.amazonaws.devicefarm#TooManyTagsException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -20,10 +43,46 @@ module CreateDevicePool = struct
       | _, "ServiceAccountException" ->
           `ServiceAccountException
             (Json_deserializers.service_account_exception_of_yojson tree path)
+      | _, "TagOperationException" ->
+          `TagOperationException (Json_deserializers.tag_operation_exception_of_yojson tree path)
+      | _, "InternalServiceException" ->
+          `InternalServiceException
+            (Json_deserializers.internal_service_exception_of_yojson tree path)
+      | _, "CannotDeleteException" ->
+          `CannotDeleteException (Json_deserializers.cannot_delete_exception_of_yojson tree path)
+      | _, "InvalidOperationException" ->
+          `InvalidOperationException
+            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
+      | _, "NotEligibleException" ->
+          `NotEligibleException (Json_deserializers.not_eligible_exception_of_yojson tree path)
+      | _, "IdempotencyException" ->
+          `IdempotencyException (Json_deserializers.idempotency_exception_of_yojson tree path)
+      | _, "TagPolicyException" ->
+          `TagPolicyException (Json_deserializers.tag_policy_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateDevicePool = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -42,28 +101,21 @@ module CreateDevicePool = struct
 end
 
 module CreateInstanceProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -82,28 +134,21 @@ module CreateInstanceProfile = struct
 end
 
 module CreateNetworkProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -122,31 +167,22 @@ module CreateNetworkProfile = struct
 end
 
 module CreateProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | `TagOperationException _ -> "com.amazonaws.devicefarm#TagOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception
+    | `TagOperationException of tag_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _, "TagOperationException" ->
-          `TagOperationException (Json_deserializers.tag_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -164,28 +200,21 @@ module CreateProject = struct
 end
 
 module CreateRemoteAccessSession = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -204,25 +233,20 @@ module CreateRemoteAccessSession = struct
 end
 
 module CreateTestGridProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -241,25 +265,20 @@ module CreateTestGridProject = struct
 end
 
 module CreateTestGridUrl = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -278,28 +297,21 @@ module CreateTestGridUrl = struct
 end
 
 module CreateUpload = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -317,25 +329,20 @@ module CreateUpload = struct
 end
 
 module CreateVPCEConfiguration = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -354,28 +361,21 @@ module CreateVPCEConfiguration = struct
 end
 
 module DeleteDevicePool = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -394,28 +394,21 @@ module DeleteDevicePool = struct
 end
 
 module DeleteInstanceProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -434,28 +427,21 @@ module DeleteInstanceProfile = struct
 end
 
 module DeleteNetworkProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -474,28 +460,21 @@ module DeleteNetworkProfile = struct
 end
 
 module DeleteProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -513,28 +492,21 @@ module DeleteProject = struct
 end
 
 module DeleteRemoteAccessSession = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -553,28 +525,21 @@ module DeleteRemoteAccessSession = struct
 end
 
 module DeleteRun = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -592,28 +557,21 @@ module DeleteRun = struct
 end
 
 module DeleteTestGridProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `CannotDeleteException _ -> "com.amazonaws.devicefarm#CannotDeleteException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `CannotDeleteException of cannot_delete_exception
+    | `InternalServiceException of internal_service_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "CannotDeleteException" ->
-          `CannotDeleteException (Json_deserializers.cannot_delete_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -632,28 +590,21 @@ module DeleteTestGridProject = struct
 end
 
 module DeleteUpload = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -671,29 +622,21 @@ module DeleteUpload = struct
 end
 
 module DeleteVPCEConfiguration = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InvalidOperationException _ -> "com.amazonaws.devicefarm#InvalidOperationException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -712,28 +655,21 @@ module DeleteVPCEConfiguration = struct
 end
 
 module GetAccountSettings = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -752,28 +688,21 @@ module GetAccountSettings = struct
 end
 
 module GetDevice = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -791,28 +720,21 @@ module GetDevice = struct
 end
 
 module GetDeviceInstance = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -831,28 +753,21 @@ module GetDeviceInstance = struct
 end
 
 module GetDevicePool = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -870,28 +785,21 @@ module GetDevicePool = struct
 end
 
 module GetDevicePoolCompatibility = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -910,28 +818,21 @@ module GetDevicePoolCompatibility = struct
 end
 
 module GetInstanceProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -950,28 +851,21 @@ module GetInstanceProfile = struct
 end
 
 module GetJob = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -989,28 +883,21 @@ module GetJob = struct
 end
 
 module GetNetworkProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1029,31 +916,22 @@ module GetNetworkProfile = struct
 end
 
 module GetOfferingStatus = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotEligibleException _ -> "com.amazonaws.devicefarm#NotEligibleException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotEligibleException of not_eligible_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotEligibleException" ->
-          `NotEligibleException (Json_deserializers.not_eligible_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1087,28 +965,21 @@ module GetOfferingStatus = struct
 end
 
 module GetProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1126,28 +997,21 @@ module GetProject = struct
 end
 
 module GetRemoteAccessSession = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1166,28 +1030,21 @@ module GetRemoteAccessSession = struct
 end
 
 module GetRun = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1205,28 +1062,21 @@ module GetRun = struct
 end
 
 module GetSuite = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1244,28 +1094,21 @@ module GetSuite = struct
 end
 
 module GetTest = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1283,25 +1126,20 @@ module GetTest = struct
 end
 
 module GetTestGridProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1320,25 +1158,20 @@ module GetTestGridProject = struct
 end
 
 module GetTestGridSession = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1357,28 +1190,21 @@ module GetTestGridSession = struct
 end
 
 module GetUpload = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1396,25 +1222,20 @@ module GetUpload = struct
 end
 
 module GetVPCEConfiguration = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1433,28 +1254,21 @@ module GetVPCEConfiguration = struct
 end
 
 module InstallToRemoteAccessSession = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1473,28 +1287,21 @@ module InstallToRemoteAccessSession = struct
 end
 
 module ListArtifacts = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1530,28 +1337,21 @@ module ListArtifacts = struct
 end
 
 module ListDeviceInstances = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1570,28 +1370,21 @@ module ListDeviceInstances = struct
 end
 
 module ListDevicePools = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1627,28 +1420,21 @@ module ListDevicePools = struct
 end
 
 module ListDevices = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1683,28 +1469,21 @@ module ListDevices = struct
 end
 
 module ListInstanceProfiles = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1723,28 +1502,21 @@ module ListInstanceProfiles = struct
 end
 
 module ListJobs = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1777,28 +1549,21 @@ module ListJobs = struct
 end
 
 module ListNetworkProfiles = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1817,31 +1582,22 @@ module ListNetworkProfiles = struct
 end
 
 module ListOfferingPromotions = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotEligibleException _ -> "com.amazonaws.devicefarm#NotEligibleException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotEligibleException of not_eligible_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotEligibleException" ->
-          `NotEligibleException (Json_deserializers.not_eligible_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1860,31 +1616,22 @@ module ListOfferingPromotions = struct
 end
 
 module ListOfferingTransactions = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotEligibleException _ -> "com.amazonaws.devicefarm#NotEligibleException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotEligibleException of not_eligible_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotEligibleException" ->
-          `NotEligibleException (Json_deserializers.not_eligible_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1923,31 +1670,22 @@ module ListOfferingTransactions = struct
 end
 
 module ListOfferings = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotEligibleException _ -> "com.amazonaws.devicefarm#NotEligibleException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotEligibleException of not_eligible_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotEligibleException" ->
-          `NotEligibleException (Json_deserializers.not_eligible_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1983,28 +1721,21 @@ module ListOfferings = struct
 end
 
 module ListProjects = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2039,28 +1770,21 @@ module ListProjects = struct
 end
 
 module ListRemoteAccessSessions = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2079,28 +1803,21 @@ module ListRemoteAccessSessions = struct
 end
 
 module ListRuns = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2133,28 +1850,21 @@ module ListRuns = struct
 end
 
 module ListSamples = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2189,28 +1899,21 @@ module ListSamples = struct
 end
 
 module ListSuites = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2245,24 +1948,20 @@ module ListSuites = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `TagOperationException _ -> "com.amazonaws.devicefarm#TagOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `NotFoundException of not_found_exception
+    | `TagOperationException of tag_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TagOperationException" ->
-          `TagOperationException (Json_deserializers.tag_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2281,22 +1980,19 @@ module ListTagsForResource = struct
 end
 
 module ListTestGridProjects = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2330,25 +2026,20 @@ module ListTestGridProjects = struct
 end
 
 module ListTestGridSessionActions = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2384,25 +2075,20 @@ module ListTestGridSessionActions = struct
 end
 
 module ListTestGridSessionArtifacts = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2438,25 +2124,20 @@ module ListTestGridSessionArtifacts = struct
 end
 
 module ListTestGridSessions = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2490,28 +2171,21 @@ module ListTestGridSessions = struct
 end
 
 module ListTests = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2546,28 +2220,21 @@ module ListTests = struct
 end
 
 module ListUniqueProblems = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2604,28 +2271,21 @@ module ListUniqueProblems = struct
 end
 
 module ListUploads = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2660,22 +2320,19 @@ module ListUploads = struct
 end
 
 module ListVPCEConfigurations = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2694,31 +2351,22 @@ module ListVPCEConfigurations = struct
 end
 
 module PurchaseOffering = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotEligibleException _ -> "com.amazonaws.devicefarm#NotEligibleException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotEligibleException of not_eligible_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotEligibleException" ->
-          `NotEligibleException (Json_deserializers.not_eligible_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2736,31 +2384,22 @@ module PurchaseOffering = struct
 end
 
 module RenewOffering = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotEligibleException _ -> "com.amazonaws.devicefarm#NotEligibleException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotEligibleException of not_eligible_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotEligibleException" ->
-          `NotEligibleException (Json_deserializers.not_eligible_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2778,31 +2417,22 @@ module RenewOffering = struct
 end
 
 module ScheduleRun = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `IdempotencyException _ -> "com.amazonaws.devicefarm#IdempotencyException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `IdempotencyException of idempotency_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "IdempotencyException" ->
-          `IdempotencyException (Json_deserializers.idempotency_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2820,28 +2450,21 @@ module ScheduleRun = struct
 end
 
 module StopJob = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2859,28 +2482,21 @@ module StopJob = struct
 end
 
 module StopRemoteAccessSession = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2899,28 +2515,21 @@ module StopRemoteAccessSession = struct
 end
 
 module StopRun = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2938,30 +2547,22 @@ module StopRun = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `TagOperationException _ -> "com.amazonaws.devicefarm#TagOperationException"
-    | `TagPolicyException _ -> "com.amazonaws.devicefarm#TagPolicyException"
-    | `TooManyTagsException _ -> "com.amazonaws.devicefarm#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `NotFoundException of not_found_exception
+    | `TagOperationException of tag_operation_exception
+    | `TagPolicyException of tag_policy_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TagOperationException" ->
-          `TagOperationException (Json_deserializers.tag_operation_exception_of_yojson tree path)
-      | _, "TagPolicyException" ->
-          `TagPolicyException (Json_deserializers.tag_policy_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2979,24 +2580,20 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `TagOperationException _ -> "com.amazonaws.devicefarm#TagOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `NotFoundException of not_found_exception
+    | `TagOperationException of tag_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TagOperationException" ->
-          `TagOperationException (Json_deserializers.tag_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3014,28 +2611,21 @@ module UntagResource = struct
 end
 
 module UpdateDeviceInstance = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3054,28 +2644,21 @@ module UpdateDeviceInstance = struct
 end
 
 module UpdateDevicePool = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3094,28 +2677,21 @@ module UpdateDevicePool = struct
 end
 
 module UpdateInstanceProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3134,28 +2710,21 @@ module UpdateInstanceProfile = struct
 end
 
 module UpdateNetworkProfile = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3174,28 +2743,21 @@ module UpdateNetworkProfile = struct
 end
 
 module UpdateProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3213,28 +2775,21 @@ module UpdateProject = struct
 end
 
 module UpdateTestGridProject = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InternalServiceException _ -> "com.amazonaws.devicefarm#InternalServiceException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InternalServiceException of internal_service_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3253,28 +2808,21 @@ module UpdateTestGridProject = struct
 end
 
 module UpdateUpload = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.devicefarm#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3292,29 +2840,21 @@ module UpdateUpload = struct
 end
 
 module UpdateVPCEConfiguration = struct
-  let error_to_string = function
-    | `ArgumentException _ -> "com.amazonaws.devicefarm#ArgumentException"
-    | `InvalidOperationException _ -> "com.amazonaws.devicefarm#InvalidOperationException"
-    | `NotFoundException _ -> "com.amazonaws.devicefarm#NotFoundException"
-    | `ServiceAccountException _ -> "com.amazonaws.devicefarm#ServiceAccountException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ArgumentException of argument_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceAccountException of service_account_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ArgumentException" ->
-          `ArgumentException (Json_deserializers.argument_exception_of_yojson tree path)
-      | _, "InvalidOperationException" ->
-          `InvalidOperationException
-            (Json_deserializers.invalid_operation_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ServiceAccountException" ->
-          `ServiceAccountException
-            (Json_deserializers.service_account_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

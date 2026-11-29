@@ -1,11 +1,91 @@
 open Types
 open Service_metadata
 
-module AssociateFileSystemAliases = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error
+    | `DataRepositoryTaskEnded of data_repository_task_ended
+    | `DataRepositoryTaskNotFound of data_repository_task_not_found
+    | `UnsupportedOperation of unsupported_operation
+    | `BackupNotFound of backup_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `IncompatibleRegionForMultiAZ of incompatible_region_for_multi_a_z
+    | `InvalidDestinationKmsKey of invalid_destination_kms_key
+    | `InvalidRegion of invalid_region
+    | `InvalidSourceKmsKey of invalid_source_kms_key
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `SourceBackupUnavailable of source_backup_unavailable
+    | `AccessPointAlreadyOwnedByYou of access_point_already_owned_by_you
+    | `InvalidAccessPoint of invalid_access_point
+    | `InvalidRequest of invalid_request
+    | `TooManyAccessPoints of too_many_access_points
+    | `VolumeNotFound of volume_not_found
+    | `BackupInProgress of backup_in_progress
+    | `DataRepositoryTaskExecuting of data_repository_task_executing
+    | `InvalidNetworkSettings of invalid_network_settings
+    | `InvalidPerUnitStorageThroughput of invalid_per_unit_storage_throughput
+    | `MissingFileCacheConfiguration of missing_file_cache_configuration
+    | `ActiveDirectoryError of active_directory_error
+    | `InvalidExportPath of invalid_export_path
+    | `InvalidImportPath of invalid_import_path
+    | `MissingFileSystemConfiguration of missing_file_system_configuration
+    | `MissingVolumeConfiguration of missing_volume_configuration
+    | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found
+    | `BackupBeingCopied of backup_being_copied
+    | `BackupRestoring of backup_restoring
+    | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+    | `FileCacheNotFound of file_cache_not_found
+    | `SnapshotNotFound of snapshot_not_found
+    | `InvalidDataRepositoryType of invalid_data_repository_type
+    | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
+    | `NotServiceResourceError of not_service_resource_error
+    | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+    | `ResourceNotFound of resource_not_found ]
+
   let error_to_string = function
     | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
     | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
     | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
+    | `DataRepositoryTaskEnded _ -> "com.amazonaws.fsx#DataRepositoryTaskEnded"
+    | `DataRepositoryTaskNotFound _ -> "com.amazonaws.fsx#DataRepositoryTaskNotFound"
+    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
+    | `BackupNotFound _ -> "com.amazonaws.fsx#BackupNotFound"
+    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
+    | `IncompatibleRegionForMultiAZ _ -> "com.amazonaws.fsx#IncompatibleRegionForMultiAZ"
+    | `InvalidDestinationKmsKey _ -> "com.amazonaws.fsx#InvalidDestinationKmsKey"
+    | `InvalidRegion _ -> "com.amazonaws.fsx#InvalidRegion"
+    | `InvalidSourceKmsKey _ -> "com.amazonaws.fsx#InvalidSourceKmsKey"
+    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
+    | `SourceBackupUnavailable _ -> "com.amazonaws.fsx#SourceBackupUnavailable"
+    | `AccessPointAlreadyOwnedByYou _ -> "com.amazonaws.fsx#AccessPointAlreadyOwnedByYou"
+    | `InvalidAccessPoint _ -> "com.amazonaws.fsx#InvalidAccessPoint"
+    | `InvalidRequest _ -> "com.amazonaws.fsx#InvalidRequest"
+    | `TooManyAccessPoints _ -> "com.amazonaws.fsx#TooManyAccessPoints"
+    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
+    | `BackupInProgress _ -> "com.amazonaws.fsx#BackupInProgress"
+    | `DataRepositoryTaskExecuting _ -> "com.amazonaws.fsx#DataRepositoryTaskExecuting"
+    | `InvalidNetworkSettings _ -> "com.amazonaws.fsx#InvalidNetworkSettings"
+    | `InvalidPerUnitStorageThroughput _ -> "com.amazonaws.fsx#InvalidPerUnitStorageThroughput"
+    | `MissingFileCacheConfiguration _ -> "com.amazonaws.fsx#MissingFileCacheConfiguration"
+    | `ActiveDirectoryError _ -> "com.amazonaws.fsx#ActiveDirectoryError"
+    | `InvalidExportPath _ -> "com.amazonaws.fsx#InvalidExportPath"
+    | `InvalidImportPath _ -> "com.amazonaws.fsx#InvalidImportPath"
+    | `MissingFileSystemConfiguration _ -> "com.amazonaws.fsx#MissingFileSystemConfiguration"
+    | `MissingVolumeConfiguration _ -> "com.amazonaws.fsx#MissingVolumeConfiguration"
+    | `StorageVirtualMachineNotFound _ -> "com.amazonaws.fsx#StorageVirtualMachineNotFound"
+    | `BackupBeingCopied _ -> "com.amazonaws.fsx#BackupBeingCopied"
+    | `BackupRestoring _ -> "com.amazonaws.fsx#BackupRestoring"
+    | `DataRepositoryAssociationNotFound _ -> "com.amazonaws.fsx#DataRepositoryAssociationNotFound"
+    | `FileCacheNotFound _ -> "com.amazonaws.fsx#FileCacheNotFound"
+    | `SnapshotNotFound _ -> "com.amazonaws.fsx#SnapshotNotFound"
+    | `InvalidDataRepositoryType _ -> "com.amazonaws.fsx#InvalidDataRepositoryType"
+    | `S3AccessPointAttachmentNotFound _ -> "com.amazonaws.fsx#S3AccessPointAttachmentNotFound"
+    | `NotServiceResourceError _ -> "com.amazonaws.fsx#NotServiceResourceError"
+    | `ResourceDoesNotSupportTagging _ -> "com.amazonaws.fsx#ResourceDoesNotSupportTagging"
+    | `ResourceNotFound _ -> "com.amazonaws.fsx#ResourceNotFound"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -15,10 +95,118 @@ module AssociateFileSystemAliases = struct
           `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
       | _, "InternalServerError" ->
           `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
+      | _, "DataRepositoryTaskEnded" ->
+          `DataRepositoryTaskEnded
+            (Json_deserializers.data_repository_task_ended_of_yojson tree path)
+      | _, "DataRepositoryTaskNotFound" ->
+          `DataRepositoryTaskNotFound
+            (Json_deserializers.data_repository_task_not_found_of_yojson tree path)
+      | _, "UnsupportedOperation" ->
+          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
+      | _, "BackupNotFound" ->
+          `BackupNotFound (Json_deserializers.backup_not_found_of_yojson tree path)
+      | _, "IncompatibleParameterError" ->
+          `IncompatibleParameterError
+            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
+      | _, "IncompatibleRegionForMultiAZ" ->
+          `IncompatibleRegionForMultiAZ
+            (Json_deserializers.incompatible_region_for_multi_a_z_of_yojson tree path)
+      | _, "InvalidDestinationKmsKey" ->
+          `InvalidDestinationKmsKey
+            (Json_deserializers.invalid_destination_kms_key_of_yojson tree path)
+      | _, "InvalidRegion" -> `InvalidRegion (Json_deserializers.invalid_region_of_yojson tree path)
+      | _, "InvalidSourceKmsKey" ->
+          `InvalidSourceKmsKey (Json_deserializers.invalid_source_kms_key_of_yojson tree path)
+      | _, "ServiceLimitExceeded" ->
+          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
+      | _, "SourceBackupUnavailable" ->
+          `SourceBackupUnavailable
+            (Json_deserializers.source_backup_unavailable_of_yojson tree path)
+      | _, "AccessPointAlreadyOwnedByYou" ->
+          `AccessPointAlreadyOwnedByYou
+            (Json_deserializers.access_point_already_owned_by_you_of_yojson tree path)
+      | _, "InvalidAccessPoint" ->
+          `InvalidAccessPoint (Json_deserializers.invalid_access_point_of_yojson tree path)
+      | _, "InvalidRequest" ->
+          `InvalidRequest (Json_deserializers.invalid_request_of_yojson tree path)
+      | _, "TooManyAccessPoints" ->
+          `TooManyAccessPoints (Json_deserializers.too_many_access_points_of_yojson tree path)
+      | _, "VolumeNotFound" ->
+          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
+      | _, "BackupInProgress" ->
+          `BackupInProgress (Json_deserializers.backup_in_progress_of_yojson tree path)
+      | _, "DataRepositoryTaskExecuting" ->
+          `DataRepositoryTaskExecuting
+            (Json_deserializers.data_repository_task_executing_of_yojson tree path)
+      | _, "InvalidNetworkSettings" ->
+          `InvalidNetworkSettings (Json_deserializers.invalid_network_settings_of_yojson tree path)
+      | _, "InvalidPerUnitStorageThroughput" ->
+          `InvalidPerUnitStorageThroughput
+            (Json_deserializers.invalid_per_unit_storage_throughput_of_yojson tree path)
+      | _, "MissingFileCacheConfiguration" ->
+          `MissingFileCacheConfiguration
+            (Json_deserializers.missing_file_cache_configuration_of_yojson tree path)
+      | _, "ActiveDirectoryError" ->
+          `ActiveDirectoryError (Json_deserializers.active_directory_error_of_yojson tree path)
+      | _, "InvalidExportPath" ->
+          `InvalidExportPath (Json_deserializers.invalid_export_path_of_yojson tree path)
+      | _, "InvalidImportPath" ->
+          `InvalidImportPath (Json_deserializers.invalid_import_path_of_yojson tree path)
+      | _, "MissingFileSystemConfiguration" ->
+          `MissingFileSystemConfiguration
+            (Json_deserializers.missing_file_system_configuration_of_yojson tree path)
+      | _, "MissingVolumeConfiguration" ->
+          `MissingVolumeConfiguration
+            (Json_deserializers.missing_volume_configuration_of_yojson tree path)
+      | _, "StorageVirtualMachineNotFound" ->
+          `StorageVirtualMachineNotFound
+            (Json_deserializers.storage_virtual_machine_not_found_of_yojson tree path)
+      | _, "BackupBeingCopied" ->
+          `BackupBeingCopied (Json_deserializers.backup_being_copied_of_yojson tree path)
+      | _, "BackupRestoring" ->
+          `BackupRestoring (Json_deserializers.backup_restoring_of_yojson tree path)
+      | _, "DataRepositoryAssociationNotFound" ->
+          `DataRepositoryAssociationNotFound
+            (Json_deserializers.data_repository_association_not_found_of_yojson tree path)
+      | _, "FileCacheNotFound" ->
+          `FileCacheNotFound (Json_deserializers.file_cache_not_found_of_yojson tree path)
+      | _, "SnapshotNotFound" ->
+          `SnapshotNotFound (Json_deserializers.snapshot_not_found_of_yojson tree path)
+      | _, "InvalidDataRepositoryType" ->
+          `InvalidDataRepositoryType
+            (Json_deserializers.invalid_data_repository_type_of_yojson tree path)
+      | _, "S3AccessPointAttachmentNotFound" ->
+          `S3AccessPointAttachmentNotFound
+            (Json_deserializers.s3_access_point_attachment_not_found_of_yojson tree path)
+      | _, "NotServiceResourceError" ->
+          `NotServiceResourceError
+            (Json_deserializers.not_service_resource_error_of_yojson tree path)
+      | _, "ResourceDoesNotSupportTagging" ->
+          `ResourceDoesNotSupportTagging
+            (Json_deserializers.resource_does_not_support_tagging_of_yojson tree path)
+      | _, "ResourceNotFound" ->
+          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateFileSystemAliases = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -37,31 +225,22 @@ module AssociateFileSystemAliases = struct
 end
 
 module CancelDataRepositoryTask = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `DataRepositoryTaskEnded _ -> "com.amazonaws.fsx#DataRepositoryTaskEnded"
-    | `DataRepositoryTaskNotFound _ -> "com.amazonaws.fsx#DataRepositoryTaskNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `DataRepositoryTaskEnded of data_repository_task_ended
+    | `DataRepositoryTaskNotFound of data_repository_task_not_found
+    | `InternalServerError of internal_server_error
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "DataRepositoryTaskEnded" ->
-          `DataRepositoryTaskEnded
-            (Json_deserializers.data_repository_task_ended_of_yojson tree path)
-      | _, "DataRepositoryTaskNotFound" ->
-          `DataRepositoryTaskNotFound
-            (Json_deserializers.data_repository_task_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -80,50 +259,28 @@ module CancelDataRepositoryTask = struct
 end
 
 module CopyBackup = struct
-  let error_to_string = function
-    | `BackupNotFound _ -> "com.amazonaws.fsx#BackupNotFound"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `IncompatibleRegionForMultiAZ _ -> "com.amazonaws.fsx#IncompatibleRegionForMultiAZ"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `InvalidDestinationKmsKey _ -> "com.amazonaws.fsx#InvalidDestinationKmsKey"
-    | `InvalidRegion _ -> "com.amazonaws.fsx#InvalidRegion"
-    | `InvalidSourceKmsKey _ -> "com.amazonaws.fsx#InvalidSourceKmsKey"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `SourceBackupUnavailable _ -> "com.amazonaws.fsx#SourceBackupUnavailable"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupNotFound of backup_not_found
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `IncompatibleRegionForMultiAZ of incompatible_region_for_multi_a_z
+    | `InternalServerError of internal_server_error
+    | `InvalidDestinationKmsKey of invalid_destination_kms_key
+    | `InvalidRegion of invalid_region
+    | `InvalidSourceKmsKey of invalid_source_kms_key
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `SourceBackupUnavailable of source_backup_unavailable
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupNotFound" ->
-          `BackupNotFound (Json_deserializers.backup_not_found_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "IncompatibleRegionForMultiAZ" ->
-          `IncompatibleRegionForMultiAZ
-            (Json_deserializers.incompatible_region_for_multi_a_z_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidDestinationKmsKey" ->
-          `InvalidDestinationKmsKey
-            (Json_deserializers.invalid_destination_kms_key_of_yojson tree path)
-      | _, "InvalidRegion" -> `InvalidRegion (Json_deserializers.invalid_region_of_yojson tree path)
-      | _, "InvalidSourceKmsKey" ->
-          `InvalidSourceKmsKey (Json_deserializers.invalid_source_kms_key_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "SourceBackupUnavailable" ->
-          `SourceBackupUnavailable
-            (Json_deserializers.source_backup_unavailable_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -141,27 +298,21 @@ module CopyBackup = struct
 end
 
 module CopySnapshotAndUpdateVolume = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -180,43 +331,26 @@ module CopySnapshotAndUpdateVolume = struct
 end
 
 module CreateAndAttachS3AccessPoint = struct
-  let error_to_string = function
-    | `AccessPointAlreadyOwnedByYou _ -> "com.amazonaws.fsx#AccessPointAlreadyOwnedByYou"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `InvalidAccessPoint _ -> "com.amazonaws.fsx#InvalidAccessPoint"
-    | `InvalidRequest _ -> "com.amazonaws.fsx#InvalidRequest"
-    | `TooManyAccessPoints _ -> "com.amazonaws.fsx#TooManyAccessPoints"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessPointAlreadyOwnedByYou of access_point_already_owned_by_you
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `InvalidAccessPoint of invalid_access_point
+    | `InvalidRequest of invalid_request
+    | `TooManyAccessPoints of too_many_access_points
+    | `UnsupportedOperation of unsupported_operation
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessPointAlreadyOwnedByYou" ->
-          `AccessPointAlreadyOwnedByYou
-            (Json_deserializers.access_point_already_owned_by_you_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidAccessPoint" ->
-          `InvalidAccessPoint (Json_deserializers.invalid_access_point_of_yojson tree path)
-      | _, "InvalidRequest" ->
-          `InvalidRequest (Json_deserializers.invalid_request_of_yojson tree path)
-      | _, "TooManyAccessPoints" ->
-          `TooManyAccessPoints (Json_deserializers.too_many_access_points_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -235,39 +369,25 @@ module CreateAndAttachS3AccessPoint = struct
 end
 
 module CreateBackup = struct
-  let error_to_string = function
-    | `BackupInProgress _ -> "com.amazonaws.fsx#BackupInProgress"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupInProgress of backup_in_progress
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `UnsupportedOperation of unsupported_operation
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupInProgress" ->
-          `BackupInProgress (Json_deserializers.backup_in_progress_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -285,33 +405,23 @@ module CreateBackup = struct
 end
 
 module CreateDataRepositoryAssociation = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -330,37 +440,24 @@ module CreateDataRepositoryAssociation = struct
 end
 
 module CreateDataRepositoryTask = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `DataRepositoryTaskExecuting _ -> "com.amazonaws.fsx#DataRepositoryTaskExecuting"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `DataRepositoryTaskExecuting of data_repository_task_executing
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "DataRepositoryTaskExecuting" ->
-          `DataRepositoryTaskExecuting
-            (Json_deserializers.data_repository_task_executing_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -379,38 +476,24 @@ module CreateDataRepositoryTask = struct
 end
 
 module CreateFileCache = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `InvalidNetworkSettings _ -> "com.amazonaws.fsx#InvalidNetworkSettings"
-    | `InvalidPerUnitStorageThroughput _ -> "com.amazonaws.fsx#InvalidPerUnitStorageThroughput"
-    | `MissingFileCacheConfiguration _ -> "com.amazonaws.fsx#MissingFileCacheConfiguration"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `InvalidNetworkSettings of invalid_network_settings
+    | `InvalidPerUnitStorageThroughput of invalid_per_unit_storage_throughput
+    | `MissingFileCacheConfiguration of missing_file_cache_configuration
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidNetworkSettings" ->
-          `InvalidNetworkSettings (Json_deserializers.invalid_network_settings_of_yojson tree path)
-      | _, "InvalidPerUnitStorageThroughput" ->
-          `InvalidPerUnitStorageThroughput
-            (Json_deserializers.invalid_per_unit_storage_throughput_of_yojson tree path)
-      | _, "MissingFileCacheConfiguration" ->
-          `MissingFileCacheConfiguration
-            (Json_deserializers.missing_file_cache_configuration_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -429,47 +512,27 @@ module CreateFileCache = struct
 end
 
 module CreateFileSystem = struct
-  let error_to_string = function
-    | `ActiveDirectoryError _ -> "com.amazonaws.fsx#ActiveDirectoryError"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `InvalidExportPath _ -> "com.amazonaws.fsx#InvalidExportPath"
-    | `InvalidImportPath _ -> "com.amazonaws.fsx#InvalidImportPath"
-    | `InvalidNetworkSettings _ -> "com.amazonaws.fsx#InvalidNetworkSettings"
-    | `InvalidPerUnitStorageThroughput _ -> "com.amazonaws.fsx#InvalidPerUnitStorageThroughput"
-    | `MissingFileSystemConfiguration _ -> "com.amazonaws.fsx#MissingFileSystemConfiguration"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActiveDirectoryError of active_directory_error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `InvalidExportPath of invalid_export_path
+    | `InvalidImportPath of invalid_import_path
+    | `InvalidNetworkSettings of invalid_network_settings
+    | `InvalidPerUnitStorageThroughput of invalid_per_unit_storage_throughput
+    | `MissingFileSystemConfiguration of missing_file_system_configuration
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActiveDirectoryError" ->
-          `ActiveDirectoryError (Json_deserializers.active_directory_error_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidExportPath" ->
-          `InvalidExportPath (Json_deserializers.invalid_export_path_of_yojson tree path)
-      | _, "InvalidImportPath" ->
-          `InvalidImportPath (Json_deserializers.invalid_import_path_of_yojson tree path)
-      | _, "InvalidNetworkSettings" ->
-          `InvalidNetworkSettings (Json_deserializers.invalid_network_settings_of_yojson tree path)
-      | _, "InvalidPerUnitStorageThroughput" ->
-          `InvalidPerUnitStorageThroughput
-            (Json_deserializers.invalid_per_unit_storage_throughput_of_yojson tree path)
-      | _, "MissingFileSystemConfiguration" ->
-          `MissingFileSystemConfiguration
-            (Json_deserializers.missing_file_system_configuration_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -488,44 +551,26 @@ module CreateFileSystem = struct
 end
 
 module CreateFileSystemFromBackup = struct
-  let error_to_string = function
-    | `ActiveDirectoryError _ -> "com.amazonaws.fsx#ActiveDirectoryError"
-    | `BackupNotFound _ -> "com.amazonaws.fsx#BackupNotFound"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `InvalidNetworkSettings _ -> "com.amazonaws.fsx#InvalidNetworkSettings"
-    | `InvalidPerUnitStorageThroughput _ -> "com.amazonaws.fsx#InvalidPerUnitStorageThroughput"
-    | `MissingFileSystemConfiguration _ -> "com.amazonaws.fsx#MissingFileSystemConfiguration"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActiveDirectoryError of active_directory_error
+    | `BackupNotFound of backup_not_found
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `InvalidNetworkSettings of invalid_network_settings
+    | `InvalidPerUnitStorageThroughput of invalid_per_unit_storage_throughput
+    | `MissingFileSystemConfiguration of missing_file_system_configuration
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActiveDirectoryError" ->
-          `ActiveDirectoryError (Json_deserializers.active_directory_error_of_yojson tree path)
-      | _, "BackupNotFound" ->
-          `BackupNotFound (Json_deserializers.backup_not_found_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidNetworkSettings" ->
-          `InvalidNetworkSettings (Json_deserializers.invalid_network_settings_of_yojson tree path)
-      | _, "InvalidPerUnitStorageThroughput" ->
-          `InvalidPerUnitStorageThroughput
-            (Json_deserializers.invalid_per_unit_storage_throughput_of_yojson tree path)
-      | _, "MissingFileSystemConfiguration" ->
-          `MissingFileSystemConfiguration
-            (Json_deserializers.missing_file_system_configuration_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -544,26 +589,21 @@ module CreateFileSystemFromBackup = struct
 end
 
 module CreateSnapshot = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -581,36 +621,24 @@ module CreateSnapshot = struct
 end
 
 module CreateStorageVirtualMachine = struct
-  let error_to_string = function
-    | `ActiveDirectoryError _ -> "com.amazonaws.fsx#ActiveDirectoryError"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActiveDirectoryError of active_directory_error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActiveDirectoryError" ->
-          `ActiveDirectoryError (Json_deserializers.active_directory_error_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -629,41 +657,25 @@ module CreateStorageVirtualMachine = struct
 end
 
 module CreateVolume = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `MissingVolumeConfiguration _ -> "com.amazonaws.fsx#MissingVolumeConfiguration"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `StorageVirtualMachineNotFound _ -> "com.amazonaws.fsx#StorageVirtualMachineNotFound"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `MissingVolumeConfiguration of missing_volume_configuration
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "MissingVolumeConfiguration" ->
-          `MissingVolumeConfiguration
-            (Json_deserializers.missing_volume_configuration_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "StorageVirtualMachineNotFound" ->
-          `StorageVirtualMachineNotFound
-            (Json_deserializers.storage_virtual_machine_not_found_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -681,41 +693,25 @@ module CreateVolume = struct
 end
 
 module CreateVolumeFromBackup = struct
-  let error_to_string = function
-    | `BackupNotFound _ -> "com.amazonaws.fsx#BackupNotFound"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `MissingVolumeConfiguration _ -> "com.amazonaws.fsx#MissingVolumeConfiguration"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `StorageVirtualMachineNotFound _ -> "com.amazonaws.fsx#StorageVirtualMachineNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupNotFound of backup_not_found
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `MissingVolumeConfiguration of missing_volume_configuration
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupNotFound" ->
-          `BackupNotFound (Json_deserializers.backup_not_found_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "MissingVolumeConfiguration" ->
-          `MissingVolumeConfiguration
-            (Json_deserializers.missing_volume_configuration_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "StorageVirtualMachineNotFound" ->
-          `StorageVirtualMachineNotFound
-            (Json_deserializers.storage_virtual_machine_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -734,36 +730,24 @@ module CreateVolumeFromBackup = struct
 end
 
 module DeleteBackup = struct
-  let error_to_string = function
-    | `BackupBeingCopied _ -> "com.amazonaws.fsx#BackupBeingCopied"
-    | `BackupInProgress _ -> "com.amazonaws.fsx#BackupInProgress"
-    | `BackupNotFound _ -> "com.amazonaws.fsx#BackupNotFound"
-    | `BackupRestoring _ -> "com.amazonaws.fsx#BackupRestoring"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupBeingCopied of backup_being_copied
+    | `BackupInProgress of backup_in_progress
+    | `BackupNotFound of backup_not_found
+    | `BackupRestoring of backup_restoring
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupBeingCopied" ->
-          `BackupBeingCopied (Json_deserializers.backup_being_copied_of_yojson tree path)
-      | _, "BackupInProgress" ->
-          `BackupInProgress (Json_deserializers.backup_in_progress_of_yojson tree path)
-      | _, "BackupNotFound" ->
-          `BackupNotFound (Json_deserializers.backup_not_found_of_yojson tree path)
-      | _, "BackupRestoring" ->
-          `BackupRestoring (Json_deserializers.backup_restoring_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -781,31 +765,22 @@ module DeleteBackup = struct
 end
 
 module DeleteDataRepositoryAssociation = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `DataRepositoryAssociationNotFound _ -> "com.amazonaws.fsx#DataRepositoryAssociationNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "DataRepositoryAssociationNotFound" ->
-          `DataRepositoryAssociationNotFound
-            (Json_deserializers.data_repository_association_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -824,30 +799,22 @@ module DeleteDataRepositoryAssociation = struct
 end
 
 module DeleteFileCache = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileCacheNotFound _ -> "com.amazonaws.fsx#FileCacheNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileCacheNotFound of file_cache_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileCacheNotFound" ->
-          `FileCacheNotFound (Json_deserializers.file_cache_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -866,30 +833,22 @@ module DeleteFileCache = struct
 end
 
 module DeleteFileSystem = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -908,23 +867,20 @@ module DeleteFileSystem = struct
 end
 
 module DeleteSnapshot = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `SnapshotNotFound _ -> "com.amazonaws.fsx#SnapshotNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `SnapshotNotFound of snapshot_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "SnapshotNotFound" ->
-          `SnapshotNotFound (Json_deserializers.snapshot_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -942,28 +898,21 @@ module DeleteSnapshot = struct
 end
 
 module DeleteStorageVirtualMachine = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `StorageVirtualMachineNotFound _ -> "com.amazonaws.fsx#StorageVirtualMachineNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "StorageVirtualMachineNotFound" ->
-          `StorageVirtualMachineNotFound
-            (Json_deserializers.storage_virtual_machine_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -982,30 +931,22 @@ module DeleteStorageVirtualMachine = struct
 end
 
 module DeleteVolume = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1023,29 +964,22 @@ module DeleteVolume = struct
 end
 
 module DescribeBackups = struct
-  let error_to_string = function
-    | `BackupNotFound _ -> "com.amazonaws.fsx#BackupNotFound"
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupNotFound of backup_not_found
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupNotFound" ->
-          `BackupNotFound (Json_deserializers.backup_not_found_of_yojson tree path)
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1079,31 +1013,22 @@ module DescribeBackups = struct
 end
 
 module DescribeDataRepositoryAssociations = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `DataRepositoryAssociationNotFound _ -> "com.amazonaws.fsx#DataRepositoryAssociationNotFound"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `InvalidDataRepositoryType _ -> "com.amazonaws.fsx#InvalidDataRepositoryType"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error
+    | `InvalidDataRepositoryType of invalid_data_repository_type ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "DataRepositoryAssociationNotFound" ->
-          `DataRepositoryAssociationNotFound
-            (Json_deserializers.data_repository_association_not_found_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidDataRepositoryType" ->
-          `InvalidDataRepositoryType
-            (Json_deserializers.invalid_data_repository_type_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1140,27 +1065,21 @@ module DescribeDataRepositoryAssociations = struct
 end
 
 module DescribeDataRepositoryTasks = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `DataRepositoryTaskNotFound _ -> "com.amazonaws.fsx#DataRepositoryTaskNotFound"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `DataRepositoryTaskNotFound of data_repository_task_not_found
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "DataRepositoryTaskNotFound" ->
-          `DataRepositoryTaskNotFound
-            (Json_deserializers.data_repository_task_not_found_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1196,23 +1115,20 @@ module DescribeDataRepositoryTasks = struct
 end
 
 module DescribeFileCaches = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileCacheNotFound _ -> "com.amazonaws.fsx#FileCacheNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileCacheNotFound of file_cache_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileCacheNotFound" ->
-          `FileCacheNotFound (Json_deserializers.file_cache_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1246,23 +1162,20 @@ module DescribeFileCaches = struct
 end
 
 module DescribeFileSystemAliases = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1298,23 +1211,20 @@ module DescribeFileSystemAliases = struct
 end
 
 module DescribeFileSystems = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1348,27 +1258,21 @@ module DescribeFileSystems = struct
 end
 
 module DescribeS3AccessPointAttachments = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `S3AccessPointAttachmentNotFound _ -> "com.amazonaws.fsx#S3AccessPointAttachmentNotFound"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "S3AccessPointAttachmentNotFound" ->
-          `S3AccessPointAttachmentNotFound
-            (Json_deserializers.s3_access_point_attachment_not_found_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1408,20 +1312,19 @@ module DescribeS3AccessPointAttachments = struct
 end
 
 module DescribeSharedVpcConfiguration = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1440,23 +1343,20 @@ module DescribeSharedVpcConfiguration = struct
 end
 
 module DescribeSnapshots = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `SnapshotNotFound _ -> "com.amazonaws.fsx#SnapshotNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `SnapshotNotFound of snapshot_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "SnapshotNotFound" ->
-          `SnapshotNotFound (Json_deserializers.snapshot_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1493,24 +1393,20 @@ module DescribeSnapshots = struct
 end
 
 module DescribeStorageVirtualMachines = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `StorageVirtualMachineNotFound _ -> "com.amazonaws.fsx#StorageVirtualMachineNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "StorageVirtualMachineNotFound" ->
-          `StorageVirtualMachineNotFound
-            (Json_deserializers.storage_virtual_machine_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1549,23 +1445,20 @@ module DescribeStorageVirtualMachines = struct
 end
 
 module DescribeVolumes = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1602,31 +1495,22 @@ module DescribeVolumes = struct
 end
 
 module DetachAndDeleteS3AccessPoint = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `S3AccessPointAttachmentNotFound _ -> "com.amazonaws.fsx#S3AccessPointAttachmentNotFound"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "S3AccessPointAttachmentNotFound" ->
-          `S3AccessPointAttachmentNotFound
-            (Json_deserializers.s3_access_point_attachment_not_found_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1645,23 +1529,20 @@ module DetachAndDeleteS3AccessPoint = struct
 end
 
 module DisassociateFileSystemAliases = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1680,31 +1561,22 @@ module DisassociateFileSystemAliases = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `NotServiceResourceError _ -> "com.amazonaws.fsx#NotServiceResourceError"
-    | `ResourceDoesNotSupportTagging _ -> "com.amazonaws.fsx#ResourceDoesNotSupportTagging"
-    | `ResourceNotFound _ -> "com.amazonaws.fsx#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `NotServiceResourceError of not_service_resource_error
+    | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "NotServiceResourceError" ->
-          `NotServiceResourceError
-            (Json_deserializers.not_service_resource_error_of_yojson tree path)
-      | _, "ResourceDoesNotSupportTagging" ->
-          `ResourceDoesNotSupportTagging
-            (Json_deserializers.resource_does_not_support_tagging_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1738,30 +1610,22 @@ module ListTagsForResource = struct
 end
 
 module ReleaseFileSystemNfsV3Locks = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1780,23 +1644,20 @@ module ReleaseFileSystemNfsV3Locks = struct
 end
 
 module RestoreVolumeFromSnapshot = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1815,23 +1676,20 @@ module RestoreVolumeFromSnapshot = struct
 end
 
 module StartMisconfiguredStateRecovery = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1850,31 +1708,22 @@ module StartMisconfiguredStateRecovery = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `NotServiceResourceError _ -> "com.amazonaws.fsx#NotServiceResourceError"
-    | `ResourceDoesNotSupportTagging _ -> "com.amazonaws.fsx#ResourceDoesNotSupportTagging"
-    | `ResourceNotFound _ -> "com.amazonaws.fsx#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `NotServiceResourceError of not_service_resource_error
+    | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "NotServiceResourceError" ->
-          `NotServiceResourceError
-            (Json_deserializers.not_service_resource_error_of_yojson tree path)
-      | _, "ResourceDoesNotSupportTagging" ->
-          `ResourceDoesNotSupportTagging
-            (Json_deserializers.resource_does_not_support_tagging_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1892,31 +1741,22 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `NotServiceResourceError _ -> "com.amazonaws.fsx#NotServiceResourceError"
-    | `ResourceDoesNotSupportTagging _ -> "com.amazonaws.fsx#ResourceDoesNotSupportTagging"
-    | `ResourceNotFound _ -> "com.amazonaws.fsx#ResourceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `NotServiceResourceError of not_service_resource_error
+    | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+    | `ResourceNotFound of resource_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "NotServiceResourceError" ->
-          `NotServiceResourceError
-            (Json_deserializers.not_service_resource_error_of_yojson tree path)
-      | _, "ResourceDoesNotSupportTagging" ->
-          `ResourceDoesNotSupportTagging
-            (Json_deserializers.resource_does_not_support_tagging_of_yojson tree path)
-      | _, "ResourceNotFound" ->
-          `ResourceNotFound (Json_deserializers.resource_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1934,31 +1774,22 @@ module UntagResource = struct
 end
 
 module UpdateDataRepositoryAssociation = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `DataRepositoryAssociationNotFound _ -> "com.amazonaws.fsx#DataRepositoryAssociationNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `ServiceLimitExceeded of service_limit_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "DataRepositoryAssociationNotFound" ->
-          `DataRepositoryAssociationNotFound
-            (Json_deserializers.data_repository_association_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1977,37 +1808,24 @@ module UpdateDataRepositoryAssociation = struct
 end
 
 module UpdateFileCache = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileCacheNotFound _ -> "com.amazonaws.fsx#FileCacheNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `MissingFileCacheConfiguration _ -> "com.amazonaws.fsx#MissingFileCacheConfiguration"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileCacheNotFound of file_cache_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `MissingFileCacheConfiguration of missing_file_cache_configuration
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileCacheNotFound" ->
-          `FileCacheNotFound (Json_deserializers.file_cache_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "MissingFileCacheConfiguration" ->
-          `MissingFileCacheConfiguration
-            (Json_deserializers.missing_file_cache_configuration_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2026,40 +1844,25 @@ module UpdateFileCache = struct
 end
 
 module UpdateFileSystem = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `FileSystemNotFound _ -> "com.amazonaws.fsx#FileSystemNotFound"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `InvalidNetworkSettings _ -> "com.amazonaws.fsx#InvalidNetworkSettings"
-    | `MissingFileSystemConfiguration _ -> "com.amazonaws.fsx#MissingFileSystemConfiguration"
-    | `ServiceLimitExceeded _ -> "com.amazonaws.fsx#ServiceLimitExceeded"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `FileSystemNotFound of file_system_not_found
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `InvalidNetworkSettings of invalid_network_settings
+    | `MissingFileSystemConfiguration of missing_file_system_configuration
+    | `ServiceLimitExceeded of service_limit_exceeded
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "FileSystemNotFound" ->
-          `FileSystemNotFound (Json_deserializers.file_system_not_found_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidNetworkSettings" ->
-          `InvalidNetworkSettings (Json_deserializers.invalid_network_settings_of_yojson tree path)
-      | _, "MissingFileSystemConfiguration" ->
-          `MissingFileSystemConfiguration
-            (Json_deserializers.missing_file_system_configuration_of_yojson tree path)
-      | _, "ServiceLimitExceeded" ->
-          `ServiceLimitExceeded (Json_deserializers.service_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2078,24 +1881,20 @@ module UpdateFileSystem = struct
 end
 
 module UpdateSharedVpcConfiguration = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2114,23 +1913,20 @@ module UpdateSharedVpcConfiguration = struct
 end
 
 module UpdateSnapshot = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `SnapshotNotFound _ -> "com.amazonaws.fsx#SnapshotNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `InternalServerError of internal_server_error
+    | `SnapshotNotFound of snapshot_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "SnapshotNotFound" ->
-          `SnapshotNotFound (Json_deserializers.snapshot_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2148,31 +1944,22 @@ module UpdateSnapshot = struct
 end
 
 module UpdateStorageVirtualMachine = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `StorageVirtualMachineNotFound _ -> "com.amazonaws.fsx#StorageVirtualMachineNotFound"
-    | `UnsupportedOperation _ -> "com.amazonaws.fsx#UnsupportedOperation"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found
+    | `UnsupportedOperation of unsupported_operation ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "StorageVirtualMachineNotFound" ->
-          `StorageVirtualMachineNotFound
-            (Json_deserializers.storage_virtual_machine_not_found_of_yojson tree path)
-      | _, "UnsupportedOperation" ->
-          `UnsupportedOperation (Json_deserializers.unsupported_operation_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2191,31 +1978,22 @@ module UpdateStorageVirtualMachine = struct
 end
 
 module UpdateVolume = struct
-  let error_to_string = function
-    | `BadRequest _ -> "com.amazonaws.fsx#BadRequest"
-    | `IncompatibleParameterError _ -> "com.amazonaws.fsx#IncompatibleParameterError"
-    | `InternalServerError _ -> "com.amazonaws.fsx#InternalServerError"
-    | `MissingVolumeConfiguration _ -> "com.amazonaws.fsx#MissingVolumeConfiguration"
-    | `VolumeNotFound _ -> "com.amazonaws.fsx#VolumeNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequest of bad_request
+    | `IncompatibleParameterError of incompatible_parameter_error
+    | `InternalServerError of internal_server_error
+    | `MissingVolumeConfiguration of missing_volume_configuration
+    | `VolumeNotFound of volume_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BadRequest" -> `BadRequest (Json_deserializers.bad_request_of_yojson tree path)
-      | _, "IncompatibleParameterError" ->
-          `IncompatibleParameterError
-            (Json_deserializers.incompatible_parameter_error_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "MissingVolumeConfiguration" ->
-          `MissingVolumeConfiguration
-            (Json_deserializers.missing_volume_configuration_of_yojson tree path)
-      | _, "VolumeNotFound" ->
-          `VolumeNotFound (Json_deserializers.volume_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

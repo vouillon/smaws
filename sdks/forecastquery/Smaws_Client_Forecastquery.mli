@@ -37,52 +37,46 @@ val make_query_forecast_request :
   query_forecast_request
 (** {1:operations Operations} *)
 
-module QueryForecast : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module QueryForecast : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( query_forecast_request,
-      query_forecast_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (query_forecast_request, query_forecast_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     query_forecast_request ->
-    ( query_forecast_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (query_forecast_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     query_forecast_request ->
-    ( query_forecast_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (query_forecast_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves a forecast for a single item, filtered by the supplied criteria.\n\n\
@@ -99,50 +93,34 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module QueryWhatIfForecast : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( query_what_if_forecast_request,
       query_what_if_forecast_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     query_what_if_forecast_request ->
-    ( query_what_if_forecast_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (query_what_if_forecast_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     query_what_if_forecast_request ->
     ( query_what_if_forecast_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a what-if forecast."]

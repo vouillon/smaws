@@ -1,55 +1,51 @@
 open Types
 
-module CreateIdentityPool : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ExternalServiceException of external_service_exception
+    | `InvalidIdentityPoolConfigurationException of invalid_identity_pool_configuration_exception
+    | `DeveloperUserAlreadyRegisteredException of developer_user_already_registered_exception
+    | `ConcurrentModificationException of concurrent_modification_exception ]
 
-  val operation :
-    ( create_identity_pool_input,
-      identity_pool,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateIdentityPool : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceConflictException of resource_conflict_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (create_identity_pool_input, identity_pool, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_identity_pool_input ->
-    ( identity_pool,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (identity_pool, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_identity_pool_input ->
-    ( identity_pool Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (identity_pool Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new identity pool. The identity pool is a store of user identity information that is \
@@ -63,42 +59,29 @@ end
   \  You must use Amazon Web Services developer credentials to call this operation."]
 
 module DeleteIdentities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_identities_input,
-      delete_identities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_identities_input, delete_identities_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_identities_input ->
-    ( delete_identities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (delete_identities_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_identities_input ->
     ( delete_identities_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -107,50 +90,34 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module DeleteIdentityPool : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_identity_pool_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_identity_pool_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_identity_pool_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -159,51 +126,29 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module DescribeIdentity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_identity_input,
-      identity_description,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_identity_input, identity_description, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_identity_input ->
-    ( identity_description,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (identity_description, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_identity_input ->
-    ( identity_description Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (identity_description Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns metadata related to the given identity, including when the identity was created and any \
@@ -211,51 +156,29 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module DescribeIdentityPool : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_identity_pool_input,
-      identity_pool,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_identity_pool_input, identity_pool, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_identity_pool_input ->
-    ( identity_pool,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (identity_pool, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_identity_pool_input ->
-    ( identity_pool Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (identity_pool Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Gets details about a particular identity pool, including the pool name, ID description, \
@@ -263,7 +186,7 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module GetCredentialsForIdentity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExternalServiceException of external_service_exception
     | `InternalErrorException of internal_error_exception
@@ -272,53 +195,28 @@ module GetCredentialsForIdentity : sig
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_credentials_for_identity_input,
       get_credentials_for_identity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidIdentityPoolConfigurationException of invalid_identity_pool_configuration_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_credentials_for_identity_input ->
-    ( get_credentials_for_identity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidIdentityPoolConfigurationException of invalid_identity_pool_configuration_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_credentials_for_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_credentials_for_identity_input ->
     ( get_credentials_for_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidIdentityPoolConfigurationException of invalid_identity_pool_configuration_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -328,7 +226,7 @@ end
   \ This is a public API. You do not need any credentials to call this API."]
 
 module GetId : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExternalServiceException of external_service_exception
     | `InternalErrorException of internal_error_exception
@@ -337,54 +235,21 @@ module GetId : sig
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_id_input,
-      get_id_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_id_input, get_id_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_id_input ->
-    ( get_id_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_id_input -> (get_id_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_id_input ->
-    ( get_id_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_id_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Generates (or retrieves) IdentityID. Supplying multiple logins will create an implicit linked \
@@ -392,54 +257,35 @@ end
   \ This is a public API. You do not need any credentials to call this API."]
 
 module GetIdentityPoolRoles : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_identity_pool_roles_input,
       get_identity_pool_roles_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_identity_pool_roles_input ->
-    ( get_identity_pool_roles_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_identity_pool_roles_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_identity_pool_roles_input ->
     ( get_identity_pool_roles_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -447,7 +293,7 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module GetOpenIdToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExternalServiceException of external_service_exception
     | `InternalErrorException of internal_error_exception
@@ -455,50 +301,25 @@ module GetOpenIdToken : sig
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_open_id_token_input,
-      get_open_id_token_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (get_open_id_token_input, get_open_id_token_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_open_id_token_input ->
-    ( get_open_id_token_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_open_id_token_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_open_id_token_input ->
     ( get_open_id_token_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -509,7 +330,7 @@ end
   \ This is a public API. You do not need any credentials to call this API."]
 
 module GetOpenIdTokenForDeveloperIdentity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeveloperUserAlreadyRegisteredException of developer_user_already_registered_exception
     | `InternalErrorException of internal_error_exception
@@ -517,50 +338,28 @@ module GetOpenIdTokenForDeveloperIdentity : sig
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_open_id_token_for_developer_identity_input,
       get_open_id_token_for_developer_identity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeveloperUserAlreadyRegisteredException of developer_user_already_registered_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_open_id_token_for_developer_identity_input ->
-    ( get_open_id_token_for_developer_identity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeveloperUserAlreadyRegisteredException of developer_user_already_registered_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_open_id_token_for_developer_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_open_id_token_for_developer_identity_input ->
     ( get_open_id_token_for_developer_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeveloperUserAlreadyRegisteredException of developer_user_already_registered_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -583,50 +382,34 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module GetPrincipalTagAttributeMap : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_principal_tag_attribute_map_input,
       get_principal_tag_attribute_map_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_principal_tag_attribute_map_input ->
-    ( get_principal_tag_attribute_map_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_principal_tag_attribute_map_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_principal_tag_attribute_map_input ->
     ( get_principal_tag_attribute_map_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -634,50 +417,31 @@ end
    {!Types.type-get_principal_tag_attribute_map_response.principal_tags} and user attributes."]
 
 module ListIdentities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_identities_input,
-      list_identities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (list_identities_input, list_identities_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_identities_input ->
-    ( list_identities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_identities_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_identities_input ->
     ( list_identities_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -685,77 +449,42 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module ListIdentityPools : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_identity_pools_input,
-      list_identity_pools_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (list_identity_pools_input, list_identity_pools_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_identity_pools_input ->
-    ( list_identity_pools_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_identity_pools_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_identity_pools_input ->
     ( list_identity_pools_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_identity_pools_input,
-      list_identity_pools_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_identity_pools_input, list_identity_pools_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_identity_pools_input ->
-    ( list_identity_pools_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
-    Seq.t
+    (list_identity_pools_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -768,50 +497,34 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_input,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -821,54 +534,35 @@ end
   \ You can use this action up to 10 times per second, per account."]
 
 module LookupDeveloperIdentity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( lookup_developer_identity_input,
       lookup_developer_identity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     lookup_developer_identity_input ->
-    ( lookup_developer_identity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (lookup_developer_identity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     lookup_developer_identity_input ->
     ( lookup_developer_identity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -891,54 +585,35 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module MergeDeveloperIdentities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( merge_developer_identities_input,
       merge_developer_identities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     merge_developer_identities_input ->
-    ( merge_developer_identities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (merge_developer_identities_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     merge_developer_identities_input ->
     ( merge_developer_identities_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -959,7 +634,7 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module SetIdentityPoolRoles : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalErrorException of internal_error_exception
@@ -967,50 +642,28 @@ module SetIdentityPoolRoles : sig
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_identity_pool_roles_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_identity_pool_roles_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_identity_pool_roles_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1019,50 +672,34 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module SetPrincipalTagAttributeMap : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_principal_tag_attribute_map_input,
       set_principal_tag_attribute_map_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_principal_tag_attribute_map_input ->
-    ( set_principal_tag_attribute_map_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (set_principal_tag_attribute_map_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_principal_tag_attribute_map_input ->
     ( set_principal_tag_attribute_map_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1070,51 +707,29 @@ end
    mappings."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_input,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_input, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Assigns a set of tags to the specified Amazon Cognito identity pool. A tag is a label that you \
@@ -1133,54 +748,35 @@ end
    many as 50 tags."]
 
 module UnlinkDeveloperIdentity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( unlink_developer_identity_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     unlink_developer_identity_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     unlink_developer_identity_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1191,7 +787,7 @@ end
   \ You must use Amazon Web Services developer credentials to call this operation."]
 
 module UnlinkIdentity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExternalServiceException of external_service_exception
     | `InternalErrorException of internal_error_exception
@@ -1199,50 +795,25 @@ module UnlinkIdentity : sig
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( unlink_identity_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (unlink_identity_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     unlink_identity_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     unlink_identity_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExternalServiceException of external_service_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1252,58 +823,36 @@ end
   \ This is a public API. You do not need any credentials to call this API."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( untag_resource_input,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (untag_resource_input, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes the specified tags from the specified Amazon Cognito identity pool. You can use this \
    action up to 5 times per second, per account"]
 
 module UpdateIdentityPool : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalErrorException of internal_error_exception
@@ -1312,54 +861,21 @@ module UpdateIdentityPool : sig
     | `NotAuthorizedException of not_authorized_exception
     | `ResourceConflictException of resource_conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( identity_pool,
-      identity_pool,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (identity_pool, identity_pool, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    identity_pool ->
-    ( identity_pool,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> identity_pool -> (identity_pool, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     identity_pool ->
-    ( identity_pool Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotAuthorizedException of not_authorized_exception
-      | `ResourceConflictException of resource_conflict_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (identity_pool Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the configuration of an identity pool.\n\n\

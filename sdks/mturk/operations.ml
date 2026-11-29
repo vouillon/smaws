@@ -1,7 +1,12 @@
 open Types
 open Service_metadata
 
-module AcceptQualificationRequest = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
+
   let error_to_string = function
     | `RequestError _ -> "com.amazonaws.mturk#RequestError"
     | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
@@ -15,6 +20,16 @@ module AcceptQualificationRequest = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcceptQualificationRequest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -33,19 +48,13 @@ module AcceptQualificationRequest = struct
 end
 
 module ApproveAssignment = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -64,19 +73,13 @@ module ApproveAssignment = struct
 end
 
 module AssociateQualificationWithWorker = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -95,19 +98,13 @@ module AssociateQualificationWithWorker = struct
 end
 
 module CreateAdditionalAssignmentsForHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -127,19 +124,13 @@ module CreateAdditionalAssignmentsForHIT = struct
 end
 
 module CreateHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -157,19 +148,13 @@ module CreateHIT = struct
 end
 
 module CreateHITType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -187,19 +172,13 @@ module CreateHITType = struct
 end
 
 module CreateHITWithHITType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -218,19 +197,13 @@ module CreateHITWithHITType = struct
 end
 
 module CreateQualificationType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -249,19 +222,13 @@ module CreateQualificationType = struct
 end
 
 module CreateWorkerBlock = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -280,19 +247,13 @@ module CreateWorkerBlock = struct
 end
 
 module DeleteHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -310,19 +271,13 @@ module DeleteHIT = struct
 end
 
 module DeleteQualificationType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -341,19 +296,13 @@ module DeleteQualificationType = struct
 end
 
 module DeleteWorkerBlock = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -372,19 +321,13 @@ module DeleteWorkerBlock = struct
 end
 
 module DisassociateQualificationFromWorker = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -404,19 +347,13 @@ module DisassociateQualificationFromWorker = struct
 end
 
 module GetAccountBalance = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -435,19 +372,13 @@ module GetAccountBalance = struct
 end
 
 module GetAssignment = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -465,19 +396,13 @@ module GetAssignment = struct
 end
 
 module GetFileUploadURL = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -496,19 +421,13 @@ module GetFileUploadURL = struct
 end
 
 module GetHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -526,19 +445,13 @@ module GetHIT = struct
 end
 
 module GetQualificationScore = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -557,19 +470,13 @@ module GetQualificationScore = struct
 end
 
 module GetQualificationType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -588,19 +495,13 @@ module GetQualificationType = struct
 end
 
 module ListAssignmentsForHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -636,19 +537,13 @@ module ListAssignmentsForHIT = struct
 end
 
 module ListBonusPayments = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -682,19 +577,13 @@ module ListBonusPayments = struct
 end
 
 module ListHITs = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -726,19 +615,13 @@ module ListHITs = struct
 end
 
 module ListHITsForQualificationType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -774,19 +657,13 @@ module ListHITsForQualificationType = struct
 end
 
 module ListQualificationRequests = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -822,19 +699,13 @@ module ListQualificationRequests = struct
 end
 
 module ListQualificationTypes = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -870,19 +741,13 @@ module ListQualificationTypes = struct
 end
 
 module ListReviewableHITs = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -916,19 +781,13 @@ module ListReviewableHITs = struct
 end
 
 module ListReviewPolicyResultsForHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -964,19 +823,13 @@ module ListReviewPolicyResultsForHIT = struct
 end
 
 module ListWorkerBlocks = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1010,19 +863,13 @@ module ListWorkerBlocks = struct
 end
 
 module ListWorkersWithQualificationType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1059,19 +906,13 @@ module ListWorkersWithQualificationType = struct
 end
 
 module NotifyWorkers = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1089,19 +930,13 @@ module NotifyWorkers = struct
 end
 
 module RejectAssignment = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1120,19 +955,13 @@ module RejectAssignment = struct
 end
 
 module RejectQualificationRequest = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1151,19 +980,13 @@ module RejectQualificationRequest = struct
 end
 
 module SendBonus = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1181,19 +1004,13 @@ module SendBonus = struct
 end
 
 module SendTestEventNotification = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1212,19 +1029,13 @@ module SendTestEventNotification = struct
 end
 
 module UpdateExpirationForHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1243,19 +1054,13 @@ module UpdateExpirationForHIT = struct
 end
 
 module UpdateHITReviewStatus = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1274,19 +1079,13 @@ module UpdateHITReviewStatus = struct
 end
 
 module UpdateHITTypeOfHIT = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1305,19 +1104,13 @@ module UpdateHITTypeOfHIT = struct
 end
 
 module UpdateNotificationSettings = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1336,19 +1129,13 @@ module UpdateNotificationSettings = struct
 end
 
 module UpdateQualificationType = struct
-  let error_to_string = function
-    | `RequestError _ -> "com.amazonaws.mturk#RequestError"
-    | `ServiceFault _ -> "com.amazonaws.mturk#ServiceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `RequestError of request_error
+    | `ServiceFault of service_fault ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "RequestError" -> `RequestError (Json_deserializers.request_error_of_yojson tree path)
-      | _, "ServiceFault" -> `ServiceFault (Json_deserializers.service_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

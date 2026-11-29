@@ -1,7 +1,7 @@
 open Types
 
-module AnalyzeDocument : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -12,59 +12,53 @@ module AnalyzeDocument : sig
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception
+    | `ConflictException of conflict_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception
+    | `InvalidKMSKeyException of invalid_kms_key_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `InvalidJobIdException of invalid_job_id_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AnalyzeDocument : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BadDocumentException of bad_document_exception
+    | `DocumentTooLargeException of document_too_large_exception
+    | `HumanLoopQuotaExceededException of human_loop_quota_exceeded_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3ObjectException of invalid_s3_object_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( analyze_document_request,
-      analyze_document_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `HumanLoopQuotaExceededException of human_loop_quota_exceeded_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    Smaws_Lib.Operation.t
+    (analyze_document_request, analyze_document_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     analyze_document_request ->
-    ( analyze_document_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `HumanLoopQuotaExceededException of human_loop_quota_exceeded_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (analyze_document_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     analyze_document_request ->
     ( analyze_document_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `HumanLoopQuotaExceededException of human_loop_quota_exceeded_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -99,7 +93,7 @@ end
    Analysis}."]
 
 module AnalyzeExpense : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -109,56 +103,25 @@ module AnalyzeExpense : sig
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( analyze_expense_request,
-      analyze_expense_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    Smaws_Lib.Operation.t
+    (analyze_expense_request, analyze_expense_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     analyze_expense_request ->
-    ( analyze_expense_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (analyze_expense_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     analyze_expense_request ->
     ( analyze_expense_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -172,7 +135,7 @@ end
    Contains all other information a receipt, such as header information or the vendors name.}}"]
 
 module AnalyzeID : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -182,57 +145,23 @@ module AnalyzeID : sig
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( analyze_id_request,
-      analyze_id_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (analyze_id_request, analyze_id_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     analyze_id_request ->
-    ( analyze_id_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (analyze_id_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     analyze_id_request ->
-    ( analyze_id_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (analyze_id_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Analyzes identity documents for relevant information. This information is extracted and \
@@ -241,7 +170,7 @@ end
    Geometry data."]
 
 module CreateAdapter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -252,60 +181,24 @@ module CreateAdapter : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_adapter_request,
-      create_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_adapter_request, create_adapter_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_adapter_request ->
-    ( create_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_adapter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_adapter_request ->
-    ( create_adapter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_adapter_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an adapter, which can be fine-tuned for enhanced performance on user provided \
@@ -315,7 +208,7 @@ end
    AutoUpdate is set to DISABLED."]
 
 module CreateAdapterVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -329,68 +222,28 @@ module CreateAdapterVersion : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_adapter_version_request,
       create_adapter_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_adapter_version_request ->
-    ( create_adapter_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_adapter_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_adapter_version_request ->
     ( create_adapter_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -400,7 +253,7 @@ end
    and optional tags."]
 
 module DeleteAdapter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -409,61 +262,31 @@ module DeleteAdapter : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_adapter_request,
-      delete_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_adapter_request, delete_adapter_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_adapter_request ->
-    ( delete_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_adapter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_adapter_request ->
-    ( delete_adapter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_adapter_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes an Amazon Textract adapter. Takes an AdapterId and deletes the adapter specified by the \
    ID."]
 
 module DeleteAdapterVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -472,53 +295,28 @@ module DeleteAdapterVersion : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_adapter_version_request,
       delete_adapter_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_adapter_version_request ->
-    ( delete_adapter_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_adapter_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_adapter_version_request ->
     ( delete_adapter_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -526,7 +324,7 @@ end
    AdapterVersion. Deletes the adapter version specified by the AdapterId and the AdapterVersion."]
 
 module DetectDocumentText : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -536,56 +334,25 @@ module DetectDocumentText : sig
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( detect_document_text_request,
-      detect_document_text_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    Smaws_Lib.Operation.t
+    (detect_document_text_request, detect_document_text_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detect_document_text_request ->
-    ( detect_document_text_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (detect_document_text_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detect_document_text_request ->
     ( detect_document_text_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -604,7 +371,7 @@ end
    Detection}."]
 
 module GetAdapter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -612,58 +379,30 @@ module GetAdapter : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_adapter_request,
-      get_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_adapter_request, get_adapter_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_adapter_request ->
-    ( get_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_adapter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_adapter_request ->
-    ( get_adapter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_adapter_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Gets configuration information for an adapter specified by an AdapterId, returning information \
    on AdapterName, Description, CreationTime, AutoUpdate status, and FeatureTypes."]
 
 module GetAdapterVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -671,50 +410,25 @@ module GetAdapterVersion : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_adapter_version_request,
-      get_adapter_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (get_adapter_version_request, get_adapter_version_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_adapter_version_request ->
-    ( get_adapter_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_adapter_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_adapter_version_request ->
     ( get_adapter_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -723,7 +437,7 @@ end
    Tags and EvaluationMetrics."]
 
 module GetDocumentAnalysis : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -732,53 +446,28 @@ module GetDocumentAnalysis : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_document_analysis_request,
       get_document_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_document_analysis_request ->
-    ( get_document_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_document_analysis_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_document_analysis_request ->
     ( get_document_analysis_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -828,7 +517,7 @@ end
    Analysis}."]
 
 module GetDocumentTextDetection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -837,53 +526,28 @@ module GetDocumentTextDetection : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_document_text_detection_request,
       get_document_text_detection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_document_text_detection_request ->
-    ( get_document_text_detection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_document_text_detection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_document_text_detection_request ->
     ( get_document_text_detection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -915,7 +579,7 @@ end
    Detection}."]
 
 module GetExpenseAnalysis : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -924,53 +588,25 @@ module GetExpenseAnalysis : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_expense_analysis_request,
-      get_expense_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_expense_analysis_request, get_expense_analysis_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_expense_analysis_request ->
-    ( get_expense_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_expense_analysis_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_expense_analysis_request ->
     ( get_expense_analysis_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -998,7 +634,7 @@ end
    Receipts}."]
 
 module GetLendingAnalysis : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -1007,53 +643,25 @@ module GetLendingAnalysis : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_lending_analysis_request,
-      get_lending_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_lending_analysis_request, get_lending_analysis_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_lending_analysis_request ->
-    ( get_lending_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_lending_analysis_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_lending_analysis_request ->
     ( get_lending_analysis_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1070,7 +678,7 @@ end
    {!module-StartLendingAnalysis}."]
 
 module GetLendingAnalysisSummary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -1079,53 +687,28 @@ module GetLendingAnalysisSummary : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidS3ObjectException of invalid_s3_object_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_lending_analysis_summary_request,
       get_lending_analysis_summary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_lending_analysis_summary_request ->
-    ( get_lending_analysis_summary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_lending_analysis_summary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_lending_analysis_summary_request ->
     ( get_lending_analysis_summary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidJobIdException of invalid_job_id_exception
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1144,83 +727,39 @@ end
    call to {!module-StartLendingAnalysis}."]
 
 module ListAdapters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
     | `InvalidParameterException of invalid_parameter_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_adapters_request,
-      list_adapters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_adapters_request, list_adapters_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_adapters_request ->
-    ( list_adapters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_adapters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_adapters_request ->
-    ( list_adapters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_adapters_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_adapters_request,
-      list_adapters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_adapters_request, list_adapters_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_adapters_request ->
-    ( list_adapters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_adapters_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1231,7 +770,7 @@ end
 [@@ocaml.doc "Lists all adapters that match the specified filtration criteria."]
 
 module ListAdapterVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -1239,63 +778,34 @@ module ListAdapterVersions : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_adapter_versions_request,
       list_adapter_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_adapter_versions_request ->
-    ( list_adapter_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_adapter_versions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_adapter_versions_request ->
     ( list_adapter_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_adapter_versions_request,
       list_adapter_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1303,17 +813,7 @@ module ListAdapterVersions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_adapter_versions_request ->
-    ( list_adapter_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_adapter_versions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1324,7 +824,7 @@ end
 [@@ocaml.doc "List all version of an adapter that meet the specified filtration criteria."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -1332,56 +832,34 @@ module ListTagsForResource : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists all tags for an Amazon Textract resource."]
 
 module StartDocumentAnalysis : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -1394,65 +872,28 @@ module StartDocumentAnalysis : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_document_analysis_request,
       start_document_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_document_analysis_request ->
-    ( start_document_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (start_document_analysis_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_document_analysis_request ->
     ( start_document_analysis_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1476,7 +917,7 @@ end
    Analysis}."]
 
 module StartDocumentTextDetection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -1489,65 +930,28 @@ module StartDocumentTextDetection : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_document_text_detection_request,
       start_document_text_detection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_document_text_detection_request ->
-    ( start_document_text_detection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (start_document_text_detection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_document_text_detection_request ->
     ( start_document_text_detection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1571,7 +975,7 @@ end
    Detection}."]
 
 module StartExpenseAnalysis : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -1584,65 +988,28 @@ module StartExpenseAnalysis : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_expense_analysis_request,
       start_expense_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_expense_analysis_request ->
-    ( start_expense_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (start_expense_analysis_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_expense_analysis_request ->
     ( start_expense_analysis_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1667,7 +1034,7 @@ end
    Receipts}."]
 
 module StartLendingAnalysis : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BadDocumentException of bad_document_exception
@@ -1680,65 +1047,28 @@ module StartLendingAnalysis : sig
     | `LimitExceededException of limit_exceeded_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `UnsupportedDocumentException of unsupported_document_exception ] ->
-    string
+    | `UnsupportedDocumentException of unsupported_document_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_lending_analysis_request,
       start_lending_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_lending_analysis_request ->
-    ( start_lending_analysis_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ] )
-    result
+    (start_lending_analysis_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_lending_analysis_request ->
     ( start_lending_analysis_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BadDocumentException of bad_document_exception
-      | `DocumentTooLargeException of document_too_large_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidKMSKeyException of invalid_kms_key_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidS3ObjectException of invalid_s3_object_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `UnsupportedDocumentException of unsupported_document_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1767,7 +1097,7 @@ end
    boundaries)}}"]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -1776,59 +1106,28 @@ module TagResource : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Adds one or more tags to the specified resource."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerError of internal_server_error
@@ -1836,56 +1135,29 @@ module UntagResource : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes any tags with the specified keys from the specified resource."]
 
 module UpdateAdapter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -1894,54 +1166,24 @@ module UpdateAdapter : sig
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_adapter_request,
-      update_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (update_adapter_request, update_adapter_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_adapter_request ->
-    ( update_adapter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_adapter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_adapter_request ->
-    ( update_adapter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_adapter_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Update the configuration for an adapter. FeatureTypes configurations cannot be updated. At \

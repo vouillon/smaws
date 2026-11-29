@@ -3,11 +3,91 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AcceptDelegationRequest = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception
+    | `PolicyNotAttachableException of policy_not_attachable_exception
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `InvalidUserTypeException of invalid_user_type_exception
+    | `PasswordPolicyViolationException of password_policy_violation_exception
+    | `OpenIdIdpCommunicationErrorException of open_id_idp_communication_error_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `ServiceNotSupportedException of service_not_supported_exception
+    | `DeleteConflictException of delete_conflict_exception
+    | `AccountNotManagementOrDelegatedAdministratorException of
+      account_not_management_or_delegated_administrator_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception
+    | `FeatureDisabledException of feature_disabled_exception
+    | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
+    | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
+    | `FeatureEnabledException of feature_enabled_exception
+    | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception
+    | `CredentialReportExpiredException of credential_report_expired_exception
+    | `CredentialReportNotPresentException of credential_report_not_present_exception
+    | `CredentialReportNotReadyException of credential_report_not_ready_exception
+    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception
+    | `PolicyEvaluationException of policy_evaluation_exception
+    | `DuplicateSSHPublicKeyException of duplicate_ssh_public_key_exception
+    | `InvalidPublicKeyException of invalid_public_key_exception
+    | `KeyPairMismatchException of key_pair_mismatch_exception
+    | `MalformedCertificateException of malformed_certificate_exception
+    | `DuplicateCertificateException of duplicate_certificate_exception
+    | `InvalidCertificateException of invalid_certificate_exception ]
+
   let error_to_string = function
     | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
     | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
     | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
+    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
+    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
+    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
+    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
+    | `PolicyNotAttachableException _ -> "com.amazonaws.iam#PolicyNotAttachableException"
+    | `EntityTemporarilyUnmodifiableException _ ->
+        "com.amazonaws.iam#EntityTemporarilyUnmodifiableException"
+    | `InvalidUserTypeException _ -> "com.amazonaws.iam#InvalidUserTypeException"
+    | `PasswordPolicyViolationException _ -> "com.amazonaws.iam#PasswordPolicyViolationException"
+    | `OpenIdIdpCommunicationErrorException _ ->
+        "com.amazonaws.iam#OpenIdIdpCommunicationErrorException"
+    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
+    | `ServiceNotSupportedException _ -> "com.amazonaws.iam#ServiceNotSupportedException"
+    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
+    | `AccountNotManagementOrDelegatedAdministratorException _ ->
+        "com.amazonaws.iam#AccountNotManagementOrDelegatedAdministratorException"
+    | `OrganizationNotFoundException _ -> "com.amazonaws.iam#OrganizationNotFoundException"
+    | `OrganizationNotInAllFeaturesModeException _ ->
+        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException"
+    | `ServiceAccessNotEnabledException _ -> "com.amazonaws.iam#ServiceAccessNotEnabledException"
+    | `FeatureDisabledException _ -> "com.amazonaws.iam#FeatureDisabledException"
+    | `InvalidAuthenticationCodeException _ ->
+        "com.amazonaws.iam#InvalidAuthenticationCodeException"
+    | `CallerIsNotManagementAccountException _ ->
+        "com.amazonaws.iam#CallerIsNotManagementAccountException"
+    | `FeatureEnabledException _ -> "com.amazonaws.iam#FeatureEnabledException"
+    | `ReportGenerationLimitExceededException _ ->
+        "com.amazonaws.iam#ReportGenerationLimitExceededException"
+    | `CredentialReportExpiredException _ -> "com.amazonaws.iam#CredentialReportExpiredException"
+    | `CredentialReportNotPresentException _ ->
+        "com.amazonaws.iam#CredentialReportNotPresentException"
+    | `CredentialReportNotReadyException _ -> "com.amazonaws.iam#CredentialReportNotReadyException"
+    | `UnrecognizedPublicKeyEncodingException _ ->
+        "com.amazonaws.iam#UnrecognizedPublicKeyEncodingException"
+    | `PolicyEvaluationException _ -> "com.amazonaws.iam#PolicyEvaluationException"
+    | `DuplicateSSHPublicKeyException _ -> "com.amazonaws.iam#DuplicateSSHPublicKeyException"
+    | `InvalidPublicKeyException _ -> "com.amazonaws.iam#InvalidPublicKeyException"
+    | `KeyPairMismatchException _ -> "com.amazonaws.iam#KeyPairMismatchException"
+    | `MalformedCertificateException _ -> "com.amazonaws.iam#MalformedCertificateException"
+    | `DuplicateCertificateException _ -> "com.amazonaws.iam#DuplicateCertificateException"
+    | `InvalidCertificateException _ -> "com.amazonaws.iam#InvalidCertificateException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -32,42 +112,6 @@ module AcceptDelegationRequest = struct
             ~structParser:service_failure_exception_of_xml
         with
         | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : accept_delegation_request_request) -> [])
-      ~input_serializer:(fun (request : accept_delegation_request_request) ->
-        accept_delegation_request_request_to_query [] request)
-      ~action:"AcceptDelegationRequest" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : accept_delegation_request_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : accept_delegation_request_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AddClientIDToOpenIDConnectProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "InvalidInput" -> (
         match
@@ -83,49 +127,6 @@ module AddClientIDToOpenIDConnectProvider = struct
         with
         | Ok s -> `LimitExceededException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_client_id_to_open_id_connect_provider_request) -> [])
-      ~input_serializer:(fun (request : add_client_id_to_open_id_connect_provider_request) ->
-        add_client_id_to_open_id_connect_provider_request_to_query [] request)
-      ~action:"AddClientIDToOpenIDConnectProvider"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : add_client_id_to_open_id_connect_provider_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_client_id_to_open_id_connect_provider_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AddRoleToInstanceProfile = struct
-  let error_to_string = function
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "EntityAlreadyExists" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -133,27 +134,6 @@ module AddRoleToInstanceProfile = struct
         with
         | Ok s -> `EntityAlreadyExistsException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "UnmodifiableEntity" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -161,159 +141,6 @@ module AddRoleToInstanceProfile = struct
         with
         | Ok s -> `UnmodifiableEntityException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_role_to_instance_profile_request) -> [])
-      ~input_serializer:(fun (request : add_role_to_instance_profile_request) ->
-        add_role_to_instance_profile_request_to_query [] request)
-      ~action:"AddRoleToInstanceProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : add_role_to_instance_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_role_to_instance_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AddUserToGroup = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_user_to_group_request) -> [])
-      ~input_serializer:(fun (request : add_user_to_group_request) ->
-        add_user_to_group_request_to_query [] request)
-      ~action:"AddUserToGroup" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : add_user_to_group_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_user_to_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AssociateDelegationRequest = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : associate_delegation_request_request) -> [])
-      ~input_serializer:(fun (request : associate_delegation_request_request) ->
-        associate_delegation_request_request_to_query [] request)
-      ~action:"AssociateDelegationRequest" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : associate_delegation_request_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : associate_delegation_request_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AttachGroupPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PolicyNotAttachableException _ -> "com.amazonaws.iam#PolicyNotAttachableException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "PolicyNotAttachable" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -321,177 +148,6 @@ module AttachGroupPolicy = struct
         with
         | Ok s -> `PolicyNotAttachableException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : attach_group_policy_request) -> [])
-      ~input_serializer:(fun (request : attach_group_policy_request) ->
-        attach_group_policy_request_to_query [] request)
-      ~action:"AttachGroupPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : attach_group_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : attach_group_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AttachRolePolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PolicyNotAttachableException _ -> "com.amazonaws.iam#PolicyNotAttachableException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyNotAttachable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_not_attachable_exception_of_xml
-        with
-        | Ok s -> `PolicyNotAttachableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : attach_role_policy_request) -> [])
-      ~input_serializer:(fun (request : attach_role_policy_request) ->
-        attach_role_policy_request_to_query [] request)
-      ~action:"AttachRolePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : attach_role_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : attach_role_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AttachUserPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PolicyNotAttachableException _ -> "com.amazonaws.iam#PolicyNotAttachableException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyNotAttachable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_not_attachable_exception_of_xml
-        with
-        | Ok s -> `PolicyNotAttachableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : attach_user_policy_request) -> [])
-      ~input_serializer:(fun (request : attach_user_policy_request) ->
-        attach_user_policy_request_to_query [] request)
-      ~action:"AttachUserPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : attach_user_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : attach_user_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ChangePassword = struct
-  let error_to_string = function
-    | `EntityTemporarilyUnmodifiableException _ ->
-        "com.amazonaws.iam#EntityTemporarilyUnmodifiableException"
-    | `InvalidUserTypeException _ -> "com.amazonaws.iam#InvalidUserTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PasswordPolicyViolationException _ -> "com.amazonaws.iam#PasswordPolicyViolationException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "EntityTemporarilyUnmodifiable" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -506,438 +162,12 @@ module ChangePassword = struct
         with
         | Ok s -> `InvalidUserTypeException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "PasswordPolicyViolation" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:password_policy_violation_exception_of_xml
         with
         | Ok s -> `PasswordPolicyViolationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : change_password_request) -> [])
-      ~input_serializer:(fun (request : change_password_request) ->
-        change_password_request_to_query [] request)
-      ~action:"ChangePassword" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : change_password_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : change_password_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateAccessKey = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_access_key_request) -> [])
-      ~input_serializer:(fun (request : create_access_key_request) ->
-        create_access_key_request_to_query [] request)
-      ~action:"CreateAccessKey" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:create_access_key_response_of_xml ~error_deserializer
-
-  let request context (request : create_access_key_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_access_key_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateAccountAlias = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_account_alias_request) -> [])
-      ~input_serializer:(fun (request : create_account_alias_request) ->
-        create_account_alias_request_to_query [] request)
-      ~action:"CreateAccountAlias" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : create_account_alias_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_account_alias_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateDelegationRequest = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_delegation_request_request) -> [])
-      ~input_serializer:(fun (request : create_delegation_request_request) ->
-        create_delegation_request_request_to_query [] request)
-      ~action:"CreateDelegationRequest" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:create_delegation_request_response_of_xml ~error_deserializer
-
-  let request context (request : create_delegation_request_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_delegation_request_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateGroup = struct
-  let error_to_string = function
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_group_request) -> [])
-      ~input_serializer:(fun (request : create_group_request) ->
-        create_group_request_to_query [] request)
-      ~action:"CreateGroup" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:create_group_response_of_xml ~error_deserializer
-
-  let request context (request : create_group_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateInstanceProfile = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_instance_profile_request) -> [])
-      ~input_serializer:(fun (request : create_instance_profile_request) ->
-        create_instance_profile_request_to_query [] request)
-      ~action:"CreateInstanceProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:create_instance_profile_response_of_xml ~error_deserializer
-
-  let request context (request : create_instance_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_instance_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateLoginProfile = struct
-  let error_to_string = function
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PasswordPolicyViolationException _ -> "com.amazonaws.iam#PasswordPolicyViolationException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PasswordPolicyViolation" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:password_policy_violation_exception_of_xml
-        with
-        | Ok s -> `PasswordPolicyViolationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_login_profile_request) -> [])
-      ~input_serializer:(fun (request : create_login_profile_request) ->
-        create_login_profile_request_to_query [] request)
-      ~action:"CreateLoginProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:create_login_profile_response_of_xml ~error_deserializer
-
-  let request context (request : create_login_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_login_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateOpenIDConnectProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `OpenIdIdpCommunicationErrorException _ ->
-        "com.amazonaws.iam#OpenIdIdpCommunicationErrorException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "OpenIdIdpCommunicationError" -> (
         match
@@ -946,376 +176,12 @@ module CreateOpenIDConnectProvider = struct
         with
         | Ok s -> `OpenIdIdpCommunicationErrorException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_open_id_connect_provider_request) -> [])
-      ~input_serializer:(fun (request : create_open_id_connect_provider_request) ->
-        create_open_id_connect_provider_request_to_query [] request)
-      ~action:"CreateOpenIDConnectProvider"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:create_open_id_connect_provider_response_of_xml ~error_deserializer
-
-  let request context (request : create_open_id_connect_provider_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_open_id_connect_provider_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreatePolicy = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "MalformedPolicyDocument" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:malformed_policy_document_exception_of_xml
         with
         | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_policy_request) -> [])
-      ~input_serializer:(fun (request : create_policy_request) ->
-        create_policy_request_to_query [] request)
-      ~action:"CreatePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:create_policy_response_of_xml ~error_deserializer
-
-  let request context (request : create_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreatePolicyVersion = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedPolicyDocument" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_policy_document_exception_of_xml
-        with
-        | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_policy_version_request) -> [])
-      ~input_serializer:(fun (request : create_policy_version_request) ->
-        create_policy_version_request_to_query [] request)
-      ~action:"CreatePolicyVersion" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:create_policy_version_response_of_xml ~error_deserializer
-
-  let request context (request : create_policy_version_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_policy_version_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateRole = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedPolicyDocument" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_policy_document_exception_of_xml
-        with
-        | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_role_request) -> [])
-      ~input_serializer:(fun (request : create_role_request) ->
-        create_role_request_to_query [] request)
-      ~action:"CreateRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:create_role_response_of_xml ~error_deserializer
-
-  let request context (request : create_role_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_role_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateSAMLProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_saml_provider_request) -> [])
-      ~input_serializer:(fun (request : create_saml_provider_request) ->
-        create_saml_provider_request_to_query [] request)
-      ~action:"CreateSAMLProvider" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:create_saml_provider_response_of_xml ~error_deserializer
-
-  let request context (request : create_saml_provider_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_saml_provider_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateServiceLinkedRole = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_service_linked_role_request) -> [])
-      ~input_serializer:(fun (request : create_service_linked_role_request) ->
-        create_service_linked_role_request_to_query [] request)
-      ~action:"CreateServiceLinkedRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:create_service_linked_role_response_of_xml ~error_deserializer
-
-  let request context (request : create_service_linked_role_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_service_linked_role_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateServiceSpecificCredential = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceNotSupportedException _ -> "com.amazonaws.iam#ServiceNotSupportedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "NotSupportedService" -> (
         match
@@ -1324,384 +190,6 @@ module CreateServiceSpecificCredential = struct
         with
         | Ok s -> `ServiceNotSupportedException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_service_specific_credential_request) -> [])
-      ~input_serializer:(fun (request : create_service_specific_credential_request) ->
-        create_service_specific_credential_request_to_query [] request)
-      ~action:"CreateServiceSpecificCredential"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:create_service_specific_credential_response_of_xml ~error_deserializer
-
-  let request context (request : create_service_specific_credential_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_service_specific_credential_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateUser = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_user_request) -> [])
-      ~input_serializer:(fun (request : create_user_request) ->
-        create_user_request_to_query [] request)
-      ~action:"CreateUser" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:create_user_response_of_xml ~error_deserializer
-
-  let request context (request : create_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_user_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateVirtualMFADevice = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_virtual_mfa_device_request) -> [])
-      ~input_serializer:(fun (request : create_virtual_mfa_device_request) ->
-        create_virtual_mfa_device_request_to_query [] request)
-      ~action:"CreateVirtualMFADevice" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:create_virtual_mfa_device_response_of_xml ~error_deserializer
-
-  let request context (request : create_virtual_mfa_device_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_virtual_mfa_device_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeactivateMFADevice = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityTemporarilyUnmodifiableException _ ->
-        "com.amazonaws.iam#EntityTemporarilyUnmodifiableException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityTemporarilyUnmodifiable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_temporarily_unmodifiable_exception_of_xml
-        with
-        | Ok s -> `EntityTemporarilyUnmodifiableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : deactivate_mfa_device_request) -> [])
-      ~input_serializer:(fun (request : deactivate_mfa_device_request) ->
-        deactivate_mfa_device_request_to_query [] request)
-      ~action:"DeactivateMFADevice" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : deactivate_mfa_device_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : deactivate_mfa_device_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAccessKey = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_access_key_request) -> [])
-      ~input_serializer:(fun (request : delete_access_key_request) ->
-        delete_access_key_request_to_query [] request)
-      ~action:"DeleteAccessKey" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_access_key_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_access_key_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAccountAlias = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_account_alias_request) -> [])
-      ~input_serializer:(fun (request : delete_account_alias_request) ->
-        delete_account_alias_request_to_query [] request)
-      ~action:"DeleteAccountAlias" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_account_alias_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_account_alias_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAccountPasswordPolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
-      ~action:"DeleteAccountPasswordPolicy"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteGroup = struct
-  let error_to_string = function
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "DeleteConflict" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -1709,1231 +197,6 @@ module DeleteGroup = struct
         with
         | Ok s -> `DeleteConflictException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_group_request) -> [])
-      ~input_serializer:(fun (request : delete_group_request) ->
-        delete_group_request_to_query [] request)
-      ~action:"DeleteGroup" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_group_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteGroupPolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_group_policy_request) -> [])
-      ~input_serializer:(fun (request : delete_group_policy_request) ->
-        delete_group_policy_request_to_query [] request)
-      ~action:"DeleteGroupPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_group_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_group_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteInstanceProfile = struct
-  let error_to_string = function
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DeleteConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_conflict_exception_of_xml
-        with
-        | Ok s -> `DeleteConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_instance_profile_request) -> [])
-      ~input_serializer:(fun (request : delete_instance_profile_request) ->
-        delete_instance_profile_request_to_query [] request)
-      ~action:"DeleteInstanceProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_instance_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_instance_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteLoginProfile = struct
-  let error_to_string = function
-    | `EntityTemporarilyUnmodifiableException _ ->
-        "com.amazonaws.iam#EntityTemporarilyUnmodifiableException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "EntityTemporarilyUnmodifiable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_temporarily_unmodifiable_exception_of_xml
-        with
-        | Ok s -> `EntityTemporarilyUnmodifiableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_login_profile_request) -> [])
-      ~input_serializer:(fun (request : delete_login_profile_request) ->
-        delete_login_profile_request_to_query [] request)
-      ~action:"DeleteLoginProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_login_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_login_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteOpenIDConnectProvider = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_open_id_connect_provider_request) -> [])
-      ~input_serializer:(fun (request : delete_open_id_connect_provider_request) ->
-        delete_open_id_connect_provider_request_to_query [] request)
-      ~action:"DeleteOpenIDConnectProvider"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_open_id_connect_provider_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_open_id_connect_provider_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeletePolicy = struct
-  let error_to_string = function
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DeleteConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_conflict_exception_of_xml
-        with
-        | Ok s -> `DeleteConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_policy_request) -> [])
-      ~input_serializer:(fun (request : delete_policy_request) ->
-        delete_policy_request_to_query [] request)
-      ~action:"DeletePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeletePolicyVersion = struct
-  let error_to_string = function
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DeleteConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_conflict_exception_of_xml
-        with
-        | Ok s -> `DeleteConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_policy_version_request) -> [])
-      ~input_serializer:(fun (request : delete_policy_version_request) ->
-        delete_policy_version_request_to_query [] request)
-      ~action:"DeletePolicyVersion" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_policy_version_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_policy_version_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteRole = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DeleteConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_conflict_exception_of_xml
-        with
-        | Ok s -> `DeleteConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_role_request) -> [])
-      ~input_serializer:(fun (request : delete_role_request) ->
-        delete_role_request_to_query [] request)
-      ~action:"DeleteRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_role_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_role_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteRolePermissionsBoundary = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_role_permissions_boundary_request) -> [])
-      ~input_serializer:(fun (request : delete_role_permissions_boundary_request) ->
-        delete_role_permissions_boundary_request_to_query [] request)
-      ~action:"DeleteRolePermissionsBoundary"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_role_permissions_boundary_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_role_permissions_boundary_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteRolePolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_role_policy_request) -> [])
-      ~input_serializer:(fun (request : delete_role_policy_request) ->
-        delete_role_policy_request_to_query [] request)
-      ~action:"DeleteRolePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_role_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_role_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteSAMLProvider = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_saml_provider_request) -> [])
-      ~input_serializer:(fun (request : delete_saml_provider_request) ->
-        delete_saml_provider_request_to_query [] request)
-      ~action:"DeleteSAMLProvider" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_saml_provider_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_saml_provider_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteSSHPublicKey = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_ssh_public_key_request) -> [])
-      ~input_serializer:(fun (request : delete_ssh_public_key_request) ->
-        delete_ssh_public_key_request_to_query [] request)
-      ~action:"DeleteSSHPublicKey" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_ssh_public_key_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_ssh_public_key_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteServerCertificate = struct
-  let error_to_string = function
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DeleteConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_conflict_exception_of_xml
-        with
-        | Ok s -> `DeleteConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_server_certificate_request) -> [])
-      ~input_serializer:(fun (request : delete_server_certificate_request) ->
-        delete_server_certificate_request_to_query [] request)
-      ~action:"DeleteServerCertificate" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_server_certificate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_server_certificate_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteServiceLinkedRole = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_service_linked_role_request) -> [])
-      ~input_serializer:(fun (request : delete_service_linked_role_request) ->
-        delete_service_linked_role_request_to_query [] request)
-      ~action:"DeleteServiceLinkedRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:delete_service_linked_role_response_of_xml ~error_deserializer
-
-  let request context (request : delete_service_linked_role_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_service_linked_role_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteServiceSpecificCredential = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_service_specific_credential_request) -> [])
-      ~input_serializer:(fun (request : delete_service_specific_credential_request) ->
-        delete_service_specific_credential_request_to_query [] request)
-      ~action:"DeleteServiceSpecificCredential"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_service_specific_credential_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_service_specific_credential_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteSigningCertificate = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_signing_certificate_request) -> [])
-      ~input_serializer:(fun (request : delete_signing_certificate_request) ->
-        delete_signing_certificate_request_to_query [] request)
-      ~action:"DeleteSigningCertificate" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_signing_certificate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_signing_certificate_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteUser = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DeleteConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_conflict_exception_of_xml
-        with
-        | Ok s -> `DeleteConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_user_request) -> [])
-      ~input_serializer:(fun (request : delete_user_request) ->
-        delete_user_request_to_query [] request)
-      ~action:"DeleteUser" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_user_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteUserPermissionsBoundary = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_user_permissions_boundary_request) -> [])
-      ~input_serializer:(fun (request : delete_user_permissions_boundary_request) ->
-        delete_user_permissions_boundary_request_to_query [] request)
-      ~action:"DeleteUserPermissionsBoundary"
-      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_user_permissions_boundary_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_user_permissions_boundary_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteUserPolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_user_policy_request) -> [])
-      ~input_serializer:(fun (request : delete_user_policy_request) ->
-        delete_user_policy_request_to_query [] request)
-      ~action:"DeleteUserPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : delete_user_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_user_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteVirtualMFADevice = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `DeleteConflictException _ -> "com.amazonaws.iam#DeleteConflictException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DeleteConflict" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:delete_conflict_exception_of_xml
-        with
-        | Ok s -> `DeleteConflictException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : delete_virtual_mfa_device_request) -> [])
-      ~input_serializer:(fun (request : delete_virtual_mfa_device_request) ->
-        delete_virtual_mfa_device_request_to_query [] request)
-      ~action:"DeleteVirtualMFADevice" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
-      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
-      ~error_deserializer
-
-  let request context (request : delete_virtual_mfa_device_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_virtual_mfa_device_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DetachGroupPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : detach_group_policy_request) -> [])
-      ~input_serializer:(fun (request : detach_group_policy_request) ->
-        detach_group_policy_request_to_query [] request)
-      ~action:"DetachGroupPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : detach_group_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : detach_group_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DetachRolePolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : detach_role_policy_request) -> [])
-      ~input_serializer:(fun (request : detach_role_policy_request) ->
-        detach_role_policy_request_to_query [] request)
-      ~action:"DetachRolePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : detach_role_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : detach_role_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DetachUserPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : detach_user_policy_request) -> [])
-      ~input_serializer:(fun (request : detach_user_policy_request) ->
-        detach_user_policy_request_to_query [] request)
-      ~action:"DetachUserPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : detach_user_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : detach_user_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DisableOrganizationsRootCredentialsManagement = struct
-  let error_to_string = function
-    | `AccountNotManagementOrDelegatedAdministratorException _ ->
-        "com.amazonaws.iam#AccountNotManagementOrDelegatedAdministratorException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.iam#OrganizationNotFoundException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException"
-    | `ServiceAccessNotEnabledException _ -> "com.amazonaws.iam#ServiceAccessNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "AccountNotManagementOrDelegatedAdministratorException" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -2962,6 +225,1696 @@ module DisableOrganizationsRootCredentialsManagement = struct
         with
         | Ok s -> `ServiceAccessNotEnabledException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "FeatureDisabled" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:feature_disabled_exception_of_xml
+        with
+        | Ok s -> `FeatureDisabledException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidAuthenticationCode" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_authentication_code_exception_of_xml
+        with
+        | Ok s -> `InvalidAuthenticationCodeException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CallerIsNotManagementAccountException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:caller_is_not_management_account_exception_of_xml
+        with
+        | Ok s -> `CallerIsNotManagementAccountException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "FeatureEnabled" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:feature_enabled_exception_of_xml
+        with
+        | Ok s -> `FeatureEnabledException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ReportGenerationLimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:report_generation_limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `ReportGenerationLimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ReportExpired" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:credential_report_expired_exception_of_xml
+        with
+        | Ok s -> `CredentialReportExpiredException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ReportNotPresent" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:credential_report_not_present_exception_of_xml
+        with
+        | Ok s -> `CredentialReportNotPresentException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ReportInProgress" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:credential_report_not_ready_exception_of_xml
+        with
+        | Ok s -> `CredentialReportNotReadyException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "UnrecognizedPublicKeyEncoding" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:unrecognized_public_key_encoding_exception_of_xml
+        with
+        | Ok s -> `UnrecognizedPublicKeyEncodingException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "PolicyEvaluation" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:policy_evaluation_exception_of_xml
+        with
+        | Ok s -> `PolicyEvaluationException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DuplicateSSHPublicKey" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:duplicate_ssh_public_key_exception_of_xml
+        with
+        | Ok s -> `DuplicateSSHPublicKeyException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidPublicKey" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_public_key_exception_of_xml
+        with
+        | Ok s -> `InvalidPublicKeyException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "KeyPairMismatch" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:key_pair_mismatch_exception_of_xml
+        with
+        | Ok s -> `KeyPairMismatchException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "MalformedCertificate" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:malformed_certificate_exception_of_xml
+        with
+        | Ok s -> `MalformedCertificateException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DuplicateCertificate" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:duplicate_certificate_exception_of_xml
+        with
+        | Ok s -> `DuplicateCertificateException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidCertificate" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_certificate_exception_of_xml
+        with
+        | Ok s -> `InvalidCertificateException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AcceptDelegationRequest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : accept_delegation_request_request) -> [])
+      ~input_serializer:(fun (request : accept_delegation_request_request) ->
+        accept_delegation_request_request_to_query [] request)
+      ~action:"AcceptDelegationRequest" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : accept_delegation_request_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : accept_delegation_request_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AddClientIDToOpenIDConnectProvider = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_client_id_to_open_id_connect_provider_request) -> [])
+      ~input_serializer:(fun (request : add_client_id_to_open_id_connect_provider_request) ->
+        add_client_id_to_open_id_connect_provider_request_to_query [] request)
+      ~action:"AddClientIDToOpenIDConnectProvider"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : add_client_id_to_open_id_connect_provider_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_client_id_to_open_id_connect_provider_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AddRoleToInstanceProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_role_to_instance_profile_request) -> [])
+      ~input_serializer:(fun (request : add_role_to_instance_profile_request) ->
+        add_role_to_instance_profile_request_to_query [] request)
+      ~action:"AddRoleToInstanceProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : add_role_to_instance_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_role_to_instance_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AddUserToGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_user_to_group_request) -> [])
+      ~input_serializer:(fun (request : add_user_to_group_request) ->
+        add_user_to_group_request_to_query [] request)
+      ~action:"AddUserToGroup" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : add_user_to_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_user_to_group_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AssociateDelegationRequest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : associate_delegation_request_request) -> [])
+      ~input_serializer:(fun (request : associate_delegation_request_request) ->
+        associate_delegation_request_request_to_query [] request)
+      ~action:"AssociateDelegationRequest" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : associate_delegation_request_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : associate_delegation_request_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AttachGroupPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PolicyNotAttachableException of policy_not_attachable_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : attach_group_policy_request) -> [])
+      ~input_serializer:(fun (request : attach_group_policy_request) ->
+        attach_group_policy_request_to_query [] request)
+      ~action:"AttachGroupPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : attach_group_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : attach_group_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AttachRolePolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PolicyNotAttachableException of policy_not_attachable_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : attach_role_policy_request) -> [])
+      ~input_serializer:(fun (request : attach_role_policy_request) ->
+        attach_role_policy_request_to_query [] request)
+      ~action:"AttachRolePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : attach_role_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : attach_role_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AttachUserPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PolicyNotAttachableException of policy_not_attachable_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : attach_user_policy_request) -> [])
+      ~input_serializer:(fun (request : attach_user_policy_request) ->
+        attach_user_policy_request_to_query [] request)
+      ~action:"AttachUserPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : attach_user_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : attach_user_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ChangePassword = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `InvalidUserTypeException of invalid_user_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PasswordPolicyViolationException of password_policy_violation_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : change_password_request) -> [])
+      ~input_serializer:(fun (request : change_password_request) ->
+        change_password_request_to_query [] request)
+      ~action:"ChangePassword" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : change_password_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : change_password_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateAccessKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_access_key_request) -> [])
+      ~input_serializer:(fun (request : create_access_key_request) ->
+        create_access_key_request_to_query [] request)
+      ~action:"CreateAccessKey" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:create_access_key_response_of_xml ~error_deserializer
+
+  let request context (request : create_access_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_access_key_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateAccountAlias = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_account_alias_request) -> [])
+      ~input_serializer:(fun (request : create_account_alias_request) ->
+        create_account_alias_request_to_query [] request)
+      ~action:"CreateAccountAlias" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : create_account_alias_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_account_alias_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDelegationRequest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_delegation_request_request) -> [])
+      ~input_serializer:(fun (request : create_delegation_request_request) ->
+        create_delegation_request_request_to_query [] request)
+      ~action:"CreateDelegationRequest" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:create_delegation_request_response_of_xml ~error_deserializer
+
+  let request context (request : create_delegation_request_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_delegation_request_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_group_request) -> [])
+      ~input_serializer:(fun (request : create_group_request) ->
+        create_group_request_to_query [] request)
+      ~action:"CreateGroup" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:create_group_response_of_xml ~error_deserializer
+
+  let request context (request : create_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_group_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateInstanceProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_instance_profile_request) -> [])
+      ~input_serializer:(fun (request : create_instance_profile_request) ->
+        create_instance_profile_request_to_query [] request)
+      ~action:"CreateInstanceProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:create_instance_profile_response_of_xml ~error_deserializer
+
+  let request context (request : create_instance_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_instance_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateLoginProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PasswordPolicyViolationException of password_policy_violation_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_login_profile_request) -> [])
+      ~input_serializer:(fun (request : create_login_profile_request) ->
+        create_login_profile_request_to_query [] request)
+      ~action:"CreateLoginProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:create_login_profile_response_of_xml ~error_deserializer
+
+  let request context (request : create_login_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_login_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateOpenIDConnectProvider = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OpenIdIdpCommunicationErrorException of open_id_idp_communication_error_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_open_id_connect_provider_request) -> [])
+      ~input_serializer:(fun (request : create_open_id_connect_provider_request) ->
+        create_open_id_connect_provider_request_to_query [] request)
+      ~action:"CreateOpenIDConnectProvider"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:create_open_id_connect_provider_response_of_xml ~error_deserializer
+
+  let request context (request : create_open_id_connect_provider_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_open_id_connect_provider_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreatePolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_policy_request) -> [])
+      ~input_serializer:(fun (request : create_policy_request) ->
+        create_policy_request_to_query [] request)
+      ~action:"CreatePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:create_policy_response_of_xml ~error_deserializer
+
+  let request context (request : create_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreatePolicyVersion = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_policy_version_request) -> [])
+      ~input_serializer:(fun (request : create_policy_version_request) ->
+        create_policy_version_request_to_query [] request)
+      ~action:"CreatePolicyVersion" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:create_policy_version_response_of_xml ~error_deserializer
+
+  let request context (request : create_policy_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_policy_version_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateRole = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_role_request) -> [])
+      ~input_serializer:(fun (request : create_role_request) ->
+        create_role_request_to_query [] request)
+      ~action:"CreateRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:create_role_response_of_xml ~error_deserializer
+
+  let request context (request : create_role_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_role_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateSAMLProvider = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_saml_provider_request) -> [])
+      ~input_serializer:(fun (request : create_saml_provider_request) ->
+        create_saml_provider_request_to_query [] request)
+      ~action:"CreateSAMLProvider" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:create_saml_provider_response_of_xml ~error_deserializer
+
+  let request context (request : create_saml_provider_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_saml_provider_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateServiceLinkedRole = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_service_linked_role_request) -> [])
+      ~input_serializer:(fun (request : create_service_linked_role_request) ->
+        create_service_linked_role_request_to_query [] request)
+      ~action:"CreateServiceLinkedRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:create_service_linked_role_response_of_xml ~error_deserializer
+
+  let request context (request : create_service_linked_role_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_service_linked_role_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateServiceSpecificCredential = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceNotSupportedException of service_not_supported_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_service_specific_credential_request) -> [])
+      ~input_serializer:(fun (request : create_service_specific_credential_request) ->
+        create_service_specific_credential_request_to_query [] request)
+      ~action:"CreateServiceSpecificCredential"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:create_service_specific_credential_response_of_xml ~error_deserializer
+
+  let request context (request : create_service_specific_credential_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_service_specific_credential_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_user_request) -> [])
+      ~input_serializer:(fun (request : create_user_request) ->
+        create_user_request_to_query [] request)
+      ~action:"CreateUser" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:create_user_response_of_xml ~error_deserializer
+
+  let request context (request : create_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateVirtualMFADevice = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_virtual_mfa_device_request) -> [])
+      ~input_serializer:(fun (request : create_virtual_mfa_device_request) ->
+        create_virtual_mfa_device_request_to_query [] request)
+      ~action:"CreateVirtualMFADevice" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:create_virtual_mfa_device_response_of_xml ~error_deserializer
+
+  let request context (request : create_virtual_mfa_device_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_virtual_mfa_device_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeactivateMFADevice = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : deactivate_mfa_device_request) -> [])
+      ~input_serializer:(fun (request : deactivate_mfa_device_request) ->
+        deactivate_mfa_device_request_to_query [] request)
+      ~action:"DeactivateMFADevice" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : deactivate_mfa_device_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : deactivate_mfa_device_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAccessKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_access_key_request) -> [])
+      ~input_serializer:(fun (request : delete_access_key_request) ->
+        delete_access_key_request_to_query [] request)
+      ~action:"DeleteAccessKey" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_access_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_access_key_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAccountAlias = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_account_alias_request) -> [])
+      ~input_serializer:(fun (request : delete_account_alias_request) ->
+        delete_account_alias_request_to_query [] request)
+      ~action:"DeleteAccountAlias" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_account_alias_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_account_alias_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAccountPasswordPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request)
+      ~action:"DeleteAccountPasswordPolicy"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DeleteConflictException of delete_conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_group_request) -> [])
+      ~input_serializer:(fun (request : delete_group_request) ->
+        delete_group_request_to_query [] request)
+      ~action:"DeleteGroup" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_group_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteGroupPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_group_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_group_policy_request) ->
+        delete_group_policy_request_to_query [] request)
+      ~action:"DeleteGroupPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_group_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_group_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteInstanceProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DeleteConflictException of delete_conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_instance_profile_request) -> [])
+      ~input_serializer:(fun (request : delete_instance_profile_request) ->
+        delete_instance_profile_request_to_query [] request)
+      ~action:"DeleteInstanceProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_instance_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_instance_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteLoginProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_login_profile_request) -> [])
+      ~input_serializer:(fun (request : delete_login_profile_request) ->
+        delete_login_profile_request_to_query [] request)
+      ~action:"DeleteLoginProfile" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_login_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_login_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteOpenIDConnectProvider = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_open_id_connect_provider_request) -> [])
+      ~input_serializer:(fun (request : delete_open_id_connect_provider_request) ->
+        delete_open_id_connect_provider_request_to_query [] request)
+      ~action:"DeleteOpenIDConnectProvider"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_open_id_connect_provider_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_open_id_connect_provider_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeletePolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DeleteConflictException of delete_conflict_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_policy_request) ->
+        delete_policy_request_to_query [] request)
+      ~action:"DeletePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeletePolicyVersion = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DeleteConflictException of delete_conflict_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_policy_version_request) -> [])
+      ~input_serializer:(fun (request : delete_policy_version_request) ->
+        delete_policy_version_request_to_query [] request)
+      ~action:"DeletePolicyVersion" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_policy_version_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_policy_version_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteRole = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `DeleteConflictException of delete_conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_role_request) -> [])
+      ~input_serializer:(fun (request : delete_role_request) ->
+        delete_role_request_to_query [] request)
+      ~action:"DeleteRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_role_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_role_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteRolePermissionsBoundary = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_role_permissions_boundary_request) -> [])
+      ~input_serializer:(fun (request : delete_role_permissions_boundary_request) ->
+        delete_role_permissions_boundary_request_to_query [] request)
+      ~action:"DeleteRolePermissionsBoundary"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_role_permissions_boundary_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_role_permissions_boundary_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteRolePolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_role_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_role_policy_request) ->
+        delete_role_policy_request_to_query [] request)
+      ~action:"DeleteRolePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_role_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_role_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteSAMLProvider = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_saml_provider_request) -> [])
+      ~input_serializer:(fun (request : delete_saml_provider_request) ->
+        delete_saml_provider_request_to_query [] request)
+      ~action:"DeleteSAMLProvider" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_saml_provider_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_saml_provider_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteSSHPublicKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_ssh_public_key_request) -> [])
+      ~input_serializer:(fun (request : delete_ssh_public_key_request) ->
+        delete_ssh_public_key_request_to_query [] request)
+      ~action:"DeleteSSHPublicKey" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_ssh_public_key_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_ssh_public_key_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteServerCertificate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DeleteConflictException of delete_conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_server_certificate_request) -> [])
+      ~input_serializer:(fun (request : delete_server_certificate_request) ->
+        delete_server_certificate_request_to_query [] request)
+      ~action:"DeleteServerCertificate" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_server_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_server_certificate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteServiceLinkedRole = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_service_linked_role_request) -> [])
+      ~input_serializer:(fun (request : delete_service_linked_role_request) ->
+        delete_service_linked_role_request_to_query [] request)
+      ~action:"DeleteServiceLinkedRole" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:delete_service_linked_role_response_of_xml ~error_deserializer
+
+  let request context (request : delete_service_linked_role_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_service_linked_role_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteServiceSpecificCredential = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_service_specific_credential_request) -> [])
+      ~input_serializer:(fun (request : delete_service_specific_credential_request) ->
+        delete_service_specific_credential_request_to_query [] request)
+      ~action:"DeleteServiceSpecificCredential"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_service_specific_credential_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_service_specific_credential_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteSigningCertificate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_signing_certificate_request) -> [])
+      ~input_serializer:(fun (request : delete_signing_certificate_request) ->
+        delete_signing_certificate_request_to_query [] request)
+      ~action:"DeleteSigningCertificate" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_signing_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_signing_certificate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `DeleteConflictException of delete_conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_user_request) -> [])
+      ~input_serializer:(fun (request : delete_user_request) ->
+        delete_user_request_to_query [] request)
+      ~action:"DeleteUser" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteUserPermissionsBoundary = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_user_permissions_boundary_request) -> [])
+      ~input_serializer:(fun (request : delete_user_permissions_boundary_request) ->
+        delete_user_permissions_boundary_request_to_query [] request)
+      ~action:"DeleteUserPermissionsBoundary"
+      ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_user_permissions_boundary_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_user_permissions_boundary_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteUserPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_user_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_user_policy_request) ->
+        delete_user_policy_request_to_query [] request)
+      ~action:"DeleteUserPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : delete_user_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_user_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteVirtualMFADevice = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `DeleteConflictException of delete_conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : delete_virtual_mfa_device_request) -> [])
+      ~input_serializer:(fun (request : delete_virtual_mfa_device_request) ->
+        delete_virtual_mfa_device_request_to_query [] request)
+      ~action:"DeleteVirtualMFADevice" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/"
+      ~service ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
+
+  let request context (request : delete_virtual_mfa_device_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_virtual_mfa_device_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DetachGroupPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : detach_group_policy_request) -> [])
+      ~input_serializer:(fun (request : detach_group_policy_request) ->
+        detach_group_policy_request_to_query [] request)
+      ~action:"DetachGroupPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : detach_group_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : detach_group_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DetachRolePolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : detach_role_policy_request) -> [])
+      ~input_serializer:(fun (request : detach_role_policy_request) ->
+        detach_role_policy_request_to_query [] request)
+      ~action:"DetachRolePolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : detach_role_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : detach_role_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DetachUserPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : detach_user_policy_request) -> [])
+      ~input_serializer:(fun (request : detach_user_policy_request) ->
+        detach_user_policy_request_to_query [] request)
+      ~action:"DetachUserPolicy" ~xmlNamespace:"https://iam.amazonaws.com/doc/2010-05-08/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : detach_user_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : detach_user_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DisableOrganizationsRootCredentialsManagement = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountNotManagementOrDelegatedAdministratorException of
+      account_not_management_or_delegated_administrator_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2984,45 +1937,19 @@ module DisableOrganizationsRootCredentialsManagement = struct
 end
 
 module DisableOrganizationsRootSessions = struct
-  let error_to_string = function
-    | `AccountNotManagementOrDelegatedAdministratorException _ ->
-        "com.amazonaws.iam#AccountNotManagementOrDelegatedAdministratorException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.iam#OrganizationNotFoundException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException"
-    | `ServiceAccessNotEnabledException _ -> "com.amazonaws.iam#ServiceAccessNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountNotManagementOrDelegatedAdministratorException of
+      account_not_management_or_delegated_administrator_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountNotManagementOrDelegatedAdministratorException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_not_management_or_delegated_administrator_exception_of_xml
-        with
-        | Ok s -> `AccountNotManagementOrDelegatedAdministratorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_found_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotInAllFeaturesModeException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_in_all_features_mode_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotInAllFeaturesModeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceAccessNotEnabledException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_access_not_enabled_exception_of_xml
-        with
-        | Ok s -> `ServiceAccessNotEnabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3042,19 +1969,14 @@ module DisableOrganizationsRootSessions = struct
 end
 
 module DisableOutboundWebIdentityFederation = struct
-  let error_to_string = function
-    | `FeatureDisabledException _ -> "com.amazonaws.iam#FeatureDisabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureDisabledException of feature_disabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "FeatureDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:feature_disabled_exception_of_xml
-        with
-        | Ok s -> `FeatureDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3074,69 +1996,21 @@ module DisableOutboundWebIdentityFederation = struct
 end
 
 module EnableMFADevice = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `EntityTemporarilyUnmodifiableException _ ->
-        "com.amazonaws.iam#EntityTemporarilyUnmodifiableException"
-    | `InvalidAuthenticationCodeException _ ->
-        "com.amazonaws.iam#InvalidAuthenticationCodeException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityTemporarilyUnmodifiable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_temporarily_unmodifiable_exception_of_xml
-        with
-        | Ok s -> `EntityTemporarilyUnmodifiableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidAuthenticationCode" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_authentication_code_exception_of_xml
-        with
-        | Ok s -> `InvalidAuthenticationCodeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3155,54 +2029,20 @@ module EnableMFADevice = struct
 end
 
 module EnableOrganizationsRootCredentialsManagement = struct
-  let error_to_string = function
-    | `AccountNotManagementOrDelegatedAdministratorException _ ->
-        "com.amazonaws.iam#AccountNotManagementOrDelegatedAdministratorException"
-    | `CallerIsNotManagementAccountException _ ->
-        "com.amazonaws.iam#CallerIsNotManagementAccountException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.iam#OrganizationNotFoundException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException"
-    | `ServiceAccessNotEnabledException _ -> "com.amazonaws.iam#ServiceAccessNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountNotManagementOrDelegatedAdministratorException of
+      account_not_management_or_delegated_administrator_exception
+    | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountNotManagementOrDelegatedAdministratorException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_not_management_or_delegated_administrator_exception_of_xml
-        with
-        | Ok s -> `AccountNotManagementOrDelegatedAdministratorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CallerIsNotManagementAccountException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:caller_is_not_management_account_exception_of_xml
-        with
-        | Ok s -> `CallerIsNotManagementAccountException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_found_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotInAllFeaturesModeException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_in_all_features_mode_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotInAllFeaturesModeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceAccessNotEnabledException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_access_not_enabled_exception_of_xml
-        with
-        | Ok s -> `ServiceAccessNotEnabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3224,54 +2064,20 @@ module EnableOrganizationsRootCredentialsManagement = struct
 end
 
 module EnableOrganizationsRootSessions = struct
-  let error_to_string = function
-    | `AccountNotManagementOrDelegatedAdministratorException _ ->
-        "com.amazonaws.iam#AccountNotManagementOrDelegatedAdministratorException"
-    | `CallerIsNotManagementAccountException _ ->
-        "com.amazonaws.iam#CallerIsNotManagementAccountException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.iam#OrganizationNotFoundException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException"
-    | `ServiceAccessNotEnabledException _ -> "com.amazonaws.iam#ServiceAccessNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountNotManagementOrDelegatedAdministratorException of
+      account_not_management_or_delegated_administrator_exception
+    | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountNotManagementOrDelegatedAdministratorException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_not_management_or_delegated_administrator_exception_of_xml
-        with
-        | Ok s -> `AccountNotManagementOrDelegatedAdministratorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CallerIsNotManagementAccountException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:caller_is_not_management_account_exception_of_xml
-        with
-        | Ok s -> `CallerIsNotManagementAccountException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_found_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotInAllFeaturesModeException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_in_all_features_mode_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotInAllFeaturesModeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceAccessNotEnabledException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_access_not_enabled_exception_of_xml
-        with
-        | Ok s -> `ServiceAccessNotEnabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3291,19 +2097,14 @@ module EnableOrganizationsRootSessions = struct
 end
 
 module EnableOutboundWebIdentityFederation = struct
-  let error_to_string = function
-    | `FeatureEnabledException _ -> "com.amazonaws.iam#FeatureEnabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureEnabledException of feature_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "FeatureEnabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:feature_enabled_exception_of_xml
-        with
-        | Ok s -> `FeatureEnabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3324,27 +2125,16 @@ module EnableOutboundWebIdentityFederation = struct
 end
 
 module GenerateCredentialReport = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3363,20 +2153,15 @@ module GenerateCredentialReport = struct
 end
 
 module GenerateOrganizationsAccessReport = struct
-  let error_to_string = function
-    | `ReportGenerationLimitExceededException _ ->
-        "com.amazonaws.iam#ReportGenerationLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ReportGenerationLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:report_generation_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `ReportGenerationLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3396,27 +2181,16 @@ module GenerateOrganizationsAccessReport = struct
 end
 
 module GenerateServiceLastAccessedDetails = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3437,9 +2211,11 @@ module GenerateServiceLastAccessedDetails = struct
 end
 
 module GetAccessKeyLastUsed = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3458,19 +2234,14 @@ module GetAccessKeyLastUsed = struct
 end
 
 module GetAccountAuthorizationDetails = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3507,27 +2278,16 @@ module GetAccountAuthorizationDetails = struct
 end
 
 module GetAccountPasswordPolicy = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3546,19 +2306,14 @@ module GetAccountPasswordPolicy = struct
 end
 
 module GetAccountSummary = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3577,19 +2332,14 @@ module GetAccountSummary = struct
 end
 
 module GetContextKeysForCustomPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3609,27 +2359,16 @@ module GetContextKeysForCustomPolicy = struct
 end
 
 module GetContextKeysForPrincipalPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3649,44 +2388,18 @@ module GetContextKeysForPrincipalPolicy = struct
 end
 
 module GetCredentialReport = struct
-  let error_to_string = function
-    | `CredentialReportExpiredException _ -> "com.amazonaws.iam#CredentialReportExpiredException"
-    | `CredentialReportNotPresentException _ ->
-        "com.amazonaws.iam#CredentialReportNotPresentException"
-    | `CredentialReportNotReadyException _ -> "com.amazonaws.iam#CredentialReportNotReadyException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CredentialReportExpiredException of credential_report_expired_exception
+    | `CredentialReportNotPresentException of credential_report_not_present_exception
+    | `CredentialReportNotReadyException of credential_report_not_ready_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ReportExpired" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:credential_report_expired_exception_of_xml
-        with
-        | Ok s -> `CredentialReportExpiredException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ReportNotPresent" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:credential_report_not_present_exception_of_xml
-        with
-        | Ok s -> `CredentialReportNotPresentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ReportInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:credential_report_not_ready_exception_of_xml
-        with
-        | Ok s -> `CredentialReportNotReadyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3705,27 +2418,16 @@ module GetCredentialReport = struct
 end
 
 module GetDelegationRequest = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3744,27 +2446,16 @@ module GetDelegationRequest = struct
 end
 
 module GetGroup = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3799,27 +2490,16 @@ module GetGroup = struct
 end
 
 module GetGroupPolicy = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3838,35 +2518,17 @@ module GetGroupPolicy = struct
 end
 
 module GetHumanReadableSummary = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3885,27 +2547,16 @@ module GetHumanReadableSummary = struct
 end
 
 module GetInstanceProfile = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3924,27 +2575,16 @@ module GetInstanceProfile = struct
 end
 
 module GetLoginProfile = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3963,27 +2603,16 @@ module GetLoginProfile = struct
 end
 
 module GetMFADevice = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4002,35 +2631,17 @@ module GetMFADevice = struct
 end
 
 module GetOpenIDConnectProvider = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4049,19 +2660,14 @@ module GetOpenIDConnectProvider = struct
 end
 
 module GetOrganizationsAccessReport = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4081,19 +2687,14 @@ module GetOrganizationsAccessReport = struct
 end
 
 module GetOutboundWebIdentityFederationInfo = struct
-  let error_to_string = function
-    | `FeatureDisabledException _ -> "com.amazonaws.iam#FeatureDisabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureDisabledException of feature_disabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "FeatureDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:feature_disabled_exception_of_xml
-        with
-        | Ok s -> `FeatureDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4114,35 +2715,17 @@ module GetOutboundWebIdentityFederationInfo = struct
 end
 
 module GetPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4161,35 +2744,17 @@ module GetPolicy = struct
 end
 
 module GetPolicyVersion = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4208,27 +2773,16 @@ module GetPolicyVersion = struct
 end
 
 module GetRole = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4246,27 +2800,16 @@ module GetRole = struct
 end
 
 module GetRolePolicy = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4285,35 +2828,17 @@ module GetRolePolicy = struct
 end
 
 module GetSAMLProvider = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4332,28 +2857,16 @@ module GetSAMLProvider = struct
 end
 
 module GetSSHPublicKey = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `UnrecognizedPublicKeyEncodingException _ ->
-        "com.amazonaws.iam#UnrecognizedPublicKeyEncodingException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnrecognizedPublicKeyEncoding" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unrecognized_public_key_encoding_exception_of_xml
-        with
-        | Ok s -> `UnrecognizedPublicKeyEncodingException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4372,27 +2885,16 @@ module GetSSHPublicKey = struct
 end
 
 module GetServerCertificate = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4411,27 +2913,16 @@ module GetServerCertificate = struct
 end
 
 module GetServiceLastAccessedDetails = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4451,27 +2942,16 @@ module GetServiceLastAccessedDetails = struct
 end
 
 module GetServiceLastAccessedDetailsWithEntities = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4493,35 +2973,17 @@ module GetServiceLastAccessedDetailsWithEntities = struct
 end
 
 module GetServiceLinkedRoleDeletionStatus = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4542,27 +3004,16 @@ module GetServiceLinkedRoleDeletionStatus = struct
 end
 
 module GetUser = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4580,27 +3031,16 @@ module GetUser = struct
 end
 
 module GetUserPolicy = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4619,27 +3059,16 @@ module GetUserPolicy = struct
 end
 
 module ListAccessKeys = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4676,19 +3105,14 @@ module ListAccessKeys = struct
 end
 
 module ListAccountAliases = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4725,35 +3149,17 @@ module ListAccountAliases = struct
 end
 
 module ListAttachedGroupPolicies = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4792,35 +3198,17 @@ module ListAttachedGroupPolicies = struct
 end
 
 module ListAttachedRolePolicies = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4859,35 +3247,17 @@ module ListAttachedRolePolicies = struct
 end
 
 module ListAttachedUserPolicies = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4926,35 +3296,17 @@ module ListAttachedUserPolicies = struct
 end
 
 module ListDelegationRequests = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -4973,35 +3325,17 @@ module ListDelegationRequests = struct
 end
 
 module ListEntitiesForPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5037,27 +3371,16 @@ module ListEntitiesForPolicy = struct
 end
 
 module ListGroupPolicies = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5094,19 +3417,14 @@ module ListGroupPolicies = struct
 end
 
 module ListGroups = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5142,27 +3460,16 @@ module ListGroups = struct
 end
 
 module ListGroupsForUser = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5199,27 +3506,16 @@ module ListGroupsForUser = struct
 end
 
 module ListInstanceProfileTags = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5258,19 +3554,14 @@ module ListInstanceProfileTags = struct
 end
 
 module ListInstanceProfiles = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5307,27 +3598,16 @@ module ListInstanceProfiles = struct
 end
 
 module ListInstanceProfilesForRole = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5367,35 +3647,17 @@ module ListInstanceProfilesForRole = struct
 end
 
 module ListMFADeviceTags = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5432,27 +3694,16 @@ module ListMFADeviceTags = struct
 end
 
 module ListMFADevices = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5489,35 +3740,17 @@ module ListMFADevices = struct
 end
 
 module ListOpenIDConnectProviderTags = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5557,19 +3790,14 @@ module ListOpenIDConnectProviderTags = struct
 end
 
 module ListOpenIDConnectProviders = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5589,45 +3817,19 @@ module ListOpenIDConnectProviders = struct
 end
 
 module ListOrganizationsFeatures = struct
-  let error_to_string = function
-    | `AccountNotManagementOrDelegatedAdministratorException _ ->
-        "com.amazonaws.iam#AccountNotManagementOrDelegatedAdministratorException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.iam#OrganizationNotFoundException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException"
-    | `ServiceAccessNotEnabledException _ -> "com.amazonaws.iam#ServiceAccessNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccountNotManagementOrDelegatedAdministratorException of
+      account_not_management_or_delegated_administrator_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AccountNotManagementOrDelegatedAdministratorException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:account_not_management_or_delegated_administrator_exception_of_xml
-        with
-        | Ok s -> `AccountNotManagementOrDelegatedAdministratorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_found_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OrganizationNotInAllFeaturesModeException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:organization_not_in_all_features_mode_exception_of_xml
-        with
-        | Ok s -> `OrganizationNotInAllFeaturesModeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceAccessNotEnabledException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_access_not_enabled_exception_of_xml
-        with
-        | Ok s -> `ServiceAccessNotEnabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5646,19 +3848,14 @@ module ListOrganizationsFeatures = struct
 end
 
 module ListPolicies = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5694,27 +3891,16 @@ module ListPolicies = struct
 end
 
 module ListPoliciesGrantingServiceAccess = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5734,35 +3920,17 @@ module ListPoliciesGrantingServiceAccess = struct
 end
 
 module ListPolicyTags = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5799,35 +3967,17 @@ module ListPolicyTags = struct
 end
 
 module ListPolicyVersions = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5864,27 +4014,16 @@ module ListPolicyVersions = struct
 end
 
 module ListRolePolicies = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5921,27 +4060,16 @@ module ListRolePolicies = struct
 end
 
 module ListRoleTags = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -5978,19 +4106,14 @@ module ListRoleTags = struct
 end
 
 module ListRoles = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6026,35 +4149,17 @@ module ListRoles = struct
 end
 
 module ListSAMLProviderTags = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6093,19 +4198,14 @@ module ListSAMLProviderTags = struct
 end
 
 module ListSAMLProviders = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6124,19 +4224,14 @@ module ListSAMLProviders = struct
 end
 
 module ListSSHPublicKeys = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6173,27 +4268,16 @@ module ListSSHPublicKeys = struct
 end
 
 module ListServerCertificateTags = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6232,19 +4316,14 @@ module ListServerCertificateTags = struct
 end
 
 module ListServerCertificates = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6283,27 +4362,16 @@ module ListServerCertificates = struct
 end
 
 module ListServiceSpecificCredentials = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceNotSupportedException _ -> "com.amazonaws.iam#ServiceNotSupportedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceNotSupportedException of service_not_supported_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotSupportedService" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_not_supported_exception_of_xml
-        with
-        | Ok s -> `ServiceNotSupportedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6323,27 +4391,16 @@ module ListServiceSpecificCredentials = struct
 end
 
 module ListSigningCertificates = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6382,27 +4439,16 @@ module ListSigningCertificates = struct
 end
 
 module ListUserPolicies = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6439,27 +4485,16 @@ module ListUserPolicies = struct
 end
 
 module ListUserTags = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6496,19 +4531,14 @@ module ListUserTags = struct
 end
 
 module ListUsers = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6544,9 +4574,11 @@ module ListUsers = struct
 end
 
 module ListVirtualMFADevices = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6585,43 +4617,18 @@ module ListVirtualMFADevices = struct
 end
 
 module PutGroupPolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedPolicyDocument" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_policy_document_exception_of_xml
-        with
-        | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6640,51 +4647,19 @@ module PutGroupPolicy = struct
 end
 
 module PutRolePermissionsBoundary = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PolicyNotAttachableException _ -> "com.amazonaws.iam#PolicyNotAttachableException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PolicyNotAttachableException of policy_not_attachable_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyNotAttachable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_not_attachable_exception_of_xml
-        with
-        | Ok s -> `PolicyNotAttachableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6704,51 +4679,19 @@ module PutRolePermissionsBoundary = struct
 end
 
 module PutRolePolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedPolicyDocument" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_policy_document_exception_of_xml
-        with
-        | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6767,43 +4710,18 @@ module PutRolePolicy = struct
 end
 
 module PutUserPermissionsBoundary = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PolicyNotAttachableException _ -> "com.amazonaws.iam#PolicyNotAttachableException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PolicyNotAttachableException of policy_not_attachable_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyNotAttachable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_not_attachable_exception_of_xml
-        with
-        | Ok s -> `PolicyNotAttachableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6823,43 +4741,18 @@ module PutUserPermissionsBoundary = struct
 end
 
 module PutUserPolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedPolicyDocument" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_policy_document_exception_of_xml
-        with
-        | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6878,43 +4771,18 @@ module PutUserPolicy = struct
 end
 
 module RejectDelegationRequest = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6934,43 +4802,18 @@ module RejectDelegationRequest = struct
 end
 
 module RemoveClientIDFromOpenIDConnectProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -6991,43 +4834,18 @@ module RemoveClientIDFromOpenIDConnectProvider = struct
 end
 
 module RemoveRoleFromInstanceProfile = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7047,35 +4865,17 @@ module RemoveRoleFromInstanceProfile = struct
 end
 
 module RemoveUserFromGroup = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7095,19 +4895,14 @@ module RemoveUserFromGroup = struct
 end
 
 module ResetServiceSpecificCredential = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7127,52 +4922,19 @@ module ResetServiceSpecificCredential = struct
 end
 
 module ResyncMFADevice = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidAuthenticationCodeException _ ->
-        "com.amazonaws.iam#InvalidAuthenticationCodeException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidAuthenticationCode" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_authentication_code_exception_of_xml
-        with
-        | Ok s -> `InvalidAuthenticationCodeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7191,43 +4953,18 @@ module ResyncMFADevice = struct
 end
 
 module SendDelegationToken = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7247,43 +4984,18 @@ module SendDelegationToken = struct
 end
 
 module SetDefaultPolicyVersion = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7303,19 +5015,14 @@ module SetDefaultPolicyVersion = struct
 end
 
 module SetSecurityTokenServicePreferences = struct
-  let error_to_string = function
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7335,27 +5042,16 @@ module SetSecurityTokenServicePreferences = struct
 end
 
 module SimulateCustomPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `PolicyEvaluationException _ -> "com.amazonaws.iam#PolicyEvaluationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `PolicyEvaluationException of policy_evaluation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyEvaluation" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_evaluation_exception_of_xml
-        with
-        | Ok s -> `PolicyEvaluationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7392,35 +5088,17 @@ module SimulateCustomPolicy = struct
 end
 
 module SimulatePrincipalPolicy = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PolicyEvaluationException _ -> "com.amazonaws.iam#PolicyEvaluationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PolicyEvaluationException of policy_evaluation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyEvaluation" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_evaluation_exception_of_xml
-        with
-        | Ok s -> `PolicyEvaluationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7457,51 +5135,19 @@ module SimulatePrincipalPolicy = struct
 end
 
 module TagInstanceProfile = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7521,51 +5167,19 @@ module TagInstanceProfile = struct
 end
 
 module TagMFADevice = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7584,51 +5198,19 @@ module TagMFADevice = struct
 end
 
 module TagOpenIDConnectProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7648,51 +5230,19 @@ module TagOpenIDConnectProvider = struct
 end
 
 module TagPolicy = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7711,51 +5261,19 @@ module TagPolicy = struct
 end
 
 module TagRole = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7773,51 +5291,19 @@ module TagRole = struct
 end
 
 module TagSAMLProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7836,51 +5322,19 @@ module TagSAMLProvider = struct
 end
 
 module TagServerCertificate = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7900,51 +5354,19 @@ module TagServerCertificate = struct
 end
 
 module TagUser = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -7962,43 +5384,18 @@ module TagUser = struct
 end
 
 module UntagInstanceProfile = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8018,43 +5415,18 @@ module UntagInstanceProfile = struct
 end
 
 module UntagMFADevice = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8073,43 +5445,18 @@ module UntagMFADevice = struct
 end
 
 module UntagOpenIDConnectProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8129,43 +5476,18 @@ module UntagOpenIDConnectProvider = struct
 end
 
 module UntagPolicy = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8184,35 +5506,17 @@ module UntagPolicy = struct
 end
 
 module UntagRole = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8231,43 +5535,18 @@ module UntagRole = struct
 end
 
 module UntagSAMLProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8286,43 +5565,18 @@ module UntagSAMLProvider = struct
 end
 
 module UntagServerCertificate = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8342,35 +5596,17 @@ module UntagServerCertificate = struct
 end
 
 module UntagUser = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8389,43 +5625,18 @@ module UntagUser = struct
 end
 
 module UpdateAccessKey = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8444,43 +5655,18 @@ module UpdateAccessKey = struct
 end
 
 module UpdateAccountPasswordPolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedPolicyDocument" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_policy_document_exception_of_xml
-        with
-        | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8500,51 +5686,19 @@ module UpdateAccountPasswordPolicy = struct
 end
 
 module UpdateAssumeRolePolicy = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.iam#MalformedPolicyDocumentException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedPolicyDocument" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_policy_document_exception_of_xml
-        with
-        | Ok s -> `MalformedPolicyDocumentException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8564,43 +5718,18 @@ module UpdateAssumeRolePolicy = struct
 end
 
 module UpdateDelegationRequest = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8620,43 +5749,18 @@ module UpdateDelegationRequest = struct
 end
 
 module UpdateGroup = struct
-  let error_to_string = function
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8675,52 +5779,19 @@ module UpdateGroup = struct
 end
 
 module UpdateLoginProfile = struct
-  let error_to_string = function
-    | `EntityTemporarilyUnmodifiableException _ ->
-        "com.amazonaws.iam#EntityTemporarilyUnmodifiableException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `PasswordPolicyViolationException _ -> "com.amazonaws.iam#PasswordPolicyViolationException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PasswordPolicyViolationException of password_policy_violation_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "EntityTemporarilyUnmodifiable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_temporarily_unmodifiable_exception_of_xml
-        with
-        | Ok s -> `EntityTemporarilyUnmodifiableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PasswordPolicyViolation" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:password_policy_violation_exception_of_xml
-        with
-        | Ok s -> `PasswordPolicyViolationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8740,43 +5811,18 @@ module UpdateLoginProfile = struct
 end
 
 module UpdateOpenIDConnectProviderThumbprint = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8796,35 +5842,17 @@ module UpdateOpenIDConnectProviderThumbprint = struct
 end
 
 module UpdateRole = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8843,35 +5871,17 @@ module UpdateRole = struct
 end
 
 module UpdateRoleDescription = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.iam#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnmodifiableEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unmodifiable_entity_exception_of_xml
-        with
-        | Ok s -> `UnmodifiableEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8890,51 +5900,19 @@ module UpdateRoleDescription = struct
 end
 
 module UpdateSAMLProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8953,27 +5931,16 @@ module UpdateSAMLProvider = struct
 end
 
 module UpdateSSHPublicKey = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -8993,43 +5960,18 @@ module UpdateSSHPublicKey = struct
 end
 
 module UpdateServerCertificate = struct
-  let error_to_string = function
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -9049,19 +5991,14 @@ module UpdateServerCertificate = struct
 end
 
 module UpdateServiceSpecificCredential = struct
-  let error_to_string = function
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -9081,43 +6018,18 @@ module UpdateServiceSpecificCredential = struct
 end
 
 module UpdateSigningCertificate = struct
-  let error_to_string = function
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -9137,60 +6049,20 @@ module UpdateSigningCertificate = struct
 end
 
 module UpdateUser = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `EntityTemporarilyUnmodifiableException _ ->
-        "com.amazonaws.iam#EntityTemporarilyUnmodifiableException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityTemporarilyUnmodifiable" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_temporarily_unmodifiable_exception_of_xml
-        with
-        | Ok s -> `EntityTemporarilyUnmodifiableException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -9209,52 +6081,19 @@ module UpdateUser = struct
 end
 
 module UploadSSHPublicKey = struct
-  let error_to_string = function
-    | `DuplicateSSHPublicKeyException _ -> "com.amazonaws.iam#DuplicateSSHPublicKeyException"
-    | `InvalidPublicKeyException _ -> "com.amazonaws.iam#InvalidPublicKeyException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `UnrecognizedPublicKeyEncodingException _ ->
-        "com.amazonaws.iam#UnrecognizedPublicKeyEncodingException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DuplicateSSHPublicKeyException of duplicate_ssh_public_key_exception
+    | `InvalidPublicKeyException of invalid_public_key_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DuplicateSSHPublicKey" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_ssh_public_key_exception_of_xml
-        with
-        | Ok s -> `DuplicateSSHPublicKeyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidPublicKey" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_public_key_exception_of_xml
-        with
-        | Ok s -> `InvalidPublicKeyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnrecognizedPublicKeyEncoding" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unrecognized_public_key_encoding_exception_of_xml
-        with
-        | Ok s -> `UnrecognizedPublicKeyEncodingException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -9273,67 +6112,21 @@ module UploadSSHPublicKey = struct
 end
 
 module UploadServerCertificate = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidInputException _ -> "com.amazonaws.iam#InvalidInputException"
-    | `KeyPairMismatchException _ -> "com.amazonaws.iam#KeyPairMismatchException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedCertificateException _ -> "com.amazonaws.iam#MalformedCertificateException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidInputException of invalid_input_exception
+    | `KeyPairMismatchException of key_pair_mismatch_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedCertificateException of malformed_certificate_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInput" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_input_exception_of_xml
-        with
-        | Ok s -> `InvalidInputException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KeyPairMismatch" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:key_pair_mismatch_exception_of_xml
-        with
-        | Ok s -> `KeyPairMismatchException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedCertificate" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_certificate_exception_of_xml
-        with
-        | Ok s -> `MalformedCertificateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -9352,75 +6145,22 @@ module UploadServerCertificate = struct
 end
 
 module UploadSigningCertificate = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.iam#ConcurrentModificationException"
-    | `DuplicateCertificateException _ -> "com.amazonaws.iam#DuplicateCertificateException"
-    | `EntityAlreadyExistsException _ -> "com.amazonaws.iam#EntityAlreadyExistsException"
-    | `InvalidCertificateException _ -> "com.amazonaws.iam#InvalidCertificateException"
-    | `LimitExceededException _ -> "com.amazonaws.iam#LimitExceededException"
-    | `MalformedCertificateException _ -> "com.amazonaws.iam#MalformedCertificateException"
-    | `NoSuchEntityException _ -> "com.amazonaws.iam#NoSuchEntityException"
-    | `ServiceFailureException _ -> "com.amazonaws.iam#ServiceFailureException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `DuplicateCertificateException of duplicate_certificate_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `InvalidCertificateException of invalid_certificate_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedCertificateException of malformed_certificate_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentModification" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_modification_exception_of_xml
-        with
-        | Ok s -> `ConcurrentModificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateCertificate" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_certificate_exception_of_xml
-        with
-        | Ok s -> `DuplicateCertificateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EntityAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:entity_already_exists_exception_of_xml
-        with
-        | Ok s -> `EntityAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidCertificate" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_certificate_exception_of_xml
-        with
-        | Ok s -> `InvalidCertificateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "MalformedCertificate" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:malformed_certificate_exception_of_xml
-        with
-        | Ok s -> `MalformedCertificateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NoSuchEntity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:no_such_entity_exception_of_xml
-        with
-        | Ok s -> `NoSuchEntityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ServiceFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:service_failure_exception_of_xml
-        with
-        | Ok s -> `ServiceFailureException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

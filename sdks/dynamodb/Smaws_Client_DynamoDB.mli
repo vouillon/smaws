@@ -1536,43 +1536,78 @@ val make_batch_execute_statement_input :
   batch_execute_statement_input
 (** {1:operations Operations} *)
 
-module BatchExecuteStatement : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `RequestLimitExceeded of request_limit_exceeded
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
+    | `ReplicatedWriteConflictException of replicated_write_conflict_exception
+    | `BackupInUseException of backup_in_use_exception
+    | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TableInUseException of table_in_use_exception
+    | `TableNotFoundException of table_not_found_exception
+    | `GlobalTableAlreadyExistsException of global_table_already_exists_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `BackupNotFoundException of backup_not_found_exception
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `TransactionConflictException of transaction_conflict_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ExportNotFoundException of export_not_found_exception
+    | `GlobalTableNotFoundException of global_table_not_found_exception
+    | `ImportNotFoundException of import_not_found_exception
+    | `DuplicateItemException of duplicate_item_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `TransactionCanceledException of transaction_canceled_exception
+    | `TransactionInProgressException of transaction_in_progress_exception
+    | `ExportConflictException of export_conflict_exception
+    | `InvalidExportTimeException of invalid_export_time_exception
+    | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
+    | `ImportConflictException of import_conflict_exception
+    | `TableAlreadyExistsException of table_already_exists_exception
+    | `InvalidRestoreTimeException of invalid_restore_time_exception
+    | `ReplicaAlreadyExistsException of replica_already_exists_exception
+    | `ReplicaNotFoundException of replica_not_found_exception
+    | `IndexNotFoundException of index_not_found_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module BatchExecuteStatement : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_execute_statement_input,
       batch_execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_execute_statement_input ->
-    ( batch_execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (batch_execute_statement_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_execute_statement_input ->
     ( batch_execute_statement_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1590,55 +1625,30 @@ end
    }Error} field of the {!Types.type-batch_statement_response} for each statement."]
 
 module BatchGetItem : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( batch_get_item_input,
-      batch_get_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (batch_get_item_input, batch_get_item_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_item_input ->
-    ( batch_get_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (batch_get_item_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_item_input ->
-    ( batch_get_item_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (batch_get_item_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "The {!module-BatchGetItem} operation returns the attributes of one or more items from one or \
@@ -1685,7 +1695,7 @@ end
    multiple times."]
 
 module BatchWriteItem : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
@@ -1694,54 +1704,24 @@ module BatchWriteItem : sig
     | `ReplicatedWriteConflictException of replicated_write_conflict_exception
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_write_item_input,
-      batch_write_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_write_item_input, batch_write_item_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_write_item_input ->
-    ( batch_write_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (batch_write_item_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_write_item_input ->
-    ( batch_write_item_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (batch_write_item_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "The {!module-BatchWriteItem} operation puts or deletes multiple items in one or more tables. A \
@@ -1808,7 +1788,7 @@ end
    is 1024 bytes.}}"]
 
 module CreateBackup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BackupInUseException of backup_in_use_exception
     | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
@@ -1816,51 +1796,23 @@ module CreateBackup : sig
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `TableInUseException of table_in_use_exception
-    | `TableNotFoundException of table_not_found_exception ] ->
-    string
+    | `TableNotFoundException of table_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_backup_input,
-      create_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableInUseException of table_in_use_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_backup_input, create_backup_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_backup_input ->
-    ( create_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableInUseException of table_in_use_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    result
+    (create_backup_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_backup_input ->
-    ( create_backup_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableInUseException of table_in_use_exception
-      | `TableNotFoundException of table_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_backup_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a backup for an existing table.\n\n\
@@ -1882,50 +1834,31 @@ end
    Provisioned read and write capacity}}"]
 
 module CreateGlobalTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GlobalTableAlreadyExistsException of global_table_already_exists_exception
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TableNotFoundException of table_not_found_exception ] ->
-    string
+    | `TableNotFoundException of table_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_global_table_input,
-      create_global_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableAlreadyExistsException of global_table_already_exists_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (create_global_table_input, create_global_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_global_table_input ->
-    ( create_global_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableAlreadyExistsException of global_table_already_exists_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    result
+    (create_global_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_global_table_input ->
     ( create_global_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableAlreadyExistsException of global_table_already_exists_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableNotFoundException of table_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1966,47 +1899,28 @@ end
    replicated write capacity units to matching secondary indexes across your global table."]
 
 module CreateTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceInUseException of resource_in_use_exception ] ->
-    string
+    | `ResourceInUseException of resource_in_use_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_table_input,
-      create_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_table_input, create_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_table_input ->
-    ( create_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    result
+    (create_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_table_input ->
-    ( create_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_table_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "The {!module-CreateTable} operation adds a new table to your account. In an Amazon Web Services \
@@ -2023,58 +1937,36 @@ end
   \ You can use the {!module-DescribeTable} action to check the table status."]
 
 module DeleteBackup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BackupInUseException of backup_in_use_exception
     | `BackupNotFoundException of backup_not_found_exception
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_backup_input,
-      delete_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_backup_input, delete_backup_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_backup_input ->
-    ( delete_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (delete_backup_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_backup_input ->
-    ( delete_backup_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_backup_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes an existing backup of a table.\n\n\
   \ You can call {!module-DeleteBackup} at a maximum rate of 10 times per second."]
 
 module DeleteItem : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConditionalCheckFailedException of conditional_check_failed_exception
     | `InternalServerError of internal_server_error
@@ -2085,60 +1977,21 @@ module DeleteItem : sig
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `TransactionConflictException of transaction_conflict_exception ] ->
-    string
+    | `TransactionConflictException of transaction_conflict_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_item_input,
-      delete_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_item_input, delete_item_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_item_input ->
-    ( delete_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> delete_item_input -> (delete_item_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_item_input ->
-    ( delete_item_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_item_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a single item in a table by primary key. You can perform a conditional delete operation \
@@ -2151,54 +2004,32 @@ end
    those conditions are met, DynamoDB performs the delete. Otherwise, the item is not deleted."]
 
 module DeleteResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `PolicyNotFoundException of policy_not_found_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_resource_policy_input,
-      delete_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_resource_policy_input, delete_resource_policy_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_input ->
-    ( delete_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_resource_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_input ->
     ( delete_resource_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2217,51 +2048,29 @@ end
    and then try the {!module-GetResourcePolicy} request again."]
 
 module DeleteTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_table_input,
-      delete_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_table_input, delete_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_table_input ->
-    ( delete_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_table_input ->
-    ( delete_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_table_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "The {!module-DeleteTable} operation deletes a table and all of its items. After a \
@@ -2282,85 +2091,59 @@ end
   \ Use the {!module-DescribeTable} action to check the status of the table."]
 
 module DescribeBackup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BackupNotFoundException of backup_not_found_exception
     | `InternalServerError of internal_server_error
-    | `InvalidEndpointException of invalid_endpoint_exception ] ->
-    string
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_backup_input,
-      describe_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_backup_input, describe_backup_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_backup_input ->
-    ( describe_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
+    (describe_backup_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_backup_input ->
-    ( describe_backup_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_backup_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Describes an existing backup of a table.\n\n\
   \ You can call {!module-DescribeBackup} at a maximum rate of 10 times per second."]
 
 module DescribeContinuousBackups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
-    | `TableNotFoundException of table_not_found_exception ] ->
-    string
+    | `TableNotFoundException of table_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_continuous_backups_input,
       describe_continuous_backups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `TableNotFoundException of table_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_continuous_backups_input ->
-    ( describe_continuous_backups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    result
+    (describe_continuous_backups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_continuous_backups_input ->
     ( describe_continuous_backups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `TableNotFoundException of table_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2375,63 +2158,56 @@ end
   \ You can call {!module-DescribeContinuousBackups} at a maximum rate of 10 times per second."]
 
 module DescribeContributorInsights : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_contributor_insights_input,
       describe_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_contributor_insights_input ->
-    ( describe_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_contributor_insights_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_contributor_insights_input ->
     ( describe_contributor_insights_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Returns information about contributor insights for a given table or global secondary index."]
 
 module DescribeEndpoints : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_endpoints_request,
-      describe_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (describe_endpoints_request, describe_endpoints_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_endpoints_request ->
-    (describe_endpoints_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (describe_endpoints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_endpoints_request ->
     ( describe_endpoints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2441,83 +2217,54 @@ end
    }Internetwork traffic privacy}."]
 
 module DescribeExport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExportNotFoundException of export_not_found_exception
     | `InternalServerError of internal_server_error
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_export_input,
-      describe_export_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExportNotFoundException of export_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_export_input, describe_export_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_export_input ->
-    ( describe_export_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExportNotFoundException of export_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (describe_export_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_export_input ->
-    ( describe_export_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExportNotFoundException of export_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_export_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Describes an existing table export."]
 
 module DescribeGlobalTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GlobalTableNotFoundException of global_table_not_found_exception
     | `InternalServerError of internal_server_error
-    | `InvalidEndpointException of invalid_endpoint_exception ] ->
-    string
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_global_table_input,
-      describe_global_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_global_table_input, describe_global_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_global_table_input ->
-    ( describe_global_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
+    (describe_global_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_global_table_input ->
     ( describe_global_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2535,42 +2282,32 @@ end
    }Upgrading global tables}."]
 
 module DescribeGlobalTableSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GlobalTableNotFoundException of global_table_not_found_exception
     | `InternalServerError of internal_server_error
-    | `InvalidEndpointException of invalid_endpoint_exception ] ->
-    string
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_global_table_settings_input,
       describe_global_table_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_global_table_settings_input ->
-    ( describe_global_table_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
+    (describe_global_table_settings_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_global_table_settings_input ->
     ( describe_global_table_settings_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2588,111 +2325,79 @@ end
    }Upgrading global tables}."]
 
 module DescribeImport : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_import_input,
-      describe_import_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_import_input, describe_import_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_import_input ->
-    ( describe_import_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ]
-    )
-    result
+    (describe_import_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_import_input ->
-    ( describe_import_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_import_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Represents the properties of the import."]
 
 module DescribeKinesisStreamingDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_kinesis_streaming_destination_input,
       describe_kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_kinesis_streaming_destination_input ->
-    ( describe_kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_kinesis_streaming_destination_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_kinesis_streaming_destination_input ->
     ( describe_kinesis_streaming_destination_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about the status of Kinesis streaming."]
 
 module DescribeLimits : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `InvalidEndpointException of invalid_endpoint_exception ] ->
-    string
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_limits_input,
-      describe_limits_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_limits_input, describe_limits_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_limits_input ->
-    ( describe_limits_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
+    (describe_limits_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_limits_input ->
-    ( describe_limits_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_limits_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the current provisioned-capacity quotas for your Amazon Web Services account in a \
@@ -2733,43 +2438,27 @@ end
   \  The {!module-DescribeLimits} Request element has no content."]
 
 module DescribeTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_table_input,
-      describe_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_table_input, describe_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_table_input ->
-    ( describe_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_table_input ->
-    ( describe_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_table_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about the table, including the current status of the table, when it was \
@@ -2781,128 +2470,92 @@ end
    {!module-DescribeTable} request again."]
 
 module DescribeTableReplicaAutoScaling : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_table_replica_auto_scaling_input,
       describe_table_replica_auto_scaling_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_table_replica_auto_scaling_input ->
-    ( describe_table_replica_auto_scaling_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_table_replica_auto_scaling_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_table_replica_auto_scaling_input ->
     ( describe_table_replica_auto_scaling_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes auto scaling settings across replicas of the global table at once."]
 
 module DescribeTimeToLive : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_time_to_live_input,
-      describe_time_to_live_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_time_to_live_input, describe_time_to_live_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_time_to_live_input ->
-    ( describe_time_to_live_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_time_to_live_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_time_to_live_input ->
     ( describe_time_to_live_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gives a description of the Time to Live (TTL) status on the specified table."]
 
 module DisableKinesisStreamingDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( kinesis_streaming_destination_input,
       kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     kinesis_streaming_destination_input ->
-    ( kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (kinesis_streaming_destination_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     kinesis_streaming_destination_input ->
     ( kinesis_streaming_destination_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2910,50 +2563,34 @@ end
    deleting either of the resources."]
 
 module EnableKinesisStreamingDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( kinesis_streaming_destination_input,
       kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     kinesis_streaming_destination_input ->
-    ( kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (kinesis_streaming_destination_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     kinesis_streaming_destination_input ->
     ( kinesis_streaming_destination_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2962,7 +2599,7 @@ end
    DescribeKinesisStreamingDestination to check if streaming to the Kinesis data stream is ACTIVE."]
 
 module ExecuteStatement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConditionalCheckFailedException of conditional_check_failed_exception
     | `DuplicateItemException of duplicate_item_exception
@@ -2972,56 +2609,25 @@ module ExecuteStatement : sig
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `TransactionConflictException of transaction_conflict_exception ] ->
-    string
+    | `TransactionConflictException of transaction_conflict_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( execute_statement_input,
-      execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `DuplicateItemException of duplicate_item_exception
-      | `InternalServerError of internal_server_error
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    Smaws_Lib.Operation.t
+    (execute_statement_input, execute_statement_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_statement_input ->
-    ( execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `DuplicateItemException of duplicate_item_exception
-      | `InternalServerError of internal_server_error
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    result
+    (execute_statement_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     execute_statement_input ->
     ( execute_statement_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `DuplicateItemException of duplicate_item_exception
-      | `InternalServerError of internal_server_error
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3040,7 +2646,7 @@ end
    set and include {!Types.type-execute_statement_input.next_token}."]
 
 module ExecuteTransaction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
     | `InternalServerError of internal_server_error
@@ -3049,53 +2655,25 @@ module ExecuteTransaction : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
     | `TransactionCanceledException of transaction_canceled_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( execute_transaction_input,
-      execute_transaction_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    Smaws_Lib.Operation.t
+    (execute_transaction_input, execute_transaction_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_transaction_input ->
-    ( execute_transaction_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (execute_transaction_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     execute_transaction_input ->
     ( execute_transaction_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3109,54 +2687,35 @@ end
    }TransactWriteItems} API."]
 
 module ExportTableToPointInTime : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExportConflictException of export_conflict_exception
     | `InternalServerError of internal_server_error
     | `InvalidExportTimeException of invalid_export_time_exception
     | `LimitExceededException of limit_exceeded_exception
     | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
-    | `TableNotFoundException of table_not_found_exception ] ->
-    string
+    | `TableNotFoundException of table_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( export_table_to_point_in_time_input,
       export_table_to_point_in_time_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExportConflictException of export_conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidExportTimeException of invalid_export_time_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
-      | `TableNotFoundException of table_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     export_table_to_point_in_time_input ->
-    ( export_table_to_point_in_time_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExportConflictException of export_conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidExportTimeException of invalid_export_time_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    result
+    (export_table_to_point_in_time_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     export_table_to_point_in_time_input ->
     ( export_table_to_point_in_time_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExportConflictException of export_conflict_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidExportTimeException of invalid_export_time_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
-      | `TableNotFoundException of table_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3164,55 +2723,28 @@ end
    can export data from any time within the point in time recovery window."]
 
 module GetItem : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_item_input,
-      get_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_item_input, get_item_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_item_input ->
-    ( get_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_item_input -> (get_item_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_item_input ->
-    ( get_item_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_item_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "The {!module-GetItem} operation returns a set of attributes for the item with the given primary \
@@ -3224,46 +2756,30 @@ end
    read, it always returns the last updated value."]
 
 module GetResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `PolicyNotFoundException of policy_not_found_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_resource_policy_input,
-      get_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_resource_policy_input, get_resource_policy_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_input ->
-    ( get_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_resource_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_input ->
     ( get_resource_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3293,80 +2809,51 @@ end
    table."]
 
 module ImportTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ImportConflictException of import_conflict_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceInUseException of resource_in_use_exception ] ->
-    string
+    | `ResourceInUseException of resource_in_use_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( import_table_input,
-      import_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImportConflictException of import_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (import_table_input, import_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_table_input ->
-    ( import_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImportConflictException of import_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    result
+    (import_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     import_table_input ->
-    ( import_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImportConflictException of import_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (import_table_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Imports table data from an S3 bucket."]
 
 module ListBackups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `InvalidEndpointException of invalid_endpoint_exception ] ->
-    string
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_backups_input,
-      list_backups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_backups_input, list_backups_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_backups_input ->
-    ( list_backups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
+    (list_backups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_backups_input ->
-    ( list_backups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_backups_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "List DynamoDB backups that are associated with an Amazon Web Services account and weren't made \
@@ -3382,46 +2869,37 @@ end
    Web Services Backup list API.}"]
 
 module ListContributorInsights : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_contributor_insights_input,
       list_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_contributor_insights_input ->
-    ( list_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_contributor_insights_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_contributor_insights_input ->
     ( list_contributor_insights_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_contributor_insights_input,
       list_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3429,12 +2907,7 @@ module ListContributorInsights : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_contributor_insights_input ->
-    ( list_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_contributor_insights_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3443,59 +2916,35 @@ end
   "Returns a list of ContributorInsightsSummary for a table and all its global secondary indexes."]
 
 module ListExports : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_exports_input,
-      list_exports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_exports_input, list_exports_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_exports_input ->
-    ( list_exports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_exports_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_exports_input ->
-    ( list_exports_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_exports_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_exports_input,
-      list_exports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_exports_input, list_exports_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_exports_input ->
-    ( list_exports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_exports_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3505,38 +2954,28 @@ end
    {!Types.type-export_arn}."]
 
 module ListGlobalTables : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `InvalidEndpointException of invalid_endpoint_exception ] ->
-    string
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_global_tables_input,
-      list_global_tables_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    Smaws_Lib.Operation.t
+    (list_global_tables_input, list_global_tables_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_global_tables_input ->
-    ( list_global_tables_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
+    (list_global_tables_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_global_tables_input ->
     ( list_global_tables_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3554,51 +2993,33 @@ end
    }Upgrading global tables}."]
 
 module ListImports : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_imports_input,
-      list_imports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_imports_input, list_imports_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_imports_input ->
-    ( list_imports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
-    )
-    result
+    (list_imports_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_imports_input ->
-    ( list_imports_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_imports_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_imports_input,
-      list_imports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
-    )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_imports_input, list_imports_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_imports_input ->
-    ( list_imports_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
-    )
-    result
-    Seq.t
+    (list_imports_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3606,59 +3027,33 @@ end
 [@@ocaml.doc "Lists completed imports within the past 90 days."]
 
 module ListTables : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `InvalidEndpointException of invalid_endpoint_exception ] ->
-    string
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_tables_input,
-      list_tables_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_tables_input, list_tables_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_tables_input ->
-    ( list_tables_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> list_tables_input -> (list_tables_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tables_input ->
-    ( list_tables_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_tables_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_tables_input,
-      list_tables_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_tables_input, list_tables_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_tables_input ->
-    ( list_tables_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception ] )
-    result
-    Seq.t
+    (list_tables_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3671,42 +3066,29 @@ end
    from {!module-ListTables} is paginated, with each page returning a maximum of 100 table names."]
 
 module ListTagsOfResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_tags_of_resource_input,
-      list_tags_of_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_tags_of_resource_input, list_tags_of_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_of_resource_input ->
-    ( list_tags_of_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_tags_of_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_of_resource_input ->
     ( list_tags_of_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3717,7 +3099,7 @@ end
    DynamoDB} in the {i Amazon DynamoDB Developer Guide}."]
 
 module PutItem : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConditionalCheckFailedException of conditional_check_failed_exception
     | `InternalServerError of internal_server_error
@@ -3728,60 +3110,21 @@ module PutItem : sig
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `TransactionConflictException of transaction_conflict_exception ] ->
-    string
+    | `TransactionConflictException of transaction_conflict_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_item_input,
-      put_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_item_input, put_item_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    put_item_input ->
-    ( put_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> put_item_input -> (put_item_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_item_input ->
-    ( put_item_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_item_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new item, or replaces an old item with a new item. If an item that has the same \
@@ -3807,54 +3150,32 @@ end
    with Items} in the {i Amazon DynamoDB Developer Guide}."]
 
 module PutResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `PolicyNotFoundException of policy_not_found_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_resource_policy_input,
-      put_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (put_resource_policy_input, put_resource_policy_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_input ->
-    ( put_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (put_resource_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_input ->
     ( put_resource_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PolicyNotFoundException of policy_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3876,83 +3197,34 @@ end
    again."]
 
 module Query : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( query_input,
-      query_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (query_input, query_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    query_input ->
-    ( query_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+  val request : 'http_type Smaws_Lib.Context.t -> query_input -> (query_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     query_input ->
-    ( query_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (query_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( query_input,
-      query_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (query_input, query_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
-    'http_type Smaws_Lib.Context.t ->
-    query_input ->
-    ( query_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    'http_type Smaws_Lib.Context.t -> query_input -> (query_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4005,7 +3277,7 @@ end
    when querying a global secondary index."]
 
 module RestoreTableFromBackup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BackupInUseException of backup_in_use_exception
     | `BackupNotFoundException of backup_not_found_exception
@@ -4013,50 +3285,28 @@ module RestoreTableFromBackup : sig
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `TableAlreadyExistsException of table_already_exists_exception
-    | `TableInUseException of table_in_use_exception ] ->
-    string
+    | `TableInUseException of table_in_use_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( restore_table_from_backup_input,
       restore_table_from_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableAlreadyExistsException of table_already_exists_exception
-      | `TableInUseException of table_in_use_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_table_from_backup_input ->
-    ( restore_table_from_backup_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableAlreadyExistsException of table_already_exists_exception
-      | `TableInUseException of table_in_use_exception ] )
-    result
+    (restore_table_from_backup_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     restore_table_from_backup_input ->
     ( restore_table_from_backup_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BackupInUseException of backup_in_use_exception
-      | `BackupNotFoundException of backup_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TableAlreadyExistsException of table_already_exists_exception
-      | `TableInUseException of table_in_use_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4069,7 +3319,7 @@ end
    Tags} {- Stream settings} {- Time to Live (TTL) settings}}"]
 
 module RestoreTableToPointInTime : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
@@ -4078,53 +3328,28 @@ module RestoreTableToPointInTime : sig
     | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
     | `TableAlreadyExistsException of table_already_exists_exception
     | `TableInUseException of table_in_use_exception
-    | `TableNotFoundException of table_not_found_exception ] ->
-    string
+    | `TableNotFoundException of table_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( restore_table_to_point_in_time_input,
       restore_table_to_point_in_time_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `InvalidRestoreTimeException of invalid_restore_time_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
-      | `TableAlreadyExistsException of table_already_exists_exception
-      | `TableInUseException of table_in_use_exception
-      | `TableNotFoundException of table_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     restore_table_to_point_in_time_input ->
-    ( restore_table_to_point_in_time_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `InvalidRestoreTimeException of invalid_restore_time_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
-      | `TableAlreadyExistsException of table_already_exists_exception
-      | `TableInUseException of table_in_use_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    result
+    (restore_table_to_point_in_time_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     restore_table_to_point_in_time_input ->
     ( restore_table_to_point_in_time_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `InvalidRestoreTimeException of invalid_restore_time_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
-      | `TableAlreadyExistsException of table_already_exists_exception
-      | `TableInUseException of table_in_use_exception
-      | `TableNotFoundException of table_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4147,83 +3372,34 @@ end
    Tags} {- Stream settings} {- Time to Live (TTL) settings} {- Point in time recovery settings}}"]
 
 module Scan : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( scan_input,
-      scan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (scan_input, scan_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    scan_input ->
-    ( scan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+  val request : 'http_type Smaws_Lib.Context.t -> scan_input -> (scan_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     scan_input ->
-    ( scan_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (scan_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( scan_input,
-      scan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (scan_input, scan_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
-    'http_type Smaws_Lib.Context.t ->
-    scan_input ->
-    ( scan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    'http_type Smaws_Lib.Context.t -> scan_input -> (scan_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4271,50 +3447,31 @@ end
    when the scan operation was requested."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_resource_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_resource_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4335,7 +3492,7 @@ end
    DynamoDB} in the {i Amazon DynamoDB Developer Guide}."]
 
 module TransactGetItems : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
@@ -4343,50 +3500,25 @@ module TransactGetItems : sig
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `TransactionCanceledException of transaction_canceled_exception ] ->
-    string
+    | `TransactionCanceledException of transaction_canceled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( transact_get_items_input,
-      transact_get_items_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception ] )
-    Smaws_Lib.Operation.t
+    (transact_get_items_input, transact_get_items_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     transact_get_items_input ->
-    ( transact_get_items_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception ] )
-    result
+    (transact_get_items_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     transact_get_items_input ->
     ( transact_get_items_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4406,7 +3538,7 @@ end
    exceeded 4 MB.}}"]
 
 module TransactWriteItems : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
     | `InternalServerError of internal_server_error
@@ -4416,56 +3548,25 @@ module TransactWriteItems : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
     | `TransactionCanceledException of transaction_canceled_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( transact_write_items_input,
-      transact_write_items_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    Smaws_Lib.Operation.t
+    (transact_write_items_input, transact_write_items_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     transact_write_items_input ->
-    ( transact_write_items_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (transact_write_items_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     transact_write_items_input ->
     ( transact_write_items_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionCanceledException of transaction_canceled_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4507,50 +3608,31 @@ end
    4 MB.} {- There is a user error, such as an invalid data format.}}"]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4570,46 +3652,33 @@ end
    DynamoDB} in the {i Amazon DynamoDB Developer Guide}."]
 
 module UpdateContinuousBackups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
-    | `TableNotFoundException of table_not_found_exception ] ->
-    string
+    | `TableNotFoundException of table_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_continuous_backups_input,
       update_continuous_backups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `TableNotFoundException of table_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_continuous_backups_input ->
-    ( update_continuous_backups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    result
+    (update_continuous_backups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_continuous_backups_input ->
     ( update_continuous_backups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `TableNotFoundException of table_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4625,38 +3694,31 @@ end
    {!Types.type-recovery_period_in_days} to any value between 1 and 35 days."]
 
 module UpdateContributorInsights : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_contributor_insights_input,
       update_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_contributor_insights_input ->
-    ( update_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_contributor_insights_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_contributor_insights_input ->
     ( update_contributor_insights_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4668,54 +3730,32 @@ end
    key, you should not enable CloudWatch Contributor Insights for DynamoDB for this table."]
 
 module UpdateGlobalTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GlobalTableNotFoundException of global_table_not_found_exception
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `ReplicaAlreadyExistsException of replica_already_exists_exception
     | `ReplicaNotFoundException of replica_not_found_exception
-    | `TableNotFoundException of table_not_found_exception ] ->
-    string
+    | `TableNotFoundException of table_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_global_table_input,
-      update_global_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ReplicaAlreadyExistsException of replica_already_exists_exception
-      | `ReplicaNotFoundException of replica_not_found_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_global_table_input, update_global_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_global_table_input ->
-    ( update_global_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ReplicaAlreadyExistsException of replica_already_exists_exception
-      | `ReplicaNotFoundException of replica_not_found_exception
-      | `TableNotFoundException of table_not_found_exception ] )
-    result
+    (update_global_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_global_table_input ->
     ( update_global_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ReplicaAlreadyExistsException of replica_already_exists_exception
-      | `ReplicaNotFoundException of replica_not_found_exception
-      | `TableNotFoundException of table_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4749,7 +3789,7 @@ end
    have the same provisioned and maximum write capacity units.}}"]
 
 module UpdateGlobalTableSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GlobalTableNotFoundException of global_table_not_found_exception
     | `IndexNotFoundException of index_not_found_exception
@@ -4757,50 +3797,28 @@ module UpdateGlobalTableSettings : sig
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ReplicaNotFoundException of replica_not_found_exception
-    | `ResourceInUseException of resource_in_use_exception ] ->
-    string
+    | `ResourceInUseException of resource_in_use_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_global_table_settings_input,
       update_global_table_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `IndexNotFoundException of index_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ReplicaNotFoundException of replica_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_global_table_settings_input ->
-    ( update_global_table_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `IndexNotFoundException of index_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ReplicaNotFoundException of replica_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    result
+    (update_global_table_settings_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_global_table_settings_input ->
     ( update_global_table_settings_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlobalTableNotFoundException of global_table_not_found_exception
-      | `IndexNotFoundException of index_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ReplicaNotFoundException of replica_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4818,7 +3836,7 @@ end
    }Upgrading global tables}."]
 
 module UpdateItem : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConditionalCheckFailedException of conditional_check_failed_exception
     | `InternalServerError of internal_server_error
@@ -4829,60 +3847,21 @@ module UpdateItem : sig
     | `RequestLimitExceeded of request_limit_exceeded
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `TransactionConflictException of transaction_conflict_exception ] ->
-    string
+    | `TransactionConflictException of transaction_conflict_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_item_input,
-      update_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_item_input, update_item_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_item_input ->
-    ( update_item_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> update_item_input -> (update_item_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_item_input ->
-    ( update_item_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionalCheckFailedException of conditional_check_failed_exception
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
-      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
-      | `ReplicatedWriteConflictException of replicated_write_conflict_exception
-      | `RequestLimitExceeded of request_limit_exceeded
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception
-      | `TransactionConflictException of transaction_conflict_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_item_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Edits an existing item's attributes, or adds a new item to the table if it does not already \
@@ -4893,100 +3872,62 @@ end
    using the {!Types.type-update_item_input.return_values} parameter."]
 
 module UpdateKinesisStreamingDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_kinesis_streaming_destination_input,
       update_kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_kinesis_streaming_destination_input ->
-    ( update_kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_kinesis_streaming_destination_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_kinesis_streaming_destination_input ->
     ( update_kinesis_streaming_destination_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "The command to update the Kinesis stream destination."]
 
 module UpdateTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_table_input,
-      update_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_table_input, update_table_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_table_input ->
-    ( update_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_table_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_table_input ->
-    ( update_table_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_table_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Modifies the provisioned throughput settings, global secondary indexes, or DynamoDB Streams \
@@ -5002,95 +3943,63 @@ end
    {!module-UpdateTable} operation is complete."]
 
 module UpdateTableReplicaAutoScaling : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_table_replica_auto_scaling_input,
       update_table_replica_auto_scaling_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_table_replica_auto_scaling_input ->
-    ( update_table_replica_auto_scaling_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_table_replica_auto_scaling_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_table_replica_auto_scaling_input ->
     ( update_table_replica_auto_scaling_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates auto scaling settings on your global tables at once."]
 
 module UpdateTimeToLive : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
     | `InvalidEndpointException of invalid_endpoint_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_time_to_live_input,
-      update_time_to_live_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_time_to_live_input, update_time_to_live_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_time_to_live_input ->
-    ( update_time_to_live_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_time_to_live_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_time_to_live_input ->
     ( update_time_to_live_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5120,9 +4029,7 @@ module Waiters : sig
   val contributor_insights_enabled :
     ( describe_contributor_insights_input,
       describe_contributor_insights_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> DescribeContributorInsights.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_contributor_insights_enabled :
@@ -5130,12 +4037,7 @@ module Waiters : sig
     max_wait:float ->
     describe_contributor_insights_input ->
     ( ( describe_contributor_insights_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerError of internal_server_error
-         | `ResourceNotFoundException of resource_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeContributorInsights.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_contributor_insights_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -5144,26 +4046,14 @@ module Waiters : sig
      between 20 s and 120 s in between."]
 
   val export_completed :
-    ( describe_export_input,
-      describe_export_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExportNotFoundException of export_not_found_exception
-      | `InternalServerError of internal_server_error
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Waiter.t
+    (describe_export_input, describe_export_output, [> DescribeExport.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_export_completed :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     describe_export_input ->
     ( ( describe_export_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `ExportNotFoundException of export_not_found_exception
-         | `InternalServerError of internal_server_error
-         | `LimitExceededException of limit_exceeded_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeExport.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_export_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -5172,22 +4062,14 @@ module Waiters : sig
      in between."]
 
   val import_completed :
-    ( describe_import_input,
-      describe_import_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ]
-    )
-    Smaws_Lib.Waiter.t
+    (describe_import_input, describe_import_output, [> DescribeImport.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_import_completed :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     describe_import_input ->
     ( ( describe_import_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `ImportNotFoundException of import_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeImport.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_import_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -5198,10 +4080,7 @@ module Waiters : sig
   val kinesis_streaming_destination_active :
     ( describe_kinesis_streaming_destination_input,
       describe_kinesis_streaming_destination_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> DescribeKinesisStreamingDestination.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_kinesis_streaming_destination_active :
@@ -5209,13 +4088,8 @@ module Waiters : sig
     max_wait:float ->
     describe_kinesis_streaming_destination_input ->
     ( ( describe_kinesis_streaming_destination_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerError of internal_server_error
-         | `InvalidEndpointException of invalid_endpoint_exception
-         | `ResourceNotFoundException of resource_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeKinesisStreamingDestination.errors ] as 'error) * Smaws_Lib.Response.metadata
+      )
       result,
       (describe_kinesis_streaming_destination_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -5224,26 +4098,14 @@ module Waiters : sig
      {!module-DescribeKinesisStreamingDestination}, waiting between 20 s and 120 s in between."]
 
   val table_exists :
-    ( describe_table_input,
-      describe_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Waiter.t
+    (describe_table_input, describe_table_output, [> DescribeTable.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_table_exists :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     describe_table_input ->
     ( ( describe_table_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerError of internal_server_error
-         | `InvalidEndpointException of invalid_endpoint_exception
-         | `ResourceNotFoundException of resource_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeTable.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_table_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -5252,26 +4114,14 @@ module Waiters : sig
      between."]
 
   val table_not_exists :
-    ( describe_table_input,
-      describe_table_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `InvalidEndpointException of invalid_endpoint_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Waiter.t
+    (describe_table_input, describe_table_output, [> DescribeTable.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_table_not_exists :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     describe_table_input ->
     ( ( describe_table_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `InternalServerError of internal_server_error
-         | `InvalidEndpointException of invalid_endpoint_exception
-         | `ResourceNotFoundException of resource_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeTable.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_table_output, 'error) Smaws_Lib.Waiter.failure )
     result

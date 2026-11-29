@@ -859,39 +859,47 @@ val make_accept_direct_connect_gateway_association_proposal_request :
   accept_direct_connect_gateway_association_proposal_request
 (** {1:operations Operations} *)
 
-module AcceptDirectConnectGatewayAssociationProposal : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AcceptDirectConnectGatewayAssociationProposal : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( accept_direct_connect_gateway_association_proposal_request,
       accept_direct_connect_gateway_association_proposal_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_direct_connect_gateway_association_proposal_request ->
-    ( accept_direct_connect_gateway_association_proposal_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (accept_direct_connect_gateway_association_proposal_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     accept_direct_connect_gateway_association_proposal_request ->
     ( accept_direct_connect_gateway_association_proposal_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -899,39 +907,27 @@ end
    Connect gateway."]
 
 module AllocateConnectionOnInterconnect : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( allocate_connection_on_interconnect_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (allocate_connection_on_interconnect_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     allocate_connection_on_interconnect_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     allocate_connection_on_interconnect_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deprecated. Use {!module-AllocateHostedConnection} instead.\n\n\
@@ -941,47 +937,29 @@ end
   \  Intended for use by Direct Connect Partners only."]
 
 module AllocateHostedConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( allocate_hosted_connection_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (allocate_hosted_connection_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     allocate_hosted_connection_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     allocate_hosted_connection_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a hosted connection on the specified interconnect or a link aggregation group (LAG) of \
@@ -993,51 +971,33 @@ end
   \  Intended for use by Direct Connect Partners only."]
 
 module AllocatePrivateVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( allocate_private_virtual_interface_request,
       virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     allocate_private_virtual_interface_request ->
-    ( virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (virtual_interface, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     allocate_private_virtual_interface_request ->
-    ( virtual_interface Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_interface Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Provisions a private virtual interface to be owned by the specified Amazon Web Services \
@@ -1047,51 +1007,33 @@ end
    [Confirming] state and is not available to handle traffic."]
 
 module AllocatePublicVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( allocate_public_virtual_interface_request,
       virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     allocate_public_virtual_interface_request ->
-    ( virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (virtual_interface, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     allocate_public_virtual_interface_request ->
-    ( virtual_interface Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_interface Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Provisions a public virtual interface to be owned by the specified Amazon Web Services account.\n\n\
@@ -1105,50 +1047,34 @@ end
    specify custom IPv6 addresses."]
 
 module AllocateTransitVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( allocate_transit_virtual_interface_request,
       allocate_transit_virtual_interface_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     allocate_transit_virtual_interface_request ->
-    ( allocate_transit_virtual_interface_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (allocate_transit_virtual_interface_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     allocate_transit_virtual_interface_request ->
     ( allocate_transit_virtual_interface_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1162,43 +1088,28 @@ end
    virtual interface is in the [requested] state and is not available to handle traffic."]
 
 module AssociateConnectionWithLag : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( associate_connection_with_lag_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (associate_connection_with_lag_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_connection_with_lag_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_connection_with_lag_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Associates an existing connection with a link aggregation group (LAG). The connection is \
@@ -1216,39 +1127,27 @@ end
    associated with the original LAG."]
 
 module AssociateHostedConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( associate_hosted_connection_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (associate_hosted_connection_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_hosted_connection_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_hosted_connection_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Associates a hosted connection and its virtual interfaces with a link aggregation group (LAG) \
@@ -1258,38 +1157,31 @@ end
   \  Intended for use by Direct Connect Partners only."]
 
 module AssociateMacSecKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_mac_sec_key_request,
       associate_mac_sec_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_mac_sec_key_request ->
-    ( associate_mac_sec_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (associate_mac_sec_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_mac_sec_key_request ->
     ( associate_mac_sec_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1303,39 +1195,27 @@ end
    }MACsec pre-shared CKN/CAK key considerations } in the {i Direct Connect User Guide}."]
 
 module AssociateVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( associate_virtual_interface_request,
-      virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (associate_virtual_interface_request, virtual_interface, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_virtual_interface_request ->
-    ( virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (virtual_interface, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_virtual_interface_request ->
-    ( virtual_interface Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_interface Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Associates a virtual interface with a specified link aggregation group (LAG) or connection. \
@@ -1350,38 +1230,28 @@ end
    associated. Additionally, the requester must own the connection or LAG for the association."]
 
 module ConfirmConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( confirm_connection_request,
-      confirm_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (confirm_connection_request, confirm_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     confirm_connection_request ->
-    ( confirm_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (confirm_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     confirm_connection_request ->
     ( confirm_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1390,38 +1260,31 @@ end
    state until the owner confirms creation of the hosted connection."]
 
 module ConfirmCustomerAgreement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( confirm_customer_agreement_request,
       confirm_customer_agreement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     confirm_customer_agreement_request ->
-    ( confirm_customer_agreement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (confirm_customer_agreement_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     confirm_customer_agreement_request ->
     ( confirm_customer_agreement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1429,38 +1292,31 @@ end
    (LAG)."]
 
 module ConfirmPrivateVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( confirm_private_virtual_interface_request,
       confirm_private_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     confirm_private_virtual_interface_request ->
-    ( confirm_private_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (confirm_private_virtual_interface_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     confirm_private_virtual_interface_request ->
     ( confirm_private_virtual_interface_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1471,38 +1327,31 @@ end
    available to handle traffic."]
 
 module ConfirmPublicVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( confirm_public_virtual_interface_request,
       confirm_public_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     confirm_public_virtual_interface_request ->
-    ( confirm_public_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (confirm_public_virtual_interface_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     confirm_public_virtual_interface_request ->
     ( confirm_public_virtual_interface_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1511,38 +1360,31 @@ end
    and made available to handle traffic."]
 
 module ConfirmTransitVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( confirm_transit_virtual_interface_request,
       confirm_transit_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     confirm_transit_virtual_interface_request ->
-    ( confirm_transit_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (confirm_transit_virtual_interface_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     confirm_transit_virtual_interface_request ->
     ( confirm_transit_virtual_interface_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1552,38 +1394,28 @@ end
    virtual interface is created and made available to handle traffic."]
 
 module CreateBGPPeer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_bgp_peer_request,
-      create_bgp_peer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (create_bgp_peer_request, create_bgp_peer_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_bgp_peer_request ->
-    ( create_bgp_peer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (create_bgp_peer_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_bgp_peer_request ->
     ( create_bgp_peer_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1605,47 +1437,26 @@ end
    on the allow list for the virtual interface."]
 
 module CreateConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_connection_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_connection_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_connection_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> create_connection_request -> (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_connection_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a connection between a customer network and a specific Direct Connect location.\n\n\
@@ -1659,38 +1470,31 @@ end
    the request fails and no connection is created."]
 
 module CreateDirectConnectGateway : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_direct_connect_gateway_request,
       create_direct_connect_gateway_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_direct_connect_gateway_request ->
-    ( create_direct_connect_gateway_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (create_direct_connect_gateway_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_direct_connect_gateway_request ->
     ( create_direct_connect_gateway_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1703,38 +1507,31 @@ end
    them."]
 
 module CreateDirectConnectGatewayAssociation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_direct_connect_gateway_association_request,
       create_direct_connect_gateway_association_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_direct_connect_gateway_association_request ->
-    ( create_direct_connect_gateway_association_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (create_direct_connect_gateway_association_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_direct_connect_gateway_association_request ->
     ( create_direct_connect_gateway_association_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1743,38 +1540,31 @@ end
    Direct Connect gateway."]
 
 module CreateDirectConnectGatewayAssociationProposal : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_direct_connect_gateway_association_proposal_request,
       create_direct_connect_gateway_association_proposal_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_direct_connect_gateway_association_proposal_request ->
-    ( create_direct_connect_gateway_association_proposal_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (create_direct_connect_gateway_association_proposal_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_direct_connect_gateway_association_proposal_request ->
     ( create_direct_connect_gateway_association_proposal_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1784,47 +1574,28 @@ end
    is owned by any Amazon Web Services account."]
 
 module CreateInterconnect : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_interconnect_request,
-      interconnect,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_interconnect_request, interconnect, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_interconnect_request ->
-    ( interconnect,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (interconnect, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_interconnect_request ->
-    ( interconnect Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (interconnect Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an interconnect between an Direct Connect Partner's network and a specific Direct \
@@ -1845,47 +1616,25 @@ end
   \  Intended for use by Direct Connect Partners only."]
 
 module CreateLag : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_lag_request,
-      lag,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_lag_request, lag, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_lag_request ->
-    ( lag,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+  val request : 'http_type Smaws_Lib.Context.t -> create_lag_request -> (lag, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_lag_request ->
-    ( lag Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (lag Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a link aggregation group (LAG) with the specified number of bundled physical dedicated \
@@ -1908,51 +1657,30 @@ end
    partner, any associated virtual interfaces cannot be directly configured."]
 
 module CreatePrivateVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_private_virtual_interface_request,
-      virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_private_virtual_interface_request, virtual_interface, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_private_virtual_interface_request ->
-    ( virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (virtual_interface, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_private_virtual_interface_request ->
-    ( virtual_interface Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_interface Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a private virtual interface. A virtual interface is the VLAN that transports Direct \
@@ -1969,51 +1697,30 @@ end
    call {!module-DescribeVirtualInterfaces}."]
 
 module CreatePublicVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_public_virtual_interface_request,
-      virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_public_virtual_interface_request, virtual_interface, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_public_virtual_interface_request ->
-    ( virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (virtual_interface, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_public_virtual_interface_request ->
-    ( virtual_interface Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_interface Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a public virtual interface. A virtual interface is the VLAN that transports Direct \
@@ -2024,50 +1731,34 @@ end
    space. Custom IPv6 addresses are not supported."]
 
 module CreateTransitVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_transit_virtual_interface_request,
       create_transit_virtual_interface_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_transit_virtual_interface_request ->
-    ( create_transit_virtual_interface_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_transit_virtual_interface_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_transit_virtual_interface_request ->
     ( create_transit_virtual_interface_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2088,38 +1779,28 @@ end
    call {!module-DescribeVirtualInterfaces}."]
 
 module DeleteBGPPeer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_bgp_peer_request,
-      delete_bgp_peer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_bgp_peer_request, delete_bgp_peer_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bgp_peer_request ->
-    ( delete_bgp_peer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (delete_bgp_peer_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_bgp_peer_request ->
     ( delete_bgp_peer_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2128,39 +1809,24 @@ end
   \ You cannot delete the last BGP peer from a virtual interface."]
 
 module DeleteConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_connection_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_connection_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_connection_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> delete_connection_request -> (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_connection_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified connection.\n\n\
@@ -2169,38 +1835,31 @@ end
    cancel your service with them separately."]
 
 module DeleteDirectConnectGateway : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_direct_connect_gateway_request,
       delete_direct_connect_gateway_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_direct_connect_gateway_request ->
-    ( delete_direct_connect_gateway_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (delete_direct_connect_gateway_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_direct_connect_gateway_request ->
     ( delete_direct_connect_gateway_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2209,38 +1868,31 @@ end
    associated with the Direct Connect gateway."]
 
 module DeleteDirectConnectGatewayAssociation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_direct_connect_gateway_association_request,
       delete_direct_connect_gateway_association_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_direct_connect_gateway_association_request ->
-    ( delete_direct_connect_gateway_association_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (delete_direct_connect_gateway_association_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_direct_connect_gateway_association_request ->
     ( delete_direct_connect_gateway_association_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2253,38 +1905,31 @@ end
    delete an association."]
 
 module DeleteDirectConnectGatewayAssociationProposal : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_direct_connect_gateway_association_proposal_request,
       delete_direct_connect_gateway_association_proposal_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_direct_connect_gateway_association_proposal_request ->
-    ( delete_direct_connect_gateway_association_proposal_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (delete_direct_connect_gateway_association_proposal_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_direct_connect_gateway_association_proposal_request ->
     ( delete_direct_connect_gateway_association_proposal_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2292,152 +1937,112 @@ end
    virtual private gateway or transit gateway."]
 
 module DeleteInterconnect : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_interconnect_request,
-      delete_interconnect_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_interconnect_request, delete_interconnect_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_interconnect_request ->
-    ( delete_interconnect_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (delete_interconnect_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_interconnect_request ->
     ( delete_interconnect_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes the specified interconnect.\n\n  Intended for use by Direct Connect Partners only."]
 
 module DeleteLag : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_lag_request,
-      lag,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_lag_request, lag, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_lag_request ->
-    ( lag,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+  val request : 'http_type Smaws_Lib.Context.t -> delete_lag_request -> (lag, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_lag_request ->
-    ( lag Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (lag Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified link aggregation group (LAG). You cannot delete a LAG if it has active \
    virtual interfaces or hosted connections."]
 
 module DeleteVirtualInterface : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_virtual_interface_request,
       delete_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_virtual_interface_request ->
-    ( delete_virtual_interface_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (delete_virtual_interface_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_virtual_interface_request ->
     ( delete_virtual_interface_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a virtual interface."]
 
 module DescribeConnectionLoa : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_connection_loa_request,
       describe_connection_loa_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_connection_loa_request ->
-    ( describe_connection_loa_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_connection_loa_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_connection_loa_request ->
     ( describe_connection_loa_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2450,76 +2055,51 @@ end
    Connects at Direct Connect Locations} in the {i Direct Connect User Guide}."]
 
 module DescribeConnections : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_connections_request,
-      connections,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_connections_request, connections, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_connections_request ->
-    ( connections,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (connections, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_connections_request ->
-    ( connections Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connections Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Displays the specified connection or all connections in this Region."]
 
 module DescribeConnectionsOnInterconnect : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_connections_on_interconnect_request,
-      connections,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_connections_on_interconnect_request, connections, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_connections_on_interconnect_request ->
-    ( connections,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (connections, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_connections_on_interconnect_request ->
-    ( connections Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connections Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deprecated. Use {!module-DescribeHostedConnections} instead.\n\n\
@@ -2527,38 +2107,31 @@ end
   \  Intended for use by Direct Connect Partners only."]
 
 module DescribeCustomerMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_customer_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_customer_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_customer_metadata_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_customer_metadata_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2566,38 +2139,31 @@ end
    customer is an NNIPartner, NNIPartnerV2, or a nonPartner."]
 
 module DescribeDirectConnectGatewayAssociationProposals : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_direct_connect_gateway_association_proposals_request,
       describe_direct_connect_gateway_association_proposals_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateway_association_proposals_request ->
-    ( describe_direct_connect_gateway_association_proposals_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_direct_connect_gateway_association_proposals_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateway_association_proposals_request ->
     ( describe_direct_connect_gateway_association_proposals_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2605,38 +2171,31 @@ end
    transit gateway and a Direct Connect gateway."]
 
 module DescribeDirectConnectGatewayAssociations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_direct_connect_gateway_associations_request,
       describe_direct_connect_gateway_associations_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateway_associations_request ->
-    ( describe_direct_connect_gateway_associations_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_direct_connect_gateway_associations_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateway_associations_request ->
     ( describe_direct_connect_gateway_associations_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2659,38 +2218,31 @@ end
    associated to.}}"]
 
 module DescribeDirectConnectGatewayAttachments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_direct_connect_gateway_attachments_request,
       describe_direct_connect_gateway_attachments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateway_attachments_request ->
-    ( describe_direct_connect_gateway_attachments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_direct_connect_gateway_attachments_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateway_attachments_request ->
     ( describe_direct_connect_gateway_attachments_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2702,38 +2254,31 @@ end
    Direct Connect gateway and the virtual interface."]
 
 module DescribeDirectConnectGateways : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_direct_connect_gateways_request,
       describe_direct_connect_gateways_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateways_request ->
-    ( describe_direct_connect_gateways_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_direct_connect_gateways_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_direct_connect_gateways_request ->
     ( describe_direct_connect_gateways_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2741,39 +2286,27 @@ end
    Direct Connect gateways are not returned."]
 
 module DescribeHostedConnections : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_hosted_connections_request,
-      connections,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_hosted_connections_request, connections, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_hosted_connections_request ->
-    ( connections,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (connections, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_hosted_connections_request ->
-    ( connections Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connections Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Lists the hosted connections that have been provisioned on the specified interconnect or link \
@@ -2781,38 +2314,31 @@ end
   \  Intended for use by Direct Connect Partners only."]
 
 module DescribeInterconnectLoa : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_interconnect_loa_request,
       describe_interconnect_loa_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_interconnect_loa_request ->
-    ( describe_interconnect_loa_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_interconnect_loa_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_interconnect_loa_request ->
     ( describe_interconnect_loa_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2825,115 +2351,71 @@ end
    Connects at Direct Connect Locations} in the {i Direct Connect User Guide}."]
 
 module DescribeInterconnects : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_interconnects_request,
-      interconnects,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_interconnects_request, interconnects, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_interconnects_request ->
-    ( interconnects,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (interconnects, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_interconnects_request ->
-    ( interconnects Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (interconnects Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Lists the interconnects owned by the Amazon Web Services account or only the specified \
    interconnect."]
 
 module DescribeLags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_lags_request,
-      lags,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_lags_request, lags, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_lags_request ->
-    ( lags,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> describe_lags_request -> (lags, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_lags_request ->
-    ( lags Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (lags Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Describes all your link aggregation groups (LAG) or the specified LAG."]
 
 module DescribeLoa : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_loa_request,
-      loa,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_loa_request, loa, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_loa_request ->
-    ( loa,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+  val request : 'http_type Smaws_Lib.Context.t -> describe_loa_request -> (loa, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_loa_request ->
-    ( loa Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (loa Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Gets the LOA-CFA for a connection, interconnect, or link aggregation group (LAG).\n\n\
@@ -2944,39 +2426,26 @@ end
    Connects at Direct Connect Locations} in the {i Direct Connect User Guide}."]
 
 module DescribeLocations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      locations,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (Smaws_Lib.Smithy_api.Types.unit_, locations, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( locations,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (locations, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( locations Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (locations Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Lists the Direct Connect locations in the current Amazon Web Services Region. These are the \
@@ -2984,113 +2453,81 @@ end
    {!module-CreateInterconnect}."]
 
 module DescribeRouterConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_router_configuration_request,
       describe_router_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_router_configuration_request ->
-    ( describe_router_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_router_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_router_configuration_request ->
     ( describe_router_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Details about the router."]
 
 module DescribeTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_tags_request,
-      describe_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_tags_request, describe_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_request ->
-    ( describe_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (describe_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_request ->
-    ( describe_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_tags_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Describes the tags associated with the specified Direct Connect resources."]
 
 module DescribeVirtualGateways : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      virtual_gateways,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (Smaws_Lib.Smithy_api.Types.unit_, virtual_gateways, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( virtual_gateways,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (virtual_gateways, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( virtual_gateways Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_gateways Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deprecated. Use [DescribeVpnGateways] instead. See {{: \
@@ -3101,39 +2538,27 @@ end
    private gateway."]
 
 module DescribeVirtualInterfaces : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_virtual_interfaces_request,
-      virtual_interfaces,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_virtual_interfaces_request, virtual_interfaces, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_virtual_interfaces_request ->
-    ( virtual_interfaces,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (virtual_interfaces, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_virtual_interfaces_request ->
-    ( virtual_interfaces Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_interfaces Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Displays all virtual interfaces for an Amazon Web Services account. Virtual interfaces deleted \
@@ -3149,39 +2574,27 @@ end
    support}}"]
 
 module DisassociateConnectionFromLag : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( disassociate_connection_from_lag_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (disassociate_connection_from_lag_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_connection_from_lag_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_connection_from_lag_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Disassociates a connection from a link aggregation group (LAG). The connection is interrupted \
@@ -3195,38 +2608,31 @@ end
    physical connections."]
 
 module DisassociateMacSecKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_mac_sec_key_request,
       disassociate_mac_sec_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_mac_sec_key_request ->
-    ( disassociate_mac_sec_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (disassociate_mac_sec_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_mac_sec_key_request ->
     ( disassociate_mac_sec_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3234,75 +2640,61 @@ end
    connection."]
 
 module ListVirtualInterfaceTestHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_virtual_interface_test_history_request,
       list_virtual_interface_test_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_virtual_interface_test_history_request ->
-    ( list_virtual_interface_test_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (list_virtual_interface_test_history_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_virtual_interface_test_history_request ->
     ( list_virtual_interface_test_history_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists the virtual interface failover test history."]
 
 module StartBgpFailoverTest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_bgp_failover_test_request,
       start_bgp_failover_test_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_bgp_failover_test_request ->
-    ( start_bgp_failover_test_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (start_bgp_failover_test_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_bgp_failover_test_request ->
     ( start_bgp_failover_test_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3318,84 +2710,58 @@ end
    }StopBgpFailoverTest}."]
 
 module StopBgpFailoverTest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_bgp_failover_test_request,
       stop_bgp_failover_test_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_bgp_failover_test_request ->
-    ( stop_bgp_failover_test_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (stop_bgp_failover_test_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_bgp_failover_test_request ->
     ( stop_bgp_failover_test_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Stops the virtual interface failover test."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
     | `DirectConnectServerException of direct_connect_server_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds the specified tags to the specified Direct Connect resource. Each resource can have a \
@@ -3404,76 +2770,49 @@ end
    associated with the resource, this action updates its value."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes one or more tags from the specified Direct Connect resource."]
 
 module UpdateConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_connection_request,
-      connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_connection_request, connection, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_connection_request ->
-    ( connection,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> update_connection_request -> (connection, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_connection_request ->
-    ( connection Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (connection Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the Direct Connect connection configuration.\n\n\
@@ -3482,75 +2821,61 @@ end
    {ul {- The connection name} {- The connection's MAC Security (MACsec) encryption mode.}}"]
 
 module UpdateDirectConnectGateway : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_direct_connect_gateway_request,
       update_direct_connect_gateway_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_direct_connect_gateway_request ->
-    ( update_direct_connect_gateway_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (update_direct_connect_gateway_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_direct_connect_gateway_request ->
     ( update_direct_connect_gateway_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the name of a current Direct Connect gateway."]
 
 module UpdateDirectConnectGatewayAssociation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_direct_connect_gateway_association_request,
       update_direct_connect_gateway_association_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_direct_connect_gateway_association_request ->
-    ( update_direct_connect_gateway_association_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (update_direct_connect_gateway_association_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_direct_connect_gateway_association_request ->
     ( update_direct_connect_gateway_association_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3558,39 +2883,23 @@ end
   \ Add or remove prefixes from the association."]
 
 module UpdateLag : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_lag_request,
-      lag,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_lag_request, lag, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_lag_request ->
-    ( lag,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+  val request : 'http_type Smaws_Lib.Context.t -> update_lag_request -> (lag, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_lag_request ->
-    ( lag Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (lag Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the attributes of the specified link aggregation group (LAG).\n\n\
@@ -3606,39 +2915,30 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UpdateVirtualInterfaceAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DirectConnectClientException of direct_connect_client_exception
-    | `DirectConnectServerException of direct_connect_server_exception ] ->
-    string
+    | `DirectConnectServerException of direct_connect_server_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_virtual_interface_attributes_request,
       virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_virtual_interface_attributes_request ->
-    ( virtual_interface,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ] )
-    result
+    (virtual_interface, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_virtual_interface_attributes_request ->
-    ( virtual_interface Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DirectConnectClientException of direct_connect_client_exception
-      | `DirectConnectServerException of direct_connect_server_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (virtual_interface Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the specified attributes of the specified virtual private interface.\n\n\

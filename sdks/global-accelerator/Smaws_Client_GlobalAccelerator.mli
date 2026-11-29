@@ -738,8 +738,8 @@ val make_add_custom_routing_endpoints_request :
   add_custom_routing_endpoints_request
 (** {1:operations Operations} *)
 
-module AddCustomRoutingEndpoints : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -747,50 +747,58 @@ module AddCustomRoutingEndpoints : sig
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception
+    | `TransactionInProgressException of transaction_in_progress_exception
+    | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
+    | `IncorrectCidrStateException of incorrect_cidr_state_exception
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
+    | `InvalidPortRangeException of invalid_port_range_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
+    | `AssociatedListenerFoundException of associated_listener_found_exception
+    | `AttachmentNotFoundException of attachment_not_found_exception
+    | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `EndpointNotFoundException of endpoint_not_found_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AddCustomRoutingEndpoints : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `EndpointAlreadyExistsException of endpoint_already_exists_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_custom_routing_endpoints_request,
       add_custom_routing_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointAlreadyExistsException of endpoint_already_exists_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_custom_routing_endpoints_request ->
-    ( add_custom_routing_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointAlreadyExistsException of endpoint_already_exists_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (add_custom_routing_endpoints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_custom_routing_endpoints_request ->
     ( add_custom_routing_endpoints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointAlreadyExistsException of endpoint_already_exists_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -808,55 +816,30 @@ end
    AllowCustomRoutingTraffic} operation."]
 
 module AddEndpoints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( add_endpoints_request,
-      add_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (add_endpoints_request, add_endpoints_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_endpoints_request ->
-    ( add_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (add_endpoints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_endpoints_request ->
-    ( add_endpoints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (add_endpoints_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Add endpoints to an endpoint group. The {!module-AddEndpoints} API operation is the recommended \
@@ -879,50 +862,31 @@ end
    standard accelerators} in the {i Global Accelerator Developer Guide}."]
 
 module AdvertiseByoipCidr : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
     | `IncorrectCidrStateException of incorrect_cidr_state_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( advertise_byoip_cidr_request,
-      advertise_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    Smaws_Lib.Operation.t
+    (advertise_byoip_cidr_request, advertise_byoip_cidr_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     advertise_byoip_cidr_request ->
-    ( advertise_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (advertise_byoip_cidr_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     advertise_byoip_cidr_request ->
     ( advertise_byoip_cidr_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -938,42 +902,32 @@ end
    addresses (BYOIP)} in the {i Global Accelerator Developer Guide}."]
 
 module AllowCustomRoutingTraffic : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( allow_custom_routing_traffic_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     allow_custom_routing_traffic_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     allow_custom_routing_traffic_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -986,50 +940,31 @@ end
    your accelerator: the status changes from IN_PROGRESS to DEPLOYED."]
 
 module CreateAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_accelerator_request,
-      create_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    Smaws_Lib.Operation.t
+    (create_accelerator_request, create_accelerator_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_accelerator_request ->
-    ( create_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (create_accelerator_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_accelerator_request ->
     ( create_accelerator_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1042,50 +977,34 @@ end
    Web Services CLI commands."]
 
 module CreateCrossAccountAttachment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_cross_account_attachment_request,
       create_cross_account_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cross_account_attachment_request ->
-    ( create_cross_account_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (create_cross_account_attachment_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_cross_account_attachment_request ->
     ( create_cross_account_attachment_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1108,50 +1027,34 @@ end
    Accelerator Developer Guide}."]
 
 module CreateCustomRoutingAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_custom_routing_accelerator_request,
       create_custom_routing_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_routing_accelerator_request ->
-    ( create_custom_routing_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (create_custom_routing_accelerator_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_custom_routing_accelerator_request ->
     ( create_custom_routing_accelerator_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1169,7 +1072,7 @@ end
    Web Services CLI commands."]
 
 module CreateCustomRoutingEndpointGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AccessDeniedException of access_denied_exception
@@ -1178,53 +1081,28 @@ module CreateCustomRoutingEndpointGroup : sig
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidPortRangeException of invalid_port_range_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_custom_routing_endpoint_group_request,
       create_custom_routing_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_routing_endpoint_group_request ->
-    ( create_custom_routing_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (create_custom_routing_endpoint_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_custom_routing_endpoint_group_request ->
     ( create_custom_routing_endpoint_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1232,50 +1110,34 @@ end
    endpoint group is a collection of endpoints in one Amazon Web Services Region."]
 
 module CreateCustomRoutingListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidPortRangeException of invalid_port_range_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_custom_routing_listener_request,
       create_custom_routing_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_routing_listener_request ->
-    ( create_custom_routing_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_custom_routing_listener_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_custom_routing_listener_request ->
     ( create_custom_routing_listener_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1283,7 +1145,7 @@ end
    Connections arrive to assigned static IP addresses on the port range that you specify."]
 
 module CreateEndpointGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AccessDeniedException of access_denied_exception
@@ -1291,50 +1153,28 @@ module CreateEndpointGroup : sig
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_endpoint_group_request,
       create_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_endpoint_group_request ->
-    ( create_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (create_endpoint_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_endpoint_group_request ->
     ( create_endpoint_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1347,50 +1187,31 @@ end
    standard accelerators} in the {i Global Accelerator Developer Guide}."]
 
 module CreateListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidPortRangeException of invalid_port_range_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_listener_request,
-      create_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_listener_request, create_listener_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_listener_request ->
-    ( create_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_listener_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_listener_request ->
     ( create_listener_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1399,54 +1220,35 @@ end
    specify."]
 
 module DeleteAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AssociatedListenerFoundException of associated_listener_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_accelerator_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AssociatedListenerFoundException of associated_listener_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_accelerator_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AssociatedListenerFoundException of associated_listener_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_accelerator_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AssociatedListenerFoundException of associated_listener_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1467,50 +1269,34 @@ end
    and access management} in the {i Global Accelerator Developer Guide}."]
 
 module DeleteCrossAccountAttachment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AttachmentNotFoundException of attachment_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_cross_account_attachment_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_cross_account_attachment_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_cross_account_attachment_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1523,54 +1309,35 @@ end
    Accelerator Developer Guide}."]
 
 module DeleteCustomRoutingAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AssociatedListenerFoundException of associated_listener_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_custom_routing_accelerator_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AssociatedListenerFoundException of associated_listener_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_routing_accelerator_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AssociatedListenerFoundException of associated_listener_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_routing_accelerator_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AssociatedListenerFoundException of associated_listener_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1590,214 +1357,155 @@ end
    and access management} in the {i Global Accelerator Developer Guide}."]
 
 module DeleteCustomRoutingEndpointGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_custom_routing_endpoint_group_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_routing_endpoint_group_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_routing_endpoint_group_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Delete an endpoint group from a listener for a custom routing accelerator."]
 
 module DeleteCustomRoutingListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_custom_routing_listener_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_routing_listener_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_routing_listener_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Delete a listener for a custom routing accelerator."]
 
 module DeleteEndpointGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_endpoint_group_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_endpoint_group_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_endpoint_group_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Delete an endpoint group from a listener."]
 
 module DeleteListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_listener_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_listener_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_listener_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_listener_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Delete a listener from an accelerator."]
 
 module DenyCustomRoutingTraffic : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deny_custom_routing_traffic_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deny_custom_routing_traffic_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deny_custom_routing_traffic_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1810,50 +1518,34 @@ end
    your accelerator: the status changes from IN_PROGRESS to DEPLOYED."]
 
 module DeprovisionByoipCidr : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
     | `IncorrectCidrStateException of incorrect_cidr_state_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deprovision_byoip_cidr_request,
       deprovision_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deprovision_byoip_cidr_request ->
-    ( deprovision_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (deprovision_byoip_cidr_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deprovision_byoip_cidr_request ->
     ( deprovision_byoip_cidr_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1869,438 +1561,314 @@ end
    addresses (BYOIP)} in the {i Global Accelerator Developer Guide}."]
 
 module DescribeAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_accelerator_request,
-      describe_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_accelerator_request, describe_accelerator_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_accelerator_request ->
-    ( describe_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (describe_accelerator_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_accelerator_request ->
     ( describe_accelerator_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describe an accelerator."]
 
 module DescribeAcceleratorAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_accelerator_attributes_request,
       describe_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_accelerator_attributes_request ->
-    ( describe_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (describe_accelerator_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_accelerator_attributes_request ->
     ( describe_accelerator_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describe the attributes of an accelerator."]
 
 module DescribeCrossAccountAttachment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AttachmentNotFoundException of attachment_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_cross_account_attachment_request,
       describe_cross_account_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cross_account_attachment_request ->
-    ( describe_cross_account_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (describe_cross_account_attachment_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_cross_account_attachment_request ->
     ( describe_cross_account_attachment_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets configuration information about a cross-account attachment."]
 
 module DescribeCustomRoutingAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_custom_routing_accelerator_request,
       describe_custom_routing_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_accelerator_request ->
-    ( describe_custom_routing_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (describe_custom_routing_accelerator_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_accelerator_request ->
     ( describe_custom_routing_accelerator_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describe a custom routing accelerator."]
 
 module DescribeCustomRoutingAcceleratorAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_custom_routing_accelerator_attributes_request,
       describe_custom_routing_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_accelerator_attributes_request ->
-    ( describe_custom_routing_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (describe_custom_routing_accelerator_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_accelerator_attributes_request ->
     ( describe_custom_routing_accelerator_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describe the attributes of a custom routing accelerator."]
 
 module DescribeCustomRoutingEndpointGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_custom_routing_endpoint_group_request,
       describe_custom_routing_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_endpoint_group_request ->
-    ( describe_custom_routing_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (describe_custom_routing_endpoint_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_endpoint_group_request ->
     ( describe_custom_routing_endpoint_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describe an endpoint group for a custom routing accelerator."]
 
 module DescribeCustomRoutingListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_custom_routing_listener_request,
       describe_custom_routing_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_listener_request ->
-    ( describe_custom_routing_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (describe_custom_routing_listener_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_routing_listener_request ->
     ( describe_custom_routing_listener_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "The description of a listener for a custom routing accelerator."]
 
 module DescribeEndpointGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_endpoint_group_request,
       describe_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_endpoint_group_request ->
-    ( describe_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (describe_endpoint_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_endpoint_group_request ->
     ( describe_endpoint_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describe an endpoint group."]
 
 module DescribeListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_listener_request,
-      describe_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_listener_request, describe_listener_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_listener_request ->
-    ( describe_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (describe_listener_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_listener_request ->
     ( describe_listener_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describe a listener."]
 
 module ListAccelerators : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_accelerators_request,
-      list_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_accelerators_request, list_accelerators_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_accelerators_request ->
-    ( list_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_accelerators_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_accelerators_request ->
     ( list_accelerators_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_accelerators_request,
-      list_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_accelerators_request, list_accelerators_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_accelerators_request ->
-    ( list_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_accelerators_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2311,71 +1879,41 @@ end
 [@@ocaml.doc "List the accelerators for an Amazon Web Services account."]
 
 module ListByoipCidrs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_byoip_cidrs_request,
-      list_byoip_cidrs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_byoip_cidrs_request, list_byoip_cidrs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_byoip_cidrs_request ->
-    ( list_byoip_cidrs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_byoip_cidrs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_byoip_cidrs_request ->
     ( list_byoip_cidrs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_byoip_cidrs_request,
-      list_byoip_cidrs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_byoip_cidrs_request, list_byoip_cidrs_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_byoip_cidrs_request ->
-    ( list_byoip_cidrs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_byoip_cidrs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2389,56 +1927,39 @@ end
    }ProvisionByoipCidr}, including the current state and a history of state changes."]
 
 module ListCrossAccountAttachments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_cross_account_attachments_request,
       list_cross_account_attachments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_attachments_request ->
-    ( list_cross_account_attachments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_cross_account_attachments_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_attachments_request ->
     ( list_cross_account_attachments_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_cross_account_attachments_request,
       list_cross_account_attachments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2446,14 +1967,7 @@ module ListCrossAccountAttachments : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_attachments_request ->
-    ( list_cross_account_attachments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_cross_account_attachments_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2464,38 +1978,31 @@ end
 [@@ocaml.doc "List the cross-account attachments that have been created in Global Accelerator."]
 
 module ListCrossAccountResourceAccounts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `InternalServiceErrorException of internal_service_error_exception ] ->
-    string
+    | `InternalServiceErrorException of internal_service_error_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_cross_account_resource_accounts_request,
       list_cross_account_resource_accounts_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_resource_accounts_request ->
-    ( list_cross_account_resource_accounts_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception ] )
-    result
+    (list_cross_account_resource_accounts_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_resource_accounts_request ->
     ( list_cross_account_resource_accounts_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2506,61 +2013,40 @@ end
    Accelerator Developer Guide}."]
 
 module ListCrossAccountResources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_cross_account_resources_request,
       list_cross_account_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_resources_request ->
-    ( list_cross_account_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_cross_account_resources_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_resources_request ->
     ( list_cross_account_resources_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_cross_account_resources_request,
       list_cross_account_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2568,15 +2054,7 @@ module ListCrossAccountResources : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_cross_account_resources_request ->
-    ( list_cross_account_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_cross_account_resources_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2587,51 +2065,38 @@ end
 [@@ocaml.doc "List the cross-account resources available to work with."]
 
 module ListCustomRoutingAccelerators : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_custom_routing_accelerators_request,
       list_custom_routing_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_accelerators_request ->
-    ( list_custom_routing_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_custom_routing_accelerators_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_accelerators_request ->
     ( list_custom_routing_accelerators_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_custom_routing_accelerators_request,
       list_custom_routing_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2639,13 +2104,7 @@ module ListCustomRoutingAccelerators : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_accelerators_request ->
-    ( list_custom_routing_accelerators_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_custom_routing_accelerators_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2656,56 +2115,39 @@ end
 [@@ocaml.doc "List the custom routing accelerators for an Amazon Web Services account."]
 
 module ListCustomRoutingEndpointGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_custom_routing_endpoint_groups_request,
       list_custom_routing_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_endpoint_groups_request ->
-    ( list_custom_routing_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (list_custom_routing_endpoint_groups_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_endpoint_groups_request ->
     ( list_custom_routing_endpoint_groups_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_custom_routing_endpoint_groups_request,
       list_custom_routing_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2713,14 +2155,7 @@ module ListCustomRoutingEndpointGroups : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_endpoint_groups_request ->
-    ( list_custom_routing_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
-    Seq.t
+    (list_custom_routing_endpoint_groups_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2732,56 +2167,39 @@ end
   "List the endpoint groups that are associated with a listener for a custom routing accelerator."]
 
 module ListCustomRoutingListeners : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_custom_routing_listeners_request,
       list_custom_routing_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_listeners_request ->
-    ( list_custom_routing_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_custom_routing_listeners_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_listeners_request ->
     ( list_custom_routing_listeners_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_custom_routing_listeners_request,
       list_custom_routing_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2789,14 +2207,7 @@ module ListCustomRoutingListeners : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_listeners_request ->
-    ( list_custom_routing_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_custom_routing_listeners_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2807,61 +2218,40 @@ end
 [@@ocaml.doc "List the listeners for a custom routing accelerator."]
 
 module ListCustomRoutingPortMappings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_custom_routing_port_mappings_request,
       list_custom_routing_port_mappings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_port_mappings_request ->
-    ( list_custom_routing_port_mappings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_custom_routing_port_mappings_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_port_mappings_request ->
     ( list_custom_routing_port_mappings_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_custom_routing_port_mappings_request,
       list_custom_routing_port_mappings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2869,15 +2259,7 @@ module ListCustomRoutingPortMappings : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_port_mappings_request ->
-    ( list_custom_routing_port_mappings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_custom_routing_port_mappings_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2900,56 +2282,39 @@ end
    and ports are allowed or denied traffic."]
 
 module ListCustomRoutingPortMappingsByDestination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EndpointNotFoundException of endpoint_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_custom_routing_port_mappings_by_destination_request,
       list_custom_routing_port_mappings_by_destination_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_port_mappings_by_destination_request ->
-    ( list_custom_routing_port_mappings_by_destination_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_custom_routing_port_mappings_by_destination_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_port_mappings_by_destination_request ->
     ( list_custom_routing_port_mappings_by_destination_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_custom_routing_port_mappings_by_destination_request,
       list_custom_routing_port_mappings_by_destination_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2957,14 +2322,7 @@ module ListCustomRoutingPortMappingsByDestination : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_custom_routing_port_mappings_by_destination_request ->
-    ( list_custom_routing_port_mappings_by_destination_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_custom_routing_port_mappings_by_destination_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2979,71 +2337,41 @@ end
    scenarios where you only want to list the port mappings for a specific destination instance."]
 
 module ListEndpointGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_endpoint_groups_request,
-      list_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_endpoint_groups_request, list_endpoint_groups_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_endpoint_groups_request ->
-    ( list_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (list_endpoint_groups_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_endpoint_groups_request ->
     ( list_endpoint_groups_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_endpoint_groups_request,
-      list_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_endpoint_groups_request, list_endpoint_groups_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_endpoint_groups_request ->
-    ( list_endpoint_groups_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
-    Seq.t
+    (list_endpoint_groups_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3054,71 +2382,39 @@ end
 [@@ocaml.doc "List the endpoint groups that are associated with a listener."]
 
 module ListListeners : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_listeners_request,
-      list_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_listeners_request, list_listeners_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_listeners_request ->
-    ( list_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_listeners_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_listeners_request ->
-    ( list_listeners_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_listeners_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_listeners_request,
-      list_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_listeners_request, list_listeners_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_listeners_request ->
-    ( list_listeners_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_listeners_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3129,54 +2425,35 @@ end
 [@@ocaml.doc "List the listeners for an accelerator."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AttachmentNotFoundException of attachment_not_found_exception
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3186,50 +2463,31 @@ end
    }Tagging in Global Accelerator} in the {i Global Accelerator Developer Guide}."]
 
 module ProvisionByoipCidr : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IncorrectCidrStateException of incorrect_cidr_state_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( provision_byoip_cidr_request,
-      provision_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (provision_byoip_cidr_request, provision_byoip_cidr_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     provision_byoip_cidr_request ->
-    ( provision_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (provision_byoip_cidr_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     provision_byoip_cidr_request ->
     ( provision_byoip_cidr_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3243,103 +2501,65 @@ end
    addresses (BYOIP)} in the {i Global Accelerator Developer Guide}."]
 
 module RemoveCustomRoutingEndpoints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `EndpointNotFoundException of endpoint_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_custom_routing_endpoints_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_custom_routing_endpoints_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_custom_routing_endpoints_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `EndpointNotFoundException of endpoint_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Remove endpoints from a custom routing accelerator."]
 
 module RemoveEndpoints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( remove_endpoints_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    Smaws_Lib.Operation.t
+    (remove_endpoints_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_endpoints_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_endpoints_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3358,43 +2578,27 @@ end
    endpoints that remain in the group.}}"]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Add tags to an accelerator resource. \n\n\
@@ -3403,43 +2607,28 @@ end
    }Tagging in Global Accelerator} in the {i Global Accelerator Developer Guide}."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Remove tags from a Global Accelerator resource. When you specify a tag key, the action removes \
@@ -3450,54 +2639,32 @@ end
    }Tagging in Global Accelerator} in the {i Global Accelerator Developer Guide}."]
 
 module UpdateAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_accelerator_request,
-      update_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    Smaws_Lib.Operation.t
+    (update_accelerator_request, update_accelerator_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_accelerator_request ->
-    ( update_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (update_accelerator_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_accelerator_request ->
     ( update_accelerator_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3517,103 +2684,68 @@ end
    Web Services CLI commands."]
 
 module UpdateAcceleratorAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_accelerator_attributes_request,
       update_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_accelerator_attributes_request ->
-    ( update_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (update_accelerator_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_accelerator_attributes_request ->
     ( update_accelerator_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update the attributes for an accelerator."]
 
 module UpdateCrossAccountAttachment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AttachmentNotFoundException of attachment_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_cross_account_attachment_request,
       update_cross_account_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_cross_account_attachment_request ->
-    ( update_cross_account_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (update_cross_account_attachment_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_cross_account_attachment_request ->
     ( update_cross_account_attachment_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AttachmentNotFoundException of attachment_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3626,297 +2758,195 @@ end
    Accelerator Developer Guide}."]
 
 module UpdateCustomRoutingAccelerator : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `ConflictException of conflict_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_custom_routing_accelerator_request,
       update_custom_routing_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_custom_routing_accelerator_request ->
-    ( update_custom_routing_accelerator_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (update_custom_routing_accelerator_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_custom_routing_accelerator_request ->
     ( update_custom_routing_accelerator_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update a custom routing accelerator."]
 
 module UpdateCustomRoutingAcceleratorAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AcceleratorNotFoundException of accelerator_not_found_exception
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `TransactionInProgressException of transaction_in_progress_exception ] ->
-    string
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_custom_routing_accelerator_attributes_request,
       update_custom_routing_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_custom_routing_accelerator_attributes_request ->
-    ( update_custom_routing_accelerator_attributes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ] )
-    result
+    (update_custom_routing_accelerator_attributes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_custom_routing_accelerator_attributes_request ->
     ( update_custom_routing_accelerator_attributes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AcceleratorNotFoundException of accelerator_not_found_exception
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `TransactionInProgressException of transaction_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update the attributes for a custom routing accelerator."]
 
 module UpdateCustomRoutingListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidPortRangeException of invalid_port_range_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_custom_routing_listener_request,
       update_custom_routing_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_custom_routing_listener_request ->
-    ( update_custom_routing_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (update_custom_routing_listener_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_custom_routing_listener_request ->
     ( update_custom_routing_listener_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update a listener for a custom routing accelerator."]
 
 module UpdateEndpointGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_endpoint_group_request,
       update_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_endpoint_group_request ->
-    ( update_endpoint_group_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (update_endpoint_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_endpoint_group_request ->
     ( update_endpoint_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Update an endpoint group. A resource must be valid and active when you add it as an endpoint."]
 
 module UpdateListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceErrorException of internal_service_error_exception
     | `InvalidArgumentException of invalid_argument_exception
     | `InvalidPortRangeException of invalid_port_range_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_listener_request,
-      update_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_listener_request, update_listener_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_listener_request ->
-    ( update_listener_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (update_listener_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_listener_request ->
     ( update_listener_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception
-      | `InvalidPortRangeException of invalid_port_range_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update a listener."]
 
 (** {1:service Service metadata and endpoint resolution} *)
 module WithdrawByoipCidr : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
     | `IncorrectCidrStateException of incorrect_cidr_state_exception
     | `InternalServiceErrorException of internal_service_error_exception
-    | `InvalidArgumentException of invalid_argument_exception ] ->
-    string
+    | `InvalidArgumentException of invalid_argument_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( withdraw_byoip_cidr_request,
-      withdraw_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    Smaws_Lib.Operation.t
+    (withdraw_byoip_cidr_request, withdraw_byoip_cidr_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     withdraw_byoip_cidr_request ->
-    ( withdraw_byoip_cidr_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ] )
-    result
+    (withdraw_byoip_cidr_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     withdraw_byoip_cidr_request ->
     ( withdraw_byoip_cidr_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
-      | `IncorrectCidrStateException of incorrect_cidr_state_exception
-      | `InternalServiceErrorException of internal_service_error_exception
-      | `InvalidArgumentException of invalid_argument_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

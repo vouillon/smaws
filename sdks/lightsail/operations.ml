@@ -1,7 +1,18 @@
 open Types
 open Service_metadata
 
-module AllocateStaticIp = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
     | `AccountSetupInProgressException _ ->
@@ -40,6 +51,22 @@ module AllocateStaticIp = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AllocateStaticIp = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -58,35 +85,23 @@ module AllocateStaticIp = struct
 end
 
 module AttachCertificateToDistribution = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -105,44 +120,19 @@ module AttachCertificateToDistribution = struct
 end
 
 module AttachDisk = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -160,44 +150,19 @@ module AttachDisk = struct
 end
 
 module AttachInstancesToLoadBalancer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -216,44 +181,19 @@ module AttachInstancesToLoadBalancer = struct
 end
 
 module AttachLoadBalancerTlsCertificate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -272,44 +212,19 @@ module AttachLoadBalancerTlsCertificate = struct
 end
 
 module AttachStaticIp = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -327,44 +242,19 @@ module AttachStaticIp = struct
 end
 
 module CloseInstancePublicPorts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -383,44 +273,19 @@ module CloseInstancePublicPorts = struct
 end
 
 module CopySnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -438,32 +303,22 @@ module CopySnapshot = struct
 end
 
 module CreateBucket = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -481,35 +336,23 @@ module CreateBucket = struct
 end
 
 module CreateBucketAccessKey = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -528,35 +371,23 @@ module CreateBucketAccessKey = struct
 end
 
 module CreateCertificate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -575,44 +406,19 @@ module CreateCertificate = struct
 end
 
 module CreateCloudFormationStack = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -631,39 +437,24 @@ module CreateCloudFormationStack = struct
 end
 
 module CreateContactMethod = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -682,35 +473,23 @@ module CreateContactMethod = struct
 end
 
 module CreateContainerService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -729,35 +508,23 @@ module CreateContainerService = struct
 end
 
 module CreateContainerServiceDeployment = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -776,35 +543,23 @@ module CreateContainerServiceDeployment = struct
 end
 
 module CreateContainerServiceRegistryLogin = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -824,44 +579,19 @@ module CreateContainerServiceRegistryLogin = struct
 end
 
 module CreateDisk = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -879,44 +609,19 @@ module CreateDisk = struct
 end
 
 module CreateDiskFromSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -935,44 +640,19 @@ module CreateDiskFromSnapshot = struct
 end
 
 module CreateDiskSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -991,35 +671,23 @@ module CreateDiskSnapshot = struct
 end
 
 module CreateDistribution = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1038,44 +706,19 @@ module CreateDistribution = struct
 end
 
 module CreateDomain = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1093,44 +736,19 @@ module CreateDomain = struct
 end
 
 module CreateDomainEntry = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1149,35 +767,23 @@ module CreateDomainEntry = struct
 end
 
 module CreateGUISessionAccessDetails = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1196,44 +802,19 @@ module CreateGUISessionAccessDetails = struct
 end
 
 module CreateInstances = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1251,44 +832,19 @@ module CreateInstances = struct
 end
 
 module CreateInstancesFromSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1307,44 +863,19 @@ module CreateInstancesFromSnapshot = struct
 end
 
 module CreateInstanceSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1363,44 +894,19 @@ module CreateInstanceSnapshot = struct
 end
 
 module CreateKeyPair = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1418,44 +924,19 @@ module CreateKeyPair = struct
 end
 
 module CreateLoadBalancer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1474,44 +955,19 @@ module CreateLoadBalancer = struct
 end
 
 module CreateLoadBalancerTlsCertificate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1530,44 +986,19 @@ module CreateLoadBalancerTlsCertificate = struct
 end
 
 module CreateRelationalDatabase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1586,44 +1017,19 @@ module CreateRelationalDatabase = struct
 end
 
 module CreateRelationalDatabaseFromSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1643,44 +1049,19 @@ module CreateRelationalDatabaseFromSnapshot = struct
 end
 
 module CreateRelationalDatabaseSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1699,39 +1080,24 @@ module CreateRelationalDatabaseSnapshot = struct
 end
 
 module DeleteAlarm = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1749,39 +1115,24 @@ module DeleteAlarm = struct
 end
 
 module DeleteAutoSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1800,35 +1151,23 @@ module DeleteAutoSnapshot = struct
 end
 
 module DeleteBucket = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1846,35 +1185,23 @@ module DeleteBucket = struct
 end
 
 module DeleteBucketAccessKey = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1893,35 +1220,23 @@ module DeleteBucketAccessKey = struct
 end
 
 module DeleteCertificate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1940,39 +1255,24 @@ module DeleteCertificate = struct
 end
 
 module DeleteContactMethod = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1991,35 +1291,23 @@ module DeleteContactMethod = struct
 end
 
 module DeleteContainerImage = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2038,35 +1326,23 @@ module DeleteContainerImage = struct
 end
 
 module DeleteContainerService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2085,44 +1361,19 @@ module DeleteContainerService = struct
 end
 
 module DeleteDisk = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2140,44 +1391,19 @@ module DeleteDisk = struct
 end
 
 module DeleteDiskSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2196,35 +1422,23 @@ module DeleteDiskSnapshot = struct
 end
 
 module DeleteDistribution = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2243,44 +1457,19 @@ module DeleteDistribution = struct
 end
 
 module DeleteDomain = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2298,44 +1487,19 @@ module DeleteDomain = struct
 end
 
 module DeleteDomainEntry = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2354,44 +1518,19 @@ module DeleteDomainEntry = struct
 end
 
 module DeleteInstance = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2409,44 +1548,19 @@ module DeleteInstance = struct
 end
 
 module DeleteInstanceSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2465,44 +1579,19 @@ module DeleteInstanceSnapshot = struct
 end
 
 module DeleteKeyPair = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2520,44 +1609,19 @@ module DeleteKeyPair = struct
 end
 
 module DeleteKnownHostKeys = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2576,44 +1640,19 @@ module DeleteKnownHostKeys = struct
 end
 
 module DeleteLoadBalancer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2632,44 +1671,19 @@ module DeleteLoadBalancer = struct
 end
 
 module DeleteLoadBalancerTlsCertificate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2688,44 +1702,19 @@ module DeleteLoadBalancerTlsCertificate = struct
 end
 
 module DeleteRelationalDatabase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2744,44 +1733,19 @@ module DeleteRelationalDatabase = struct
 end
 
 module DeleteRelationalDatabaseSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2800,35 +1764,23 @@ module DeleteRelationalDatabaseSnapshot = struct
 end
 
 module DetachCertificateFromDistribution = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2847,44 +1799,19 @@ module DetachCertificateFromDistribution = struct
 end
 
 module DetachDisk = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2902,44 +1829,19 @@ module DetachDisk = struct
 end
 
 module DetachInstancesFromLoadBalancer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2958,44 +1860,19 @@ module DetachInstancesFromLoadBalancer = struct
 end
 
 module DetachStaticIp = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3013,39 +1890,24 @@ module DetachStaticIp = struct
 end
 
 module DisableAddOn = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3063,44 +1925,19 @@ module DisableAddOn = struct
 end
 
 module DownloadDefaultKeyPair = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3119,39 +1956,24 @@ module DownloadDefaultKeyPair = struct
 end
 
 module EnableAddOn = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3169,44 +1991,19 @@ module EnableAddOn = struct
 end
 
 module ExportSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3224,44 +2021,19 @@ module ExportSnapshot = struct
 end
 
 module GetActiveNames = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3279,39 +2051,24 @@ module GetActiveNames = struct
 end
 
 module GetAlarms = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3329,39 +2086,24 @@ module GetAlarms = struct
 end
 
 module GetAutoSnapshots = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3380,44 +2122,19 @@ module GetAutoSnapshots = struct
 end
 
 module GetBlueprints = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3435,35 +2152,23 @@ module GetBlueprints = struct
 end
 
 module GetBucketAccessKeys = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3482,32 +2187,22 @@ module GetBucketAccessKeys = struct
 end
 
 module GetBucketBundles = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3526,35 +2221,23 @@ module GetBucketBundles = struct
 end
 
 module GetBucketMetricData = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3573,35 +2256,23 @@ module GetBucketMetricData = struct
 end
 
 module GetBuckets = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3619,44 +2290,19 @@ module GetBuckets = struct
 end
 
 module GetBundles = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3674,35 +2320,23 @@ module GetBundles = struct
 end
 
 module GetCertificates = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3720,44 +2354,19 @@ module GetCertificates = struct
 end
 
 module GetCloudFormationStackRecords = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3776,39 +2385,24 @@ module GetCloudFormationStackRecords = struct
 end
 
 module GetContactMethods = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3827,29 +2421,21 @@ module GetContactMethods = struct
 end
 
 module GetContainerAPIMetadata = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3868,35 +2454,23 @@ module GetContainerAPIMetadata = struct
 end
 
 module GetContainerImages = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3915,35 +2489,23 @@ module GetContainerImages = struct
 end
 
 module GetContainerLog = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3961,35 +2523,23 @@ module GetContainerLog = struct
 end
 
 module GetContainerServiceDeployments = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4008,35 +2558,23 @@ module GetContainerServiceDeployments = struct
 end
 
 module GetContainerServiceMetricData = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4055,35 +2593,23 @@ module GetContainerServiceMetricData = struct
 end
 
 module GetContainerServicePowers = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4102,35 +2628,23 @@ module GetContainerServicePowers = struct
 end
 
 module GetContainerServices = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4149,35 +2663,23 @@ module GetContainerServices = struct
 end
 
 module GetCostEstimate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4195,44 +2697,19 @@ module GetCostEstimate = struct
 end
 
 module GetDisk = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4250,44 +2727,19 @@ module GetDisk = struct
 end
 
 module GetDisks = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4305,44 +2757,19 @@ module GetDisks = struct
 end
 
 module GetDiskSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4360,44 +2787,19 @@ module GetDiskSnapshot = struct
 end
 
 module GetDiskSnapshots = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4416,35 +2818,23 @@ module GetDiskSnapshots = struct
 end
 
 module GetDistributionBundles = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4463,35 +2853,23 @@ module GetDistributionBundles = struct
 end
 
 module GetDistributionLatestCacheReset = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4510,35 +2888,23 @@ module GetDistributionLatestCacheReset = struct
 end
 
 module GetDistributionMetricData = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4557,35 +2923,23 @@ module GetDistributionMetricData = struct
 end
 
 module GetDistributions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4603,44 +2957,19 @@ module GetDistributions = struct
 end
 
 module GetDomain = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4658,44 +2987,19 @@ module GetDomain = struct
 end
 
 module GetDomains = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4713,44 +3017,19 @@ module GetDomains = struct
 end
 
 module GetExportSnapshotRecords = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4769,44 +3048,19 @@ module GetExportSnapshotRecords = struct
 end
 
 module GetInstance = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4824,44 +3078,19 @@ module GetInstance = struct
 end
 
 module GetInstanceAccessDetails = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4880,44 +3109,19 @@ module GetInstanceAccessDetails = struct
 end
 
 module GetInstanceMetricData = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4936,44 +3140,19 @@ module GetInstanceMetricData = struct
 end
 
 module GetInstancePortStates = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4992,44 +3171,19 @@ module GetInstancePortStates = struct
 end
 
 module GetInstances = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5047,44 +3201,19 @@ module GetInstances = struct
 end
 
 module GetInstanceSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5103,44 +3232,19 @@ module GetInstanceSnapshot = struct
 end
 
 module GetInstanceSnapshots = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5159,44 +3263,19 @@ module GetInstanceSnapshots = struct
 end
 
 module GetInstanceState = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5215,44 +3294,19 @@ module GetInstanceState = struct
 end
 
 module GetKeyPair = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5270,44 +3324,19 @@ module GetKeyPair = struct
 end
 
 module GetKeyPairs = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5325,44 +3354,19 @@ module GetKeyPairs = struct
 end
 
 module GetLoadBalancer = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5380,44 +3384,19 @@ module GetLoadBalancer = struct
 end
 
 module GetLoadBalancerMetricData = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5436,44 +3415,19 @@ module GetLoadBalancerMetricData = struct
 end
 
 module GetLoadBalancers = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5492,44 +3446,19 @@ module GetLoadBalancers = struct
 end
 
 module GetLoadBalancerTlsCertificates = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5548,37 +3477,23 @@ module GetLoadBalancerTlsCertificates = struct
 end
 
 module GetLoadBalancerTlsPolicies = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5597,44 +3512,19 @@ module GetLoadBalancerTlsPolicies = struct
 end
 
 module GetOperation = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5652,44 +3542,19 @@ module GetOperation = struct
 end
 
 module GetOperations = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5707,44 +3572,19 @@ module GetOperations = struct
 end
 
 module GetOperationsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5763,44 +3603,19 @@ module GetOperationsForResource = struct
 end
 
 module GetRegions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5818,44 +3633,19 @@ module GetRegions = struct
 end
 
 module GetRelationalDatabase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5874,44 +3664,19 @@ module GetRelationalDatabase = struct
 end
 
 module GetRelationalDatabaseBlueprints = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5930,44 +3695,19 @@ module GetRelationalDatabaseBlueprints = struct
 end
 
 module GetRelationalDatabaseBundles = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5986,44 +3726,19 @@ module GetRelationalDatabaseBundles = struct
 end
 
 module GetRelationalDatabaseEvents = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6042,44 +3757,19 @@ module GetRelationalDatabaseEvents = struct
 end
 
 module GetRelationalDatabaseLogEvents = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6098,44 +3788,19 @@ module GetRelationalDatabaseLogEvents = struct
 end
 
 module GetRelationalDatabaseLogStreams = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6154,44 +3819,19 @@ module GetRelationalDatabaseLogStreams = struct
 end
 
 module GetRelationalDatabaseMasterUserPassword = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6212,44 +3852,19 @@ module GetRelationalDatabaseMasterUserPassword = struct
 end
 
 module GetRelationalDatabaseMetricData = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6268,44 +3883,19 @@ module GetRelationalDatabaseMetricData = struct
 end
 
 module GetRelationalDatabaseParameters = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6324,44 +3914,19 @@ module GetRelationalDatabaseParameters = struct
 end
 
 module GetRelationalDatabases = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6380,44 +3945,19 @@ module GetRelationalDatabases = struct
 end
 
 module GetRelationalDatabaseSnapshot = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6436,44 +3976,19 @@ module GetRelationalDatabaseSnapshot = struct
 end
 
 module GetRelationalDatabaseSnapshots = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6492,35 +4007,23 @@ module GetRelationalDatabaseSnapshots = struct
 end
 
 module GetSetupHistory = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6538,44 +4041,19 @@ module GetSetupHistory = struct
 end
 
 module GetStaticIp = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6593,44 +4071,19 @@ module GetStaticIp = struct
 end
 
 module GetStaticIps = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6648,44 +4101,19 @@ module GetStaticIps = struct
 end
 
 module ImportKeyPair = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6703,44 +4131,19 @@ module ImportKeyPair = struct
 end
 
 module IsVpcPeered = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6758,44 +4161,19 @@ module IsVpcPeered = struct
 end
 
 module OpenInstancePublicPorts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6814,44 +4192,19 @@ module OpenInstancePublicPorts = struct
 end
 
 module PeerVpc = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6869,39 +4222,24 @@ module PeerVpc = struct
 end
 
 module PutAlarm = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6919,44 +4257,19 @@ module PutAlarm = struct
 end
 
 module PutInstancePublicPorts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6975,44 +4288,19 @@ module PutInstancePublicPorts = struct
 end
 
 module RebootInstance = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7030,44 +4318,19 @@ module RebootInstance = struct
 end
 
 module RebootRelationalDatabase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7086,35 +4349,23 @@ module RebootRelationalDatabase = struct
 end
 
 module RegisterContainerImage = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7133,44 +4384,19 @@ module RegisterContainerImage = struct
 end
 
 module ReleaseStaticIp = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7188,35 +4414,23 @@ module ReleaseStaticIp = struct
 end
 
 module ResetDistributionCache = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7235,39 +4449,24 @@ module ResetDistributionCache = struct
 end
 
 module SendContactMethodVerification = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7286,44 +4485,19 @@ module SendContactMethodVerification = struct
 end
 
 module SetIpAddressType = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7342,35 +4516,23 @@ module SetIpAddressType = struct
 end
 
 module SetResourceAccessForBucket = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7389,35 +4551,23 @@ module SetResourceAccessForBucket = struct
 end
 
 module SetupInstanceHttps = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7436,35 +4586,23 @@ module SetupInstanceHttps = struct
 end
 
 module StartGUISession = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7482,44 +4620,19 @@ module StartGUISession = struct
 end
 
 module StartInstance = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7537,44 +4650,19 @@ module StartInstance = struct
 end
 
 module StartRelationalDatabase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7593,35 +4681,23 @@ module StartRelationalDatabase = struct
 end
 
 module StopGUISession = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7639,44 +4715,19 @@ module StopGUISession = struct
 end
 
 module StopInstance = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7694,44 +4745,19 @@ module StopInstance = struct
 end
 
 module StopRelationalDatabase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7750,44 +4776,19 @@ module StopRelationalDatabase = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7805,39 +4806,24 @@ module TagResource = struct
 end
 
 module TestAlarm = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7855,44 +4841,19 @@ module TestAlarm = struct
 end
 
 module UnpeerVpc = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7910,44 +4871,19 @@ module UnpeerVpc = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7965,35 +4901,23 @@ module UntagResource = struct
 end
 
 module UpdateBucket = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8011,35 +4935,23 @@ module UpdateBucket = struct
 end
 
 module UpdateBucketBundle = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8058,35 +4970,23 @@ module UpdateBucketBundle = struct
 end
 
 module UpdateContainerService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8105,35 +5005,23 @@ module UpdateContainerService = struct
 end
 
 module UpdateDistribution = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8152,35 +5040,23 @@ module UpdateDistribution = struct
 end
 
 module UpdateDistributionBundle = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8199,44 +5075,19 @@ module UpdateDistributionBundle = struct
 end
 
 module UpdateDomainEntry = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8255,44 +5106,19 @@ module UpdateDomainEntry = struct
 end
 
 module UpdateInstanceMetadataOptions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8311,44 +5137,19 @@ module UpdateInstanceMetadataOptions = struct
 end
 
 module UpdateLoadBalancerAttribute = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8367,44 +5168,19 @@ module UpdateLoadBalancerAttribute = struct
 end
 
 module UpdateRelationalDatabase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8423,44 +5199,19 @@ module UpdateRelationalDatabase = struct
 end
 
 module UpdateRelationalDatabaseParameters = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.lightsail#AccessDeniedException"
-    | `AccountSetupInProgressException _ ->
-        "com.amazonaws.lightsail#AccountSetupInProgressException"
-    | `InvalidInputException _ -> "com.amazonaws.lightsail#InvalidInputException"
-    | `NotFoundException _ -> "com.amazonaws.lightsail#NotFoundException"
-    | `OperationFailureException _ -> "com.amazonaws.lightsail#OperationFailureException"
-    | `RegionSetupInProgressException _ -> "com.amazonaws.lightsail#RegionSetupInProgressException"
-    | `ServiceException _ -> "com.amazonaws.lightsail#ServiceException"
-    | `UnauthenticatedException _ -> "com.amazonaws.lightsail#UnauthenticatedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AccountSetupInProgressException" ->
-          `AccountSetupInProgressException
-            (Json_deserializers.account_setup_in_progress_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OperationFailureException" ->
-          `OperationFailureException
-            (Json_deserializers.operation_failure_exception_of_yojson tree path)
-      | _, "RegionSetupInProgressException" ->
-          `RegionSetupInProgressException
-            (Json_deserializers.region_setup_in_progress_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "UnauthenticatedException" ->
-          `UnauthenticatedException
-            (Json_deserializers.unauthenticated_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

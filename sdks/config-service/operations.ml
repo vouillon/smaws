@@ -1,12 +1,168 @@
 open Types
 open Service_metadata
 
-module AssociateResourceTypes = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `ValidationException of validation_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception
+    | `NoSuchConformancePackException of no_such_conformance_pack_exception
+    | `LastDeliveryChannelDeleteFailedException of last_delivery_channel_delete_failed_exception
+    | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception
+    | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception
+    | `NoSuchOrganizationConformancePackException of no_such_organization_conformance_pack_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception
+    | `RemediationInProgressException of remediation_in_progress_exception
+    | `NoSuchRemediationExceptionException of no_such_remediation_exception_exception
+    | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
+    | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigRuleInConformancePackException of
+      no_such_config_rule_in_conformance_pack_exception
+    | `OversizedConfigurationItemException of oversized_configuration_item_exception
+    | `ResourceNotDiscoveredException of resource_not_discovered_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception
+    | `MaxNumberOfConfigRulesExceededException of max_number_of_config_rules_exceeded_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `OrganizationAllFeaturesNotEnabledException of organization_all_features_not_enabled_exception
+    | `InvalidConfigurationRecorderNameException of invalid_configuration_recorder_name_exception
+    | `InvalidRecordingGroupException of invalid_recording_group_exception
+    | `MaxNumberOfConfigurationRecordersExceededException of
+      max_number_of_configuration_recorders_exceeded_exception
+    | `ConformancePackTemplateValidationException of conformance_pack_template_validation_exception
+    | `MaxNumberOfConformancePacksExceededException of
+      max_number_of_conformance_packs_exceeded_exception
+    | `InsufficientDeliveryPolicyException of insufficient_delivery_policy_exception
+    | `InvalidDeliveryChannelNameException of invalid_delivery_channel_name_exception
+    | `InvalidS3KeyPrefixException of invalid_s3_key_prefix_exception
+    | `InvalidS3KmsKeyArnException of invalid_s3_kms_key_arn_exception
+    | `InvalidSNSTopicARNException of invalid_sns_topic_arn_exception
+    | `MaxNumberOfDeliveryChannelsExceededException of
+      max_number_of_delivery_channels_exceeded_exception
+    | `NoSuchBucketException of no_such_bucket_exception
+    | `InvalidResultTokenException of invalid_result_token_exception
+    | `MaxNumberOfOrganizationConfigRulesExceededException of
+      max_number_of_organization_config_rules_exceeded_exception
+    | `MaxNumberOfOrganizationConformancePacksExceededException of
+      max_number_of_organization_conformance_packs_exceeded_exception
+    | `OrganizationConformancePackTemplateValidationException of
+      organization_conformance_pack_template_validation_exception
+    | `MaxActiveResourcesExceededException of max_active_resources_exceeded_exception
+    | `MaxNumberOfRetentionConfigurationsExceededException of
+      max_number_of_retention_configurations_exceeded_exception
+    | `ResourceConcurrentModificationException of resource_concurrent_modification_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `InvalidExpressionException of invalid_expression_exception
+    | `NoAvailableDeliveryChannelException of no_available_delivery_channel_exception
+    | `IdempotentParameterMismatch of idempotent_parameter_mismatch ]
+
   let error_to_string = function
     | `ConflictException _ -> "com.amazonaws.configservice#ConflictException"
     | `NoSuchConfigurationRecorderException _ ->
         "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
     | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
+    | `NoSuchConfigurationAggregatorException _ ->
+        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
+    | `NoAvailableConfigurationRecorderException _ ->
+        "com.amazonaws.configservice#NoAvailableConfigurationRecorderException"
+    | `InvalidParameterValueException _ ->
+        "com.amazonaws.configservice#InvalidParameterValueException"
+    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
+    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
+    | `UnmodifiableEntityException _ -> "com.amazonaws.configservice#UnmodifiableEntityException"
+    | `NoSuchConformancePackException _ ->
+        "com.amazonaws.configservice#NoSuchConformancePackException"
+    | `LastDeliveryChannelDeleteFailedException _ ->
+        "com.amazonaws.configservice#LastDeliveryChannelDeleteFailedException"
+    | `NoSuchDeliveryChannelException _ ->
+        "com.amazonaws.configservice#NoSuchDeliveryChannelException"
+    | `NoSuchOrganizationConfigRuleException _ ->
+        "com.amazonaws.configservice#NoSuchOrganizationConfigRuleException"
+    | `OrganizationAccessDeniedException _ ->
+        "com.amazonaws.configservice#OrganizationAccessDeniedException"
+    | `NoSuchOrganizationConformancePackException _ ->
+        "com.amazonaws.configservice#NoSuchOrganizationConformancePackException"
+    | `InsufficientPermissionsException _ ->
+        "com.amazonaws.configservice#InsufficientPermissionsException"
+    | `NoSuchRemediationConfigurationException _ ->
+        "com.amazonaws.configservice#NoSuchRemediationConfigurationException"
+    | `RemediationInProgressException _ ->
+        "com.amazonaws.configservice#RemediationInProgressException"
+    | `NoSuchRemediationExceptionException _ ->
+        "com.amazonaws.configservice#NoSuchRemediationExceptionException"
+    | `NoRunningConfigurationRecorderException _ ->
+        "com.amazonaws.configservice#NoRunningConfigurationRecorderException"
+    | `NoSuchRetentionConfigurationException _ ->
+        "com.amazonaws.configservice#NoSuchRetentionConfigurationException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.configservice#ResourceNotFoundException"
+    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
+    | `NoSuchConfigRuleInConformancePackException _ ->
+        "com.amazonaws.configservice#NoSuchConfigRuleInConformancePackException"
+    | `OversizedConfigurationItemException _ ->
+        "com.amazonaws.configservice#OversizedConfigurationItemException"
+    | `ResourceNotDiscoveredException _ ->
+        "com.amazonaws.configservice#ResourceNotDiscoveredException"
+    | `InvalidTimeRangeException _ -> "com.amazonaws.configservice#InvalidTimeRangeException"
+    | `MaxNumberOfConfigRulesExceededException _ ->
+        "com.amazonaws.configservice#MaxNumberOfConfigRulesExceededException"
+    | `InvalidRoleException _ -> "com.amazonaws.configservice#InvalidRoleException"
+    | `LimitExceededException _ -> "com.amazonaws.configservice#LimitExceededException"
+    | `NoAvailableOrganizationException _ ->
+        "com.amazonaws.configservice#NoAvailableOrganizationException"
+    | `OrganizationAllFeaturesNotEnabledException _ ->
+        "com.amazonaws.configservice#OrganizationAllFeaturesNotEnabledException"
+    | `InvalidConfigurationRecorderNameException _ ->
+        "com.amazonaws.configservice#InvalidConfigurationRecorderNameException"
+    | `InvalidRecordingGroupException _ ->
+        "com.amazonaws.configservice#InvalidRecordingGroupException"
+    | `MaxNumberOfConfigurationRecordersExceededException _ ->
+        "com.amazonaws.configservice#MaxNumberOfConfigurationRecordersExceededException"
+    | `ConformancePackTemplateValidationException _ ->
+        "com.amazonaws.configservice#ConformancePackTemplateValidationException"
+    | `MaxNumberOfConformancePacksExceededException _ ->
+        "com.amazonaws.configservice#MaxNumberOfConformancePacksExceededException"
+    | `InsufficientDeliveryPolicyException _ ->
+        "com.amazonaws.configservice#InsufficientDeliveryPolicyException"
+    | `InvalidDeliveryChannelNameException _ ->
+        "com.amazonaws.configservice#InvalidDeliveryChannelNameException"
+    | `InvalidS3KeyPrefixException _ -> "com.amazonaws.configservice#InvalidS3KeyPrefixException"
+    | `InvalidS3KmsKeyArnException _ -> "com.amazonaws.configservice#InvalidS3KmsKeyArnException"
+    | `InvalidSNSTopicARNException _ -> "com.amazonaws.configservice#InvalidSNSTopicARNException"
+    | `MaxNumberOfDeliveryChannelsExceededException _ ->
+        "com.amazonaws.configservice#MaxNumberOfDeliveryChannelsExceededException"
+    | `NoSuchBucketException _ -> "com.amazonaws.configservice#NoSuchBucketException"
+    | `InvalidResultTokenException _ -> "com.amazonaws.configservice#InvalidResultTokenException"
+    | `MaxNumberOfOrganizationConfigRulesExceededException _ ->
+        "com.amazonaws.configservice#MaxNumberOfOrganizationConfigRulesExceededException"
+    | `MaxNumberOfOrganizationConformancePacksExceededException _ ->
+        "com.amazonaws.configservice#MaxNumberOfOrganizationConformancePacksExceededException"
+    | `OrganizationConformancePackTemplateValidationException _ ->
+        "com.amazonaws.configservice#OrganizationConformancePackTemplateValidationException"
+    | `MaxActiveResourcesExceededException _ ->
+        "com.amazonaws.configservice#MaxActiveResourcesExceededException"
+    | `MaxNumberOfRetentionConfigurationsExceededException _ ->
+        "com.amazonaws.configservice#MaxNumberOfRetentionConfigurationsExceededException"
+    | `ResourceConcurrentModificationException _ ->
+        "com.amazonaws.configservice#ResourceConcurrentModificationException"
+    | `TooManyTagsException _ -> "com.amazonaws.configservice#TooManyTagsException"
+    | `InvalidExpressionException _ -> "com.amazonaws.configservice#InvalidExpressionException"
+    | `NoAvailableDeliveryChannelException _ ->
+        "com.amazonaws.configservice#NoAvailableDeliveryChannelException"
+    | `IdempotentParameterMismatch _ -> "com.amazonaws.configservice#IdempotentParameterMismatch"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -18,10 +174,188 @@ module AssociateResourceTypes = struct
             (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "NoSuchConfigurationAggregatorException" ->
+          `NoSuchConfigurationAggregatorException
+            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
+      | _, "NoAvailableConfigurationRecorderException" ->
+          `NoAvailableConfigurationRecorderException
+            (Json_deserializers.no_available_configuration_recorder_exception_of_yojson tree path)
+      | _, "InvalidParameterValueException" ->
+          `InvalidParameterValueException
+            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
+      | _, "NoSuchConfigRuleException" ->
+          `NoSuchConfigRuleException
+            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
+      | _, "ResourceInUseException" ->
+          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
+      | _, "UnmodifiableEntityException" ->
+          `UnmodifiableEntityException
+            (Json_deserializers.unmodifiable_entity_exception_of_yojson tree path)
+      | _, "NoSuchConformancePackException" ->
+          `NoSuchConformancePackException
+            (Json_deserializers.no_such_conformance_pack_exception_of_yojson tree path)
+      | _, "LastDeliveryChannelDeleteFailedException" ->
+          `LastDeliveryChannelDeleteFailedException
+            (Json_deserializers.last_delivery_channel_delete_failed_exception_of_yojson tree path)
+      | _, "NoSuchDeliveryChannelException" ->
+          `NoSuchDeliveryChannelException
+            (Json_deserializers.no_such_delivery_channel_exception_of_yojson tree path)
+      | _, "NoSuchOrganizationConfigRuleException" ->
+          `NoSuchOrganizationConfigRuleException
+            (Json_deserializers.no_such_organization_config_rule_exception_of_yojson tree path)
+      | _, "OrganizationAccessDeniedException" ->
+          `OrganizationAccessDeniedException
+            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
+      | _, "NoSuchOrganizationConformancePackException" ->
+          `NoSuchOrganizationConformancePackException
+            (Json_deserializers.no_such_organization_conformance_pack_exception_of_yojson tree path)
+      | _, "InsufficientPermissionsException" ->
+          `InsufficientPermissionsException
+            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
+      | _, "NoSuchRemediationConfigurationException" ->
+          `NoSuchRemediationConfigurationException
+            (Json_deserializers.no_such_remediation_configuration_exception_of_yojson tree path)
+      | _, "RemediationInProgressException" ->
+          `RemediationInProgressException
+            (Json_deserializers.remediation_in_progress_exception_of_yojson tree path)
+      | _, "NoSuchRemediationExceptionException" ->
+          `NoSuchRemediationExceptionException
+            (Json_deserializers.no_such_remediation_exception_exception_of_yojson tree path)
+      | _, "NoRunningConfigurationRecorderException" ->
+          `NoRunningConfigurationRecorderException
+            (Json_deserializers.no_running_configuration_recorder_exception_of_yojson tree path)
+      | _, "NoSuchRetentionConfigurationException" ->
+          `NoSuchRetentionConfigurationException
+            (Json_deserializers.no_such_retention_configuration_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "InvalidLimitException" ->
+          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "NoSuchConfigRuleInConformancePackException" ->
+          `NoSuchConfigRuleInConformancePackException
+            (Json_deserializers.no_such_config_rule_in_conformance_pack_exception_of_yojson tree
+               path)
+      | _, "OversizedConfigurationItemException" ->
+          `OversizedConfigurationItemException
+            (Json_deserializers.oversized_configuration_item_exception_of_yojson tree path)
+      | _, "ResourceNotDiscoveredException" ->
+          `ResourceNotDiscoveredException
+            (Json_deserializers.resource_not_discovered_exception_of_yojson tree path)
+      | _, "InvalidTimeRangeException" ->
+          `InvalidTimeRangeException
+            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
+      | _, "MaxNumberOfConfigRulesExceededException" ->
+          `MaxNumberOfConfigRulesExceededException
+            (Json_deserializers.max_number_of_config_rules_exceeded_exception_of_yojson tree path)
+      | _, "InvalidRoleException" ->
+          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "NoAvailableOrganizationException" ->
+          `NoAvailableOrganizationException
+            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
+      | _, "OrganizationAllFeaturesNotEnabledException" ->
+          `OrganizationAllFeaturesNotEnabledException
+            (Json_deserializers.organization_all_features_not_enabled_exception_of_yojson tree path)
+      | _, "InvalidConfigurationRecorderNameException" ->
+          `InvalidConfigurationRecorderNameException
+            (Json_deserializers.invalid_configuration_recorder_name_exception_of_yojson tree path)
+      | _, "InvalidRecordingGroupException" ->
+          `InvalidRecordingGroupException
+            (Json_deserializers.invalid_recording_group_exception_of_yojson tree path)
+      | _, "MaxNumberOfConfigurationRecordersExceededException" ->
+          `MaxNumberOfConfigurationRecordersExceededException
+            (Json_deserializers.max_number_of_configuration_recorders_exceeded_exception_of_yojson
+               tree path)
+      | _, "ConformancePackTemplateValidationException" ->
+          `ConformancePackTemplateValidationException
+            (Json_deserializers.conformance_pack_template_validation_exception_of_yojson tree path)
+      | _, "MaxNumberOfConformancePacksExceededException" ->
+          `MaxNumberOfConformancePacksExceededException
+            (Json_deserializers.max_number_of_conformance_packs_exceeded_exception_of_yojson tree
+               path)
+      | _, "InsufficientDeliveryPolicyException" ->
+          `InsufficientDeliveryPolicyException
+            (Json_deserializers.insufficient_delivery_policy_exception_of_yojson tree path)
+      | _, "InvalidDeliveryChannelNameException" ->
+          `InvalidDeliveryChannelNameException
+            (Json_deserializers.invalid_delivery_channel_name_exception_of_yojson tree path)
+      | _, "InvalidS3KeyPrefixException" ->
+          `InvalidS3KeyPrefixException
+            (Json_deserializers.invalid_s3_key_prefix_exception_of_yojson tree path)
+      | _, "InvalidS3KmsKeyArnException" ->
+          `InvalidS3KmsKeyArnException
+            (Json_deserializers.invalid_s3_kms_key_arn_exception_of_yojson tree path)
+      | _, "InvalidSNSTopicARNException" ->
+          `InvalidSNSTopicARNException
+            (Json_deserializers.invalid_sns_topic_arn_exception_of_yojson tree path)
+      | _, "MaxNumberOfDeliveryChannelsExceededException" ->
+          `MaxNumberOfDeliveryChannelsExceededException
+            (Json_deserializers.max_number_of_delivery_channels_exceeded_exception_of_yojson tree
+               path)
+      | _, "NoSuchBucketException" ->
+          `NoSuchBucketException (Json_deserializers.no_such_bucket_exception_of_yojson tree path)
+      | _, "InvalidResultTokenException" ->
+          `InvalidResultTokenException
+            (Json_deserializers.invalid_result_token_exception_of_yojson tree path)
+      | _, "MaxNumberOfOrganizationConfigRulesExceededException" ->
+          `MaxNumberOfOrganizationConfigRulesExceededException
+            (Json_deserializers.max_number_of_organization_config_rules_exceeded_exception_of_yojson
+               tree path)
+      | _, "MaxNumberOfOrganizationConformancePacksExceededException" ->
+          `MaxNumberOfOrganizationConformancePacksExceededException
+            (Json_deserializers
+             .max_number_of_organization_conformance_packs_exceeded_exception_of_yojson tree path)
+      | _, "OrganizationConformancePackTemplateValidationException" ->
+          `OrganizationConformancePackTemplateValidationException
+            (Json_deserializers
+             .organization_conformance_pack_template_validation_exception_of_yojson tree path)
+      | _, "MaxActiveResourcesExceededException" ->
+          `MaxActiveResourcesExceededException
+            (Json_deserializers.max_active_resources_exceeded_exception_of_yojson tree path)
+      | _, "MaxNumberOfRetentionConfigurationsExceededException" ->
+          `MaxNumberOfRetentionConfigurationsExceededException
+            (Json_deserializers.max_number_of_retention_configurations_exceeded_exception_of_yojson
+               tree path)
+      | _, "ResourceConcurrentModificationException" ->
+          `ResourceConcurrentModificationException
+            (Json_deserializers.resource_concurrent_modification_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "InvalidExpressionException" ->
+          `InvalidExpressionException
+            (Json_deserializers.invalid_expression_exception_of_yojson tree path)
+      | _, "NoAvailableDeliveryChannelException" ->
+          `NoAvailableDeliveryChannelException
+            (Json_deserializers.no_available_delivery_channel_exception_of_yojson tree path)
+      | _, "IdempotentParameterMismatch" ->
+          `IdempotentParameterMismatch
+            (Json_deserializers.idempotent_parameter_mismatch_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateResourceTypes = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -40,23 +374,19 @@ module AssociateResourceTypes = struct
 end
 
 module BatchGetAggregateResourceConfig = struct
-  let error_to_string = function
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -75,23 +405,19 @@ module BatchGetAggregateResourceConfig = struct
 end
 
 module BatchGetResourceConfig = struct
-  let error_to_string = function
-    | `NoAvailableConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoAvailableConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoAvailableConfigurationRecorderException" ->
-          `NoAvailableConfigurationRecorderException
-            (Json_deserializers.no_available_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -110,20 +436,18 @@ module BatchGetResourceConfig = struct
 end
 
 module DeleteAggregationAuthorization = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -142,22 +466,19 @@ module DeleteAggregationAuthorization = struct
 end
 
 module DeleteConfigRule = struct
-  let error_to_string = function
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigRuleException of no_such_config_rule_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -176,20 +497,18 @@ module DeleteConfigRule = struct
 end
 
 module DeleteConfigurationAggregator = struct
-  let error_to_string = function
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -208,24 +527,19 @@ module DeleteConfigurationAggregator = struct
 end
 
 module DeleteConfigurationRecorder = struct
-  let error_to_string = function
-    | `NoSuchConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.configservice#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigurationRecorderException" ->
-          `NoSuchConfigurationRecorderException
-            (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
-      | _, "UnmodifiableEntityException" ->
-          `UnmodifiableEntityException
-            (Json_deserializers.unmodifiable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -244,23 +558,19 @@ module DeleteConfigurationRecorder = struct
 end
 
 module DeleteConformancePack = struct
-  let error_to_string = function
-    | `NoSuchConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchConformancePackException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConformancePackException of no_such_conformance_pack_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConformancePackException" ->
-          `NoSuchConformancePackException
-            (Json_deserializers.no_such_conformance_pack_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -279,25 +589,19 @@ module DeleteConformancePack = struct
 end
 
 module DeleteDeliveryChannel = struct
-  let error_to_string = function
-    | `LastDeliveryChannelDeleteFailedException _ ->
-        "com.amazonaws.configservice#LastDeliveryChannelDeleteFailedException"
-    | `NoSuchDeliveryChannelException _ ->
-        "com.amazonaws.configservice#NoSuchDeliveryChannelException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LastDeliveryChannelDeleteFailedException of last_delivery_channel_delete_failed_exception
+    | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LastDeliveryChannelDeleteFailedException" ->
-          `LastDeliveryChannelDeleteFailedException
-            (Json_deserializers.last_delivery_channel_delete_failed_exception_of_yojson tree path)
-      | _, "NoSuchDeliveryChannelException" ->
-          `NoSuchDeliveryChannelException
-            (Json_deserializers.no_such_delivery_channel_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -316,22 +620,19 @@ module DeleteDeliveryChannel = struct
 end
 
 module DeleteEvaluationResults = struct
-  let error_to_string = function
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigRuleException of no_such_config_rule_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -350,28 +651,20 @@ module DeleteEvaluationResults = struct
 end
 
 module DeleteOrganizationConfigRule = struct
-  let error_to_string = function
-    | `NoSuchOrganizationConfigRuleException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConfigRuleException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchOrganizationConfigRuleException" ->
-          `NoSuchOrganizationConfigRuleException
-            (Json_deserializers.no_such_organization_config_rule_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -390,28 +683,20 @@ module DeleteOrganizationConfigRule = struct
 end
 
 module DeleteOrganizationConformancePack = struct
-  let error_to_string = function
-    | `NoSuchOrganizationConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConformancePackException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchOrganizationConformancePackException of no_such_organization_conformance_pack_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchOrganizationConformancePackException" ->
-          `NoSuchOrganizationConformancePackException
-            (Json_deserializers.no_such_organization_conformance_pack_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -430,20 +715,18 @@ module DeleteOrganizationConformancePack = struct
 end
 
 module DeletePendingAggregationRequest = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -462,35 +745,21 @@ module DeletePendingAggregationRequest = struct
 end
 
 module DeleteRemediationConfiguration = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchRemediationConfigurationException _ ->
-        "com.amazonaws.configservice#NoSuchRemediationConfigurationException"
-    | `RemediationInProgressException _ ->
-        "com.amazonaws.configservice#RemediationInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception
+    | `RemediationInProgressException of remediation_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchRemediationConfigurationException" ->
-          `NoSuchRemediationConfigurationException
-            (Json_deserializers.no_such_remediation_configuration_exception_of_yojson tree path)
-      | _, "RemediationInProgressException" ->
-          `RemediationInProgressException
-            (Json_deserializers.remediation_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -509,20 +778,18 @@ module DeleteRemediationConfiguration = struct
 end
 
 module DeleteRemediationExceptions = struct
-  let error_to_string = function
-    | `NoSuchRemediationExceptionException _ ->
-        "com.amazonaws.configservice#NoSuchRemediationExceptionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchRemediationExceptionException of no_such_remediation_exception_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchRemediationExceptionException" ->
-          `NoSuchRemediationExceptionException
-            (Json_deserializers.no_such_remediation_exception_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -541,23 +808,19 @@ module DeleteRemediationExceptions = struct
 end
 
 module DeleteResourceConfig = struct
-  let error_to_string = function
-    | `NoRunningConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoRunningConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoRunningConfigurationRecorderException" ->
-          `NoRunningConfigurationRecorderException
-            (Json_deserializers.no_running_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -576,25 +839,19 @@ module DeleteResourceConfig = struct
 end
 
 module DeleteRetentionConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchRetentionConfigurationException _ ->
-        "com.amazonaws.configservice#NoSuchRetentionConfigurationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchRetentionConfigurationException" ->
-          `NoSuchRetentionConfigurationException
-            (Json_deserializers.no_such_retention_configuration_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -613,26 +870,20 @@ module DeleteRetentionConfiguration = struct
 end
 
 module DeleteServiceLinkedConfigurationRecorder = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.configservice#ConflictException"
-    | `NoSuchConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationRecorderException" ->
-          `NoSuchConfigurationRecorderException
-            (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -653,22 +904,19 @@ module DeleteServiceLinkedConfigurationRecorder = struct
 end
 
 module DeleteStoredQuery = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.configservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -687,30 +935,20 @@ module DeleteStoredQuery = struct
 end
 
 module DeliverConfigSnapshot = struct
-  let error_to_string = function
-    | `NoAvailableConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoAvailableConfigurationRecorderException"
-    | `NoRunningConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoRunningConfigurationRecorderException"
-    | `NoSuchDeliveryChannelException _ ->
-        "com.amazonaws.configservice#NoSuchDeliveryChannelException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+    | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
+    | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoAvailableConfigurationRecorderException" ->
-          `NoAvailableConfigurationRecorderException
-            (Json_deserializers.no_available_configuration_recorder_exception_of_yojson tree path)
-      | _, "NoRunningConfigurationRecorderException" ->
-          `NoRunningConfigurationRecorderException
-            (Json_deserializers.no_running_configuration_recorder_exception_of_yojson tree path)
-      | _, "NoSuchDeliveryChannelException" ->
-          `NoSuchDeliveryChannelException
-            (Json_deserializers.no_such_delivery_channel_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -729,30 +967,21 @@ module DeliverConfigSnapshot = struct
 end
 
 module DescribeAggregateComplianceByConfigRules = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -790,30 +1019,21 @@ module DescribeAggregateComplianceByConfigRules = struct
 end
 
 module DescribeAggregateComplianceByConformancePacks = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -856,27 +1076,20 @@ module DescribeAggregateComplianceByConformancePacks = struct
 end
 
 module DescribeAggregationAuthorizations = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -915,28 +1128,20 @@ module DescribeAggregationAuthorizations = struct
 end
 
 module DescribeComplianceByConfigRule = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -975,24 +1180,19 @@ module DescribeComplianceByConfigRule = struct
 end
 
 module DescribeComplianceByResource = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1031,28 +1231,20 @@ module DescribeComplianceByResource = struct
 end
 
 module DescribeConfigRuleEvaluationStatus = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1092,28 +1284,20 @@ module DescribeConfigRuleEvaluationStatus = struct
 end
 
 module DescribeConfigRules = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1150,32 +1334,21 @@ module DescribeConfigRules = struct
 end
 
 module DescribeConfigurationAggregators = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1214,32 +1387,21 @@ module DescribeConfigurationAggregators = struct
 end
 
 module DescribeConfigurationAggregatorSourcesStatus = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1280,23 +1442,19 @@ module DescribeConfigurationAggregatorSourcesStatus = struct
 end
 
 module DescribeConfigurationRecorders = struct
-  let error_to_string = function
-    | `NoSuchConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigurationRecorderException" ->
-          `NoSuchConfigurationRecorderException
-            (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1315,23 +1473,19 @@ module DescribeConfigurationRecorders = struct
 end
 
 module DescribeConfigurationRecorderStatus = struct
-  let error_to_string = function
-    | `NoSuchConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigurationRecorderException" ->
-          `NoSuchConfigurationRecorderException
-            (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1351,38 +1505,23 @@ module DescribeConfigurationRecorderStatus = struct
 end
 
 module DescribeConformancePackCompliance = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigRuleInConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchConfigRuleInConformancePackException"
-    | `NoSuchConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchConformancePackException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleInConformancePackException of
+      no_such_config_rule_in_conformance_pack_exception
+    | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleInConformancePackException" ->
-          `NoSuchConfigRuleInConformancePackException
-            (Json_deserializers.no_such_config_rule_in_conformance_pack_exception_of_yojson tree
-               path)
-      | _, "NoSuchConformancePackException" ->
-          `NoSuchConformancePackException
-            (Json_deserializers.no_such_conformance_pack_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1422,32 +1561,21 @@ module DescribeConformancePackCompliance = struct
 end
 
 module DescribeConformancePacks = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchConformancePackException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConformancePackException" ->
-          `NoSuchConformancePackException
-            (Json_deserializers.no_such_conformance_pack_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1486,27 +1614,20 @@ module DescribeConformancePacks = struct
 end
 
 module DescribeConformancePackStatus = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1545,20 +1666,18 @@ module DescribeConformancePackStatus = struct
 end
 
 module DescribeDeliveryChannels = struct
-  let error_to_string = function
-    | `NoSuchDeliveryChannelException _ ->
-        "com.amazonaws.configservice#NoSuchDeliveryChannelException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchDeliveryChannelException" ->
-          `NoSuchDeliveryChannelException
-            (Json_deserializers.no_such_delivery_channel_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1577,20 +1696,18 @@ module DescribeDeliveryChannels = struct
 end
 
 module DescribeDeliveryChannelStatus = struct
-  let error_to_string = function
-    | `NoSuchDeliveryChannelException _ ->
-        "com.amazonaws.configservice#NoSuchDeliveryChannelException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchDeliveryChannelException of no_such_delivery_channel_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchDeliveryChannelException" ->
-          `NoSuchDeliveryChannelException
-            (Json_deserializers.no_such_delivery_channel_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1609,32 +1726,21 @@ module DescribeDeliveryChannelStatus = struct
 end
 
 module DescribeOrganizationConfigRules = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchOrganizationConfigRuleException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConfigRuleException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchOrganizationConfigRuleException" ->
-          `NoSuchOrganizationConfigRuleException
-            (Json_deserializers.no_such_organization_config_rule_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1673,32 +1779,21 @@ module DescribeOrganizationConfigRules = struct
 end
 
 module DescribeOrganizationConfigRuleStatuses = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchOrganizationConfigRuleException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConfigRuleException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchOrganizationConfigRuleException" ->
-          `NoSuchOrganizationConfigRuleException
-            (Json_deserializers.no_such_organization_config_rule_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1738,32 +1833,21 @@ module DescribeOrganizationConfigRuleStatuses = struct
 end
 
 module DescribeOrganizationConformancePacks = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchOrganizationConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConformancePackException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchOrganizationConformancePackException of no_such_organization_conformance_pack_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchOrganizationConformancePackException" ->
-          `NoSuchOrganizationConformancePackException
-            (Json_deserializers.no_such_organization_conformance_pack_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1803,32 +1887,21 @@ module DescribeOrganizationConformancePacks = struct
 end
 
 module DescribeOrganizationConformancePackStatuses = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchOrganizationConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConformancePackException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchOrganizationConformancePackException of no_such_organization_conformance_pack_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchOrganizationConformancePackException" ->
-          `NoSuchOrganizationConformancePackException
-            (Json_deserializers.no_such_organization_conformance_pack_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1869,27 +1942,20 @@ module DescribeOrganizationConformancePackStatuses = struct
 end
 
 module DescribePendingAggregationRequests = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1929,12 +1995,13 @@ module DescribePendingAggregationRequests = struct
 end
 
 module DescribeRemediationConfigurations = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1953,24 +2020,19 @@ module DescribeRemediationConfigurations = struct
 end
 
 module DescribeRemediationExceptions = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2006,29 +2068,20 @@ module DescribeRemediationExceptions = struct
 end
 
 module DescribeRemediationExecutionStatus = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchRemediationConfigurationException _ ->
-        "com.amazonaws.configservice#NoSuchRemediationConfigurationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchRemediationConfigurationException" ->
-          `NoSuchRemediationConfigurationException
-            (Json_deserializers.no_such_remediation_configuration_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2068,29 +2121,20 @@ module DescribeRemediationExecutionStatus = struct
 end
 
 module DescribeRetentionConfigurations = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchRetentionConfigurationException _ ->
-        "com.amazonaws.configservice#NoSuchRetentionConfigurationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchRetentionConfigurationException" ->
-          `NoSuchRetentionConfigurationException
-            (Json_deserializers.no_such_retention_configuration_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2129,26 +2173,20 @@ module DescribeRetentionConfigurations = struct
 end
 
 module DisassociateResourceTypes = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.configservice#ConflictException"
-    | `NoSuchConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationRecorderException" ->
-          `NoSuchConfigurationRecorderException
-            (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2167,30 +2205,21 @@ module DisassociateResourceTypes = struct
 end
 
 module GetAggregateComplianceDetailsByConfigRule = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2231,30 +2260,21 @@ module GetAggregateComplianceDetailsByConfigRule = struct
 end
 
 module GetAggregateConfigRuleComplianceSummary = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2292,30 +2312,21 @@ module GetAggregateConfigRuleComplianceSummary = struct
 end
 
 module GetAggregateConformancePackComplianceSummary = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2354,30 +2365,21 @@ module GetAggregateConformancePackComplianceSummary = struct
 end
 
 module GetAggregateDiscoveredResourceCounts = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2414,33 +2416,21 @@ module GetAggregateDiscoveredResourceCounts = struct
 end
 
 module GetAggregateResourceConfig = struct
-  let error_to_string = function
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `OversizedConfigurationItemException _ ->
-        "com.amazonaws.configservice#OversizedConfigurationItemException"
-    | `ResourceNotDiscoveredException _ ->
-        "com.amazonaws.configservice#ResourceNotDiscoveredException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `OversizedConfigurationItemException of oversized_configuration_item_exception
+    | `ResourceNotDiscoveredException of resource_not_discovered_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "OversizedConfigurationItemException" ->
-          `OversizedConfigurationItemException
-            (Json_deserializers.oversized_configuration_item_exception_of_yojson tree path)
-      | _, "ResourceNotDiscoveredException" ->
-          `ResourceNotDiscoveredException
-            (Json_deserializers.resource_not_discovered_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2459,28 +2449,20 @@ module GetAggregateResourceConfig = struct
 end
 
 module GetComplianceDetailsByConfigRule = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2520,20 +2502,18 @@ module GetComplianceDetailsByConfigRule = struct
 end
 
 module GetComplianceDetailsByResource = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2572,12 +2552,13 @@ module GetComplianceDetailsByResource = struct
 end
 
 module GetComplianceSummaryByConfigRule = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2597,20 +2578,18 @@ module GetComplianceSummaryByConfigRule = struct
 end
 
 module GetComplianceSummaryByResourceType = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2630,38 +2609,23 @@ module GetComplianceSummaryByResourceType = struct
 end
 
 module GetConformancePackComplianceDetails = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigRuleInConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchConfigRuleInConformancePackException"
-    | `NoSuchConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchConformancePackException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleInConformancePackException of
+      no_such_config_rule_in_conformance_pack_exception
+    | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleInConformancePackException" ->
-          `NoSuchConfigRuleInConformancePackException
-            (Json_deserializers.no_such_config_rule_in_conformance_pack_exception_of_yojson tree
-               path)
-      | _, "NoSuchConformancePackException" ->
-          `NoSuchConformancePackException
-            (Json_deserializers.no_such_conformance_pack_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2698,27 +2662,20 @@ module GetConformancePackComplianceDetails = struct
 end
 
 module GetConformancePackComplianceSummary = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchConformancePackException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConformancePackException" ->
-          `NoSuchConformancePackException
-            (Json_deserializers.no_such_conformance_pack_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2758,19 +2715,18 @@ module GetConformancePackComplianceSummary = struct
 end
 
 module GetCustomRulePolicy = struct
-  let error_to_string = function
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigRuleException of no_such_config_rule_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2789,25 +2745,20 @@ module GetCustomRulePolicy = struct
 end
 
 module GetDiscoveredResourceCounts = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2843,32 +2794,21 @@ module GetDiscoveredResourceCounts = struct
 end
 
 module GetOrganizationConfigRuleDetailedStatus = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchOrganizationConfigRuleException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConfigRuleException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchOrganizationConfigRuleException" ->
-          `NoSuchOrganizationConfigRuleException
-            (Json_deserializers.no_such_organization_config_rule_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2909,32 +2849,21 @@ module GetOrganizationConfigRuleDetailedStatus = struct
 end
 
 module GetOrganizationConformancePackDetailedStatus = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchOrganizationConformancePackException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConformancePackException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchOrganizationConformancePackException of no_such_organization_conformance_pack_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchOrganizationConformancePackException" ->
-          `NoSuchOrganizationConformancePackException
-            (Json_deserializers.no_such_organization_conformance_pack_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2978,25 +2907,19 @@ module GetOrganizationConformancePackDetailedStatus = struct
 end
 
 module GetOrganizationCustomRulePolicy = struct
-  let error_to_string = function
-    | `NoSuchOrganizationConfigRuleException _ ->
-        "com.amazonaws.configservice#NoSuchOrganizationConfigRuleException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchOrganizationConfigRuleException" ->
-          `NoSuchOrganizationConfigRuleException
-            (Json_deserializers.no_such_organization_config_rule_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3015,39 +2938,23 @@ module GetOrganizationCustomRulePolicy = struct
 end
 
 module GetResourceConfigHistory = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidTimeRangeException _ -> "com.amazonaws.configservice#InvalidTimeRangeException"
-    | `NoAvailableConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoAvailableConfigurationRecorderException"
-    | `ResourceNotDiscoveredException _ ->
-        "com.amazonaws.configservice#ResourceNotDiscoveredException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception
+    | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+    | `ResourceNotDiscoveredException of resource_not_discovered_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidTimeRangeException" ->
-          `InvalidTimeRangeException
-            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
-      | _, "NoAvailableConfigurationRecorderException" ->
-          `NoAvailableConfigurationRecorderException
-            (Json_deserializers.no_available_configuration_recorder_exception_of_yojson tree path)
-      | _, "ResourceNotDiscoveredException" ->
-          `ResourceNotDiscoveredException
-            (Json_deserializers.resource_not_discovered_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3086,19 +2993,18 @@ module GetResourceConfigHistory = struct
 end
 
 module GetResourceEvaluationSummary = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.configservice#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3117,22 +3023,19 @@ module GetResourceEvaluationSummary = struct
 end
 
 module GetStoredQuery = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.configservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3151,30 +3054,21 @@ module GetStoredQuery = struct
 end
 
 module ListAggregateDiscoveredResources = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3213,18 +3107,16 @@ module ListAggregateDiscoveredResources = struct
 end
 
 module ListConfigurationRecorders = struct
-  let error_to_string = function
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3263,27 +3155,20 @@ module ListConfigurationRecorders = struct
 end
 
 module ListConformancePackComplianceScores = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3320,30 +3205,21 @@ module ListConformancePackComplianceScores = struct
 end
 
 module ListDiscoveredResources = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoAvailableConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoAvailableConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoAvailableConfigurationRecorderException" ->
-          `NoAvailableConfigurationRecorderException
-            (Json_deserializers.no_available_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3382,28 +3258,20 @@ module ListDiscoveredResources = struct
 end
 
 module ListResourceEvaluations = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `InvalidTimeRangeException _ -> "com.amazonaws.configservice#InvalidTimeRangeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "InvalidTimeRangeException" ->
-          `InvalidTimeRangeException
-            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3442,22 +3310,19 @@ module ListResourceEvaluations = struct
 end
 
 module ListStoredQueries = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3491,29 +3356,21 @@ module ListStoredQueries = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.configservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3550,20 +3407,18 @@ module ListTagsForResource = struct
 end
 
 module PutAggregationAuthorization = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3582,38 +3437,22 @@ module PutAggregationAuthorization = struct
 end
 
 module PutConfigRule = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `MaxNumberOfConfigRulesExceededException _ ->
-        "com.amazonaws.configservice#MaxNumberOfConfigRulesExceededException"
-    | `NoAvailableConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoAvailableConfigurationRecorderException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MaxNumberOfConfigRulesExceededException of max_number_of_config_rules_exceeded_exception
+    | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MaxNumberOfConfigRulesExceededException" ->
-          `MaxNumberOfConfigRulesExceededException
-            (Json_deserializers.max_number_of_config_rules_exceeded_exception_of_yojson tree path)
-      | _, "NoAvailableConfigurationRecorderException" ->
-          `NoAvailableConfigurationRecorderException
-            (Json_deserializers.no_available_configuration_recorder_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3632,41 +3471,24 @@ module PutConfigRule = struct
 end
 
 module PutConfigurationAggregator = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `InvalidRoleException _ -> "com.amazonaws.configservice#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.configservice#LimitExceededException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.configservice#NoAvailableOrganizationException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | `OrganizationAllFeaturesNotEnabledException _ ->
-        "com.amazonaws.configservice#OrganizationAllFeaturesNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception
+    | `OrganizationAllFeaturesNotEnabledException of organization_all_features_not_enabled_exception
+    ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _, "OrganizationAllFeaturesNotEnabledException" ->
-          `OrganizationAllFeaturesNotEnabledException
-            (Json_deserializers.organization_all_features_not_enabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3685,41 +3507,24 @@ module PutConfigurationAggregator = struct
 end
 
 module PutConfigurationRecorder = struct
-  let error_to_string = function
-    | `InvalidConfigurationRecorderNameException _ ->
-        "com.amazonaws.configservice#InvalidConfigurationRecorderNameException"
-    | `InvalidRecordingGroupException _ ->
-        "com.amazonaws.configservice#InvalidRecordingGroupException"
-    | `InvalidRoleException _ -> "com.amazonaws.configservice#InvalidRoleException"
-    | `MaxNumberOfConfigurationRecordersExceededException _ ->
-        "com.amazonaws.configservice#MaxNumberOfConfigurationRecordersExceededException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.configservice#UnmodifiableEntityException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidConfigurationRecorderNameException of invalid_configuration_recorder_name_exception
+    | `InvalidRecordingGroupException of invalid_recording_group_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `MaxNumberOfConfigurationRecordersExceededException of
+      max_number_of_configuration_recorders_exceeded_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidConfigurationRecorderNameException" ->
-          `InvalidConfigurationRecorderNameException
-            (Json_deserializers.invalid_configuration_recorder_name_exception_of_yojson tree path)
-      | _, "InvalidRecordingGroupException" ->
-          `InvalidRecordingGroupException
-            (Json_deserializers.invalid_recording_group_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "MaxNumberOfConfigurationRecordersExceededException" ->
-          `MaxNumberOfConfigurationRecordersExceededException
-            (Json_deserializers.max_number_of_configuration_recorders_exceeded_exception_of_yojson
-               tree path)
-      | _, "UnmodifiableEntityException" ->
-          `UnmodifiableEntityException
-            (Json_deserializers.unmodifiable_entity_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3738,39 +3543,23 @@ module PutConfigurationRecorder = struct
 end
 
 module PutConformancePack = struct
-  let error_to_string = function
-    | `ConformancePackTemplateValidationException _ ->
-        "com.amazonaws.configservice#ConformancePackTemplateValidationException"
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `MaxNumberOfConformancePacksExceededException _ ->
-        "com.amazonaws.configservice#MaxNumberOfConformancePacksExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConformancePackTemplateValidationException of conformance_pack_template_validation_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MaxNumberOfConformancePacksExceededException of
+      max_number_of_conformance_packs_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConformancePackTemplateValidationException" ->
-          `ConformancePackTemplateValidationException
-            (Json_deserializers.conformance_pack_template_validation_exception_of_yojson tree path)
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MaxNumberOfConformancePacksExceededException" ->
-          `MaxNumberOfConformancePacksExceededException
-            (Json_deserializers.max_number_of_conformance_packs_exceeded_exception_of_yojson tree
-               path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3789,51 +3578,26 @@ module PutConformancePack = struct
 end
 
 module PutDeliveryChannel = struct
-  let error_to_string = function
-    | `InsufficientDeliveryPolicyException _ ->
-        "com.amazonaws.configservice#InsufficientDeliveryPolicyException"
-    | `InvalidDeliveryChannelNameException _ ->
-        "com.amazonaws.configservice#InvalidDeliveryChannelNameException"
-    | `InvalidS3KeyPrefixException _ -> "com.amazonaws.configservice#InvalidS3KeyPrefixException"
-    | `InvalidS3KmsKeyArnException _ -> "com.amazonaws.configservice#InvalidS3KmsKeyArnException"
-    | `InvalidSNSTopicARNException _ -> "com.amazonaws.configservice#InvalidSNSTopicARNException"
-    | `MaxNumberOfDeliveryChannelsExceededException _ ->
-        "com.amazonaws.configservice#MaxNumberOfDeliveryChannelsExceededException"
-    | `NoAvailableConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoAvailableConfigurationRecorderException"
-    | `NoSuchBucketException _ -> "com.amazonaws.configservice#NoSuchBucketException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientDeliveryPolicyException of insufficient_delivery_policy_exception
+    | `InvalidDeliveryChannelNameException of invalid_delivery_channel_name_exception
+    | `InvalidS3KeyPrefixException of invalid_s3_key_prefix_exception
+    | `InvalidS3KmsKeyArnException of invalid_s3_kms_key_arn_exception
+    | `InvalidSNSTopicARNException of invalid_sns_topic_arn_exception
+    | `MaxNumberOfDeliveryChannelsExceededException of
+      max_number_of_delivery_channels_exceeded_exception
+    | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+    | `NoSuchBucketException of no_such_bucket_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientDeliveryPolicyException" ->
-          `InsufficientDeliveryPolicyException
-            (Json_deserializers.insufficient_delivery_policy_exception_of_yojson tree path)
-      | _, "InvalidDeliveryChannelNameException" ->
-          `InvalidDeliveryChannelNameException
-            (Json_deserializers.invalid_delivery_channel_name_exception_of_yojson tree path)
-      | _, "InvalidS3KeyPrefixException" ->
-          `InvalidS3KeyPrefixException
-            (Json_deserializers.invalid_s3_key_prefix_exception_of_yojson tree path)
-      | _, "InvalidS3KmsKeyArnException" ->
-          `InvalidS3KmsKeyArnException
-            (Json_deserializers.invalid_s3_kms_key_arn_exception_of_yojson tree path)
-      | _, "InvalidSNSTopicARNException" ->
-          `InvalidSNSTopicARNException
-            (Json_deserializers.invalid_sns_topic_arn_exception_of_yojson tree path)
-      | _, "MaxNumberOfDeliveryChannelsExceededException" ->
-          `MaxNumberOfDeliveryChannelsExceededException
-            (Json_deserializers.max_number_of_delivery_channels_exceeded_exception_of_yojson tree
-               path)
-      | _, "NoAvailableConfigurationRecorderException" ->
-          `NoAvailableConfigurationRecorderException
-            (Json_deserializers.no_available_configuration_recorder_exception_of_yojson tree path)
-      | _, "NoSuchBucketException" ->
-          `NoSuchBucketException (Json_deserializers.no_such_bucket_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3852,28 +3616,20 @@ module PutDeliveryChannel = struct
 end
 
 module PutEvaluations = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `InvalidResultTokenException _ -> "com.amazonaws.configservice#InvalidResultTokenException"
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidResultTokenException of invalid_result_token_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "InvalidResultTokenException" ->
-          `InvalidResultTokenException
-            (Json_deserializers.invalid_result_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3891,24 +3647,19 @@ module PutEvaluations = struct
 end
 
 module PutExternalEvaluation = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3927,52 +3678,26 @@ module PutExternalEvaluation = struct
 end
 
 module PutOrganizationConfigRule = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `MaxNumberOfOrganizationConfigRulesExceededException _ ->
-        "com.amazonaws.configservice#MaxNumberOfOrganizationConfigRulesExceededException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.configservice#NoAvailableOrganizationException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | `OrganizationAllFeaturesNotEnabledException _ ->
-        "com.amazonaws.configservice#OrganizationAllFeaturesNotEnabledException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MaxNumberOfOrganizationConfigRulesExceededException of
+      max_number_of_organization_config_rules_exceeded_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception
+    | `OrganizationAllFeaturesNotEnabledException of organization_all_features_not_enabled_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MaxNumberOfOrganizationConfigRulesExceededException" ->
-          `MaxNumberOfOrganizationConfigRulesExceededException
-            (Json_deserializers.max_number_of_organization_config_rules_exceeded_exception_of_yojson
-               tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _, "OrganizationAllFeaturesNotEnabledException" ->
-          `OrganizationAllFeaturesNotEnabledException
-            (Json_deserializers.organization_all_features_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3991,53 +3716,27 @@ module PutOrganizationConfigRule = struct
 end
 
 module PutOrganizationConformancePack = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `MaxNumberOfOrganizationConformancePacksExceededException _ ->
-        "com.amazonaws.configservice#MaxNumberOfOrganizationConformancePacksExceededException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.configservice#NoAvailableOrganizationException"
-    | `OrganizationAccessDeniedException _ ->
-        "com.amazonaws.configservice#OrganizationAccessDeniedException"
-    | `OrganizationAllFeaturesNotEnabledException _ ->
-        "com.amazonaws.configservice#OrganizationAllFeaturesNotEnabledException"
-    | `OrganizationConformancePackTemplateValidationException _ ->
-        "com.amazonaws.configservice#OrganizationConformancePackTemplateValidationException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `MaxNumberOfOrganizationConformancePacksExceededException of
+      max_number_of_organization_conformance_packs_exceeded_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `OrganizationAccessDeniedException of organization_access_denied_exception
+    | `OrganizationAllFeaturesNotEnabledException of organization_all_features_not_enabled_exception
+    | `OrganizationConformancePackTemplateValidationException of
+      organization_conformance_pack_template_validation_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "MaxNumberOfOrganizationConformancePacksExceededException" ->
-          `MaxNumberOfOrganizationConformancePacksExceededException
-            (Json_deserializers
-             .max_number_of_organization_conformance_packs_exceeded_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "OrganizationAccessDeniedException" ->
-          `OrganizationAccessDeniedException
-            (Json_deserializers.organization_access_denied_exception_of_yojson tree path)
-      | _, "OrganizationAllFeaturesNotEnabledException" ->
-          `OrganizationAllFeaturesNotEnabledException
-            (Json_deserializers.organization_all_features_not_enabled_exception_of_yojson tree path)
-      | _, "OrganizationConformancePackTemplateValidationException" ->
-          `OrganizationConformancePackTemplateValidationException
-            (Json_deserializers
-             .organization_conformance_pack_template_validation_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4056,25 +3755,19 @@ module PutOrganizationConformancePack = struct
 end
 
 module PutRemediationConfigurations = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4093,25 +3786,19 @@ module PutRemediationConfigurations = struct
 end
 
 module PutRemediationExceptions = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4130,33 +3817,21 @@ module PutRemediationExceptions = struct
 end
 
 module PutResourceConfig = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `MaxActiveResourcesExceededException _ ->
-        "com.amazonaws.configservice#MaxActiveResourcesExceededException"
-    | `NoRunningConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoRunningConfigurationRecorderException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `MaxActiveResourcesExceededException of max_active_resources_exceeded_exception
+    | `NoRunningConfigurationRecorderException of no_running_configuration_recorder_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "MaxActiveResourcesExceededException" ->
-          `MaxActiveResourcesExceededException
-            (Json_deserializers.max_active_resources_exceeded_exception_of_yojson tree path)
-      | _, "NoRunningConfigurationRecorderException" ->
-          `NoRunningConfigurationRecorderException
-            (Json_deserializers.no_running_configuration_recorder_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4175,26 +3850,20 @@ module PutResourceConfig = struct
 end
 
 module PutRetentionConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `MaxNumberOfRetentionConfigurationsExceededException _ ->
-        "com.amazonaws.configservice#MaxNumberOfRetentionConfigurationsExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `MaxNumberOfRetentionConfigurationsExceededException of
+      max_number_of_retention_configurations_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "MaxNumberOfRetentionConfigurationsExceededException" ->
-          `MaxNumberOfRetentionConfigurationsExceededException
-            (Json_deserializers.max_number_of_retention_configurations_exceeded_exception_of_yojson
-               tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4213,29 +3882,21 @@ module PutRetentionConfiguration = struct
 end
 
 module PutServiceLinkedConfigurationRecorder = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.configservice#ConflictException"
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `LimitExceededException _ -> "com.amazonaws.configservice#LimitExceededException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4255,26 +3916,20 @@ module PutServiceLinkedConfigurationRecorder = struct
 end
 
 module PutStoredQuery = struct
-  let error_to_string = function
-    | `ResourceConcurrentModificationException _ ->
-        "com.amazonaws.configservice#ResourceConcurrentModificationException"
-    | `TooManyTagsException _ -> "com.amazonaws.configservice#TooManyTagsException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceConcurrentModificationException of resource_concurrent_modification_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceConcurrentModificationException" ->
-          `ResourceConcurrentModificationException
-            (Json_deserializers.resource_concurrent_modification_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4293,31 +3948,21 @@ module PutStoredQuery = struct
 end
 
 module SelectAggregateResourceConfig = struct
-  let error_to_string = function
-    | `InvalidExpressionException _ -> "com.amazonaws.configservice#InvalidExpressionException"
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | `NoSuchConfigurationAggregatorException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationAggregatorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidExpressionException of invalid_expression_exception
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidExpressionException" ->
-          `InvalidExpressionException
-            (Json_deserializers.invalid_expression_exception_of_yojson tree path)
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationAggregatorException" ->
-          `NoSuchConfigurationAggregatorException
-            (Json_deserializers.no_such_configuration_aggregator_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4356,26 +4001,20 @@ module SelectAggregateResourceConfig = struct
 end
 
 module SelectResourceConfig = struct
-  let error_to_string = function
-    | `InvalidExpressionException _ -> "com.amazonaws.configservice#InvalidExpressionException"
-    | `InvalidLimitException _ -> "com.amazonaws.configservice#InvalidLimitException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.configservice#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidExpressionException of invalid_expression_exception
+    | `InvalidLimitException of invalid_limit_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidExpressionException" ->
-          `InvalidExpressionException
-            (Json_deserializers.invalid_expression_exception_of_yojson tree path)
-      | _, "InvalidLimitException" ->
-          `InvalidLimitException (Json_deserializers.invalid_limit_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4412,30 +4051,21 @@ module SelectResourceConfig = struct
 end
 
 module StartConfigRulesEvaluation = struct
-  let error_to_string = function
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `LimitExceededException _ -> "com.amazonaws.configservice#LimitExceededException"
-    | `NoSuchConfigRuleException _ -> "com.amazonaws.configservice#NoSuchConfigRuleException"
-    | `ResourceInUseException _ -> "com.amazonaws.configservice#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchConfigRuleException of no_such_config_rule_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NoSuchConfigRuleException" ->
-          `NoSuchConfigRuleException
-            (Json_deserializers.no_such_config_rule_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4454,29 +4084,20 @@ module StartConfigRulesEvaluation = struct
 end
 
 module StartConfigurationRecorder = struct
-  let error_to_string = function
-    | `NoAvailableDeliveryChannelException _ ->
-        "com.amazonaws.configservice#NoAvailableDeliveryChannelException"
-    | `NoSuchConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.configservice#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoAvailableDeliveryChannelException of no_available_delivery_channel_exception
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoAvailableDeliveryChannelException" ->
-          `NoAvailableDeliveryChannelException
-            (Json_deserializers.no_available_delivery_channel_exception_of_yojson tree path)
-      | _, "NoSuchConfigurationRecorderException" ->
-          `NoSuchConfigurationRecorderException
-            (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
-      | _, "UnmodifiableEntityException" ->
-          `UnmodifiableEntityException
-            (Json_deserializers.unmodifiable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4495,30 +4116,20 @@ module StartConfigurationRecorder = struct
 end
 
 module StartRemediationExecution = struct
-  let error_to_string = function
-    | `InsufficientPermissionsException _ ->
-        "com.amazonaws.configservice#InsufficientPermissionsException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | `NoSuchRemediationConfigurationException _ ->
-        "com.amazonaws.configservice#NoSuchRemediationConfigurationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InsufficientPermissionsException of insufficient_permissions_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InsufficientPermissionsException" ->
-          `InsufficientPermissionsException
-            (Json_deserializers.insufficient_permissions_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NoSuchRemediationConfigurationException" ->
-          `NoSuchRemediationConfigurationException
-            (Json_deserializers.no_such_remediation_configuration_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4537,24 +4148,19 @@ module StartRemediationExecution = struct
 end
 
 module StartResourceEvaluation = struct
-  let error_to_string = function
-    | `IdempotentParameterMismatch _ -> "com.amazonaws.configservice#IdempotentParameterMismatch"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.configservice#InvalidParameterValueException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `IdempotentParameterMismatch of idempotent_parameter_mismatch
+    | `InvalidParameterValueException of invalid_parameter_value_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "IdempotentParameterMismatch" ->
-          `IdempotentParameterMismatch
-            (Json_deserializers.idempotent_parameter_mismatch_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4573,24 +4179,19 @@ module StartResourceEvaluation = struct
 end
 
 module StopConfigurationRecorder = struct
-  let error_to_string = function
-    | `NoSuchConfigurationRecorderException _ ->
-        "com.amazonaws.configservice#NoSuchConfigurationRecorderException"
-    | `UnmodifiableEntityException _ -> "com.amazonaws.configservice#UnmodifiableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `NoSuchConfigurationRecorderException of no_such_configuration_recorder_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "NoSuchConfigurationRecorderException" ->
-          `NoSuchConfigurationRecorderException
-            (Json_deserializers.no_such_configuration_recorder_exception_of_yojson tree path)
-      | _, "UnmodifiableEntityException" ->
-          `UnmodifiableEntityException
-            (Json_deserializers.unmodifiable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4609,25 +4210,20 @@ module StopConfigurationRecorder = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.configservice#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.configservice#TooManyTagsException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4646,22 +4242,19 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.configservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.configservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

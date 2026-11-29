@@ -1,7 +1,27 @@
 open Types
 open Service_metadata
 
-module AssociateServiceQuotaTemplate = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceException of service_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidResourceStateException of invalid_resource_state_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `QuotaExceededException of quota_exceeded_exception
+    | `TagPolicyViolationException of tag_policy_violation_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
     | `AWSServiceAccessNotEnabledException _ ->
@@ -16,6 +36,19 @@ module AssociateServiceQuotaTemplate = struct
     | `TemplatesNotAvailableInRegionException _ ->
         "com.amazonaws.servicequotas#TemplatesNotAvailableInRegionException"
     | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
+    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
+    | `InvalidResourceStateException _ ->
+        "com.amazonaws.servicequotas#InvalidResourceStateException"
+    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
+    | `ResourceAlreadyExistsException _ ->
+        "com.amazonaws.servicequotas#ResourceAlreadyExistsException"
+    | `ServiceQuotaTemplateNotInUseException _ ->
+        "com.amazonaws.servicequotas#ServiceQuotaTemplateNotInUseException"
+    | `InvalidPaginationTokenException _ ->
+        "com.amazonaws.servicequotas#InvalidPaginationTokenException"
+    | `QuotaExceededException _ -> "com.amazonaws.servicequotas#QuotaExceededException"
+    | `TagPolicyViolationException _ -> "com.amazonaws.servicequotas#TagPolicyViolationException"
+    | `TooManyTagsException _ -> "com.amazonaws.servicequotas#TooManyTagsException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -42,10 +75,57 @@ module AssociateServiceQuotaTemplate = struct
       | _, "TooManyRequestsException" ->
           `TooManyRequestsException
             (Json_deserializers.too_many_requests_exception_of_yojson tree path)
+      | _, "IllegalArgumentException" ->
+          `IllegalArgumentException
+            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
+      | _, "InvalidResourceStateException" ->
+          `InvalidResourceStateException
+            (Json_deserializers.invalid_resource_state_exception_of_yojson tree path)
+      | _, "NoSuchResourceException" ->
+          `NoSuchResourceException
+            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
+      | _, "ResourceAlreadyExistsException" ->
+          `ResourceAlreadyExistsException
+            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
+      | _, "ServiceQuotaTemplateNotInUseException" ->
+          `ServiceQuotaTemplateNotInUseException
+            (Json_deserializers.service_quota_template_not_in_use_exception_of_yojson tree path)
+      | _, "InvalidPaginationTokenException" ->
+          `InvalidPaginationTokenException
+            (Json_deserializers.invalid_pagination_token_exception_of_yojson tree path)
+      | _, "QuotaExceededException" ->
+          `QuotaExceededException (Json_deserializers.quota_exceeded_exception_of_yojson tree path)
+      | _, "TagPolicyViolationException" ->
+          `TagPolicyViolationException
+            (Json_deserializers.tag_policy_violation_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateServiceQuotaTemplate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceException of service_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -64,48 +144,25 @@ module AssociateServiceQuotaTemplate = struct
 end
 
 module CreateSupportCase = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidResourceStateException _ ->
-        "com.amazonaws.servicequotas#InvalidResourceStateException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.servicequotas#ResourceAlreadyExistsException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidResourceStateException of invalid_resource_state_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidResourceStateException" ->
-          `InvalidResourceStateException
-            (Json_deserializers.invalid_resource_state_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -124,53 +181,26 @@ module CreateSupportCase = struct
 end
 
 module DeleteServiceQuotaIncreaseRequestFromTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `AWSServiceAccessNotEnabledException _ ->
-        "com.amazonaws.servicequotas#AWSServiceAccessNotEnabledException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.servicequotas#NoAvailableOrganizationException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TemplatesNotAvailableInRegionException _ ->
-        "com.amazonaws.servicequotas#TemplatesNotAvailableInRegionException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSServiceAccessNotEnabledException" ->
-          `AWSServiceAccessNotEnabledException
-            (Json_deserializers.aws_service_access_not_enabled_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TemplatesNotAvailableInRegionException" ->
-          `TemplatesNotAvailableInRegionException
-            (Json_deserializers.templates_not_available_in_region_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -193,50 +223,25 @@ module DeleteServiceQuotaIncreaseRequestFromTemplate = struct
 end
 
 module DisassociateServiceQuotaTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `AWSServiceAccessNotEnabledException _ ->
-        "com.amazonaws.servicequotas#AWSServiceAccessNotEnabledException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.servicequotas#NoAvailableOrganizationException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `ServiceQuotaTemplateNotInUseException _ ->
-        "com.amazonaws.servicequotas#ServiceQuotaTemplateNotInUseException"
-    | `TemplatesNotAvailableInRegionException _ ->
-        "com.amazonaws.servicequotas#TemplatesNotAvailableInRegionException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `ServiceException of service_exception
+    | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSServiceAccessNotEnabledException" ->
-          `AWSServiceAccessNotEnabledException
-            (Json_deserializers.aws_service_access_not_enabled_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "ServiceQuotaTemplateNotInUseException" ->
-          `ServiceQuotaTemplateNotInUseException
-            (Json_deserializers.service_quota_template_not_in_use_exception_of_yojson tree path)
-      | _, "TemplatesNotAvailableInRegionException" ->
-          `TemplatesNotAvailableInRegionException
-            (Json_deserializers.templates_not_available_in_region_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -255,50 +260,25 @@ module DisassociateServiceQuotaTemplate = struct
 end
 
 module GetAssociationForServiceQuotaTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `AWSServiceAccessNotEnabledException _ ->
-        "com.amazonaws.servicequotas#AWSServiceAccessNotEnabledException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.servicequotas#NoAvailableOrganizationException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `ServiceQuotaTemplateNotInUseException _ ->
-        "com.amazonaws.servicequotas#ServiceQuotaTemplateNotInUseException"
-    | `TemplatesNotAvailableInRegionException _ ->
-        "com.amazonaws.servicequotas#TemplatesNotAvailableInRegionException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `ServiceException of service_exception
+    | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSServiceAccessNotEnabledException" ->
-          `AWSServiceAccessNotEnabledException
-            (Json_deserializers.aws_service_access_not_enabled_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "ServiceQuotaTemplateNotInUseException" ->
-          `ServiceQuotaTemplateNotInUseException
-            (Json_deserializers.service_quota_template_not_in_use_exception_of_yojson tree path)
-      | _, "TemplatesNotAvailableInRegionException" ->
-          `TemplatesNotAvailableInRegionException
-            (Json_deserializers.templates_not_available_in_region_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -318,33 +298,22 @@ module GetAssociationForServiceQuotaTemplate = struct
 end
 
 module GetAutoManagementConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -363,33 +332,22 @@ module GetAutoManagementConfiguration = struct
 end
 
 module GetAWSDefaultServiceQuota = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -408,33 +366,22 @@ module GetAWSDefaultServiceQuota = struct
 end
 
 module GetQuotaUtilizationReport = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -453,33 +400,22 @@ module GetQuotaUtilizationReport = struct
 end
 
 module GetRequestedServiceQuotaChange = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -498,33 +434,22 @@ module GetRequestedServiceQuotaChange = struct
 end
 
 module GetServiceQuota = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -543,53 +468,26 @@ module GetServiceQuota = struct
 end
 
 module GetServiceQuotaIncreaseRequestFromTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `AWSServiceAccessNotEnabledException _ ->
-        "com.amazonaws.servicequotas#AWSServiceAccessNotEnabledException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.servicequotas#NoAvailableOrganizationException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TemplatesNotAvailableInRegionException _ ->
-        "com.amazonaws.servicequotas#TemplatesNotAvailableInRegionException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSServiceAccessNotEnabledException" ->
-          `AWSServiceAccessNotEnabledException
-            (Json_deserializers.aws_service_access_not_enabled_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TemplatesNotAvailableInRegionException" ->
-          `TemplatesNotAvailableInRegionException
-            (Json_deserializers.templates_not_available_in_region_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -610,38 +508,23 @@ module GetServiceQuotaIncreaseRequestFromTemplate = struct
 end
 
 module ListAWSDefaultServiceQuotas = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidPaginationTokenException _ ->
-        "com.amazonaws.servicequotas#InvalidPaginationTokenException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidPaginationTokenException" ->
-          `InvalidPaginationTokenException
-            (Json_deserializers.invalid_pagination_token_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -680,38 +563,23 @@ module ListAWSDefaultServiceQuotas = struct
 end
 
 module ListRequestedServiceQuotaChangeHistory = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidPaginationTokenException _ ->
-        "com.amazonaws.servicequotas#InvalidPaginationTokenException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidPaginationTokenException" ->
-          `InvalidPaginationTokenException
-            (Json_deserializers.invalid_pagination_token_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -752,38 +620,23 @@ module ListRequestedServiceQuotaChangeHistory = struct
 end
 
 module ListRequestedServiceQuotaChangeHistoryByQuota = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidPaginationTokenException _ ->
-        "com.amazonaws.servicequotas#InvalidPaginationTokenException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidPaginationTokenException" ->
-          `InvalidPaginationTokenException
-            (Json_deserializers.invalid_pagination_token_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -827,49 +680,25 @@ module ListRequestedServiceQuotaChangeHistoryByQuota = struct
 end
 
 module ListServiceQuotaIncreaseRequestsInTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `AWSServiceAccessNotEnabledException _ ->
-        "com.amazonaws.servicequotas#AWSServiceAccessNotEnabledException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.servicequotas#NoAvailableOrganizationException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TemplatesNotAvailableInRegionException _ ->
-        "com.amazonaws.servicequotas#TemplatesNotAvailableInRegionException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `ServiceException of service_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSServiceAccessNotEnabledException" ->
-          `AWSServiceAccessNotEnabledException
-            (Json_deserializers.aws_service_access_not_enabled_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TemplatesNotAvailableInRegionException" ->
-          `TemplatesNotAvailableInRegionException
-            (Json_deserializers.templates_not_available_in_region_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -912,38 +741,23 @@ module ListServiceQuotaIncreaseRequestsInTemplate = struct
 end
 
 module ListServiceQuotas = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidPaginationTokenException _ ->
-        "com.amazonaws.servicequotas#InvalidPaginationTokenException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidPaginationTokenException" ->
-          `InvalidPaginationTokenException
-            (Json_deserializers.invalid_pagination_token_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -980,34 +794,22 @@ module ListServiceQuotas = struct
 end
 
 module ListServices = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidPaginationTokenException _ ->
-        "com.amazonaws.servicequotas#InvalidPaginationTokenException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidPaginationTokenException" ->
-          `InvalidPaginationTokenException
-            (Json_deserializers.invalid_pagination_token_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1042,33 +844,22 @@ module ListServices = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1087,56 +878,27 @@ module ListTagsForResource = struct
 end
 
 module PutServiceQuotaIncreaseRequestIntoTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `AWSServiceAccessNotEnabledException _ ->
-        "com.amazonaws.servicequotas#AWSServiceAccessNotEnabledException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoAvailableOrganizationException _ ->
-        "com.amazonaws.servicequotas#NoAvailableOrganizationException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `QuotaExceededException _ -> "com.amazonaws.servicequotas#QuotaExceededException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TemplatesNotAvailableInRegionException _ ->
-        "com.amazonaws.servicequotas#TemplatesNotAvailableInRegionException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `QuotaExceededException of quota_exceeded_exception
+    | `ServiceException of service_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AWSServiceAccessNotEnabledException" ->
-          `AWSServiceAccessNotEnabledException
-            (Json_deserializers.aws_service_access_not_enabled_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoAvailableOrganizationException" ->
-          `NoAvailableOrganizationException
-            (Json_deserializers.no_available_organization_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "QuotaExceededException" ->
-          `QuotaExceededException (Json_deserializers.quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TemplatesNotAvailableInRegionException" ->
-          `TemplatesNotAvailableInRegionException
-            (Json_deserializers.templates_not_available_in_region_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1157,51 +919,26 @@ module PutServiceQuotaIncreaseRequestIntoTemplate = struct
 end
 
 module RequestServiceQuotaIncrease = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `DependencyAccessDeniedException _ ->
-        "com.amazonaws.servicequotas#DependencyAccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidResourceStateException _ ->
-        "com.amazonaws.servicequotas#InvalidResourceStateException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `QuotaExceededException _ -> "com.amazonaws.servicequotas#QuotaExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.servicequotas#ResourceAlreadyExistsException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidResourceStateException of invalid_resource_state_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `QuotaExceededException of quota_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "DependencyAccessDeniedException" ->
-          `DependencyAccessDeniedException
-            (Json_deserializers.dependency_access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidResourceStateException" ->
-          `InvalidResourceStateException
-            (Json_deserializers.invalid_resource_state_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "QuotaExceededException" ->
-          `QuotaExceededException (Json_deserializers.quota_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1220,33 +957,22 @@ module RequestServiceQuotaIncrease = struct
 end
 
 module StartAutoManagement = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1265,38 +991,23 @@ module StartAutoManagement = struct
 end
 
 module StartQuotaUtilizationReport = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `InvalidPaginationTokenException _ ->
-        "com.amazonaws.servicequotas#InvalidPaginationTokenException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "InvalidPaginationTokenException" ->
-          `InvalidPaginationTokenException
-            (Json_deserializers.invalid_pagination_token_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1315,33 +1026,22 @@ module StartQuotaUtilizationReport = struct
 end
 
 module StopAutoManagement = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1360,40 +1060,24 @@ module StopAutoManagement = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TagPolicyViolationException _ -> "com.amazonaws.servicequotas#TagPolicyViolationException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | `TooManyTagsException _ -> "com.amazonaws.servicequotas#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TagPolicyViolationException of tag_policy_violation_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TagPolicyViolationException" ->
-          `TagPolicyViolationException
-            (Json_deserializers.tag_policy_violation_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1411,33 +1095,22 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1455,33 +1128,22 @@ module UntagResource = struct
 end
 
 module UpdateAutoManagement = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.servicequotas#AccessDeniedException"
-    | `IllegalArgumentException _ -> "com.amazonaws.servicequotas#IllegalArgumentException"
-    | `NoSuchResourceException _ -> "com.amazonaws.servicequotas#NoSuchResourceException"
-    | `ServiceException _ -> "com.amazonaws.servicequotas#ServiceException"
-    | `TooManyRequestsException _ -> "com.amazonaws.servicequotas#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ServiceException of service_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IllegalArgumentException" ->
-          `IllegalArgumentException
-            (Json_deserializers.illegal_argument_exception_of_yojson tree path)
-      | _, "NoSuchResourceException" ->
-          `NoSuchResourceException
-            (Json_deserializers.no_such_resource_exception_of_yojson tree path)
-      | _, "ServiceException" ->
-          `ServiceException (Json_deserializers.service_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

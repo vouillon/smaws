@@ -1,11 +1,88 @@
 open Types
 open Service_metadata
 
-module BatchExecuteStatement = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ThrottlingException of throttling_exception
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
+    | `ReplicatedWriteConflictException of replicated_write_conflict_exception
+    | `BackupInUseException of backup_in_use_exception
+    | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TableInUseException of table_in_use_exception
+    | `TableNotFoundException of table_not_found_exception
+    | `GlobalTableAlreadyExistsException of global_table_already_exists_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `BackupNotFoundException of backup_not_found_exception
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `TransactionConflictException of transaction_conflict_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ExportNotFoundException of export_not_found_exception
+    | `GlobalTableNotFoundException of global_table_not_found_exception
+    | `ImportNotFoundException of import_not_found_exception
+    | `DuplicateItemException of duplicate_item_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `TransactionCanceledException of transaction_canceled_exception
+    | `TransactionInProgressException of transaction_in_progress_exception
+    | `ExportConflictException of export_conflict_exception
+    | `InvalidExportTimeException of invalid_export_time_exception
+    | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
+    | `ImportConflictException of import_conflict_exception
+    | `TableAlreadyExistsException of table_already_exists_exception
+    | `InvalidRestoreTimeException of invalid_restore_time_exception
+    | `ReplicaAlreadyExistsException of replica_already_exists_exception
+    | `ReplicaNotFoundException of replica_not_found_exception
+    | `IndexNotFoundException of index_not_found_exception ]
+
   let error_to_string = function
     | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
     | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
     | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
+    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
+    | `ProvisionedThroughputExceededException _ ->
+        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
+    | `ItemCollectionSizeLimitExceededException _ ->
+        "com.amazonaws.dynamodb#ItemCollectionSizeLimitExceededException"
+    | `ReplicatedWriteConflictException _ ->
+        "com.amazonaws.dynamodb#ReplicatedWriteConflictException"
+    | `BackupInUseException _ -> "com.amazonaws.dynamodb#BackupInUseException"
+    | `ContinuousBackupsUnavailableException _ ->
+        "com.amazonaws.dynamodb#ContinuousBackupsUnavailableException"
+    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
+    | `TableInUseException _ -> "com.amazonaws.dynamodb#TableInUseException"
+    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
+    | `GlobalTableAlreadyExistsException _ ->
+        "com.amazonaws.dynamodb#GlobalTableAlreadyExistsException"
+    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
+    | `BackupNotFoundException _ -> "com.amazonaws.dynamodb#BackupNotFoundException"
+    | `ConditionalCheckFailedException _ -> "com.amazonaws.dynamodb#ConditionalCheckFailedException"
+    | `TransactionConflictException _ -> "com.amazonaws.dynamodb#TransactionConflictException"
+    | `PolicyNotFoundException _ -> "com.amazonaws.dynamodb#PolicyNotFoundException"
+    | `ExportNotFoundException _ -> "com.amazonaws.dynamodb#ExportNotFoundException"
+    | `GlobalTableNotFoundException _ -> "com.amazonaws.dynamodb#GlobalTableNotFoundException"
+    | `ImportNotFoundException _ -> "com.amazonaws.dynamodb#ImportNotFoundException"
+    | `DuplicateItemException _ -> "com.amazonaws.dynamodb#DuplicateItemException"
+    | `IdempotentParameterMismatchException _ ->
+        "com.amazonaws.dynamodb#IdempotentParameterMismatchException"
+    | `TransactionCanceledException _ -> "com.amazonaws.dynamodb#TransactionCanceledException"
+    | `TransactionInProgressException _ -> "com.amazonaws.dynamodb#TransactionInProgressException"
+    | `ExportConflictException _ -> "com.amazonaws.dynamodb#ExportConflictException"
+    | `InvalidExportTimeException _ -> "com.amazonaws.dynamodb#InvalidExportTimeException"
+    | `PointInTimeRecoveryUnavailableException _ ->
+        "com.amazonaws.dynamodb#PointInTimeRecoveryUnavailableException"
+    | `ImportConflictException _ -> "com.amazonaws.dynamodb#ImportConflictException"
+    | `TableAlreadyExistsException _ -> "com.amazonaws.dynamodb#TableAlreadyExistsException"
+    | `InvalidRestoreTimeException _ -> "com.amazonaws.dynamodb#InvalidRestoreTimeException"
+    | `ReplicaAlreadyExistsException _ -> "com.amazonaws.dynamodb#ReplicaAlreadyExistsException"
+    | `ReplicaNotFoundException _ -> "com.amazonaws.dynamodb#ReplicaNotFoundException"
+    | `IndexNotFoundException _ -> "com.amazonaws.dynamodb#IndexNotFoundException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -16,10 +93,116 @@ module BatchExecuteStatement = struct
           `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "InvalidEndpointException" ->
+          `InvalidEndpointException
+            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
+      | _, "ProvisionedThroughputExceededException" ->
+          `ProvisionedThroughputExceededException
+            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ItemCollectionSizeLimitExceededException" ->
+          `ItemCollectionSizeLimitExceededException
+            (Json_deserializers.item_collection_size_limit_exceeded_exception_of_yojson tree path)
+      | _, "ReplicatedWriteConflictException" ->
+          `ReplicatedWriteConflictException
+            (Json_deserializers.replicated_write_conflict_exception_of_yojson tree path)
+      | _, "BackupInUseException" ->
+          `BackupInUseException (Json_deserializers.backup_in_use_exception_of_yojson tree path)
+      | _, "ContinuousBackupsUnavailableException" ->
+          `ContinuousBackupsUnavailableException
+            (Json_deserializers.continuous_backups_unavailable_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "TableInUseException" ->
+          `TableInUseException (Json_deserializers.table_in_use_exception_of_yojson tree path)
+      | _, "TableNotFoundException" ->
+          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
+      | _, "GlobalTableAlreadyExistsException" ->
+          `GlobalTableAlreadyExistsException
+            (Json_deserializers.global_table_already_exists_exception_of_yojson tree path)
+      | _, "ResourceInUseException" ->
+          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
+      | _, "BackupNotFoundException" ->
+          `BackupNotFoundException
+            (Json_deserializers.backup_not_found_exception_of_yojson tree path)
+      | _, "ConditionalCheckFailedException" ->
+          `ConditionalCheckFailedException
+            (Json_deserializers.conditional_check_failed_exception_of_yojson tree path)
+      | _, "TransactionConflictException" ->
+          `TransactionConflictException
+            (Json_deserializers.transaction_conflict_exception_of_yojson tree path)
+      | _, "PolicyNotFoundException" ->
+          `PolicyNotFoundException
+            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
+      | _, "ExportNotFoundException" ->
+          `ExportNotFoundException
+            (Json_deserializers.export_not_found_exception_of_yojson tree path)
+      | _, "GlobalTableNotFoundException" ->
+          `GlobalTableNotFoundException
+            (Json_deserializers.global_table_not_found_exception_of_yojson tree path)
+      | _, "ImportNotFoundException" ->
+          `ImportNotFoundException
+            (Json_deserializers.import_not_found_exception_of_yojson tree path)
+      | _, "DuplicateItemException" ->
+          `DuplicateItemException (Json_deserializers.duplicate_item_exception_of_yojson tree path)
+      | _, "IdempotentParameterMismatchException" ->
+          `IdempotentParameterMismatchException
+            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
+      | _, "TransactionCanceledException" ->
+          `TransactionCanceledException
+            (Json_deserializers.transaction_canceled_exception_of_yojson tree path)
+      | _, "TransactionInProgressException" ->
+          `TransactionInProgressException
+            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
+      | _, "ExportConflictException" ->
+          `ExportConflictException
+            (Json_deserializers.export_conflict_exception_of_yojson tree path)
+      | _, "InvalidExportTimeException" ->
+          `InvalidExportTimeException
+            (Json_deserializers.invalid_export_time_exception_of_yojson tree path)
+      | _, "PointInTimeRecoveryUnavailableException" ->
+          `PointInTimeRecoveryUnavailableException
+            (Json_deserializers.point_in_time_recovery_unavailable_exception_of_yojson tree path)
+      | _, "ImportConflictException" ->
+          `ImportConflictException
+            (Json_deserializers.import_conflict_exception_of_yojson tree path)
+      | _, "TableAlreadyExistsException" ->
+          `TableAlreadyExistsException
+            (Json_deserializers.table_already_exists_exception_of_yojson tree path)
+      | _, "InvalidRestoreTimeException" ->
+          `InvalidRestoreTimeException
+            (Json_deserializers.invalid_restore_time_exception_of_yojson tree path)
+      | _, "ReplicaAlreadyExistsException" ->
+          `ReplicaAlreadyExistsException
+            (Json_deserializers.replica_already_exists_exception_of_yojson tree path)
+      | _, "ReplicaNotFoundException" ->
+          `ReplicaNotFoundException
+            (Json_deserializers.replica_not_found_exception_of_yojson tree path)
+      | _, "IndexNotFoundException" ->
+          `IndexNotFoundException (Json_deserializers.index_not_found_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module BatchExecuteStatement = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -38,37 +221,23 @@ module BatchExecuteStatement = struct
 end
 
 module BatchGetItem = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -89,47 +258,25 @@ module BatchGetItem = struct
 end
 
 module BatchWriteItem = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ItemCollectionSizeLimitExceededException _ ->
-        "com.amazonaws.dynamodb#ItemCollectionSizeLimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `ReplicatedWriteConflictException _ ->
-        "com.amazonaws.dynamodb#ReplicatedWriteConflictException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ReplicatedWriteConflictException of replicated_write_conflict_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ItemCollectionSizeLimitExceededException" ->
-          `ItemCollectionSizeLimitExceededException
-            (Json_deserializers.item_collection_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ReplicatedWriteConflictException" ->
-          `ReplicatedWriteConflictException
-            (Json_deserializers.replicated_write_conflict_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -154,39 +301,24 @@ module BatchWriteItem = struct
 end
 
 module CreateBackup = struct
-  let error_to_string = function
-    | `BackupInUseException _ -> "com.amazonaws.dynamodb#BackupInUseException"
-    | `ContinuousBackupsUnavailableException _ ->
-        "com.amazonaws.dynamodb#ContinuousBackupsUnavailableException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `TableInUseException _ -> "com.amazonaws.dynamodb#TableInUseException"
-    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupInUseException of backup_in_use_exception
+    | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TableInUseException of table_in_use_exception
+    | `TableNotFoundException of table_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupInUseException" ->
-          `BackupInUseException (Json_deserializers.backup_in_use_exception_of_yojson tree path)
-      | _, "ContinuousBackupsUnavailableException" ->
-          `ContinuousBackupsUnavailableException
-            (Json_deserializers.continuous_backups_unavailable_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TableInUseException" ->
-          `TableInUseException (Json_deserializers.table_in_use_exception_of_yojson tree path)
-      | _, "TableNotFoundException" ->
-          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -205,33 +337,22 @@ module CreateBackup = struct
 end
 
 module CreateGlobalTable = struct
-  let error_to_string = function
-    | `GlobalTableAlreadyExistsException _ ->
-        "com.amazonaws.dynamodb#GlobalTableAlreadyExistsException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GlobalTableAlreadyExistsException of global_table_already_exists_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TableNotFoundException of table_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GlobalTableAlreadyExistsException" ->
-          `GlobalTableAlreadyExistsException
-            (Json_deserializers.global_table_already_exists_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TableNotFoundException" ->
-          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -251,28 +372,21 @@ module CreateGlobalTable = struct
 end
 
 module CreateTable = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -291,32 +405,22 @@ module CreateTable = struct
 end
 
 module DeleteBackup = struct
-  let error_to_string = function
-    | `BackupInUseException _ -> "com.amazonaws.dynamodb#BackupInUseException"
-    | `BackupNotFoundException _ -> "com.amazonaws.dynamodb#BackupNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupInUseException of backup_in_use_exception
+    | `BackupNotFoundException of backup_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupInUseException" ->
-          `BackupInUseException (Json_deserializers.backup_in_use_exception_of_yojson tree path)
-      | _, "BackupNotFoundException" ->
-          `BackupNotFoundException
-            (Json_deserializers.backup_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -335,55 +439,27 @@ module DeleteBackup = struct
 end
 
 module DeleteItem = struct
-  let error_to_string = function
-    | `ConditionalCheckFailedException _ -> "com.amazonaws.dynamodb#ConditionalCheckFailedException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ItemCollectionSizeLimitExceededException _ ->
-        "com.amazonaws.dynamodb#ItemCollectionSizeLimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `ReplicatedWriteConflictException _ ->
-        "com.amazonaws.dynamodb#ReplicatedWriteConflictException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | `TransactionConflictException _ -> "com.amazonaws.dynamodb#TransactionConflictException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ReplicatedWriteConflictException of replicated_write_conflict_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `TransactionConflictException of transaction_conflict_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConditionalCheckFailedException" ->
-          `ConditionalCheckFailedException
-            (Json_deserializers.conditional_check_failed_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ItemCollectionSizeLimitExceededException" ->
-          `ItemCollectionSizeLimitExceededException
-            (Json_deserializers.item_collection_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ReplicatedWriteConflictException" ->
-          `ReplicatedWriteConflictException
-            (Json_deserializers.replicated_write_conflict_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TransactionConflictException" ->
-          `TransactionConflictException
-            (Json_deserializers.transaction_conflict_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -404,36 +480,23 @@ module DeleteItem = struct
 end
 
 module DeleteResourcePolicy = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.dynamodb#PolicyNotFoundException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -453,32 +516,22 @@ module DeleteResourcePolicy = struct
 end
 
 module DeleteTable = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -497,26 +550,20 @@ module DeleteTable = struct
 end
 
 module DescribeBackup = struct
-  let error_to_string = function
-    | `BackupNotFoundException _ -> "com.amazonaws.dynamodb#BackupNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupNotFoundException of backup_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupNotFoundException" ->
-          `BackupNotFoundException
-            (Json_deserializers.backup_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -535,25 +582,20 @@ module DescribeBackup = struct
 end
 
 module DescribeContinuousBackups = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `TableNotFoundException of table_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "TableNotFoundException" ->
-          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -573,22 +615,19 @@ module DescribeContinuousBackups = struct
 end
 
 module DescribeContributorInsights = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -608,12 +647,13 @@ module DescribeContributorInsights = struct
 end
 
 module DescribeEndpoints = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -632,25 +672,20 @@ module DescribeEndpoints = struct
 end
 
 module DescribeExport = struct
-  let error_to_string = function
-    | `ExportNotFoundException _ -> "com.amazonaws.dynamodb#ExportNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExportNotFoundException of export_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExportNotFoundException" ->
-          `ExportNotFoundException
-            (Json_deserializers.export_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -669,26 +704,20 @@ module DescribeExport = struct
 end
 
 module DescribeGlobalTable = struct
-  let error_to_string = function
-    | `GlobalTableNotFoundException _ -> "com.amazonaws.dynamodb#GlobalTableNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GlobalTableNotFoundException of global_table_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GlobalTableNotFoundException" ->
-          `GlobalTableNotFoundException
-            (Json_deserializers.global_table_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -708,26 +737,20 @@ module DescribeGlobalTable = struct
 end
 
 module DescribeGlobalTableSettings = struct
-  let error_to_string = function
-    | `GlobalTableNotFoundException _ -> "com.amazonaws.dynamodb#GlobalTableNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GlobalTableNotFoundException of global_table_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GlobalTableNotFoundException" ->
-          `GlobalTableNotFoundException
-            (Json_deserializers.global_table_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -747,19 +770,17 @@ module DescribeGlobalTableSettings = struct
 end
 
 module DescribeImport = struct
-  let error_to_string = function
-    | `ImportNotFoundException _ -> "com.amazonaws.dynamodb#ImportNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ImportNotFoundException" ->
-          `ImportNotFoundException
-            (Json_deserializers.import_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -778,26 +799,20 @@ module DescribeImport = struct
 end
 
 module DescribeKinesisStreamingDestination = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -818,22 +833,19 @@ module DescribeKinesisStreamingDestination = struct
 end
 
 module DescribeLimits = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -851,26 +863,20 @@ module DescribeLimits = struct
 end
 
 module DescribeTable = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -889,22 +895,19 @@ module DescribeTable = struct
 end
 
 module DescribeTableReplicaAutoScaling = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -924,26 +927,20 @@ module DescribeTableReplicaAutoScaling = struct
 end
 
 module DescribeTimeToLive = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -963,32 +960,22 @@ module DescribeTimeToLive = struct
 end
 
 module DisableKinesisStreamingDestination = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1008,32 +995,22 @@ module DisableKinesisStreamingDestination = struct
 end
 
 module EnableKinesisStreamingDestination = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1053,49 +1030,26 @@ module EnableKinesisStreamingDestination = struct
 end
 
 module ExecuteStatement = struct
-  let error_to_string = function
-    | `ConditionalCheckFailedException _ -> "com.amazonaws.dynamodb#ConditionalCheckFailedException"
-    | `DuplicateItemException _ -> "com.amazonaws.dynamodb#DuplicateItemException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `ItemCollectionSizeLimitExceededException _ ->
-        "com.amazonaws.dynamodb#ItemCollectionSizeLimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | `TransactionConflictException _ -> "com.amazonaws.dynamodb#TransactionConflictException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `DuplicateItemException of duplicate_item_exception
+    | `InternalServerError of internal_server_error
+    | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `TransactionConflictException of transaction_conflict_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConditionalCheckFailedException" ->
-          `ConditionalCheckFailedException
-            (Json_deserializers.conditional_check_failed_exception_of_yojson tree path)
-      | _, "DuplicateItemException" ->
-          `DuplicateItemException (Json_deserializers.duplicate_item_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ItemCollectionSizeLimitExceededException" ->
-          `ItemCollectionSizeLimitExceededException
-            (Json_deserializers.item_collection_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TransactionConflictException" ->
-          `TransactionConflictException
-            (Json_deserializers.transaction_conflict_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1113,46 +1067,25 @@ module ExecuteStatement = struct
 end
 
 module ExecuteTransaction = struct
-  let error_to_string = function
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.dynamodb#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | `TransactionCanceledException _ -> "com.amazonaws.dynamodb#TransactionCanceledException"
-    | `TransactionInProgressException _ -> "com.amazonaws.dynamodb#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `TransactionCanceledException of transaction_canceled_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TransactionCanceledException" ->
-          `TransactionCanceledException
-            (Json_deserializers.transaction_canceled_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1171,37 +1104,23 @@ module ExecuteTransaction = struct
 end
 
 module ExportTableToPointInTime = struct
-  let error_to_string = function
-    | `ExportConflictException _ -> "com.amazonaws.dynamodb#ExportConflictException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidExportTimeException _ -> "com.amazonaws.dynamodb#InvalidExportTimeException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `PointInTimeRecoveryUnavailableException _ ->
-        "com.amazonaws.dynamodb#PointInTimeRecoveryUnavailableException"
-    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExportConflictException of export_conflict_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidExportTimeException of invalid_export_time_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
+    | `TableNotFoundException of table_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExportConflictException" ->
-          `ExportConflictException
-            (Json_deserializers.export_conflict_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidExportTimeException" ->
-          `InvalidExportTimeException
-            (Json_deserializers.invalid_export_time_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "PointInTimeRecoveryUnavailableException" ->
-          `PointInTimeRecoveryUnavailableException
-            (Json_deserializers.point_in_time_recovery_unavailable_exception_of_yojson tree path)
-      | _, "TableNotFoundException" ->
-          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1221,37 +1140,23 @@ module ExportTableToPointInTime = struct
 end
 
 module GetItem = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1270,30 +1175,21 @@ module GetItem = struct
 end
 
 module GetResourcePolicy = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.dynamodb#PolicyNotFoundException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1313,25 +1209,20 @@ module GetResourcePolicy = struct
 end
 
 module ImportTable = struct
-  let error_to_string = function
-    | `ImportConflictException _ -> "com.amazonaws.dynamodb#ImportConflictException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ImportConflictException of import_conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ImportConflictException" ->
-          `ImportConflictException
-            (Json_deserializers.import_conflict_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1350,22 +1241,19 @@ module ImportTable = struct
 end
 
 module ListBackups = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1385,22 +1273,19 @@ module ListBackups = struct
 end
 
 module ListContributorInsights = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1438,21 +1323,19 @@ module ListContributorInsights = struct
 end
 
 module ListExports = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1486,22 +1369,19 @@ module ListExports = struct
 end
 
 module ListGlobalTables = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1520,18 +1400,17 @@ module ListGlobalTables = struct
 end
 
 module ListImports = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1565,22 +1444,19 @@ module ListImports = struct
 end
 
 module ListTables = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1615,26 +1491,20 @@ module ListTables = struct
 end
 
 module ListTagsOfResource = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1654,55 +1524,27 @@ module ListTagsOfResource = struct
 end
 
 module PutItem = struct
-  let error_to_string = function
-    | `ConditionalCheckFailedException _ -> "com.amazonaws.dynamodb#ConditionalCheckFailedException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ItemCollectionSizeLimitExceededException _ ->
-        "com.amazonaws.dynamodb#ItemCollectionSizeLimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `ReplicatedWriteConflictException _ ->
-        "com.amazonaws.dynamodb#ReplicatedWriteConflictException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | `TransactionConflictException _ -> "com.amazonaws.dynamodb#TransactionConflictException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ReplicatedWriteConflictException of replicated_write_conflict_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `TransactionConflictException of transaction_conflict_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConditionalCheckFailedException" ->
-          `ConditionalCheckFailedException
-            (Json_deserializers.conditional_check_failed_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ItemCollectionSizeLimitExceededException" ->
-          `ItemCollectionSizeLimitExceededException
-            (Json_deserializers.item_collection_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ReplicatedWriteConflictException" ->
-          `ReplicatedWriteConflictException
-            (Json_deserializers.replicated_write_conflict_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TransactionConflictException" ->
-          `TransactionConflictException
-            (Json_deserializers.transaction_conflict_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -1723,36 +1565,23 @@ module PutItem = struct
 end
 
 module PutResourcePolicy = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.dynamodb#PolicyNotFoundException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1772,37 +1601,23 @@ module PutResourcePolicy = struct
 end
 
 module Query = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1835,39 +1650,24 @@ module Query = struct
 end
 
 module RestoreTableFromBackup = struct
-  let error_to_string = function
-    | `BackupInUseException _ -> "com.amazonaws.dynamodb#BackupInUseException"
-    | `BackupNotFoundException _ -> "com.amazonaws.dynamodb#BackupNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `TableAlreadyExistsException _ -> "com.amazonaws.dynamodb#TableAlreadyExistsException"
-    | `TableInUseException _ -> "com.amazonaws.dynamodb#TableInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackupInUseException of backup_in_use_exception
+    | `BackupNotFoundException of backup_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TableAlreadyExistsException of table_already_exists_exception
+    | `TableInUseException of table_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackupInUseException" ->
-          `BackupInUseException (Json_deserializers.backup_in_use_exception_of_yojson tree path)
-      | _, "BackupNotFoundException" ->
-          `BackupNotFoundException
-            (Json_deserializers.backup_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TableAlreadyExistsException" ->
-          `TableAlreadyExistsException
-            (Json_deserializers.table_already_exists_exception_of_yojson tree path)
-      | _, "TableInUseException" ->
-          `TableInUseException (Json_deserializers.table_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1887,44 +1687,25 @@ module RestoreTableFromBackup = struct
 end
 
 module RestoreTableToPointInTime = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `InvalidRestoreTimeException _ -> "com.amazonaws.dynamodb#InvalidRestoreTimeException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `PointInTimeRecoveryUnavailableException _ ->
-        "com.amazonaws.dynamodb#PointInTimeRecoveryUnavailableException"
-    | `TableAlreadyExistsException _ -> "com.amazonaws.dynamodb#TableAlreadyExistsException"
-    | `TableInUseException _ -> "com.amazonaws.dynamodb#TableInUseException"
-    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `InvalidRestoreTimeException of invalid_restore_time_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PointInTimeRecoveryUnavailableException of point_in_time_recovery_unavailable_exception
+    | `TableAlreadyExistsException of table_already_exists_exception
+    | `TableInUseException of table_in_use_exception
+    | `TableNotFoundException of table_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "InvalidRestoreTimeException" ->
-          `InvalidRestoreTimeException
-            (Json_deserializers.invalid_restore_time_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "PointInTimeRecoveryUnavailableException" ->
-          `PointInTimeRecoveryUnavailableException
-            (Json_deserializers.point_in_time_recovery_unavailable_exception_of_yojson tree path)
-      | _, "TableAlreadyExistsException" ->
-          `TableAlreadyExistsException
-            (Json_deserializers.table_already_exists_exception_of_yojson tree path)
-      | _, "TableInUseException" ->
-          `TableInUseException (Json_deserializers.table_in_use_exception_of_yojson tree path)
-      | _, "TableNotFoundException" ->
-          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1944,37 +1725,23 @@ module RestoreTableToPointInTime = struct
 end
 
 module Scan = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2007,32 +1774,22 @@ module Scan = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2052,41 +1809,24 @@ module TagResource = struct
 end
 
 module TransactGetItems = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | `TransactionCanceledException _ -> "com.amazonaws.dynamodb#TransactionCanceledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `TransactionCanceledException of transaction_canceled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TransactionCanceledException" ->
-          `TransactionCanceledException
-            (Json_deserializers.transaction_canceled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2112,50 +1852,26 @@ module TransactGetItems = struct
 end
 
 module TransactWriteItems = struct
-  let error_to_string = function
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.dynamodb#IdempotentParameterMismatchException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | `TransactionCanceledException _ -> "com.amazonaws.dynamodb#TransactionCanceledException"
-    | `TransactionInProgressException _ -> "com.amazonaws.dynamodb#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `TransactionCanceledException of transaction_canceled_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TransactionCanceledException" ->
-          `TransactionCanceledException
-            (Json_deserializers.transaction_canceled_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2190,32 +1906,22 @@ module TransactWriteItems = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2235,30 +1941,21 @@ module UntagResource = struct
 end
 
 module UpdateContinuousBackups = struct
-  let error_to_string = function
-    | `ContinuousBackupsUnavailableException _ ->
-        "com.amazonaws.dynamodb#ContinuousBackupsUnavailableException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContinuousBackupsUnavailableException of continuous_backups_unavailable_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `TableNotFoundException of table_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContinuousBackupsUnavailableException" ->
-          `ContinuousBackupsUnavailableException
-            (Json_deserializers.continuous_backups_unavailable_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "TableNotFoundException" ->
-          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2278,22 +1975,19 @@ module UpdateContinuousBackups = struct
 end
 
 module UpdateContributorInsights = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2313,37 +2007,23 @@ module UpdateContributorInsights = struct
 end
 
 module UpdateGlobalTable = struct
-  let error_to_string = function
-    | `GlobalTableNotFoundException _ -> "com.amazonaws.dynamodb#GlobalTableNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ReplicaAlreadyExistsException _ -> "com.amazonaws.dynamodb#ReplicaAlreadyExistsException"
-    | `ReplicaNotFoundException _ -> "com.amazonaws.dynamodb#ReplicaNotFoundException"
-    | `TableNotFoundException _ -> "com.amazonaws.dynamodb#TableNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GlobalTableNotFoundException of global_table_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ReplicaAlreadyExistsException of replica_already_exists_exception
+    | `ReplicaNotFoundException of replica_not_found_exception
+    | `TableNotFoundException of table_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GlobalTableNotFoundException" ->
-          `GlobalTableNotFoundException
-            (Json_deserializers.global_table_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ReplicaAlreadyExistsException" ->
-          `ReplicaAlreadyExistsException
-            (Json_deserializers.replica_already_exists_exception_of_yojson tree path)
-      | _, "ReplicaNotFoundException" ->
-          `ReplicaNotFoundException
-            (Json_deserializers.replica_not_found_exception_of_yojson tree path)
-      | _, "TableNotFoundException" ->
-          `TableNotFoundException (Json_deserializers.table_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2363,39 +2043,24 @@ module UpdateGlobalTable = struct
 end
 
 module UpdateGlobalTableSettings = struct
-  let error_to_string = function
-    | `GlobalTableNotFoundException _ -> "com.amazonaws.dynamodb#GlobalTableNotFoundException"
-    | `IndexNotFoundException _ -> "com.amazonaws.dynamodb#IndexNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ReplicaNotFoundException _ -> "com.amazonaws.dynamodb#ReplicaNotFoundException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GlobalTableNotFoundException of global_table_not_found_exception
+    | `IndexNotFoundException of index_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ReplicaNotFoundException of replica_not_found_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GlobalTableNotFoundException" ->
-          `GlobalTableNotFoundException
-            (Json_deserializers.global_table_not_found_exception_of_yojson tree path)
-      | _, "IndexNotFoundException" ->
-          `IndexNotFoundException (Json_deserializers.index_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ReplicaNotFoundException" ->
-          `ReplicaNotFoundException
-            (Json_deserializers.replica_not_found_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2415,55 +2080,27 @@ module UpdateGlobalTableSettings = struct
 end
 
 module UpdateItem = struct
-  let error_to_string = function
-    | `ConditionalCheckFailedException _ -> "com.amazonaws.dynamodb#ConditionalCheckFailedException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `ItemCollectionSizeLimitExceededException _ ->
-        "com.amazonaws.dynamodb#ItemCollectionSizeLimitExceededException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.dynamodb#ProvisionedThroughputExceededException"
-    | `ReplicatedWriteConflictException _ ->
-        "com.amazonaws.dynamodb#ReplicatedWriteConflictException"
-    | `RequestLimitExceeded _ -> "com.amazonaws.dynamodb#RequestLimitExceeded"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.dynamodb#ThrottlingException"
-    | `TransactionConflictException _ -> "com.amazonaws.dynamodb#TransactionConflictException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConditionalCheckFailedException of conditional_check_failed_exception
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `ItemCollectionSizeLimitExceededException of item_collection_size_limit_exceeded_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ReplicatedWriteConflictException of replicated_write_conflict_exception
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `TransactionConflictException of transaction_conflict_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConditionalCheckFailedException" ->
-          `ConditionalCheckFailedException
-            (Json_deserializers.conditional_check_failed_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "ItemCollectionSizeLimitExceededException" ->
-          `ItemCollectionSizeLimitExceededException
-            (Json_deserializers.item_collection_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ReplicatedWriteConflictException" ->
-          `ReplicatedWriteConflictException
-            (Json_deserializers.replicated_write_conflict_exception_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TransactionConflictException" ->
-          `TransactionConflictException
-            (Json_deserializers.transaction_conflict_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -2484,32 +2121,22 @@ module UpdateItem = struct
 end
 
 module UpdateKinesisStreamingDestination = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2529,32 +2156,22 @@ module UpdateKinesisStreamingDestination = struct
 end
 
 module UpdateTable = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2573,28 +2190,21 @@ module UpdateTable = struct
 end
 
 module UpdateTableReplicaAutoScaling = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2614,32 +2224,22 @@ module UpdateTableReplicaAutoScaling = struct
 end
 
 module UpdateTimeToLive = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodb#InternalServerError"
-    | `InvalidEndpointException _ -> "com.amazonaws.dynamodb#InvalidEndpointException"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodb#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.dynamodb#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodb#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `InvalidEndpointException of invalid_endpoint_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "InvalidEndpointException" ->
-          `InvalidEndpointException
-            (Json_deserializers.invalid_endpoint_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

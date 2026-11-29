@@ -1,13 +1,120 @@
 open Types
 open Service_metadata
 
-module CancelKeyDeletion = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `CloudHsmClusterInvalidConfigurationException of
+      cloud_hsm_cluster_invalid_configuration_exception
+    | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `AlreadyExistsException of already_exists_exception
+    | `InvalidAliasNameException of invalid_alias_name_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `CloudHsmClusterInUseException of cloud_hsm_cluster_in_use_exception
+    | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
+    | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
+    | `IncorrectTrustAnchorException of incorrect_trust_anchor_exception
+    | `XksProxyIncorrectAuthenticationCredentialException of
+      xks_proxy_incorrect_authentication_credential_exception
+    | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
+    | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
+    | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
+    | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
+    | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
+    | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
+    | `XksProxyVpcEndpointServiceInvalidConfigurationException of
+      xks_proxy_vpc_endpoint_service_invalid_configuration_exception
+    | `XksProxyVpcEndpointServiceNotFoundException of
+      xks_proxy_vpc_endpoint_service_not_found_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `TagException of tag_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `XksKeyAlreadyInUseException of xks_key_already_in_use_exception
+    | `XksKeyInvalidConfigurationException of xks_key_invalid_configuration_exception
+    | `XksKeyNotFoundException of xks_key_not_found_exception
+    | `IncorrectKeyException of incorrect_key_exception
+    | `InvalidCiphertextException of invalid_ciphertext_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `CustomKeyStoreHasCMKsException of custom_key_store_has_cm_ks_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `ExpiredImportTokenException of expired_import_token_exception
+    | `IncorrectKeyMaterialException of incorrect_key_material_exception
+    | `InvalidImportTokenException of invalid_import_token_exception
+    | `InvalidGrantIdException of invalid_grant_id_exception
+    | `ConflictException of conflict_exception
+    | `CloudHsmClusterNotRelatedException of cloud_hsm_cluster_not_related_exception
+    | `KMSInvalidSignatureException of kms_invalid_signature_exception
+    | `KMSInvalidMacException of kms_invalid_mac_exception ]
+
   let error_to_string = function
     | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
     | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
     | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
     | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
     | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
+    | `CloudHsmClusterInvalidConfigurationException _ ->
+        "com.amazonaws.kms#CloudHsmClusterInvalidConfigurationException"
+    | `CloudHsmClusterNotActiveException _ -> "com.amazonaws.kms#CloudHsmClusterNotActiveException"
+    | `CustomKeyStoreInvalidStateException _ ->
+        "com.amazonaws.kms#CustomKeyStoreInvalidStateException"
+    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
+    | `AlreadyExistsException _ -> "com.amazonaws.kms#AlreadyExistsException"
+    | `InvalidAliasNameException _ -> "com.amazonaws.kms#InvalidAliasNameException"
+    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
+    | `CloudHsmClusterInUseException _ -> "com.amazonaws.kms#CloudHsmClusterInUseException"
+    | `CloudHsmClusterNotFoundException _ -> "com.amazonaws.kms#CloudHsmClusterNotFoundException"
+    | `CustomKeyStoreNameInUseException _ -> "com.amazonaws.kms#CustomKeyStoreNameInUseException"
+    | `IncorrectTrustAnchorException _ -> "com.amazonaws.kms#IncorrectTrustAnchorException"
+    | `XksProxyIncorrectAuthenticationCredentialException _ ->
+        "com.amazonaws.kms#XksProxyIncorrectAuthenticationCredentialException"
+    | `XksProxyInvalidConfigurationException _ ->
+        "com.amazonaws.kms#XksProxyInvalidConfigurationException"
+    | `XksProxyInvalidResponseException _ -> "com.amazonaws.kms#XksProxyInvalidResponseException"
+    | `XksProxyUriEndpointInUseException _ -> "com.amazonaws.kms#XksProxyUriEndpointInUseException"
+    | `XksProxyUriInUseException _ -> "com.amazonaws.kms#XksProxyUriInUseException"
+    | `XksProxyUriUnreachableException _ -> "com.amazonaws.kms#XksProxyUriUnreachableException"
+    | `XksProxyVpcEndpointServiceInUseException _ ->
+        "com.amazonaws.kms#XksProxyVpcEndpointServiceInUseException"
+    | `XksProxyVpcEndpointServiceInvalidConfigurationException _ ->
+        "com.amazonaws.kms#XksProxyVpcEndpointServiceInvalidConfigurationException"
+    | `XksProxyVpcEndpointServiceNotFoundException _ ->
+        "com.amazonaws.kms#XksProxyVpcEndpointServiceNotFoundException"
+    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
+    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
+    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
+    | `MalformedPolicyDocumentException _ -> "com.amazonaws.kms#MalformedPolicyDocumentException"
+    | `TagException _ -> "com.amazonaws.kms#TagException"
+    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
+    | `XksKeyAlreadyInUseException _ -> "com.amazonaws.kms#XksKeyAlreadyInUseException"
+    | `XksKeyInvalidConfigurationException _ ->
+        "com.amazonaws.kms#XksKeyInvalidConfigurationException"
+    | `XksKeyNotFoundException _ -> "com.amazonaws.kms#XksKeyNotFoundException"
+    | `IncorrectKeyException _ -> "com.amazonaws.kms#IncorrectKeyException"
+    | `InvalidCiphertextException _ -> "com.amazonaws.kms#InvalidCiphertextException"
+    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
+    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
+    | `CustomKeyStoreHasCMKsException _ -> "com.amazonaws.kms#CustomKeyStoreHasCMKsException"
+    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
+    | `ExpiredImportTokenException _ -> "com.amazonaws.kms#ExpiredImportTokenException"
+    | `IncorrectKeyMaterialException _ -> "com.amazonaws.kms#IncorrectKeyMaterialException"
+    | `InvalidImportTokenException _ -> "com.amazonaws.kms#InvalidImportTokenException"
+    | `InvalidGrantIdException _ -> "com.amazonaws.kms#InvalidGrantIdException"
+    | `ConflictException _ -> "com.amazonaws.kms#ConflictException"
+    | `CloudHsmClusterNotRelatedException _ ->
+        "com.amazonaws.kms#CloudHsmClusterNotRelatedException"
+    | `KMSInvalidSignatureException _ -> "com.amazonaws.kms#KMSInvalidSignatureException"
+    | `KMSInvalidMacException _ -> "com.amazonaws.kms#KMSInvalidMacException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -24,40 +131,6 @@ module CancelKeyDeletion = struct
             (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
       | _, "NotFoundException" ->
           `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_key_deletion_request) -> [])
-      ~input_serializer:(fun (request : cancel_key_deletion_request) ->
-        Json_serializers.cancel_key_deletion_request_to_yojson request)
-      ~shape_name:"TrentService.CancelKeyDeletion" ~service
-      ~output_deserializer:Json_deserializers.cancel_key_deletion_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : cancel_key_deletion_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : cancel_key_deletion_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ConnectCustomKeyStore = struct
-  let error_to_string = function
-    | `CloudHsmClusterInvalidConfigurationException _ ->
-        "com.amazonaws.kms#CloudHsmClusterInvalidConfigurationException"
-    | `CloudHsmClusterNotActiveException _ -> "com.amazonaws.kms#CloudHsmClusterNotActiveException"
-    | `CustomKeyStoreInvalidStateException _ ->
-        "com.amazonaws.kms#CustomKeyStoreInvalidStateException"
-    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
-
-  let error_deserializer tree path =
-    let handler handler tree path = function
       | _, "CloudHsmClusterInvalidConfigurationException" ->
           `CloudHsmClusterInvalidConfigurationException
             (Json_deserializers.cloud_hsm_cluster_invalid_configuration_exception_of_yojson tree
@@ -71,119 +144,16 @@ module ConnectCustomKeyStore = struct
       | _, "CustomKeyStoreNotFoundException" ->
           `CustomKeyStoreNotFoundException
             (Json_deserializers.custom_key_store_not_found_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : connect_custom_key_store_request) -> [])
-      ~input_serializer:(fun (request : connect_custom_key_store_request) ->
-        Json_serializers.connect_custom_key_store_request_to_yojson request)
-      ~shape_name:"TrentService.ConnectCustomKeyStore" ~service
-      ~output_deserializer:Json_deserializers.connect_custom_key_store_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : connect_custom_key_store_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : connect_custom_key_store_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateAlias = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.kms#AlreadyExistsException"
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidAliasNameException _ -> "com.amazonaws.kms#InvalidAliasNameException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
-
-  let error_deserializer tree path =
-    let handler handler tree path = function
       | _, "AlreadyExistsException" ->
           `AlreadyExistsException (Json_deserializers.already_exists_exception_of_yojson tree path)
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
       | _, "InvalidAliasNameException" ->
           `InvalidAliasNameException
             (Json_deserializers.invalid_alias_name_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
       | _, "LimitExceededException" ->
           `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_alias_request) -> [])
-      ~input_serializer:(fun (request : create_alias_request) ->
-        Json_serializers.create_alias_request_to_yojson request)
-      ~shape_name:"TrentService.CreateAlias" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : create_alias_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_alias_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateCustomKeyStore = struct
-  let error_to_string = function
-    | `CloudHsmClusterInUseException _ -> "com.amazonaws.kms#CloudHsmClusterInUseException"
-    | `CloudHsmClusterInvalidConfigurationException _ ->
-        "com.amazonaws.kms#CloudHsmClusterInvalidConfigurationException"
-    | `CloudHsmClusterNotActiveException _ -> "com.amazonaws.kms#CloudHsmClusterNotActiveException"
-    | `CloudHsmClusterNotFoundException _ -> "com.amazonaws.kms#CloudHsmClusterNotFoundException"
-    | `CustomKeyStoreNameInUseException _ -> "com.amazonaws.kms#CustomKeyStoreNameInUseException"
-    | `IncorrectTrustAnchorException _ -> "com.amazonaws.kms#IncorrectTrustAnchorException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `XksProxyIncorrectAuthenticationCredentialException _ ->
-        "com.amazonaws.kms#XksProxyIncorrectAuthenticationCredentialException"
-    | `XksProxyInvalidConfigurationException _ ->
-        "com.amazonaws.kms#XksProxyInvalidConfigurationException"
-    | `XksProxyInvalidResponseException _ -> "com.amazonaws.kms#XksProxyInvalidResponseException"
-    | `XksProxyUriEndpointInUseException _ -> "com.amazonaws.kms#XksProxyUriEndpointInUseException"
-    | `XksProxyUriInUseException _ -> "com.amazonaws.kms#XksProxyUriInUseException"
-    | `XksProxyUriUnreachableException _ -> "com.amazonaws.kms#XksProxyUriUnreachableException"
-    | `XksProxyVpcEndpointServiceInUseException _ ->
-        "com.amazonaws.kms#XksProxyVpcEndpointServiceInUseException"
-    | `XksProxyVpcEndpointServiceInvalidConfigurationException _ ->
-        "com.amazonaws.kms#XksProxyVpcEndpointServiceInvalidConfigurationException"
-    | `XksProxyVpcEndpointServiceNotFoundException _ ->
-        "com.amazonaws.kms#XksProxyVpcEndpointServiceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
-
-  let error_deserializer tree path =
-    let handler handler tree path = function
       | _, "CloudHsmClusterInUseException" ->
           `CloudHsmClusterInUseException
             (Json_deserializers.cloud_hsm_cluster_in_use_exception_of_yojson tree path)
-      | _, "CloudHsmClusterInvalidConfigurationException" ->
-          `CloudHsmClusterInvalidConfigurationException
-            (Json_deserializers.cloud_hsm_cluster_invalid_configuration_exception_of_yojson tree
-               path)
-      | _, "CloudHsmClusterNotActiveException" ->
-          `CloudHsmClusterNotActiveException
-            (Json_deserializers.cloud_hsm_cluster_not_active_exception_of_yojson tree path)
       | _, "CloudHsmClusterNotFoundException" ->
           `CloudHsmClusterNotFoundException
             (Json_deserializers.cloud_hsm_cluster_not_found_exception_of_yojson tree path)
@@ -193,10 +163,6 @@ module CreateCustomKeyStore = struct
       | _, "IncorrectTrustAnchorException" ->
           `IncorrectTrustAnchorException
             (Json_deserializers.incorrect_trust_anchor_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
       | _, "XksProxyIncorrectAuthenticationCredentialException" ->
           `XksProxyIncorrectAuthenticationCredentialException
             (Json_deserializers.xks_proxy_incorrect_authentication_credential_exception_of_yojson
@@ -227,10 +193,212 @@ module CreateCustomKeyStore = struct
           `XksProxyVpcEndpointServiceNotFoundException
             (Json_deserializers.xks_proxy_vpc_endpoint_service_not_found_exception_of_yojson tree
                path)
+      | _, "DisabledException" ->
+          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
+      | _, "DryRunOperationException" ->
+          `DryRunOperationException
+            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
+      | _, "InvalidGrantTokenException" ->
+          `InvalidGrantTokenException
+            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
+      | _, "MalformedPolicyDocumentException" ->
+          `MalformedPolicyDocumentException
+            (Json_deserializers.malformed_policy_document_exception_of_yojson tree path)
+      | _, "TagException" -> `TagException (Json_deserializers.tag_exception_of_yojson tree path)
+      | _, "UnsupportedOperationException" ->
+          `UnsupportedOperationException
+            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
+      | _, "XksKeyAlreadyInUseException" ->
+          `XksKeyAlreadyInUseException
+            (Json_deserializers.xks_key_already_in_use_exception_of_yojson tree path)
+      | _, "XksKeyInvalidConfigurationException" ->
+          `XksKeyInvalidConfigurationException
+            (Json_deserializers.xks_key_invalid_configuration_exception_of_yojson tree path)
+      | _, "XksKeyNotFoundException" ->
+          `XksKeyNotFoundException
+            (Json_deserializers.xks_key_not_found_exception_of_yojson tree path)
+      | _, "IncorrectKeyException" ->
+          `IncorrectKeyException (Json_deserializers.incorrect_key_exception_of_yojson tree path)
+      | _, "InvalidCiphertextException" ->
+          `InvalidCiphertextException
+            (Json_deserializers.invalid_ciphertext_exception_of_yojson tree path)
+      | _, "InvalidKeyUsageException" ->
+          `InvalidKeyUsageException
+            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
+      | _, "KeyUnavailableException" ->
+          `KeyUnavailableException
+            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
+      | _, "CustomKeyStoreHasCMKsException" ->
+          `CustomKeyStoreHasCMKsException
+            (Json_deserializers.custom_key_store_has_cm_ks_exception_of_yojson tree path)
+      | _, "InvalidMarkerException" ->
+          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
+      | _, "ExpiredImportTokenException" ->
+          `ExpiredImportTokenException
+            (Json_deserializers.expired_import_token_exception_of_yojson tree path)
+      | _, "IncorrectKeyMaterialException" ->
+          `IncorrectKeyMaterialException
+            (Json_deserializers.incorrect_key_material_exception_of_yojson tree path)
+      | _, "InvalidImportTokenException" ->
+          `InvalidImportTokenException
+            (Json_deserializers.invalid_import_token_exception_of_yojson tree path)
+      | _, "InvalidGrantIdException" ->
+          `InvalidGrantIdException
+            (Json_deserializers.invalid_grant_id_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "CloudHsmClusterNotRelatedException" ->
+          `CloudHsmClusterNotRelatedException
+            (Json_deserializers.cloud_hsm_cluster_not_related_exception_of_yojson tree path)
+      | _, "KMSInvalidSignatureException" ->
+          `KMSInvalidSignatureException
+            (Json_deserializers.kms_invalid_signature_exception_of_yojson tree path)
+      | _, "KMSInvalidMacException" ->
+          `KMSInvalidMacException (Json_deserializers.kms_invalid_mac_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CancelKeyDeletion = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : cancel_key_deletion_request) -> [])
+      ~input_serializer:(fun (request : cancel_key_deletion_request) ->
+        Json_serializers.cancel_key_deletion_request_to_yojson request)
+      ~shape_name:"TrentService.CancelKeyDeletion" ~service
+      ~output_deserializer:Json_deserializers.cancel_key_deletion_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : cancel_key_deletion_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : cancel_key_deletion_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ConnectCustomKeyStore = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmClusterInvalidConfigurationException of
+      cloud_hsm_cluster_invalid_configuration_exception
+    | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `KMSInternalException of kms_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : connect_custom_key_store_request) -> [])
+      ~input_serializer:(fun (request : connect_custom_key_store_request) ->
+        Json_serializers.connect_custom_key_store_request_to_yojson request)
+      ~shape_name:"TrentService.ConnectCustomKeyStore" ~service
+      ~output_deserializer:Json_deserializers.connect_custom_key_store_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : connect_custom_key_store_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : connect_custom_key_store_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateAlias = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AlreadyExistsException of already_exists_exception
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidAliasNameException of invalid_alias_name_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_alias_request) -> [])
+      ~input_serializer:(fun (request : create_alias_request) ->
+        Json_serializers.create_alias_request_to_yojson request)
+      ~shape_name:"TrentService.CreateAlias" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : create_alias_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_alias_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateCustomKeyStore = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmClusterInUseException of cloud_hsm_cluster_in_use_exception
+    | `CloudHsmClusterInvalidConfigurationException of
+      cloud_hsm_cluster_invalid_configuration_exception
+    | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
+    | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
+    | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
+    | `IncorrectTrustAnchorException of incorrect_trust_anchor_exception
+    | `KMSInternalException of kms_internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `XksProxyIncorrectAuthenticationCredentialException of
+      xks_proxy_incorrect_authentication_credential_exception
+    | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
+    | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
+    | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
+    | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
+    | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
+    | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
+    | `XksProxyVpcEndpointServiceInvalidConfigurationException of
+      xks_proxy_vpc_endpoint_service_invalid_configuration_exception
+    | `XksProxyVpcEndpointServiceNotFoundException of
+      xks_proxy_vpc_endpoint_service_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -249,46 +417,26 @@ module CreateCustomKeyStore = struct
 end
 
 module CreateGrant = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -306,66 +454,31 @@ module CreateGrant = struct
 end
 
 module CreateKey = struct
-  let error_to_string = function
-    | `CloudHsmClusterInvalidConfigurationException _ ->
-        "com.amazonaws.kms#CloudHsmClusterInvalidConfigurationException"
-    | `CustomKeyStoreInvalidStateException _ ->
-        "com.amazonaws.kms#CustomKeyStoreInvalidStateException"
-    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.kms#MalformedPolicyDocumentException"
-    | `TagException _ -> "com.amazonaws.kms#TagException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | `XksKeyAlreadyInUseException _ -> "com.amazonaws.kms#XksKeyAlreadyInUseException"
-    | `XksKeyInvalidConfigurationException _ ->
-        "com.amazonaws.kms#XksKeyInvalidConfigurationException"
-    | `XksKeyNotFoundException _ -> "com.amazonaws.kms#XksKeyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmClusterInvalidConfigurationException of
+      cloud_hsm_cluster_invalid_configuration_exception
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `TagException of tag_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `XksKeyAlreadyInUseException of xks_key_already_in_use_exception
+    | `XksKeyInvalidConfigurationException of xks_key_invalid_configuration_exception
+    | `XksKeyNotFoundException of xks_key_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmClusterInvalidConfigurationException" ->
-          `CloudHsmClusterInvalidConfigurationException
-            (Json_deserializers.cloud_hsm_cluster_invalid_configuration_exception_of_yojson tree
-               path)
-      | _, "CustomKeyStoreInvalidStateException" ->
-          `CustomKeyStoreInvalidStateException
-            (Json_deserializers.custom_key_store_invalid_state_exception_of_yojson tree path)
-      | _, "CustomKeyStoreNotFoundException" ->
-          `CustomKeyStoreNotFoundException
-            (Json_deserializers.custom_key_store_not_found_exception_of_yojson tree path)
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MalformedPolicyDocumentException" ->
-          `MalformedPolicyDocumentException
-            (Json_deserializers.malformed_policy_document_exception_of_yojson tree path)
-      | _, "TagException" -> `TagException (Json_deserializers.tag_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _, "XksKeyAlreadyInUseException" ->
-          `XksKeyAlreadyInUseException
-            (Json_deserializers.xks_key_already_in_use_exception_of_yojson tree path)
-      | _, "XksKeyInvalidConfigurationException" ->
-          `XksKeyInvalidConfigurationException
-            (Json_deserializers.xks_key_invalid_configuration_exception_of_yojson tree path)
-      | _, "XksKeyNotFoundException" ->
-          `XksKeyNotFoundException
-            (Json_deserializers.xks_key_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -383,55 +496,28 @@ module CreateKey = struct
 end
 
 module Decrypt = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `IncorrectKeyException _ -> "com.amazonaws.kms#IncorrectKeyException"
-    | `InvalidCiphertextException _ -> "com.amazonaws.kms#InvalidCiphertextException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `IncorrectKeyException of incorrect_key_exception
+    | `InvalidCiphertextException of invalid_ciphertext_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "IncorrectKeyException" ->
-          `IncorrectKeyException (Json_deserializers.incorrect_key_exception_of_yojson tree path)
-      | _, "InvalidCiphertextException" ->
-          `InvalidCiphertextException
-            (Json_deserializers.invalid_ciphertext_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -449,29 +535,21 @@ module Decrypt = struct
 end
 
 module DeleteAlias = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -490,31 +568,21 @@ module DeleteAlias = struct
 end
 
 module DeleteCustomKeyStore = struct
-  let error_to_string = function
-    | `CustomKeyStoreHasCMKsException _ -> "com.amazonaws.kms#CustomKeyStoreHasCMKsException"
-    | `CustomKeyStoreInvalidStateException _ ->
-        "com.amazonaws.kms#CustomKeyStoreInvalidStateException"
-    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CustomKeyStoreHasCMKsException of custom_key_store_has_cm_ks_exception
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `KMSInternalException of kms_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CustomKeyStoreHasCMKsException" ->
-          `CustomKeyStoreHasCMKsException
-            (Json_deserializers.custom_key_store_has_cm_ks_exception_of_yojson tree path)
-      | _, "CustomKeyStoreInvalidStateException" ->
-          `CustomKeyStoreInvalidStateException
-            (Json_deserializers.custom_key_store_invalid_state_exception_of_yojson tree path)
-      | _, "CustomKeyStoreNotFoundException" ->
-          `CustomKeyStoreNotFoundException
-            (Json_deserializers.custom_key_store_not_found_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -533,36 +601,23 @@ module DeleteCustomKeyStore = struct
 end
 
 module DeleteImportedKeyMaterial = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -581,48 +636,26 @@ module DeleteImportedKeyMaterial = struct
 end
 
 module DeriveSharedSecret = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -641,25 +674,20 @@ module DeriveSharedSecret = struct
 end
 
 module DescribeCustomKeyStores = struct
-  let error_to_string = function
-    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
-    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `KMSInternalException of kms_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CustomKeyStoreNotFoundException" ->
-          `CustomKeyStoreNotFoundException
-            (Json_deserializers.custom_key_store_not_found_exception_of_yojson tree path)
-      | _, "InvalidMarkerException" ->
-          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -698,28 +726,21 @@ module DescribeCustomKeyStores = struct
 end
 
 module DescribeKey = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -737,32 +758,22 @@ module DescribeKey = struct
 end
 
 module DisableKey = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -781,39 +792,24 @@ module DisableKey = struct
 end
 
 module DisableKeyRotation = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -832,27 +828,20 @@ module DisableKeyRotation = struct
 end
 
 module DisconnectCustomKeyStore = struct
-  let error_to_string = function
-    | `CustomKeyStoreInvalidStateException _ ->
-        "com.amazonaws.kms#CustomKeyStoreInvalidStateException"
-    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `KMSInternalException of kms_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CustomKeyStoreInvalidStateException" ->
-          `CustomKeyStoreInvalidStateException
-            (Json_deserializers.custom_key_store_invalid_state_exception_of_yojson tree path)
-      | _, "CustomKeyStoreNotFoundException" ->
-          `CustomKeyStoreNotFoundException
-            (Json_deserializers.custom_key_store_not_found_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -871,35 +860,23 @@ module DisconnectCustomKeyStore = struct
 end
 
 module EnableKey = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -918,39 +895,24 @@ module EnableKey = struct
 end
 
 module EnableKeyRotation = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -969,48 +931,26 @@ module EnableKeyRotation = struct
 end
 
 module Encrypt = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1028,48 +968,26 @@ module Encrypt = struct
 end
 
 module GenerateDataKey = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1088,52 +1006,27 @@ module GenerateDataKey = struct
 end
 
 module GenerateDataKeyPair = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1152,52 +1045,27 @@ module GenerateDataKeyPair = struct
 end
 
 module GenerateDataKeyPairWithoutPlaintext = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1217,48 +1085,26 @@ module GenerateDataKeyPairWithoutPlaintext = struct
 end
 
 module GenerateDataKeyWithoutPlaintext = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1277,44 +1123,25 @@ module GenerateDataKeyWithoutPlaintext = struct
 end
 
 module GenerateMac = struct
-  let error_to_string = function
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1332,35 +1159,22 @@ module GenerateMac = struct
 end
 
 module GenerateRandom = struct
-  let error_to_string = function
-    | `CustomKeyStoreInvalidStateException _ ->
-        "com.amazonaws.kms#CustomKeyStoreInvalidStateException"
-    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `KMSInternalException of kms_internal_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CustomKeyStoreInvalidStateException" ->
-          `CustomKeyStoreInvalidStateException
-            (Json_deserializers.custom_key_store_invalid_state_exception_of_yojson tree path)
-      | _, "CustomKeyStoreNotFoundException" ->
-          `CustomKeyStoreNotFoundException
-            (Json_deserializers.custom_key_store_not_found_exception_of_yojson tree path)
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1378,28 +1192,21 @@ module GenerateRandom = struct
 end
 
 module GetKeyLastUsage = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1418,32 +1225,22 @@ module GetKeyLastUsage = struct
 end
 
 module GetKeyPolicy = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1461,36 +1258,23 @@ module GetKeyPolicy = struct
 end
 
 module GetKeyRotationStatus = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1509,36 +1293,23 @@ module GetKeyRotationStatus = struct
 end
 
 module GetParametersForImport = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1557,51 +1328,27 @@ module GetParametersForImport = struct
 end
 
 module GetPublicKey = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1619,52 +1366,27 @@ module GetPublicKey = struct
 end
 
 module ImportKeyMaterial = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `ExpiredImportTokenException _ -> "com.amazonaws.kms#ExpiredImportTokenException"
-    | `IncorrectKeyMaterialException _ -> "com.amazonaws.kms#IncorrectKeyMaterialException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidCiphertextException _ -> "com.amazonaws.kms#InvalidCiphertextException"
-    | `InvalidImportTokenException _ -> "com.amazonaws.kms#InvalidImportTokenException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `ExpiredImportTokenException of expired_import_token_exception
+    | `IncorrectKeyMaterialException of incorrect_key_material_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidCiphertextException of invalid_ciphertext_exception
+    | `InvalidImportTokenException of invalid_import_token_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "ExpiredImportTokenException" ->
-          `ExpiredImportTokenException
-            (Json_deserializers.expired_import_token_exception_of_yojson tree path)
-      | _, "IncorrectKeyMaterialException" ->
-          `IncorrectKeyMaterialException
-            (Json_deserializers.incorrect_key_material_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidCiphertextException" ->
-          `InvalidCiphertextException
-            (Json_deserializers.invalid_ciphertext_exception_of_yojson tree path)
-      | _, "InvalidImportTokenException" ->
-          `InvalidImportTokenException
-            (Json_deserializers.invalid_import_token_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1683,31 +1405,22 @@ module ImportKeyMaterial = struct
 end
 
 module ListAliases = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `KMSInternalException of kms_internal_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidMarkerException" ->
-          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1742,39 +1455,24 @@ module ListAliases = struct
 end
 
 module ListGrants = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidGrantIdException _ -> "com.amazonaws.kms#InvalidGrantIdException"
-    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidGrantIdException of invalid_grant_id_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidGrantIdException" ->
-          `InvalidGrantIdException
-            (Json_deserializers.invalid_grant_id_exception_of_yojson tree path)
-      | _, "InvalidMarkerException" ->
-          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1809,32 +1507,22 @@ module ListGrants = struct
 end
 
 module ListKeyPolicies = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1871,35 +1559,23 @@ module ListKeyPolicies = struct
 end
 
 module ListKeyRotations = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidMarkerException" ->
-          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1936,25 +1612,20 @@ module ListKeyRotations = struct
 end
 
 module ListKeys = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `KMSInternalException of kms_internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidMarkerException" ->
-          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1989,27 +1660,21 @@ module ListKeys = struct
 end
 
 module ListResourceTags = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `KMSInternalException of kms_internal_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidMarkerException" ->
-          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2046,31 +1711,22 @@ module ListResourceTags = struct
 end
 
 module ListRetirableGrants = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidMarkerException _ -> "com.amazonaws.kms#InvalidMarkerException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `KMSInternalException of kms_internal_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidMarkerException" ->
-          `InvalidMarkerException (Json_deserializers.invalid_marker_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2106,43 +1762,25 @@ module ListRetirableGrants = struct
 end
 
 module PutKeyPolicy = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.kms#MalformedPolicyDocumentException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MalformedPolicyDocumentException" ->
-          `MalformedPolicyDocumentException
-            (Json_deserializers.malformed_policy_document_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2161,55 +1799,28 @@ module PutKeyPolicy = struct
 end
 
 module ReEncrypt = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `IncorrectKeyException _ -> "com.amazonaws.kms#IncorrectKeyException"
-    | `InvalidCiphertextException _ -> "com.amazonaws.kms#InvalidCiphertextException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `IncorrectKeyException of incorrect_key_exception
+    | `InvalidCiphertextException of invalid_ciphertext_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "IncorrectKeyException" ->
-          `IncorrectKeyException (Json_deserializers.incorrect_key_exception_of_yojson tree path)
-      | _, "InvalidCiphertextException" ->
-          `InvalidCiphertextException
-            (Json_deserializers.invalid_ciphertext_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2227,47 +1838,27 @@ module ReEncrypt = struct
 end
 
 module ReplicateKey = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.kms#AlreadyExistsException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `MalformedPolicyDocumentException _ -> "com.amazonaws.kms#MalformedPolicyDocumentException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `TagException _ -> "com.amazonaws.kms#TagException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AlreadyExistsException of already_exists_exception
+    | `DisabledException of disabled_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `NotFoundException of not_found_exception
+    | `TagException of tag_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AlreadyExistsException" ->
-          `AlreadyExistsException (Json_deserializers.already_exists_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MalformedPolicyDocumentException" ->
-          `MalformedPolicyDocumentException
-            (Json_deserializers.malformed_policy_document_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TagException" -> `TagException (Json_deserializers.tag_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2285,44 +1876,25 @@ module ReplicateKey = struct
 end
 
 module RetireGrant = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidGrantIdException _ -> "com.amazonaws.kms#InvalidGrantIdException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidGrantIdException of invalid_grant_id_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidGrantIdException" ->
-          `InvalidGrantIdException
-            (Json_deserializers.invalid_grant_id_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2341,40 +1913,24 @@ module RetireGrant = struct
 end
 
 module RevokeGrant = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `InvalidGrantIdException _ -> "com.amazonaws.kms#InvalidGrantIdException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidGrantIdException of invalid_grant_id_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidGrantIdException" ->
-          `InvalidGrantIdException
-            (Json_deserializers.invalid_grant_id_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2393,45 +1949,26 @@ module RevokeGrant = struct
 end
 
 module RotateKeyOnDemand = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.kms#ConflictException"
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2450,32 +1987,22 @@ module RotateKeyOnDemand = struct
 end
 
 module ScheduleKeyDeletion = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2494,48 +2021,26 @@ module ScheduleKeyDeletion = struct
 end
 
 module Sign = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2552,33 +2057,23 @@ module Sign = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `TagException _ -> "com.amazonaws.kms#TagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TagException of tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TagException" -> `TagException (Json_deserializers.tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2597,30 +2092,22 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `TagException _ -> "com.amazonaws.kms#TagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `TagException of tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TagException" -> `TagException (Json_deserializers.tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2639,32 +2126,22 @@ module UntagResource = struct
 end
 
 module UpdateAlias = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.kms#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2683,94 +2160,38 @@ module UpdateAlias = struct
 end
 
 module UpdateCustomKeyStore = struct
-  let error_to_string = function
-    | `CloudHsmClusterInvalidConfigurationException _ ->
-        "com.amazonaws.kms#CloudHsmClusterInvalidConfigurationException"
-    | `CloudHsmClusterNotActiveException _ -> "com.amazonaws.kms#CloudHsmClusterNotActiveException"
-    | `CloudHsmClusterNotFoundException _ -> "com.amazonaws.kms#CloudHsmClusterNotFoundException"
-    | `CloudHsmClusterNotRelatedException _ ->
-        "com.amazonaws.kms#CloudHsmClusterNotRelatedException"
-    | `CustomKeyStoreInvalidStateException _ ->
-        "com.amazonaws.kms#CustomKeyStoreInvalidStateException"
-    | `CustomKeyStoreNameInUseException _ -> "com.amazonaws.kms#CustomKeyStoreNameInUseException"
-    | `CustomKeyStoreNotFoundException _ -> "com.amazonaws.kms#CustomKeyStoreNotFoundException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `XksProxyIncorrectAuthenticationCredentialException _ ->
-        "com.amazonaws.kms#XksProxyIncorrectAuthenticationCredentialException"
-    | `XksProxyInvalidConfigurationException _ ->
-        "com.amazonaws.kms#XksProxyInvalidConfigurationException"
-    | `XksProxyInvalidResponseException _ -> "com.amazonaws.kms#XksProxyInvalidResponseException"
-    | `XksProxyUriEndpointInUseException _ -> "com.amazonaws.kms#XksProxyUriEndpointInUseException"
-    | `XksProxyUriInUseException _ -> "com.amazonaws.kms#XksProxyUriInUseException"
-    | `XksProxyUriUnreachableException _ -> "com.amazonaws.kms#XksProxyUriUnreachableException"
-    | `XksProxyVpcEndpointServiceInUseException _ ->
-        "com.amazonaws.kms#XksProxyVpcEndpointServiceInUseException"
-    | `XksProxyVpcEndpointServiceInvalidConfigurationException _ ->
-        "com.amazonaws.kms#XksProxyVpcEndpointServiceInvalidConfigurationException"
-    | `XksProxyVpcEndpointServiceNotFoundException _ ->
-        "com.amazonaws.kms#XksProxyVpcEndpointServiceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmClusterInvalidConfigurationException of
+      cloud_hsm_cluster_invalid_configuration_exception
+    | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
+    | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
+    | `CloudHsmClusterNotRelatedException of cloud_hsm_cluster_not_related_exception
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `KMSInternalException of kms_internal_exception
+    | `XksProxyIncorrectAuthenticationCredentialException of
+      xks_proxy_incorrect_authentication_credential_exception
+    | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
+    | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
+    | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
+    | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
+    | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
+    | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
+    | `XksProxyVpcEndpointServiceInvalidConfigurationException of
+      xks_proxy_vpc_endpoint_service_invalid_configuration_exception
+    | `XksProxyVpcEndpointServiceNotFoundException of
+      xks_proxy_vpc_endpoint_service_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmClusterInvalidConfigurationException" ->
-          `CloudHsmClusterInvalidConfigurationException
-            (Json_deserializers.cloud_hsm_cluster_invalid_configuration_exception_of_yojson tree
-               path)
-      | _, "CloudHsmClusterNotActiveException" ->
-          `CloudHsmClusterNotActiveException
-            (Json_deserializers.cloud_hsm_cluster_not_active_exception_of_yojson tree path)
-      | _, "CloudHsmClusterNotFoundException" ->
-          `CloudHsmClusterNotFoundException
-            (Json_deserializers.cloud_hsm_cluster_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmClusterNotRelatedException" ->
-          `CloudHsmClusterNotRelatedException
-            (Json_deserializers.cloud_hsm_cluster_not_related_exception_of_yojson tree path)
-      | _, "CustomKeyStoreInvalidStateException" ->
-          `CustomKeyStoreInvalidStateException
-            (Json_deserializers.custom_key_store_invalid_state_exception_of_yojson tree path)
-      | _, "CustomKeyStoreNameInUseException" ->
-          `CustomKeyStoreNameInUseException
-            (Json_deserializers.custom_key_store_name_in_use_exception_of_yojson tree path)
-      | _, "CustomKeyStoreNotFoundException" ->
-          `CustomKeyStoreNotFoundException
-            (Json_deserializers.custom_key_store_not_found_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "XksProxyIncorrectAuthenticationCredentialException" ->
-          `XksProxyIncorrectAuthenticationCredentialException
-            (Json_deserializers.xks_proxy_incorrect_authentication_credential_exception_of_yojson
-               tree path)
-      | _, "XksProxyInvalidConfigurationException" ->
-          `XksProxyInvalidConfigurationException
-            (Json_deserializers.xks_proxy_invalid_configuration_exception_of_yojson tree path)
-      | _, "XksProxyInvalidResponseException" ->
-          `XksProxyInvalidResponseException
-            (Json_deserializers.xks_proxy_invalid_response_exception_of_yojson tree path)
-      | _, "XksProxyUriEndpointInUseException" ->
-          `XksProxyUriEndpointInUseException
-            (Json_deserializers.xks_proxy_uri_endpoint_in_use_exception_of_yojson tree path)
-      | _, "XksProxyUriInUseException" ->
-          `XksProxyUriInUseException
-            (Json_deserializers.xks_proxy_uri_in_use_exception_of_yojson tree path)
-      | _, "XksProxyUriUnreachableException" ->
-          `XksProxyUriUnreachableException
-            (Json_deserializers.xks_proxy_uri_unreachable_exception_of_yojson tree path)
-      | _, "XksProxyVpcEndpointServiceInUseException" ->
-          `XksProxyVpcEndpointServiceInUseException
-            (Json_deserializers.xks_proxy_vpc_endpoint_service_in_use_exception_of_yojson tree path)
-      | _, "XksProxyVpcEndpointServiceInvalidConfigurationException" ->
-          `XksProxyVpcEndpointServiceInvalidConfigurationException
-            (Json_deserializers
-             .xks_proxy_vpc_endpoint_service_invalid_configuration_exception_of_yojson tree path)
-      | _, "XksProxyVpcEndpointServiceNotFoundException" ->
-          `XksProxyVpcEndpointServiceNotFoundException
-            (Json_deserializers.xks_proxy_vpc_endpoint_service_not_found_exception_of_yojson tree
-               path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2789,32 +2210,22 @@ module UpdateCustomKeyStore = struct
 end
 
 module UpdateKeyDescription = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2833,35 +2244,23 @@ module UpdateKeyDescription = struct
 end
 
 module UpdatePrimaryRegion = struct
-  let error_to_string = function
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `InvalidArnException _ -> "com.amazonaws.kms#InvalidArnException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.kms#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DisabledException of disabled_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2880,52 +2279,27 @@ module UpdatePrimaryRegion = struct
 end
 
 module Verify = struct
-  let error_to_string = function
-    | `DependencyTimeoutException _ -> "com.amazonaws.kms#DependencyTimeoutException"
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidSignatureException _ -> "com.amazonaws.kms#KMSInvalidSignatureException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidSignatureException of kms_invalid_signature_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DependencyTimeoutException" ->
-          `DependencyTimeoutException
-            (Json_deserializers.dependency_timeout_exception_of_yojson tree path)
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidSignatureException" ->
-          `KMSInvalidSignatureException
-            (Json_deserializers.kms_invalid_signature_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2943,47 +2317,26 @@ module Verify = struct
 end
 
 module VerifyMac = struct
-  let error_to_string = function
-    | `DisabledException _ -> "com.amazonaws.kms#DisabledException"
-    | `DryRunOperationException _ -> "com.amazonaws.kms#DryRunOperationException"
-    | `InvalidGrantTokenException _ -> "com.amazonaws.kms#InvalidGrantTokenException"
-    | `InvalidKeyUsageException _ -> "com.amazonaws.kms#InvalidKeyUsageException"
-    | `KeyUnavailableException _ -> "com.amazonaws.kms#KeyUnavailableException"
-    | `KMSInternalException _ -> "com.amazonaws.kms#KMSInternalException"
-    | `KMSInvalidMacException _ -> "com.amazonaws.kms#KMSInvalidMacException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kms#KMSInvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.kms#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidMacException of kms_invalid_mac_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DisabledException" ->
-          `DisabledException (Json_deserializers.disabled_exception_of_yojson tree path)
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "InvalidGrantTokenException" ->
-          `InvalidGrantTokenException
-            (Json_deserializers.invalid_grant_token_exception_of_yojson tree path)
-      | _, "InvalidKeyUsageException" ->
-          `InvalidKeyUsageException
-            (Json_deserializers.invalid_key_usage_exception_of_yojson tree path)
-      | _, "KeyUnavailableException" ->
-          `KeyUnavailableException
-            (Json_deserializers.key_unavailable_exception_of_yojson tree path)
-      | _, "KMSInternalException" ->
-          `KMSInternalException (Json_deserializers.kms_internal_exception_of_yojson tree path)
-      | _, "KMSInvalidMacException" ->
-          `KMSInvalidMacException (Json_deserializers.kms_invalid_mac_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

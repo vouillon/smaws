@@ -1,13 +1,31 @@
 open Types
 open Service_metadata
 
-module AddAttachmentsToSet = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AttachmentLimitExceeded of attachment_limit_exceeded
+    | `AttachmentSetExpired of attachment_set_expired
+    | `AttachmentSetIdNotFound of attachment_set_id_not_found
+    | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
+    | `InternalServerError of internal_server_error
+    | `CaseIdNotFound of case_id_not_found
+    | `CaseCreationLimitExceeded of case_creation_limit_exceeded
+    | `AttachmentIdNotFound of attachment_id_not_found
+    | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
+    | `ThrottlingException of throttling_exception ]
+
   let error_to_string = function
     | `AttachmentLimitExceeded _ -> "com.amazonaws.support#AttachmentLimitExceeded"
     | `AttachmentSetExpired _ -> "com.amazonaws.support#AttachmentSetExpired"
     | `AttachmentSetIdNotFound _ -> "com.amazonaws.support#AttachmentSetIdNotFound"
     | `AttachmentSetSizeLimitExceeded _ -> "com.amazonaws.support#AttachmentSetSizeLimitExceeded"
     | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
+    | `CaseIdNotFound _ -> "com.amazonaws.support#CaseIdNotFound"
+    | `CaseCreationLimitExceeded _ -> "com.amazonaws.support#CaseCreationLimitExceeded"
+    | `AttachmentIdNotFound _ -> "com.amazonaws.support#AttachmentIdNotFound"
+    | `DescribeAttachmentLimitExceeded _ -> "com.amazonaws.support#DescribeAttachmentLimitExceeded"
+    | `ThrottlingException _ -> "com.amazonaws.support#ThrottlingException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -25,10 +43,41 @@ module AddAttachmentsToSet = struct
             (Json_deserializers.attachment_set_size_limit_exceeded_of_yojson tree path)
       | _, "InternalServerError" ->
           `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
+      | _, "CaseIdNotFound" ->
+          `CaseIdNotFound (Json_deserializers.case_id_not_found_of_yojson tree path)
+      | _, "CaseCreationLimitExceeded" ->
+          `CaseCreationLimitExceeded
+            (Json_deserializers.case_creation_limit_exceeded_of_yojson tree path)
+      | _, "AttachmentIdNotFound" ->
+          `AttachmentIdNotFound (Json_deserializers.attachment_id_not_found_of_yojson tree path)
+      | _, "DescribeAttachmentLimitExceeded" ->
+          `DescribeAttachmentLimitExceeded
+            (Json_deserializers.describe_attachment_limit_exceeded_of_yojson tree path)
+      | _, "ThrottlingException" ->
+          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddAttachmentsToSet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AttachmentLimitExceeded of attachment_limit_exceeded
+    | `AttachmentSetExpired of attachment_set_expired
+    | `AttachmentSetIdNotFound of attachment_set_id_not_found
+    | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -47,28 +96,21 @@ module AddAttachmentsToSet = struct
 end
 
 module AddCommunicationToCase = struct
-  let error_to_string = function
-    | `AttachmentSetExpired _ -> "com.amazonaws.support#AttachmentSetExpired"
-    | `AttachmentSetIdNotFound _ -> "com.amazonaws.support#AttachmentSetIdNotFound"
-    | `CaseIdNotFound _ -> "com.amazonaws.support#CaseIdNotFound"
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AttachmentSetExpired of attachment_set_expired
+    | `AttachmentSetIdNotFound of attachment_set_id_not_found
+    | `CaseIdNotFound of case_id_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AttachmentSetExpired" ->
-          `AttachmentSetExpired (Json_deserializers.attachment_set_expired_of_yojson tree path)
-      | _, "AttachmentSetIdNotFound" ->
-          `AttachmentSetIdNotFound
-            (Json_deserializers.attachment_set_id_not_found_of_yojson tree path)
-      | _, "CaseIdNotFound" ->
-          `CaseIdNotFound (Json_deserializers.case_id_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -87,29 +129,21 @@ module AddCommunicationToCase = struct
 end
 
 module CreateCase = struct
-  let error_to_string = function
-    | `AttachmentSetExpired _ -> "com.amazonaws.support#AttachmentSetExpired"
-    | `AttachmentSetIdNotFound _ -> "com.amazonaws.support#AttachmentSetIdNotFound"
-    | `CaseCreationLimitExceeded _ -> "com.amazonaws.support#CaseCreationLimitExceeded"
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AttachmentSetExpired of attachment_set_expired
+    | `AttachmentSetIdNotFound of attachment_set_id_not_found
+    | `CaseCreationLimitExceeded of case_creation_limit_exceeded
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AttachmentSetExpired" ->
-          `AttachmentSetExpired (Json_deserializers.attachment_set_expired_of_yojson tree path)
-      | _, "AttachmentSetIdNotFound" ->
-          `AttachmentSetIdNotFound
-            (Json_deserializers.attachment_set_id_not_found_of_yojson tree path)
-      | _, "CaseCreationLimitExceeded" ->
-          `CaseCreationLimitExceeded
-            (Json_deserializers.case_creation_limit_exceeded_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -127,25 +161,20 @@ module CreateCase = struct
 end
 
 module DescribeAttachment = struct
-  let error_to_string = function
-    | `AttachmentIdNotFound _ -> "com.amazonaws.support#AttachmentIdNotFound"
-    | `DescribeAttachmentLimitExceeded _ -> "com.amazonaws.support#DescribeAttachmentLimitExceeded"
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AttachmentIdNotFound of attachment_id_not_found
+    | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AttachmentIdNotFound" ->
-          `AttachmentIdNotFound (Json_deserializers.attachment_id_not_found_of_yojson tree path)
-      | _, "DescribeAttachmentLimitExceeded" ->
-          `DescribeAttachmentLimitExceeded
-            (Json_deserializers.describe_attachment_limit_exceeded_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -164,21 +193,19 @@ module DescribeAttachment = struct
 end
 
 module DescribeCases = struct
-  let error_to_string = function
-    | `CaseIdNotFound _ -> "com.amazonaws.support#CaseIdNotFound"
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CaseIdNotFound of case_id_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CaseIdNotFound" ->
-          `CaseIdNotFound (Json_deserializers.case_id_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -214,21 +241,19 @@ module DescribeCases = struct
 end
 
 module DescribeCommunications = struct
-  let error_to_string = function
-    | `CaseIdNotFound _ -> "com.amazonaws.support#CaseIdNotFound"
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CaseIdNotFound of case_id_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CaseIdNotFound" ->
-          `CaseIdNotFound (Json_deserializers.case_id_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -267,21 +292,19 @@ module DescribeCommunications = struct
 end
 
 module DescribeCreateCaseOptions = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | `ThrottlingException _ -> "com.amazonaws.support#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -300,18 +323,16 @@ module DescribeCreateCaseOptions = struct
 end
 
 module DescribeServices = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -330,18 +351,16 @@ module DescribeServices = struct
 end
 
 module DescribeSeverityLevels = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -360,21 +379,19 @@ module DescribeSeverityLevels = struct
 end
 
 module DescribeSupportedLanguages = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | `ThrottlingException _ -> "com.amazonaws.support#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -393,21 +410,19 @@ module DescribeSupportedLanguages = struct
 end
 
 module DescribeTrustedAdvisorCheckRefreshStatuses = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | `ThrottlingException _ -> "com.amazonaws.support#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -428,21 +443,19 @@ module DescribeTrustedAdvisorCheckRefreshStatuses = struct
 end
 
 module DescribeTrustedAdvisorCheckResult = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | `ThrottlingException _ -> "com.amazonaws.support#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -462,21 +475,19 @@ module DescribeTrustedAdvisorCheckResult = struct
 end
 
 module DescribeTrustedAdvisorCheckSummaries = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | `ThrottlingException _ -> "com.amazonaws.support#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -496,21 +507,19 @@ module DescribeTrustedAdvisorCheckSummaries = struct
 end
 
 module DescribeTrustedAdvisorChecks = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | `ThrottlingException _ -> "com.amazonaws.support#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -529,18 +538,16 @@ module DescribeTrustedAdvisorChecks = struct
 end
 
 module RefreshTrustedAdvisorCheck = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -559,21 +566,19 @@ module RefreshTrustedAdvisorCheck = struct
 end
 
 module ResolveCase = struct
-  let error_to_string = function
-    | `CaseIdNotFound _ -> "com.amazonaws.support#CaseIdNotFound"
-    | `InternalServerError _ -> "com.amazonaws.support#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CaseIdNotFound of case_id_not_found
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CaseIdNotFound" ->
-          `CaseIdNotFound (Json_deserializers.case_id_not_found_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

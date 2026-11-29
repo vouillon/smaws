@@ -1,7 +1,69 @@
 open Types
 open Service_metadata
 
-module AddCustomAttributes = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserImportInProgressException of user_import_in_progress_exception
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `UserNotFoundException of user_not_found_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `TooManyFailedAttemptsException of too_many_failed_attempts_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `PreconditionNotMetException of precondition_not_met_exception
+    | `UnsupportedUserStateException of unsupported_user_state_exception
+    | `UsernameExistsException of username_exists_exception
+    | `AliasExistsException of alias_exists_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `MFAMethodNotFoundException of mfa_method_not_found_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception
+    | `CodeMismatchException of code_mismatch_exception
+    | `ExpiredCodeException of expired_code_exception
+    | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+    | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ForbiddenException of forbidden_exception
+    | `WebAuthnChallengeNotFoundException of web_authn_challenge_not_found_exception
+    | `WebAuthnClientMismatchException of web_authn_client_mismatch_exception
+    | `WebAuthnCredentialNotSupportedException of web_authn_credential_not_supported_exception
+    | `WebAuthnNotEnabledException of web_authn_not_enabled_exception
+    | `WebAuthnOriginNotAllowedException of web_authn_origin_not_allowed_exception
+    | `WebAuthnRelyingPartyMismatchException of web_authn_relying_party_mismatch_exception
+    | `DeviceKeyExistsException of device_key_exists_exception
+    | `GroupExistsException of group_exists_exception
+    | `DuplicateProviderException of duplicate_provider_exception
+    | `ManagedLoginBrandingExistsException of managed_login_branding_exists_exception
+    | `TermsExistsException of terms_exists_exception
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `TierChangeNotAllowedException of tier_change_not_allowed_exception
+    | `UserPoolTaggingException of user_pool_tagging_exception
+    | `InvalidOAuthFlowException of invalid_o_auth_flow_exception
+    | `ScopeDoesNotExistException of scope_does_not_exist_exception
+    | `UnsupportedIdentityProviderException of unsupported_identity_provider_exception
+    | `RefreshTokenReuseException of refresh_token_reuse_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedTokenTypeException of unsupported_token_type_exception
+    | `WebAuthnConfigurationMissingException of web_authn_configuration_missing_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `EnableSoftwareTokenMFAException of enable_software_token_mfa_exception ]
+
   let error_to_string = function
     | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
     | `InvalidParameterException _ ->
@@ -15,6 +77,98 @@ module AddCustomAttributes = struct
         "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
     | `UserImportInProgressException _ ->
         "com.amazonaws.cognitoidentityprovider#UserImportInProgressException"
+    | `AccessDeniedException _ -> "com.amazonaws.cognitoidentityprovider#AccessDeniedException"
+    | `InternalServerException _ -> "com.amazonaws.cognitoidentityprovider#InternalServerException"
+    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
+    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
+    | `InvalidLambdaResponseException _ ->
+        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
+    | `TooManyFailedAttemptsException _ ->
+        "com.amazonaws.cognitoidentityprovider#TooManyFailedAttemptsException"
+    | `UnexpectedLambdaException _ ->
+        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
+    | `UserLambdaValidationException _ ->
+        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
+    | `CodeDeliveryFailureException _ ->
+        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
+    | `InvalidPasswordException _ ->
+        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
+    | `InvalidSmsRoleAccessPolicyException _ ->
+        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
+    | `InvalidSmsRoleTrustRelationshipException _ ->
+        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
+    | `PreconditionNotMetException _ ->
+        "com.amazonaws.cognitoidentityprovider#PreconditionNotMetException"
+    | `UnsupportedUserStateException _ ->
+        "com.amazonaws.cognitoidentityprovider#UnsupportedUserStateException"
+    | `UsernameExistsException _ -> "com.amazonaws.cognitoidentityprovider#UsernameExistsException"
+    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
+    | `InvalidUserPoolConfigurationException _ ->
+        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
+    | `InvalidEmailRoleAccessPolicyException _ ->
+        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
+    | `MFAMethodNotFoundException _ ->
+        "com.amazonaws.cognitoidentityprovider#MFAMethodNotFoundException"
+    | `PasswordResetRequiredException _ ->
+        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
+    | `UnsupportedOperationException _ ->
+        "com.amazonaws.cognitoidentityprovider#UnsupportedOperationException"
+    | `UserNotConfirmedException _ ->
+        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
+    | `UserPoolAddOnNotEnabledException _ ->
+        "com.amazonaws.cognitoidentityprovider#UserPoolAddOnNotEnabledException"
+    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
+    | `ExpiredCodeException _ -> "com.amazonaws.cognitoidentityprovider#ExpiredCodeException"
+    | `PasswordHistoryPolicyViolationException _ ->
+        "com.amazonaws.cognitoidentityprovider#PasswordHistoryPolicyViolationException"
+    | `SoftwareTokenMFANotFoundException _ ->
+        "com.amazonaws.cognitoidentityprovider#SoftwareTokenMFANotFoundException"
+    | `ConcurrentModificationException _ ->
+        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
+    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
+    | `WebAuthnChallengeNotFoundException _ ->
+        "com.amazonaws.cognitoidentityprovider#WebAuthnChallengeNotFoundException"
+    | `WebAuthnClientMismatchException _ ->
+        "com.amazonaws.cognitoidentityprovider#WebAuthnClientMismatchException"
+    | `WebAuthnCredentialNotSupportedException _ ->
+        "com.amazonaws.cognitoidentityprovider#WebAuthnCredentialNotSupportedException"
+    | `WebAuthnNotEnabledException _ ->
+        "com.amazonaws.cognitoidentityprovider#WebAuthnNotEnabledException"
+    | `WebAuthnOriginNotAllowedException _ ->
+        "com.amazonaws.cognitoidentityprovider#WebAuthnOriginNotAllowedException"
+    | `WebAuthnRelyingPartyMismatchException _ ->
+        "com.amazonaws.cognitoidentityprovider#WebAuthnRelyingPartyMismatchException"
+    | `DeviceKeyExistsException _ ->
+        "com.amazonaws.cognitoidentityprovider#DeviceKeyExistsException"
+    | `GroupExistsException _ -> "com.amazonaws.cognitoidentityprovider#GroupExistsException"
+    | `DuplicateProviderException _ ->
+        "com.amazonaws.cognitoidentityprovider#DuplicateProviderException"
+    | `ManagedLoginBrandingExistsException _ ->
+        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingExistsException"
+    | `TermsExistsException _ -> "com.amazonaws.cognitoidentityprovider#TermsExistsException"
+    | `FeatureUnavailableInTierException _ ->
+        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
+    | `TierChangeNotAllowedException _ ->
+        "com.amazonaws.cognitoidentityprovider#TierChangeNotAllowedException"
+    | `UserPoolTaggingException _ ->
+        "com.amazonaws.cognitoidentityprovider#UserPoolTaggingException"
+    | `InvalidOAuthFlowException _ ->
+        "com.amazonaws.cognitoidentityprovider#InvalidOAuthFlowException"
+    | `ScopeDoesNotExistException _ ->
+        "com.amazonaws.cognitoidentityprovider#ScopeDoesNotExistException"
+    | `UnsupportedIdentityProviderException _ ->
+        "com.amazonaws.cognitoidentityprovider#UnsupportedIdentityProviderException"
+    | `RefreshTokenReuseException _ ->
+        "com.amazonaws.cognitoidentityprovider#RefreshTokenReuseException"
+    | `UnauthorizedException _ -> "com.amazonaws.cognitoidentityprovider#UnauthorizedException"
+    | `UnsupportedTokenTypeException _ ->
+        "com.amazonaws.cognitoidentityprovider#UnsupportedTokenTypeException"
+    | `WebAuthnConfigurationMissingException _ ->
+        "com.amazonaws.cognitoidentityprovider#WebAuthnConfigurationMissingException"
+    | `ServiceQuotaExceededException _ ->
+        "com.amazonaws.cognitoidentityprovider#ServiceQuotaExceededException"
+    | `EnableSoftwareTokenMFAException _ ->
+        "com.amazonaws.cognitoidentityprovider#EnableSoftwareTokenMFAException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -38,10 +192,177 @@ module AddCustomAttributes = struct
       | _, "UserImportInProgressException" ->
           `UserImportInProgressException
             (Json_deserializers.user_import_in_progress_exception_of_yojson tree path)
+      | _, "AccessDeniedException" ->
+          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
+      | _, "InternalServerException" ->
+          `InternalServerException
+            (Json_deserializers.internal_server_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "UserNotFoundException" ->
+          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
+      | _, "InvalidLambdaResponseException" ->
+          `InvalidLambdaResponseException
+            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
+      | _, "TooManyFailedAttemptsException" ->
+          `TooManyFailedAttemptsException
+            (Json_deserializers.too_many_failed_attempts_exception_of_yojson tree path)
+      | _, "UnexpectedLambdaException" ->
+          `UnexpectedLambdaException
+            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
+      | _, "UserLambdaValidationException" ->
+          `UserLambdaValidationException
+            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
+      | _, "CodeDeliveryFailureException" ->
+          `CodeDeliveryFailureException
+            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
+      | _, "InvalidPasswordException" ->
+          `InvalidPasswordException
+            (Json_deserializers.invalid_password_exception_of_yojson tree path)
+      | _, "InvalidSmsRoleAccessPolicyException" ->
+          `InvalidSmsRoleAccessPolicyException
+            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
+      | _, "InvalidSmsRoleTrustRelationshipException" ->
+          `InvalidSmsRoleTrustRelationshipException
+            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
+      | _, "PreconditionNotMetException" ->
+          `PreconditionNotMetException
+            (Json_deserializers.precondition_not_met_exception_of_yojson tree path)
+      | _, "UnsupportedUserStateException" ->
+          `UnsupportedUserStateException
+            (Json_deserializers.unsupported_user_state_exception_of_yojson tree path)
+      | _, "UsernameExistsException" ->
+          `UsernameExistsException
+            (Json_deserializers.username_exists_exception_of_yojson tree path)
+      | _, "AliasExistsException" ->
+          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
+      | _, "InvalidUserPoolConfigurationException" ->
+          `InvalidUserPoolConfigurationException
+            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
+      | _, "InvalidEmailRoleAccessPolicyException" ->
+          `InvalidEmailRoleAccessPolicyException
+            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
+      | _, "MFAMethodNotFoundException" ->
+          `MFAMethodNotFoundException
+            (Json_deserializers.mfa_method_not_found_exception_of_yojson tree path)
+      | _, "PasswordResetRequiredException" ->
+          `PasswordResetRequiredException
+            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
+      | _, "UnsupportedOperationException" ->
+          `UnsupportedOperationException
+            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
+      | _, "UserNotConfirmedException" ->
+          `UserNotConfirmedException
+            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
+      | _, "UserPoolAddOnNotEnabledException" ->
+          `UserPoolAddOnNotEnabledException
+            (Json_deserializers.user_pool_add_on_not_enabled_exception_of_yojson tree path)
+      | _, "CodeMismatchException" ->
+          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
+      | _, "ExpiredCodeException" ->
+          `ExpiredCodeException (Json_deserializers.expired_code_exception_of_yojson tree path)
+      | _, "PasswordHistoryPolicyViolationException" ->
+          `PasswordHistoryPolicyViolationException
+            (Json_deserializers.password_history_policy_violation_exception_of_yojson tree path)
+      | _, "SoftwareTokenMFANotFoundException" ->
+          `SoftwareTokenMFANotFoundException
+            (Json_deserializers.software_token_mfa_not_found_exception_of_yojson tree path)
+      | _, "ConcurrentModificationException" ->
+          `ConcurrentModificationException
+            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
+      | _, "ForbiddenException" ->
+          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
+      | _, "WebAuthnChallengeNotFoundException" ->
+          `WebAuthnChallengeNotFoundException
+            (Json_deserializers.web_authn_challenge_not_found_exception_of_yojson tree path)
+      | _, "WebAuthnClientMismatchException" ->
+          `WebAuthnClientMismatchException
+            (Json_deserializers.web_authn_client_mismatch_exception_of_yojson tree path)
+      | _, "WebAuthnCredentialNotSupportedException" ->
+          `WebAuthnCredentialNotSupportedException
+            (Json_deserializers.web_authn_credential_not_supported_exception_of_yojson tree path)
+      | _, "WebAuthnNotEnabledException" ->
+          `WebAuthnNotEnabledException
+            (Json_deserializers.web_authn_not_enabled_exception_of_yojson tree path)
+      | _, "WebAuthnOriginNotAllowedException" ->
+          `WebAuthnOriginNotAllowedException
+            (Json_deserializers.web_authn_origin_not_allowed_exception_of_yojson tree path)
+      | _, "WebAuthnRelyingPartyMismatchException" ->
+          `WebAuthnRelyingPartyMismatchException
+            (Json_deserializers.web_authn_relying_party_mismatch_exception_of_yojson tree path)
+      | _, "DeviceKeyExistsException" ->
+          `DeviceKeyExistsException
+            (Json_deserializers.device_key_exists_exception_of_yojson tree path)
+      | _, "GroupExistsException" ->
+          `GroupExistsException (Json_deserializers.group_exists_exception_of_yojson tree path)
+      | _, "DuplicateProviderException" ->
+          `DuplicateProviderException
+            (Json_deserializers.duplicate_provider_exception_of_yojson tree path)
+      | _, "ManagedLoginBrandingExistsException" ->
+          `ManagedLoginBrandingExistsException
+            (Json_deserializers.managed_login_branding_exists_exception_of_yojson tree path)
+      | _, "TermsExistsException" ->
+          `TermsExistsException (Json_deserializers.terms_exists_exception_of_yojson tree path)
+      | _, "FeatureUnavailableInTierException" ->
+          `FeatureUnavailableInTierException
+            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
+      | _, "TierChangeNotAllowedException" ->
+          `TierChangeNotAllowedException
+            (Json_deserializers.tier_change_not_allowed_exception_of_yojson tree path)
+      | _, "UserPoolTaggingException" ->
+          `UserPoolTaggingException
+            (Json_deserializers.user_pool_tagging_exception_of_yojson tree path)
+      | _, "InvalidOAuthFlowException" ->
+          `InvalidOAuthFlowException
+            (Json_deserializers.invalid_o_auth_flow_exception_of_yojson tree path)
+      | _, "ScopeDoesNotExistException" ->
+          `ScopeDoesNotExistException
+            (Json_deserializers.scope_does_not_exist_exception_of_yojson tree path)
+      | _, "UnsupportedIdentityProviderException" ->
+          `UnsupportedIdentityProviderException
+            (Json_deserializers.unsupported_identity_provider_exception_of_yojson tree path)
+      | _, "RefreshTokenReuseException" ->
+          `RefreshTokenReuseException
+            (Json_deserializers.refresh_token_reuse_exception_of_yojson tree path)
+      | _, "UnauthorizedException" ->
+          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
+      | _, "UnsupportedTokenTypeException" ->
+          `UnsupportedTokenTypeException
+            (Json_deserializers.unsupported_token_type_exception_of_yojson tree path)
+      | _, "WebAuthnConfigurationMissingException" ->
+          `WebAuthnConfigurationMissingException
+            (Json_deserializers.web_authn_configuration_missing_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "EnableSoftwareTokenMFAException" ->
+          `EnableSoftwareTokenMFAException
+            (Json_deserializers.enable_software_token_mfa_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddCustomAttributes = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserImportInProgressException of user_import_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -60,40 +381,23 @@ module AddCustomAttributes = struct
 end
 
 module AddUserPoolClientSecret = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cognitoidentityprovider#AccessDeniedException"
-    | `InternalServerException _ -> "com.amazonaws.cognitoidentityprovider#InternalServerException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -112,44 +416,24 @@ module AddUserPoolClientSecret = struct
 end
 
 module AdminAddUserToGroup = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -168,67 +452,29 @@ module AdminAddUserToGroup = struct
 end
 
 module AdminConfirmSignUp = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyFailedAttemptsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyFailedAttemptsException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyFailedAttemptsException of too_many_failed_attempts_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyFailedAttemptsException" ->
-          `TooManyFailedAttemptsException
-            (Json_deserializers.too_many_failed_attempts_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -247,93 +493,34 @@ module AdminConfirmSignUp = struct
 end
 
 module AdminCreateUser = struct
-  let error_to_string = function
-    | `CodeDeliveryFailureException _ ->
-        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PreconditionNotMetException _ ->
-        "com.amazonaws.cognitoidentityprovider#PreconditionNotMetException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UnsupportedUserStateException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnsupportedUserStateException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UsernameExistsException _ -> "com.amazonaws.cognitoidentityprovider#UsernameExistsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PreconditionNotMetException of precondition_not_met_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UnsupportedUserStateException of unsupported_user_state_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UsernameExistsException of username_exists_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeDeliveryFailureException" ->
-          `CodeDeliveryFailureException
-            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PreconditionNotMetException" ->
-          `PreconditionNotMetException
-            (Json_deserializers.precondition_not_met_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UnsupportedUserStateException" ->
-          `UnsupportedUserStateException
-            (Json_deserializers.unsupported_user_state_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UsernameExistsException" ->
-          `UsernameExistsException
-            (Json_deserializers.username_exists_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -352,44 +539,24 @@ module AdminCreateUser = struct
 end
 
 module AdminDeleteUser = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -408,44 +575,24 @@ module AdminDeleteUser = struct
 end
 
 module AdminDeleteUserAttributes = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -464,47 +611,25 @@ module AdminDeleteUserAttributes = struct
 end
 
 module AdminDisableProviderForUser = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -523,44 +648,24 @@ module AdminDisableProviderForUser = struct
 end
 
 module AdminDisableUser = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -579,44 +684,24 @@ module AdminDisableUser = struct
 end
 
 module AdminEnableUser = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -635,49 +720,25 @@ module AdminEnableUser = struct
 end
 
 module AdminForgetDevice = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -696,46 +757,24 @@ module AdminForgetDevice = struct
 end
 
 module AdminGetDevice = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -754,44 +793,24 @@ module AdminGetDevice = struct
 end
 
 module AdminGetUser = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -809,99 +828,35 @@ module AdminGetUser = struct
 end
 
 module AdminInitiateAuth = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `MFAMethodNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#MFAMethodNotFoundException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnsupportedOperationException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `MFAMethodNotFoundException of mfa_method_not_found_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "MFAMethodNotFoundException" ->
-          `MFAMethodNotFoundException
-            (Json_deserializers.mfa_method_not_found_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -920,50 +875,26 @@ module AdminInitiateAuth = struct
 end
 
 module AdminLinkProviderForUser = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -982,46 +913,24 @@ module AdminLinkProviderForUser = struct
 end
 
 module AdminListDevices = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1040,44 +949,24 @@ module AdminListDevices = struct
 end
 
 module AdminListGroupsForUser = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1116,49 +1005,25 @@ module AdminListGroupsForUser = struct
 end
 
 module AdminListUserAuthEvents = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | `UserPoolAddOnNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolAddOnNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception
+    | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _, "UserPoolAddOnNotEnabledException" ->
-          `UserPoolAddOnNotEnabledException
-            (Json_deserializers.user_pool_add_on_not_enabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1197,44 +1062,24 @@ module AdminListUserAuthEvents = struct
 end
 
 module AdminRemoveUserFromGroup = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1253,77 +1098,31 @@ module AdminRemoveUserFromGroup = struct
 end
 
 module AdminResetUserPassword = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1342,118 +1141,40 @@ module AdminResetUserPassword = struct
 end
 
 module AdminRespondToAuthChallenge = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
-    | `ExpiredCodeException _ -> "com.amazonaws.cognitoidentityprovider#ExpiredCodeException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `MFAMethodNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#MFAMethodNotFoundException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordHistoryPolicyViolationException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordHistoryPolicyViolationException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `SoftwareTokenMFANotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#SoftwareTokenMFANotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `CodeMismatchException of code_mismatch_exception
+    | `ExpiredCodeException of expired_code_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `MFAMethodNotFoundException of mfa_method_not_found_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "CodeMismatchException" ->
-          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
-      | _, "ExpiredCodeException" ->
-          `ExpiredCodeException (Json_deserializers.expired_code_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "MFAMethodNotFoundException" ->
-          `MFAMethodNotFoundException
-            (Json_deserializers.mfa_method_not_found_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordHistoryPolicyViolationException" ->
-          `PasswordHistoryPolicyViolationException
-            (Json_deserializers.password_history_policy_violation_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "SoftwareTokenMFANotFoundException" ->
-          `SoftwareTokenMFANotFoundException
-            (Json_deserializers.software_token_mfa_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1472,49 +1193,25 @@ module AdminRespondToAuthChallenge = struct
 end
 
 module AdminSetUserMFAPreference = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1533,54 +1230,26 @@ module AdminSetUserMFAPreference = struct
 end
 
 module AdminSetUserPassword = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordHistoryPolicyViolationException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordHistoryPolicyViolationException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordHistoryPolicyViolationException" ->
-          `PasswordHistoryPolicyViolationException
-            (Json_deserializers.password_history_policy_violation_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1599,39 +1268,23 @@ module AdminSetUserPassword = struct
 end
 
 module AdminSetUserSettings = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1650,49 +1303,25 @@ module AdminSetUserSettings = struct
 end
 
 module AdminUpdateAuthEventFeedback = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | `UserPoolAddOnNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolAddOnNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception
+    | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _, "UserPoolAddOnNotEnabledException" ->
-          `UserPoolAddOnNotEnabledException
-            (Json_deserializers.user_pool_add_on_not_enabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1711,49 +1340,25 @@ module AdminUpdateAuthEventFeedback = struct
 end
 
 module AdminUpdateDeviceStatus = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1772,77 +1377,31 @@ module AdminUpdateDeviceStatus = struct
 end
 
 module AdminUpdateUserAttributes = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1861,44 +1420,24 @@ module AdminUpdateUserAttributes = struct
 end
 
 module AdminUserGlobalSignOut = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1917,49 +1456,25 @@ module AdminUserGlobalSignOut = struct
 end
 
 module AssociateSoftwareToken = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `SoftwareTokenMFANotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#SoftwareTokenMFANotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "SoftwareTokenMFANotFoundException" ->
-          `SoftwareTokenMFANotFoundException
-            (Json_deserializers.software_token_mfa_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1978,70 +1493,30 @@ module AssociateSoftwareToken = struct
 end
 
 module ChangePassword = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordHistoryPolicyViolationException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordHistoryPolicyViolationException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordHistoryPolicyViolationException" ->
-          `PasswordHistoryPolicyViolationException
-            (Json_deserializers.password_history_policy_violation_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2059,77 +1534,31 @@ module ChangePassword = struct
 end
 
 module CompleteWebAuthnRegistration = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `WebAuthnChallengeNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnChallengeNotFoundException"
-    | `WebAuthnClientMismatchException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnClientMismatchException"
-    | `WebAuthnCredentialNotSupportedException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnCredentialNotSupportedException"
-    | `WebAuthnNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnNotEnabledException"
-    | `WebAuthnOriginNotAllowedException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnOriginNotAllowedException"
-    | `WebAuthnRelyingPartyMismatchException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnRelyingPartyMismatchException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `WebAuthnChallengeNotFoundException of web_authn_challenge_not_found_exception
+    | `WebAuthnClientMismatchException of web_authn_client_mismatch_exception
+    | `WebAuthnCredentialNotSupportedException of web_authn_credential_not_supported_exception
+    | `WebAuthnNotEnabledException of web_authn_not_enabled_exception
+    | `WebAuthnOriginNotAllowedException of web_authn_origin_not_allowed_exception
+    | `WebAuthnRelyingPartyMismatchException of web_authn_relying_party_mismatch_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "WebAuthnChallengeNotFoundException" ->
-          `WebAuthnChallengeNotFoundException
-            (Json_deserializers.web_authn_challenge_not_found_exception_of_yojson tree path)
-      | _, "WebAuthnClientMismatchException" ->
-          `WebAuthnClientMismatchException
-            (Json_deserializers.web_authn_client_mismatch_exception_of_yojson tree path)
-      | _, "WebAuthnCredentialNotSupportedException" ->
-          `WebAuthnCredentialNotSupportedException
-            (Json_deserializers.web_authn_credential_not_supported_exception_of_yojson tree path)
-      | _, "WebAuthnNotEnabledException" ->
-          `WebAuthnNotEnabledException
-            (Json_deserializers.web_authn_not_enabled_exception_of_yojson tree path)
-      | _, "WebAuthnOriginNotAllowedException" ->
-          `WebAuthnOriginNotAllowedException
-            (Json_deserializers.web_authn_origin_not_allowed_exception_of_yojson tree path)
-      | _, "WebAuthnRelyingPartyMismatchException" ->
-          `WebAuthnRelyingPartyMismatchException
-            (Json_deserializers.web_authn_relying_party_mismatch_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2148,81 +1577,32 @@ module CompleteWebAuthnRegistration = struct
 end
 
 module ConfirmDevice = struct
-  let error_to_string = function
-    | `DeviceKeyExistsException _ ->
-        "com.amazonaws.cognitoidentityprovider#DeviceKeyExistsException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UsernameExistsException _ -> "com.amazonaws.cognitoidentityprovider#UsernameExistsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DeviceKeyExistsException of device_key_exists_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UsernameExistsException of username_exists_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DeviceKeyExistsException" ->
-          `DeviceKeyExistsException
-            (Json_deserializers.device_key_exists_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UsernameExistsException" ->
-          `UsernameExistsException
-            (Json_deserializers.username_exists_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2240,91 +1620,35 @@ module ConfirmDevice = struct
 end
 
 module ConfirmForgotPassword = struct
-  let error_to_string = function
-    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
-    | `ExpiredCodeException _ -> "com.amazonaws.cognitoidentityprovider#ExpiredCodeException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordHistoryPolicyViolationException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordHistoryPolicyViolationException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyFailedAttemptsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyFailedAttemptsException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeMismatchException of code_mismatch_exception
+    | `ExpiredCodeException of expired_code_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyFailedAttemptsException of too_many_failed_attempts_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeMismatchException" ->
-          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
-      | _, "ExpiredCodeException" ->
-          `ExpiredCodeException (Json_deserializers.expired_code_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordHistoryPolicyViolationException" ->
-          `PasswordHistoryPolicyViolationException
-            (Json_deserializers.password_history_policy_violation_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyFailedAttemptsException" ->
-          `TooManyFailedAttemptsException
-            (Json_deserializers.too_many_failed_attempts_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2343,79 +1667,33 @@ module ConfirmForgotPassword = struct
 end
 
 module ConfirmSignUp = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
-    | `ExpiredCodeException _ -> "com.amazonaws.cognitoidentityprovider#ExpiredCodeException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyFailedAttemptsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyFailedAttemptsException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `CodeMismatchException of code_mismatch_exception
+    | `ExpiredCodeException of expired_code_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyFailedAttemptsException of too_many_failed_attempts_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "CodeMismatchException" ->
-          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
-      | _, "ExpiredCodeException" ->
-          `ExpiredCodeException (Json_deserializers.expired_code_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyFailedAttemptsException" ->
-          `TooManyFailedAttemptsException
-            (Json_deserializers.too_many_failed_attempts_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2433,47 +1711,25 @@ module ConfirmSignUp = struct
 end
 
 module CreateGroup = struct
-  let error_to_string = function
-    | `GroupExistsException _ -> "com.amazonaws.cognitoidentityprovider#GroupExistsException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GroupExistsException of group_exists_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GroupExistsException" ->
-          `GroupExistsException (Json_deserializers.group_exists_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2491,44 +1747,24 @@ module CreateGroup = struct
 end
 
 module CreateIdentityProvider = struct
-  let error_to_string = function
-    | `DuplicateProviderException _ ->
-        "com.amazonaws.cognitoidentityprovider#DuplicateProviderException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateProviderException of duplicate_provider_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateProviderException" ->
-          `DuplicateProviderException
-            (Json_deserializers.duplicate_provider_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2547,54 +1783,26 @@ module CreateIdentityProvider = struct
 end
 
 module CreateManagedLoginBranding = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `ManagedLoginBrandingExistsException _ ->
-        "com.amazonaws.cognitoidentityprovider#ManagedLoginBrandingExistsException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ManagedLoginBrandingExistsException of managed_login_branding_exists_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ManagedLoginBrandingExistsException" ->
-          `ManagedLoginBrandingExistsException
-            (Json_deserializers.managed_login_branding_exists_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2613,44 +1821,24 @@ module CreateManagedLoginBranding = struct
 end
 
 module CreateResourceServer = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2669,52 +1857,26 @@ module CreateResourceServer = struct
 end
 
 module CreateTerms = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TermsExistsException _ -> "com.amazonaws.cognitoidentityprovider#TermsExistsException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TermsExistsException of terms_exists_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TermsExistsException" ->
-          `TermsExistsException (Json_deserializers.terms_exists_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2732,49 +1894,25 @@ module CreateTerms = struct
 end
 
 module CreateUserImportJob = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PreconditionNotMetException _ ->
-        "com.amazonaws.cognitoidentityprovider#PreconditionNotMetException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PreconditionNotMetException of precondition_not_met_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PreconditionNotMetException" ->
-          `PreconditionNotMetException
-            (Json_deserializers.precondition_not_met_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2793,64 +1931,28 @@ module CreateUserImportJob = struct
 end
 
 module CreateUserPool = struct
-  let error_to_string = function
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `TierChangeNotAllowedException _ ->
-        "com.amazonaws.cognitoidentityprovider#TierChangeNotAllowedException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserPoolTaggingException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolTaggingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `TierChangeNotAllowedException of tier_change_not_allowed_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserPoolTaggingException of user_pool_tagging_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "TierChangeNotAllowedException" ->
-          `TierChangeNotAllowedException
-            (Json_deserializers.tier_change_not_allowed_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserPoolTaggingException" ->
-          `UserPoolTaggingException
-            (Json_deserializers.user_pool_tagging_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2869,59 +1971,27 @@ module CreateUserPool = struct
 end
 
 module CreateUserPoolClient = struct
-  let error_to_string = function
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidOAuthFlowException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidOAuthFlowException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `ScopeDoesNotExistException _ ->
-        "com.amazonaws.cognitoidentityprovider#ScopeDoesNotExistException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidOAuthFlowException of invalid_o_auth_flow_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ScopeDoesNotExistException of scope_does_not_exist_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidOAuthFlowException" ->
-          `InvalidOAuthFlowException
-            (Json_deserializers.invalid_o_auth_flow_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ScopeDoesNotExistException" ->
-          `ScopeDoesNotExistException
-            (Json_deserializers.scope_does_not_exist_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2940,49 +2010,25 @@ module CreateUserPoolClient = struct
 end
 
 module CreateUserPoolDomain = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3001,54 +2047,26 @@ module CreateUserPoolDomain = struct
 end
 
 module CreateUserPoolReplica = struct
-  let error_to_string = function
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserPoolTaggingException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolTaggingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserPoolTaggingException of user_pool_tagging_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserPoolTaggingException" ->
-          `UserPoolTaggingException
-            (Json_deserializers.user_pool_tagging_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3067,41 +2085,23 @@ module CreateUserPoolReplica = struct
 end
 
 module DeleteGroup = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3120,46 +2120,24 @@ module DeleteGroup = struct
 end
 
 module DeleteIdentityProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnsupportedIdentityProviderException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnsupportedIdentityProviderException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedIdentityProviderException of unsupported_identity_provider_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedIdentityProviderException" ->
-          `UnsupportedIdentityProviderException
-            (Json_deserializers.unsupported_identity_provider_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3178,46 +2156,24 @@ module DeleteIdentityProvider = struct
 end
 
 module DeleteManagedLoginBranding = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3236,41 +2192,23 @@ module DeleteManagedLoginBranding = struct
 end
 
 module DeleteResourceServer = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3289,46 +2227,24 @@ module DeleteResourceServer = struct
 end
 
 module DeleteTerms = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3347,57 +2263,27 @@ module DeleteTerms = struct
 end
 
 module DeleteUser = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3416,57 +2302,27 @@ module DeleteUser = struct
 end
 
 module DeleteUserAttributes = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3485,46 +2341,24 @@ module DeleteUserAttributes = struct
 end
 
 module DeleteUserPool = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserImportInProgressException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserImportInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserImportInProgressException of user_import_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserImportInProgressException" ->
-          `UserImportInProgressException
-            (Json_deserializers.user_import_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3543,46 +2377,24 @@ module DeleteUserPool = struct
 end
 
 module DeleteUserPoolClient = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3601,37 +2413,22 @@ module DeleteUserPoolClient = struct
 end
 
 module DeleteUserPoolClientSecret = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.cognitoidentityprovider#InternalServerException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3650,41 +2447,23 @@ module DeleteUserPoolClientSecret = struct
 end
 
 module DeleteUserPoolDomain = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3703,41 +2482,23 @@ module DeleteUserPoolDomain = struct
 end
 
 module DeleteUserPoolReplica = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3756,52 +2517,26 @@ module DeleteUserPoolReplica = struct
 end
 
 module DeleteWebAuthnCredential = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3820,36 +2555,22 @@ module DeleteWebAuthnCredential = struct
 end
 
 module DescribeIdentityProvider = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3868,41 +2589,23 @@ module DescribeIdentityProvider = struct
 end
 
 module DescribeManagedLoginBranding = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3921,41 +2624,23 @@ module DescribeManagedLoginBranding = struct
 end
 
 module DescribeManagedLoginBrandingByClient = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3975,41 +2660,23 @@ module DescribeManagedLoginBrandingByClient = struct
 end
 
 module DescribeResourceServer = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4028,46 +2695,24 @@ module DescribeResourceServer = struct
 end
 
 module DescribeRiskConfiguration = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserPoolAddOnNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolAddOnNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserPoolAddOnNotEnabledException" ->
-          `UserPoolAddOnNotEnabledException
-            (Json_deserializers.user_pool_add_on_not_enabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4086,41 +2731,23 @@ module DescribeRiskConfiguration = struct
 end
 
 module DescribeTerms = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4138,41 +2765,23 @@ module DescribeTerms = struct
 end
 
 module DescribeUserImportJob = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4191,46 +2800,24 @@ module DescribeUserImportJob = struct
 end
 
 module DescribeUserPool = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserPoolTaggingException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolTaggingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserPoolTaggingException of user_pool_tagging_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserPoolTaggingException" ->
-          `UserPoolTaggingException
-            (Json_deserializers.user_pool_tagging_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4249,41 +2836,23 @@ module DescribeUserPool = struct
 end
 
 module DescribeUserPoolClient = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4302,36 +2871,22 @@ module DescribeUserPoolClient = struct
 end
 
 module DescribeUserPoolDomain = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4350,62 +2905,28 @@ module DescribeUserPoolDomain = struct
 end
 
 module ForgetDevice = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4424,85 +2945,33 @@ module ForgetDevice = struct
 end
 
 module ForgotPassword = struct
-  let error_to_string = function
-    | `CodeDeliveryFailureException _ ->
-        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeDeliveryFailureException" ->
-          `CodeDeliveryFailureException
-            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4520,41 +2989,23 @@ module ForgotPassword = struct
 end
 
 module GetCSVHeader = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4572,62 +3023,28 @@ module GetCSVHeader = struct
 end
 
 module GetDevice = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4645,41 +3062,23 @@ module GetDevice = struct
 end
 
 module GetGroup = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4697,36 +3096,22 @@ module GetGroup = struct
 end
 
 module GetIdentityProviderByIdentifier = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4745,36 +3130,22 @@ module GetIdentityProviderByIdentifier = struct
 end
 
 module GetLogDeliveryConfiguration = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4793,36 +3164,22 @@ module GetLogDeliveryConfiguration = struct
 end
 
 module GetProvisionedLimit = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4841,33 +3198,21 @@ module GetProvisionedLimit = struct
 end
 
 module GetSigningCertificate = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4886,67 +3231,29 @@ module GetSigningCertificate = struct
 end
 
 module GetTokensFromRefreshToken = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `RefreshTokenReuseException _ ->
-        "com.amazonaws.cognitoidentityprovider#RefreshTokenReuseException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `RefreshTokenReuseException of refresh_token_reuse_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "RefreshTokenReuseException" ->
-          `RefreshTokenReuseException
-            (Json_deserializers.refresh_token_reuse_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4965,41 +3272,23 @@ module GetTokensFromRefreshToken = struct
 end
 
 module GetUICustomization = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5018,57 +3307,27 @@ module GetUICustomization = struct
 end
 
 module GetUser = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5086,95 +3345,35 @@ module GetUser = struct
 end
 
 module GetUserAttributeVerificationCode = struct
-  let error_to_string = function
-    | `CodeDeliveryFailureException _ ->
-        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeDeliveryFailureException" ->
-          `CodeDeliveryFailureException
-            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5194,57 +3393,27 @@ module GetUserAttributeVerificationCode = struct
 end
 
 module GetUserAuthFactors = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5263,36 +3432,22 @@ module GetUserAuthFactors = struct
 end
 
 module GetUserPoolMfaConfig = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5311,54 +3466,26 @@ module GetUserPoolMfaConfig = struct
 end
 
 module GlobalSignOut = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5376,97 +3503,35 @@ module GlobalSignOut = struct
 end
 
 module InitiateAuth = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnsupportedOperationException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5484,62 +3549,28 @@ module InitiateAuth = struct
 end
 
 module ListDevices = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5557,41 +3588,23 @@ module ListDevices = struct
 end
 
 module ListGroups = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5626,36 +3639,22 @@ module ListGroups = struct
 end
 
 module ListIdentityProviders = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5694,41 +3693,23 @@ module ListIdentityProviders = struct
 end
 
 module ListResourceServers = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5765,41 +3746,23 @@ module ListResourceServers = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5818,41 +3781,23 @@ module ListTagsForResource = struct
 end
 
 module ListTerms = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5870,41 +3815,23 @@ module ListTerms = struct
 end
 
 module ListUserImportJobs = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5923,37 +3850,22 @@ module ListUserImportJobs = struct
 end
 
 module ListUserPoolClientSecrets = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.cognitoidentityprovider#InternalServerException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5972,41 +3884,23 @@ module ListUserPoolClientSecrets = struct
 end
 
 module ListUserPoolClients = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6043,41 +3937,23 @@ module ListUserPoolClients = struct
 end
 
 module ListUserPoolReplicas = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6096,31 +3972,21 @@ module ListUserPoolReplicas = struct
 end
 
 module ListUserPools = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6156,41 +4022,23 @@ module ListUserPools = struct
 end
 
 module ListUsers = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6225,41 +4073,23 @@ module ListUsers = struct
 end
 
 module ListUsersInGroup = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6296,47 +4126,25 @@ module ListUsersInGroup = struct
 end
 
 module ListWebAuthnCredentials = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6355,85 +4163,33 @@ module ListWebAuthnCredentials = struct
 end
 
 module ResendConfirmationCode = struct
-  let error_to_string = function
-    | `CodeDeliveryFailureException _ ->
-        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeDeliveryFailureException" ->
-          `CodeDeliveryFailureException
-            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6452,121 +4208,41 @@ module ResendConfirmationCode = struct
 end
 
 module RespondToAuthChallenge = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
-    | `ExpiredCodeException _ -> "com.amazonaws.cognitoidentityprovider#ExpiredCodeException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `MFAMethodNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#MFAMethodNotFoundException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordHistoryPolicyViolationException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordHistoryPolicyViolationException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `SoftwareTokenMFANotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#SoftwareTokenMFANotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `CodeMismatchException of code_mismatch_exception
+    | `ExpiredCodeException of expired_code_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `MFAMethodNotFoundException of mfa_method_not_found_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordHistoryPolicyViolationException of password_history_policy_violation_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "CodeMismatchException" ->
-          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
-      | _, "ExpiredCodeException" ->
-          `ExpiredCodeException (Json_deserializers.expired_code_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "MFAMethodNotFoundException" ->
-          `MFAMethodNotFoundException
-            (Json_deserializers.mfa_method_not_found_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordHistoryPolicyViolationException" ->
-          `PasswordHistoryPolicyViolationException
-            (Json_deserializers.password_history_policy_violation_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "SoftwareTokenMFANotFoundException" ->
-          `SoftwareTokenMFANotFoundException
-            (Json_deserializers.software_token_mfa_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6585,49 +4261,25 @@ module RespondToAuthChallenge = struct
 end
 
 module RevokeToken = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnauthorizedException _ -> "com.amazonaws.cognitoidentityprovider#UnauthorizedException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnsupportedOperationException"
-    | `UnsupportedTokenTypeException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnsupportedTokenTypeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `UnsupportedTokenTypeException of unsupported_token_type_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _, "UnsupportedTokenTypeException" ->
-          `UnsupportedTokenTypeException
-            (Json_deserializers.unsupported_token_type_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6645,41 +4297,23 @@ module RevokeToken = struct
 end
 
 module SetLogDeliveryConfiguration = struct
-  let error_to_string = function
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6698,56 +4332,26 @@ module SetLogDeliveryConfiguration = struct
 end
 
 module SetRiskConfiguration = struct
-  let error_to_string = function
-    | `CodeDeliveryFailureException _ ->
-        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserPoolAddOnNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolAddOnNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeDeliveryFailureException" ->
-          `CodeDeliveryFailureException
-            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserPoolAddOnNotEnabledException" ->
-          `UserPoolAddOnNotEnabledException
-            (Json_deserializers.user_pool_add_on_not_enabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6766,41 +4370,23 @@ module SetRiskConfiguration = struct
 end
 
 module SetUICustomization = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6819,52 +4405,26 @@ module SetUICustomization = struct
 end
 
 module SetUserMFAPreference = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6883,61 +4443,27 @@ module SetUserMFAPreference = struct
 end
 
 module SetUserPoolMfaConfig = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -6956,52 +4482,26 @@ module SetUserPoolMfaConfig = struct
 end
 
 module SetUserSettings = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7020,91 +4520,34 @@ module SetUserSettings = struct
 end
 
 module SignUp = struct
-  let error_to_string = function
-    | `CodeDeliveryFailureException _ ->
-        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidPasswordException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidPasswordException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UsernameExistsException _ -> "com.amazonaws.cognitoidentityprovider#UsernameExistsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UsernameExistsException of username_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeDeliveryFailureException" ->
-          `CodeDeliveryFailureException
-            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UsernameExistsException" ->
-          `UsernameExistsException
-            (Json_deserializers.username_exists_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7122,46 +4565,24 @@ module SignUp = struct
 end
 
 module StartUserImportJob = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PreconditionNotMetException _ ->
-        "com.amazonaws.cognitoidentityprovider#PreconditionNotMetException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PreconditionNotMetException of precondition_not_met_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PreconditionNotMetException" ->
-          `PreconditionNotMetException
-            (Json_deserializers.precondition_not_met_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7180,57 +4601,27 @@ module StartUserImportJob = struct
 end
 
 module StartWebAuthnRegistration = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `WebAuthnConfigurationMissingException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnConfigurationMissingException"
-    | `WebAuthnNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#WebAuthnNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `WebAuthnConfigurationMissingException of web_authn_configuration_missing_exception
+    | `WebAuthnNotEnabledException of web_authn_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "WebAuthnConfigurationMissingException" ->
-          `WebAuthnConfigurationMissingException
-            (Json_deserializers.web_authn_configuration_missing_exception_of_yojson tree path)
-      | _, "WebAuthnNotEnabledException" ->
-          `WebAuthnNotEnabledException
-            (Json_deserializers.web_authn_not_enabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7249,46 +4640,24 @@ module StartWebAuthnRegistration = struct
 end
 
 module StopUserImportJob = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PreconditionNotMetException _ ->
-        "com.amazonaws.cognitoidentityprovider#PreconditionNotMetException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PreconditionNotMetException of precondition_not_met_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PreconditionNotMetException" ->
-          `PreconditionNotMetException
-            (Json_deserializers.precondition_not_met_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7307,41 +4676,23 @@ module StopUserImportJob = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7359,41 +4710,23 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7411,49 +4744,25 @@ module UntagResource = struct
 end
 
 module UpdateAuthEventFeedback = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | `UserPoolAddOnNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolAddOnNotEnabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotFoundException of user_not_found_exception
+    | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _, "UserPoolAddOnNotEnabledException" ->
-          `UserPoolAddOnNotEnabledException
-            (Json_deserializers.user_pool_add_on_not_enabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7472,62 +4781,28 @@ module UpdateAuthEventFeedback = struct
 end
 
 module UpdateDeviceStatus = struct
-  let error_to_string = function
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7546,41 +4821,23 @@ module UpdateDeviceStatus = struct
 end
 
 module UpdateGroup = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7598,46 +4855,24 @@ module UpdateGroup = struct
 end
 
 module UpdateIdentityProvider = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnsupportedIdentityProviderException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnsupportedIdentityProviderException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnsupportedIdentityProviderException of unsupported_identity_provider_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnsupportedIdentityProviderException" ->
-          `UnsupportedIdentityProviderException
-            (Json_deserializers.unsupported_identity_provider_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7656,46 +4891,24 @@ module UpdateIdentityProvider = struct
 end
 
 module UpdateManagedLoginBranding = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7714,41 +4927,23 @@ module UpdateManagedLoginBranding = struct
 end
 
 module UpdateProvisionedLimit = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.cognitoidentityprovider#ServiceQuotaExceededException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7767,41 +4962,23 @@ module UpdateProvisionedLimit = struct
 end
 
 module UpdateResourceServer = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7820,49 +4997,25 @@ module UpdateResourceServer = struct
 end
 
 module UpdateTerms = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TermsExistsException _ -> "com.amazonaws.cognitoidentityprovider#TermsExistsException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TermsExistsException of terms_exists_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TermsExistsException" ->
-          `TermsExistsException (Json_deserializers.terms_exists_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7880,101 +5033,37 @@ module UpdateTerms = struct
 end
 
 module UpdateUserAttributes = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `CodeDeliveryFailureException _ ->
-        "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException"
-    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
-    | `ExpiredCodeException _ -> "com.amazonaws.cognitoidentityprovider#ExpiredCodeException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidLambdaResponseException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UnexpectedLambdaException _ ->
-        "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException"
-    | `UserLambdaValidationException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `CodeDeliveryFailureException of code_delivery_failure_exception
+    | `CodeMismatchException of code_mismatch_exception
+    | `ExpiredCodeException of expired_code_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidLambdaResponseException of invalid_lambda_response_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UnexpectedLambdaException of unexpected_lambda_exception
+    | `UserLambdaValidationException of user_lambda_validation_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "CodeDeliveryFailureException" ->
-          `CodeDeliveryFailureException
-            (Json_deserializers.code_delivery_failure_exception_of_yojson tree path)
-      | _, "CodeMismatchException" ->
-          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
-      | _, "ExpiredCodeException" ->
-          `ExpiredCodeException (Json_deserializers.expired_code_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidLambdaResponseException" ->
-          `InvalidLambdaResponseException
-            (Json_deserializers.invalid_lambda_response_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UnexpectedLambdaException" ->
-          `UnexpectedLambdaException
-            (Json_deserializers.unexpected_lambda_exception_of_yojson tree path)
-      | _, "UserLambdaValidationException" ->
-          `UserLambdaValidationException
-            (Json_deserializers.user_lambda_validation_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -7993,81 +5082,31 @@ module UpdateUserAttributes = struct
 end
 
 module UpdateUserPool = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidEmailRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidSmsRoleAccessPolicyException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException"
-    | `InvalidSmsRoleTrustRelationshipException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TierChangeNotAllowedException _ ->
-        "com.amazonaws.cognitoidentityprovider#TierChangeNotAllowedException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserImportInProgressException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserImportInProgressException"
-    | `UserPoolTaggingException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserPoolTaggingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidEmailRoleAccessPolicyException of invalid_email_role_access_policy_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSmsRoleAccessPolicyException of invalid_sms_role_access_policy_exception
+    | `InvalidSmsRoleTrustRelationshipException of invalid_sms_role_trust_relationship_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TierChangeNotAllowedException of tier_change_not_allowed_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserImportInProgressException of user_import_in_progress_exception
+    | `UserPoolTaggingException of user_pool_tagging_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidEmailRoleAccessPolicyException" ->
-          `InvalidEmailRoleAccessPolicyException
-            (Json_deserializers.invalid_email_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleAccessPolicyException" ->
-          `InvalidSmsRoleAccessPolicyException
-            (Json_deserializers.invalid_sms_role_access_policy_exception_of_yojson tree path)
-      | _, "InvalidSmsRoleTrustRelationshipException" ->
-          `InvalidSmsRoleTrustRelationshipException
-            (Json_deserializers.invalid_sms_role_trust_relationship_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TierChangeNotAllowedException" ->
-          `TierChangeNotAllowedException
-            (Json_deserializers.tier_change_not_allowed_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserImportInProgressException" ->
-          `UserImportInProgressException
-            (Json_deserializers.user_import_in_progress_exception_of_yojson tree path)
-      | _, "UserPoolTaggingException" ->
-          `UserPoolTaggingException
-            (Json_deserializers.user_pool_tagging_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8086,61 +5125,27 @@ module UpdateUserPool = struct
 end
 
 module UpdateUserPoolClient = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidOAuthFlowException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidOAuthFlowException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `ScopeDoesNotExistException _ ->
-        "com.amazonaws.cognitoidentityprovider#ScopeDoesNotExistException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidOAuthFlowException of invalid_o_auth_flow_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ScopeDoesNotExistException of scope_does_not_exist_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidOAuthFlowException" ->
-          `InvalidOAuthFlowException
-            (Json_deserializers.invalid_o_auth_flow_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ScopeDoesNotExistException" ->
-          `ScopeDoesNotExistException
-            (Json_deserializers.scope_does_not_exist_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8159,51 +5164,25 @@ module UpdateUserPoolClient = struct
 end
 
 module UpdateUserPoolDomain = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cognitoidentityprovider#ConcurrentModificationException"
-    | `FeatureUnavailableInTierException _ ->
-        "com.amazonaws.cognitoidentityprovider#FeatureUnavailableInTierException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `FeatureUnavailableInTierException of feature_unavailable_in_tier_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "FeatureUnavailableInTierException" ->
-          `FeatureUnavailableInTierException
-            (Json_deserializers.feature_unavailable_in_tier_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8222,41 +5201,23 @@ module UpdateUserPoolDomain = struct
 end
 
 module UpdateUserPoolReplica = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8275,75 +5236,31 @@ module UpdateUserPoolReplica = struct
 end
 
 module VerifySoftwareToken = struct
-  let error_to_string = function
-    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
-    | `EnableSoftwareTokenMFAException _ ->
-        "com.amazonaws.cognitoidentityprovider#EnableSoftwareTokenMFAException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `InvalidUserPoolConfigurationException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `SoftwareTokenMFANotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#SoftwareTokenMFANotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeMismatchException of code_mismatch_exception
+    | `EnableSoftwareTokenMFAException of enable_software_token_mfa_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidUserPoolConfigurationException of invalid_user_pool_configuration_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `SoftwareTokenMFANotFoundException of software_token_mfa_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeMismatchException" ->
-          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
-      | _, "EnableSoftwareTokenMFAException" ->
-          `EnableSoftwareTokenMFAException
-            (Json_deserializers.enable_software_token_mfa_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidUserPoolConfigurationException" ->
-          `InvalidUserPoolConfigurationException
-            (Json_deserializers.invalid_user_pool_configuration_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "SoftwareTokenMFANotFoundException" ->
-          `SoftwareTokenMFANotFoundException
-            (Json_deserializers.software_token_mfa_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -8362,69 +5279,31 @@ module VerifySoftwareToken = struct
 end
 
 module VerifyUserAttribute = struct
-  let error_to_string = function
-    | `AliasExistsException _ -> "com.amazonaws.cognitoidentityprovider#AliasExistsException"
-    | `CodeMismatchException _ -> "com.amazonaws.cognitoidentityprovider#CodeMismatchException"
-    | `ExpiredCodeException _ -> "com.amazonaws.cognitoidentityprovider#ExpiredCodeException"
-    | `ForbiddenException _ -> "com.amazonaws.cognitoidentityprovider#ForbiddenException"
-    | `InternalErrorException _ -> "com.amazonaws.cognitoidentityprovider#InternalErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.cognitoidentityprovider#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.cognitoidentityprovider#LimitExceededException"
-    | `NotAuthorizedException _ -> "com.amazonaws.cognitoidentityprovider#NotAuthorizedException"
-    | `OperationNotEnabledException _ ->
-        "com.amazonaws.cognitoidentityprovider#OperationNotEnabledException"
-    | `PasswordResetRequiredException _ ->
-        "com.amazonaws.cognitoidentityprovider#PasswordResetRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException"
-    | `TooManyRequestsException _ ->
-        "com.amazonaws.cognitoidentityprovider#TooManyRequestsException"
-    | `UserNotConfirmedException _ ->
-        "com.amazonaws.cognitoidentityprovider#UserNotConfirmedException"
-    | `UserNotFoundException _ -> "com.amazonaws.cognitoidentityprovider#UserNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AliasExistsException of alias_exists_exception
+    | `CodeMismatchException of code_mismatch_exception
+    | `ExpiredCodeException of expired_code_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotAuthorizedException of not_authorized_exception
+    | `OperationNotEnabledException of operation_not_enabled_exception
+    | `PasswordResetRequiredException of password_reset_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `UserNotConfirmedException of user_not_confirmed_exception
+    | `UserNotFoundException of user_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AliasExistsException" ->
-          `AliasExistsException (Json_deserializers.alias_exists_exception_of_yojson tree path)
-      | _, "CodeMismatchException" ->
-          `CodeMismatchException (Json_deserializers.code_mismatch_exception_of_yojson tree path)
-      | _, "ExpiredCodeException" ->
-          `ExpiredCodeException (Json_deserializers.expired_code_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _, "OperationNotEnabledException" ->
-          `OperationNotEnabledException
-            (Json_deserializers.operation_not_enabled_exception_of_yojson tree path)
-      | _, "PasswordResetRequiredException" ->
-          `PasswordResetRequiredException
-            (Json_deserializers.password_reset_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "UserNotConfirmedException" ->
-          `UserNotConfirmedException
-            (Json_deserializers.user_not_confirmed_exception_of_yojson tree path)
-      | _, "UserNotFoundException" ->
-          `UserNotFoundException (Json_deserializers.user_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

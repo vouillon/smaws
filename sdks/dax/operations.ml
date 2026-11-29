@@ -1,7 +1,38 @@
 open Types
 open Service_metadata
 
-module CreateCluster = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterAlreadyExistsFault of cluster_already_exists_fault
+    | `ClusterQuotaForCustomerExceededFault of cluster_quota_for_customer_exceeded_fault
+    | `InsufficientClusterCapacityFault of insufficient_cluster_capacity_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterGroupStateFault of invalid_parameter_group_state_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `NodeQuotaForClusterExceededFault of node_quota_for_cluster_exceeded_fault
+    | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+    | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `SubnetGroupNotFoundFault of subnet_group_not_found_fault
+    | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded
+    | `ParameterGroupAlreadyExistsFault of parameter_group_already_exists_fault
+    | `ParameterGroupQuotaExceededFault of parameter_group_quota_exceeded_fault
+    | `InvalidSubnet of invalid_subnet
+    | `SubnetGroupAlreadyExistsFault of subnet_group_already_exists_fault
+    | `SubnetGroupQuotaExceededFault of subnet_group_quota_exceeded_fault
+    | `SubnetNotAllowedFault of subnet_not_allowed_fault
+    | `SubnetQuotaExceededFault of subnet_quota_exceeded_fault
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `NodeNotFoundFault of node_not_found_fault
+    | `SubnetGroupInUseFault of subnet_group_in_use_fault
+    | `InvalidARNFault of invalid_arn_fault
+    | `TagNotFoundFault of tag_not_found_fault
+    | `SubnetInUse of subnet_in_use ]
+
   let error_to_string = function
     | `ClusterAlreadyExistsFault _ -> "com.amazonaws.dax#ClusterAlreadyExistsFault"
     | `ClusterQuotaForCustomerExceededFault _ ->
@@ -20,6 +51,19 @@ module CreateCluster = struct
     | `ServiceQuotaExceededException _ -> "com.amazonaws.dax#ServiceQuotaExceededException"
     | `SubnetGroupNotFoundFault _ -> "com.amazonaws.dax#SubnetGroupNotFoundFault"
     | `TagQuotaPerResourceExceeded _ -> "com.amazonaws.dax#TagQuotaPerResourceExceeded"
+    | `ParameterGroupAlreadyExistsFault _ -> "com.amazonaws.dax#ParameterGroupAlreadyExistsFault"
+    | `ParameterGroupQuotaExceededFault _ -> "com.amazonaws.dax#ParameterGroupQuotaExceededFault"
+    | `InvalidSubnet _ -> "com.amazonaws.dax#InvalidSubnet"
+    | `SubnetGroupAlreadyExistsFault _ -> "com.amazonaws.dax#SubnetGroupAlreadyExistsFault"
+    | `SubnetGroupQuotaExceededFault _ -> "com.amazonaws.dax#SubnetGroupQuotaExceededFault"
+    | `SubnetNotAllowedFault _ -> "com.amazonaws.dax#SubnetNotAllowedFault"
+    | `SubnetQuotaExceededFault _ -> "com.amazonaws.dax#SubnetQuotaExceededFault"
+    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
+    | `NodeNotFoundFault _ -> "com.amazonaws.dax#NodeNotFoundFault"
+    | `SubnetGroupInUseFault _ -> "com.amazonaws.dax#SubnetGroupInUseFault"
+    | `InvalidARNFault _ -> "com.amazonaws.dax#InvalidARNFault"
+    | `TagNotFoundFault _ -> "com.amazonaws.dax#TagNotFoundFault"
+    | `SubnetInUse _ -> "com.amazonaws.dax#SubnetInUse"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -69,10 +113,68 @@ module CreateCluster = struct
       | _, "TagQuotaPerResourceExceeded" ->
           `TagQuotaPerResourceExceeded
             (Json_deserializers.tag_quota_per_resource_exceeded_of_yojson tree path)
+      | _, "ParameterGroupAlreadyExistsFault" ->
+          `ParameterGroupAlreadyExistsFault
+            (Json_deserializers.parameter_group_already_exists_fault_of_yojson tree path)
+      | _, "ParameterGroupQuotaExceededFault" ->
+          `ParameterGroupQuotaExceededFault
+            (Json_deserializers.parameter_group_quota_exceeded_fault_of_yojson tree path)
+      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
+      | _, "SubnetGroupAlreadyExistsFault" ->
+          `SubnetGroupAlreadyExistsFault
+            (Json_deserializers.subnet_group_already_exists_fault_of_yojson tree path)
+      | _, "SubnetGroupQuotaExceededFault" ->
+          `SubnetGroupQuotaExceededFault
+            (Json_deserializers.subnet_group_quota_exceeded_fault_of_yojson tree path)
+      | _, "SubnetNotAllowedFault" ->
+          `SubnetNotAllowedFault (Json_deserializers.subnet_not_allowed_fault_of_yojson tree path)
+      | _, "SubnetQuotaExceededFault" ->
+          `SubnetQuotaExceededFault
+            (Json_deserializers.subnet_quota_exceeded_fault_of_yojson tree path)
+      | _, "ClusterNotFoundFault" ->
+          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
+      | _, "NodeNotFoundFault" ->
+          `NodeNotFoundFault (Json_deserializers.node_not_found_fault_of_yojson tree path)
+      | _, "SubnetGroupInUseFault" ->
+          `SubnetGroupInUseFault (Json_deserializers.subnet_group_in_use_fault_of_yojson tree path)
+      | _, "InvalidARNFault" ->
+          `InvalidARNFault (Json_deserializers.invalid_arn_fault_of_yojson tree path)
+      | _, "TagNotFoundFault" ->
+          `TagNotFoundFault (Json_deserializers.tag_not_found_fault_of_yojson tree path)
+      | _, "SubnetInUse" -> `SubnetInUse (Json_deserializers.subnet_in_use_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateCluster = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterAlreadyExistsFault of cluster_already_exists_fault
+    | `ClusterQuotaForCustomerExceededFault of cluster_quota_for_customer_exceeded_fault
+    | `InsufficientClusterCapacityFault of insufficient_cluster_capacity_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterGroupStateFault of invalid_parameter_group_state_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `NodeQuotaForClusterExceededFault of node_quota_for_cluster_exceeded_fault
+    | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+    | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `SubnetGroupNotFoundFault of subnet_group_not_found_fault
+    | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -90,40 +192,23 @@ module CreateCluster = struct
 end
 
 module CreateParameterGroup = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterGroupStateFault _ -> "com.amazonaws.dax#InvalidParameterGroupStateFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ParameterGroupAlreadyExistsFault _ -> "com.amazonaws.dax#ParameterGroupAlreadyExistsFault"
-    | `ParameterGroupQuotaExceededFault _ -> "com.amazonaws.dax#ParameterGroupQuotaExceededFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterGroupStateFault of invalid_parameter_group_state_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ParameterGroupAlreadyExistsFault of parameter_group_already_exists_fault
+    | `ParameterGroupQuotaExceededFault of parameter_group_quota_exceeded_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterGroupStateFault" ->
-          `InvalidParameterGroupStateFault
-            (Json_deserializers.invalid_parameter_group_state_fault_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ParameterGroupAlreadyExistsFault" ->
-          `ParameterGroupAlreadyExistsFault
-            (Json_deserializers.parameter_group_already_exists_fault_of_yojson tree path)
-      | _, "ParameterGroupQuotaExceededFault" ->
-          `ParameterGroupQuotaExceededFault
-            (Json_deserializers.parameter_group_quota_exceeded_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -142,36 +227,23 @@ module CreateParameterGroup = struct
 end
 
 module CreateSubnetGroup = struct
-  let error_to_string = function
-    | `InvalidSubnet _ -> "com.amazonaws.dax#InvalidSubnet"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | `SubnetGroupAlreadyExistsFault _ -> "com.amazonaws.dax#SubnetGroupAlreadyExistsFault"
-    | `SubnetGroupQuotaExceededFault _ -> "com.amazonaws.dax#SubnetGroupQuotaExceededFault"
-    | `SubnetNotAllowedFault _ -> "com.amazonaws.dax#SubnetNotAllowedFault"
-    | `SubnetQuotaExceededFault _ -> "com.amazonaws.dax#SubnetQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidSubnet of invalid_subnet
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `SubnetGroupAlreadyExistsFault of subnet_group_already_exists_fault
+    | `SubnetGroupQuotaExceededFault of subnet_group_quota_exceeded_fault
+    | `SubnetNotAllowedFault of subnet_not_allowed_fault
+    | `SubnetQuotaExceededFault of subnet_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _, "SubnetGroupAlreadyExistsFault" ->
-          `SubnetGroupAlreadyExistsFault
-            (Json_deserializers.subnet_group_already_exists_fault_of_yojson tree path)
-      | _, "SubnetGroupQuotaExceededFault" ->
-          `SubnetGroupQuotaExceededFault
-            (Json_deserializers.subnet_group_quota_exceeded_fault_of_yojson tree path)
-      | _, "SubnetNotAllowedFault" ->
-          `SubnetNotAllowedFault (Json_deserializers.subnet_not_allowed_fault_of_yojson tree path)
-      | _, "SubnetQuotaExceededFault" ->
-          `SubnetQuotaExceededFault
-            (Json_deserializers.subnet_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -190,38 +262,23 @@ module CreateSubnetGroup = struct
 end
 
 module DecreaseReplicationFactor = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `NodeNotFoundFault _ -> "com.amazonaws.dax#NodeNotFoundFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NodeNotFoundFault of node_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NodeNotFoundFault" ->
-          `NodeNotFoundFault (Json_deserializers.node_not_found_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -240,35 +297,22 @@ module DecreaseReplicationFactor = struct
 end
 
 module DeleteCluster = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -286,36 +330,22 @@ module DeleteCluster = struct
 end
 
 module DeleteParameterGroup = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterGroupStateFault _ -> "com.amazonaws.dax#InvalidParameterGroupStateFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ParameterGroupNotFoundFault _ -> "com.amazonaws.dax#ParameterGroupNotFoundFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterGroupStateFault of invalid_parameter_group_state_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterGroupStateFault" ->
-          `InvalidParameterGroupStateFault
-            (Json_deserializers.invalid_parameter_group_state_fault_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ParameterGroupNotFoundFault" ->
-          `ParameterGroupNotFoundFault
-            (Json_deserializers.parameter_group_not_found_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -334,26 +364,20 @@ module DeleteParameterGroup = struct
 end
 
 module DeleteSubnetGroup = struct
-  let error_to_string = function
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | `SubnetGroupInUseFault _ -> "com.amazonaws.dax#SubnetGroupInUseFault"
-    | `SubnetGroupNotFoundFault _ -> "com.amazonaws.dax#SubnetGroupNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `SubnetGroupInUseFault of subnet_group_in_use_fault
+    | `SubnetGroupNotFoundFault of subnet_group_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _, "SubnetGroupInUseFault" ->
-          `SubnetGroupInUseFault (Json_deserializers.subnet_group_in_use_fault_of_yojson tree path)
-      | _, "SubnetGroupNotFoundFault" ->
-          `SubnetGroupNotFoundFault
-            (Json_deserializers.subnet_group_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -372,31 +396,21 @@ module DeleteSubnetGroup = struct
 end
 
 module DescribeClusters = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -415,28 +429,20 @@ module DescribeClusters = struct
 end
 
 module DescribeDefaultParameters = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -455,28 +461,20 @@ module DescribeDefaultParameters = struct
 end
 
 module DescribeEvents = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -494,32 +492,21 @@ module DescribeEvents = struct
 end
 
 module DescribeParameterGroups = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ParameterGroupNotFoundFault _ -> "com.amazonaws.dax#ParameterGroupNotFoundFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ParameterGroupNotFoundFault" ->
-          `ParameterGroupNotFoundFault
-            (Json_deserializers.parameter_group_not_found_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -538,32 +525,21 @@ module DescribeParameterGroups = struct
 end
 
 module DescribeParameters = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ParameterGroupNotFoundFault _ -> "com.amazonaws.dax#ParameterGroupNotFoundFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ParameterGroupNotFoundFault" ->
-          `ParameterGroupNotFoundFault
-            (Json_deserializers.parameter_group_not_found_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -582,23 +558,19 @@ module DescribeParameters = struct
 end
 
 module DescribeSubnetGroups = struct
-  let error_to_string = function
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | `SubnetGroupNotFoundFault _ -> "com.amazonaws.dax#SubnetGroupNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `SubnetGroupNotFoundFault of subnet_group_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _, "SubnetGroupNotFoundFault" ->
-          `SubnetGroupNotFoundFault
-            (Json_deserializers.subnet_group_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -617,51 +589,26 @@ module DescribeSubnetGroups = struct
 end
 
 module IncreaseReplicationFactor = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InsufficientClusterCapacityFault _ -> "com.amazonaws.dax#InsufficientClusterCapacityFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.dax#InvalidVPCNetworkStateFault"
-    | `NodeQuotaForClusterExceededFault _ -> "com.amazonaws.dax#NodeQuotaForClusterExceededFault"
-    | `NodeQuotaForCustomerExceededFault _ -> "com.amazonaws.dax#NodeQuotaForCustomerExceededFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InsufficientClusterCapacityFault of insufficient_cluster_capacity_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `NodeQuotaForClusterExceededFault of node_quota_for_cluster_exceeded_fault
+    | `NodeQuotaForCustomerExceededFault of node_quota_for_customer_exceeded_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InsufficientClusterCapacityFault" ->
-          `InsufficientClusterCapacityFault
-            (Json_deserializers.insufficient_cluster_capacity_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "InvalidVPCNetworkStateFault" ->
-          `InvalidVPCNetworkStateFault
-            (Json_deserializers.invalid_vpc_network_state_fault_of_yojson tree path)
-      | _, "NodeQuotaForClusterExceededFault" ->
-          `NodeQuotaForClusterExceededFault
-            (Json_deserializers.node_quota_for_cluster_exceeded_fault_of_yojson tree path)
-      | _, "NodeQuotaForCustomerExceededFault" ->
-          `NodeQuotaForCustomerExceededFault
-            (Json_deserializers.node_quota_for_customer_exceeded_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -680,38 +627,23 @@ module IncreaseReplicationFactor = struct
 end
 
 module ListTags = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidARNFault _ -> "com.amazonaws.dax#InvalidARNFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidARNFault of invalid_arn_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidARNFault" ->
-          `InvalidARNFault (Json_deserializers.invalid_arn_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -729,38 +661,23 @@ module ListTags = struct
 end
 
 module RebootNode = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `NodeNotFoundFault _ -> "com.amazonaws.dax#NodeNotFoundFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NodeNotFoundFault of node_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NodeNotFoundFault" ->
-          `NodeNotFoundFault (Json_deserializers.node_not_found_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -778,42 +695,24 @@ module RebootNode = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidARNFault _ -> "com.amazonaws.dax#InvalidARNFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | `TagQuotaPerResourceExceeded _ -> "com.amazonaws.dax#TagQuotaPerResourceExceeded"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidARNFault of invalid_arn_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `TagQuotaPerResourceExceeded of tag_quota_per_resource_exceeded ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidARNFault" ->
-          `InvalidARNFault (Json_deserializers.invalid_arn_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _, "TagQuotaPerResourceExceeded" ->
-          `TagQuotaPerResourceExceeded
-            (Json_deserializers.tag_quota_per_resource_exceeded_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -831,41 +730,24 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidARNFault _ -> "com.amazonaws.dax#InvalidARNFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | `TagNotFoundFault _ -> "com.amazonaws.dax#TagNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidARNFault of invalid_arn_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `TagNotFoundFault of tag_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidARNFault" ->
-          `InvalidARNFault (Json_deserializers.invalid_arn_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _, "TagNotFoundFault" ->
-          `TagNotFoundFault (Json_deserializers.tag_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -883,43 +765,24 @@ module UntagResource = struct
 end
 
 module UpdateCluster = struct
-  let error_to_string = function
-    | `ClusterNotFoundFault _ -> "com.amazonaws.dax#ClusterNotFoundFault"
-    | `InvalidClusterStateFault _ -> "com.amazonaws.dax#InvalidClusterStateFault"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterGroupStateFault _ -> "com.amazonaws.dax#InvalidParameterGroupStateFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ParameterGroupNotFoundFault _ -> "com.amazonaws.dax#ParameterGroupNotFoundFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ClusterNotFoundFault of cluster_not_found_fault
+    | `InvalidClusterStateFault of invalid_cluster_state_fault
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterGroupStateFault of invalid_parameter_group_state_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ClusterNotFoundFault" ->
-          `ClusterNotFoundFault (Json_deserializers.cluster_not_found_fault_of_yojson tree path)
-      | _, "InvalidClusterStateFault" ->
-          `InvalidClusterStateFault
-            (Json_deserializers.invalid_cluster_state_fault_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterGroupStateFault" ->
-          `InvalidParameterGroupStateFault
-            (Json_deserializers.invalid_parameter_group_state_fault_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ParameterGroupNotFoundFault" ->
-          `ParameterGroupNotFoundFault
-            (Json_deserializers.parameter_group_not_found_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -937,36 +800,22 @@ module UpdateCluster = struct
 end
 
 module UpdateParameterGroup = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.dax#InvalidParameterCombinationException"
-    | `InvalidParameterGroupStateFault _ -> "com.amazonaws.dax#InvalidParameterGroupStateFault"
-    | `InvalidParameterValueException _ -> "com.amazonaws.dax#InvalidParameterValueException"
-    | `ParameterGroupNotFoundFault _ -> "com.amazonaws.dax#ParameterGroupNotFoundFault"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterGroupStateFault of invalid_parameter_group_state_fault
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterGroupStateFault" ->
-          `InvalidParameterGroupStateFault
-            (Json_deserializers.invalid_parameter_group_state_fault_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ParameterGroupNotFoundFault" ->
-          `ParameterGroupNotFoundFault
-            (Json_deserializers.parameter_group_not_found_fault_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -985,34 +834,23 @@ module UpdateParameterGroup = struct
 end
 
 module UpdateSubnetGroup = struct
-  let error_to_string = function
-    | `InvalidSubnet _ -> "com.amazonaws.dax#InvalidSubnet"
-    | `ServiceLinkedRoleNotFoundFault _ -> "com.amazonaws.dax#ServiceLinkedRoleNotFoundFault"
-    | `SubnetGroupNotFoundFault _ -> "com.amazonaws.dax#SubnetGroupNotFoundFault"
-    | `SubnetInUse _ -> "com.amazonaws.dax#SubnetInUse"
-    | `SubnetNotAllowedFault _ -> "com.amazonaws.dax#SubnetNotAllowedFault"
-    | `SubnetQuotaExceededFault _ -> "com.amazonaws.dax#SubnetQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidSubnet of invalid_subnet
+    | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+    | `SubnetGroupNotFoundFault of subnet_group_not_found_fault
+    | `SubnetInUse of subnet_in_use
+    | `SubnetNotAllowedFault of subnet_not_allowed_fault
+    | `SubnetQuotaExceededFault of subnet_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidSubnet" -> `InvalidSubnet (Json_deserializers.invalid_subnet_of_yojson tree path)
-      | _, "ServiceLinkedRoleNotFoundFault" ->
-          `ServiceLinkedRoleNotFoundFault
-            (Json_deserializers.service_linked_role_not_found_fault_of_yojson tree path)
-      | _, "SubnetGroupNotFoundFault" ->
-          `SubnetGroupNotFoundFault
-            (Json_deserializers.subnet_group_not_found_fault_of_yojson tree path)
-      | _, "SubnetInUse" -> `SubnetInUse (Json_deserializers.subnet_in_use_of_yojson tree path)
-      | _, "SubnetNotAllowedFault" ->
-          `SubnetNotAllowedFault (Json_deserializers.subnet_not_allowed_fault_of_yojson tree path)
-      | _, "SubnetQuotaExceededFault" ->
-          `SubnetQuotaExceededFault
-            (Json_deserializers.subnet_quota_exceeded_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

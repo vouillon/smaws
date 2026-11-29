@@ -1,7 +1,21 @@
 open Types
 open Service_metadata
 
-module ActivateEventSource = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `InvalidStateException of invalid_state_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `IllegalStatusException of illegal_status_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `InvalidEventPatternException of invalid_event_pattern_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `PolicyLengthExceededException of policy_length_exceeded_exception ]
+
   let error_to_string = function
     | `ConcurrentModificationException _ ->
         "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
@@ -9,6 +23,15 @@ module ActivateEventSource = struct
     | `InvalidStateException _ -> "com.amazonaws.cloudwatchevents#InvalidStateException"
     | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
     | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
+    | `IllegalStatusException _ -> "com.amazonaws.cloudwatchevents#IllegalStatusException"
+    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
+    | `ResourceAlreadyExistsException _ ->
+        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
+    | `InvalidEventPatternException _ ->
+        "com.amazonaws.cloudwatchevents#InvalidEventPatternException"
+    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
+    | `PolicyLengthExceededException _ ->
+        "com.amazonaws.cloudwatchevents#PolicyLengthExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -26,10 +49,44 @@ module ActivateEventSource = struct
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "IllegalStatusException" ->
+          `IllegalStatusException (Json_deserializers.illegal_status_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "ResourceAlreadyExistsException" ->
+          `ResourceAlreadyExistsException
+            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
+      | _, "InvalidEventPatternException" ->
+          `InvalidEventPatternException
+            (Json_deserializers.invalid_event_pattern_exception_of_yojson tree path)
+      | _, "ManagedRuleException" ->
+          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
+      | _, "PolicyLengthExceededException" ->
+          `PolicyLengthExceededException
+            (Json_deserializers.policy_length_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module ActivateEventSource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `InvalidStateException of invalid_state_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -48,30 +105,21 @@ module ActivateEventSource = struct
 end
 
 module CancelReplay = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `IllegalStatusException _ -> "com.amazonaws.cloudwatchevents#IllegalStatusException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IllegalStatusException of illegal_status_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IllegalStatusException" ->
-          `IllegalStatusException (Json_deserializers.illegal_status_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -89,30 +137,21 @@ module CancelReplay = struct
 end
 
 module CreateApiDestination = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -131,40 +170,23 @@ module CreateApiDestination = struct
 end
 
 module CreateArchive = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `InvalidEventPatternException _ ->
-        "com.amazonaws.cloudwatchevents#InvalidEventPatternException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `InvalidEventPatternException of invalid_event_pattern_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidEventPatternException" ->
-          `InvalidEventPatternException
-            (Json_deserializers.invalid_event_pattern_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -182,26 +204,20 @@ module CreateArchive = struct
 end
 
 module CreateConnection = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -220,42 +236,24 @@ module CreateConnection = struct
 end
 
 module CreateEventBus = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `InvalidStateException _ -> "com.amazonaws.cloudwatchevents#InvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `InvalidStateException of invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -274,35 +272,22 @@ module CreateEventBus = struct
 end
 
 module CreatePartnerEventSource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -321,34 +306,22 @@ module CreatePartnerEventSource = struct
 end
 
 module DeactivateEventSource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `InvalidStateException _ -> "com.amazonaws.cloudwatchevents#InvalidStateException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `InvalidStateException of invalid_state_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -367,27 +340,20 @@ module DeactivateEventSource = struct
 end
 
 module DeauthorizeConnection = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -406,27 +372,20 @@ module DeauthorizeConnection = struct
 end
 
 module DeleteApiDestination = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -445,27 +404,20 @@ module DeleteApiDestination = struct
 end
 
 module DeleteArchive = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -483,27 +435,20 @@ module DeleteArchive = struct
 end
 
 module DeleteConnection = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -522,23 +467,19 @@ module DeleteConnection = struct
 end
 
 module DeleteEventBus = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -557,27 +498,20 @@ module DeleteEventBus = struct
 end
 
 module DeletePartnerEventSource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -596,30 +530,21 @@ module DeletePartnerEventSource = struct
 end
 
 module DeleteRule = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -638,22 +563,19 @@ module DeleteRule = struct
 end
 
 module DescribeApiDestination = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -672,27 +594,20 @@ module DescribeApiDestination = struct
 end
 
 module DescribeArchive = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -711,22 +626,19 @@ module DescribeArchive = struct
 end
 
 module DescribeConnection = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -745,22 +657,19 @@ module DescribeConnection = struct
 end
 
 module DescribeEventBus = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -779,26 +688,20 @@ module DescribeEventBus = struct
 end
 
 module DescribeEventSource = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -817,26 +720,20 @@ module DescribeEventSource = struct
 end
 
 module DescribePartnerEventSource = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -855,22 +752,19 @@ module DescribePartnerEventSource = struct
 end
 
 module DescribeReplay = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -888,22 +782,19 @@ module DescribeReplay = struct
 end
 
 module DescribeRule = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -921,30 +812,21 @@ module DescribeRule = struct
 end
 
 module DisableRule = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -963,30 +845,21 @@ module DisableRule = struct
 end
 
 module EnableRule = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1005,18 +878,16 @@ module EnableRule = struct
 end
 
 module ListApiDestinations = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1035,22 +906,19 @@ module ListApiDestinations = struct
 end
 
 module ListArchives = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1068,18 +936,16 @@ module ListArchives = struct
 end
 
 module ListConnections = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1098,18 +964,16 @@ module ListConnections = struct
 end
 
 module ListEventBuses = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1128,22 +992,19 @@ module ListEventBuses = struct
 end
 
 module ListEventSources = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1162,26 +1023,20 @@ module ListEventSources = struct
 end
 
 module ListPartnerEventSourceAccounts = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1200,22 +1055,19 @@ module ListPartnerEventSourceAccounts = struct
 end
 
 module ListPartnerEventSources = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1234,18 +1086,16 @@ module ListPartnerEventSources = struct
 end
 
 module ListReplays = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1263,22 +1113,19 @@ module ListReplays = struct
 end
 
 module ListRuleNamesByTarget = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1297,22 +1144,19 @@ module ListRuleNamesByTarget = struct
 end
 
 module ListRules = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1330,22 +1174,19 @@ module ListRules = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1364,22 +1205,19 @@ module ListTagsForResource = struct
 end
 
 module ListTargetsByRule = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1398,18 +1236,16 @@ module ListTargetsByRule = struct
 end
 
 module PutEvents = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1427,22 +1263,19 @@ module PutEvents = struct
 end
 
 module PutPartnerEvents = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1461,36 +1294,22 @@ module PutPartnerEvents = struct
 end
 
 module PutPermission = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `PolicyLengthExceededException _ ->
-        "com.amazonaws.cloudwatchevents#PolicyLengthExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `PolicyLengthExceededException of policy_length_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "PolicyLengthExceededException" ->
-          `PolicyLengthExceededException
-            (Json_deserializers.policy_length_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1509,38 +1328,23 @@ module PutPermission = struct
 end
 
 module PutRule = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `InvalidEventPatternException _ ->
-        "com.amazonaws.cloudwatchevents#InvalidEventPatternException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `InvalidEventPatternException of invalid_event_pattern_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidEventPatternException" ->
-          `InvalidEventPatternException
-            (Json_deserializers.invalid_event_pattern_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1558,33 +1362,22 @@ module PutRule = struct
 end
 
 module PutTargets = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1602,31 +1395,21 @@ module PutTargets = struct
 end
 
 module RemovePermission = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `OperationDisabledException _ -> "com.amazonaws.cloudwatchevents#OperationDisabledException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `OperationDisabledException of operation_disabled_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "OperationDisabledException" ->
-          `OperationDisabledException
-            (Json_deserializers.operation_disabled_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1645,30 +1428,21 @@ module RemovePermission = struct
 end
 
 module RemoveTargets = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1686,35 +1460,22 @@ module RemoveTargets = struct
 end
 
 module StartReplay = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `InvalidEventPatternException _ ->
-        "com.amazonaws.cloudwatchevents#InvalidEventPatternException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudwatchevents#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidEventPatternException of invalid_event_pattern_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidEventPatternException" ->
-          `InvalidEventPatternException
-            (Json_deserializers.invalid_event_pattern_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1732,30 +1493,21 @@ module StartReplay = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1773,23 +1525,19 @@ module TagResource = struct
 end
 
 module TestEventPattern = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `InvalidEventPatternException _ ->
-        "com.amazonaws.cloudwatchevents#InvalidEventPatternException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidEventPatternException of invalid_event_pattern_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidEventPatternException" ->
-          `InvalidEventPatternException
-            (Json_deserializers.invalid_event_pattern_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1808,30 +1556,21 @@ module TestEventPattern = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `ManagedRuleException _ -> "com.amazonaws.cloudwatchevents#ManagedRuleException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `ManagedRuleException of managed_rule_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "ManagedRuleException" ->
-          `ManagedRuleException (Json_deserializers.managed_rule_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1849,30 +1588,21 @@ module UntagResource = struct
 end
 
 module UpdateApiDestination = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1891,35 +1621,22 @@ module UpdateApiDestination = struct
 end
 
 module UpdateArchive = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `InvalidEventPatternException _ ->
-        "com.amazonaws.cloudwatchevents#InvalidEventPatternException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `InvalidEventPatternException of invalid_event_pattern_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidEventPatternException" ->
-          `InvalidEventPatternException
-            (Json_deserializers.invalid_event_pattern_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1937,30 +1654,21 @@ module UpdateArchive = struct
 end
 
 module UpdateConnection = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudwatchevents#ConcurrentModificationException"
-    | `InternalException _ -> "com.amazonaws.cloudwatchevents#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudwatchevents#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudwatchevents#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

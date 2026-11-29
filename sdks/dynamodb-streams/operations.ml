@@ -1,10 +1,21 @@
 open Types
 open Service_metadata
 
-module DescribeStream = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ExpiredIteratorException of expired_iterator_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TrimmedDataAccessException of trimmed_data_access_exception ]
+
   let error_to_string = function
     | `InternalServerError _ -> "com.amazonaws.dynamodbstreams#InternalServerError"
     | `ResourceNotFoundException _ -> "com.amazonaws.dynamodbstreams#ResourceNotFoundException"
+    | `ExpiredIteratorException _ -> "com.amazonaws.dynamodbstreams#ExpiredIteratorException"
+    | `LimitExceededException _ -> "com.amazonaws.dynamodbstreams#LimitExceededException"
+    | `TrimmedDataAccessException _ -> "com.amazonaws.dynamodbstreams#TrimmedDataAccessException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -14,10 +25,34 @@ module DescribeStream = struct
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ExpiredIteratorException" ->
+          `ExpiredIteratorException
+            (Json_deserializers.expired_iterator_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "TrimmedDataAccessException" ->
+          `TrimmedDataAccessException
+            (Json_deserializers.trimmed_data_access_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DescribeStream = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -35,33 +70,16 @@ module DescribeStream = struct
 end
 
 module GetRecords = struct
-  let error_to_string = function
-    | `ExpiredIteratorException _ -> "com.amazonaws.dynamodbstreams#ExpiredIteratorException"
-    | `InternalServerError _ -> "com.amazonaws.dynamodbstreams#InternalServerError"
-    | `LimitExceededException _ -> "com.amazonaws.dynamodbstreams#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodbstreams#ResourceNotFoundException"
-    | `TrimmedDataAccessException _ -> "com.amazonaws.dynamodbstreams#TrimmedDataAccessException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExpiredIteratorException of expired_iterator_exception
+    | `InternalServerError of internal_server_error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TrimmedDataAccessException of trimmed_data_access_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExpiredIteratorException" ->
-          `ExpiredIteratorException
-            (Json_deserializers.expired_iterator_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TrimmedDataAccessException" ->
-          `TrimmedDataAccessException
-            (Json_deserializers.trimmed_data_access_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -79,26 +97,20 @@ module GetRecords = struct
 end
 
 module GetShardIterator = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodbstreams#InternalServerError"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodbstreams#ResourceNotFoundException"
-    | `TrimmedDataAccessException _ -> "com.amazonaws.dynamodbstreams#TrimmedDataAccessException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TrimmedDataAccessException of trimmed_data_access_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TrimmedDataAccessException" ->
-          `TrimmedDataAccessException
-            (Json_deserializers.trimmed_data_access_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -117,22 +129,19 @@ module GetShardIterator = struct
 end
 
 module ListStreams = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.dynamodbstreams#InternalServerError"
-    | `ResourceNotFoundException _ -> "com.amazonaws.dynamodbstreams#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerError of internal_server_error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

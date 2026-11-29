@@ -367,51 +367,69 @@ val make_batch_check_layer_availability_request :
   batch_check_layer_availability_request
 (** {1:operations Operations} *)
 
-module BatchCheckLayerAvailability : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RegistryNotFoundException of registry_not_found_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception
+    | `EmptyUploadException of empty_upload_exception
+    | `InvalidLayerException of invalid_layer_exception
+    | `LayerAlreadyExistsException of layer_already_exists_exception
+    | `LayerPartTooSmallException of layer_part_too_small_exception
+    | `UploadNotFoundException of upload_not_found_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RepositoryAlreadyExistsException of repository_already_exists_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `RepositoryNotEmptyException of repository_not_empty_exception
+    | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
+    | `ImageNotFoundException of image_not_found_exception
+    | `RepositoryCatalogDataNotFoundException of repository_catalog_data_not_found_exception
+    | `ImageAlreadyExistsException of image_already_exists_exception
+    | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
+    | `ImageTagAlreadyExistsException of image_tag_already_exists_exception
+    | `LayersNotFoundException of layers_not_found_exception
+    | `ReferencedImagesNotFoundException of referenced_images_not_found_exception
+    | `InvalidLayerPartException of invalid_layer_part_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module BatchCheckLayerAvailability : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `RegistryNotFoundException of registry_not_found_exception
+    | `RepositoryNotFoundException of repository_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_check_layer_availability_request,
       batch_check_layer_availability_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_check_layer_availability_request ->
-    ( batch_check_layer_availability_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (batch_check_layer_availability_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_check_layer_availability_request ->
     ( batch_check_layer_availability_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -423,46 +441,30 @@ end
    push images."]
 
 module BatchDeleteImage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_delete_image_request,
-      batch_delete_image_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_delete_image_request, batch_delete_image_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_image_request ->
-    ( batch_delete_image_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (batch_delete_image_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_image_request ->
     ( batch_delete_image_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -474,7 +476,7 @@ end
    in your request."]
 
 module CompleteLayerUpload : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EmptyUploadException of empty_upload_exception
     | `InvalidLayerException of invalid_layer_exception
@@ -485,59 +487,28 @@ module CompleteLayerUpload : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
     | `UnsupportedCommandException of unsupported_command_exception
-    | `UploadNotFoundException of upload_not_found_exception ] ->
-    string
+    | `UploadNotFoundException of upload_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( complete_layer_upload_request,
       complete_layer_upload_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EmptyUploadException of empty_upload_exception
-      | `InvalidLayerException of invalid_layer_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LayerAlreadyExistsException of layer_already_exists_exception
-      | `LayerPartTooSmallException of layer_part_too_small_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception
-      | `UploadNotFoundException of upload_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     complete_layer_upload_request ->
-    ( complete_layer_upload_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EmptyUploadException of empty_upload_exception
-      | `InvalidLayerException of invalid_layer_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LayerAlreadyExistsException of layer_already_exists_exception
-      | `LayerPartTooSmallException of layer_part_too_small_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception
-      | `UploadNotFoundException of upload_not_found_exception ] )
-    result
+    (complete_layer_upload_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     complete_layer_upload_request ->
     ( complete_layer_upload_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EmptyUploadException of empty_upload_exception
-      | `InvalidLayerException of invalid_layer_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LayerAlreadyExistsException of layer_already_exists_exception
-      | `LayerPartTooSmallException of layer_part_too_small_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception
-      | `UploadNotFoundException of upload_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -551,7 +522,7 @@ end
    push images."]
 
 module CreateRepository : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidTagParameterException of invalid_tag_parameter_exception
@@ -559,50 +530,25 @@ module CreateRepository : sig
     | `RepositoryAlreadyExistsException of repository_already_exists_exception
     | `ServerException of server_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_repository_request,
-      create_repository_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RepositoryAlreadyExistsException of repository_already_exists_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+    (create_repository_request, create_repository_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_repository_request ->
-    ( create_repository_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RepositoryAlreadyExistsException of repository_already_exists_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (create_repository_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_repository_request ->
     ( create_repository_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RepositoryAlreadyExistsException of repository_already_exists_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -611,50 +557,31 @@ end
    repositories} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module DeleteRepository : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotEmptyException of repository_not_empty_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_repository_request,
-      delete_repository_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotEmptyException of repository_not_empty_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_repository_request, delete_repository_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_request ->
-    ( delete_repository_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotEmptyException of repository_not_empty_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (delete_repository_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_request ->
     ( delete_repository_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotEmptyException of repository_not_empty_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -664,126 +591,75 @@ end
    behalf before deleting the repository."]
 
 module DeleteRepositoryPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_repository_policy_request,
       delete_repository_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_policy_request ->
-    ( delete_repository_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (delete_repository_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_policy_request ->
     ( delete_repository_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the repository policy that's associated with the specified repository."]
 
 module DescribeImages : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ImageNotFoundException of image_not_found_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_images_request,
-      describe_images_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageNotFoundException of image_not_found_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_images_request, describe_images_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_images_request ->
-    ( describe_images_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageNotFoundException of image_not_found_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (describe_images_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_images_request ->
     ( describe_images_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageNotFoundException of image_not_found_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_images_request,
-      describe_images_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageNotFoundException of image_not_found_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_images_request, describe_images_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_images_request ->
-    ( describe_images_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageNotFoundException of image_not_found_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
-    Seq.t
+    (describe_images_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -799,71 +675,41 @@ end
    returned by {!module-DescribeImages}."]
 
 module DescribeImageTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_image_tags_request,
-      describe_image_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_image_tags_request, describe_image_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_image_tags_request ->
-    ( describe_image_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (describe_image_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_image_tags_request ->
     ( describe_image_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_image_tags_request,
-      describe_image_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_image_tags_request, describe_image_tags_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_image_tags_request ->
-    ( describe_image_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
-    Seq.t
+    (describe_image_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -874,65 +720,40 @@ end
 [@@ocaml.doc "Returns the image tag details for a repository in a public registry."]
 
 module DescribeRegistries : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_registries_request,
-      describe_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_registries_request, describe_registries_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_registries_request ->
-    ( describe_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (describe_registries_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_registries_request ->
     ( describe_registries_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_registries_request,
-      describe_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_registries_request, describe_registries_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_registries_request ->
-    ( describe_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
-    Seq.t
+    (describe_registries_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -943,56 +764,39 @@ end
 [@@ocaml.doc "Returns details for a public registry."]
 
 module DescribeRepositories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_repositories_request,
       describe_repositories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_repositories_request ->
-    ( describe_repositories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (describe_repositories_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_repositories_request ->
     ( describe_repositories_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_repositories_request,
       describe_repositories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1000,14 +804,7 @@ module DescribeRepositories : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_repositories_request ->
-    ( describe_repositories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
-    Seq.t
+    (describe_repositories_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1018,42 +815,32 @@ end
 [@@ocaml.doc "Describes repositories that are in a public registry."]
 
 module GetAuthorizationToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_authorization_token_request,
       get_authorization_token_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_authorization_token_request ->
-    ( get_authorization_token_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (get_authorization_token_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_authorization_token_request ->
     ( get_authorization_token_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1063,87 +850,64 @@ end
    [ecr-public:GetAuthorizationToken] and [sts:GetServiceBearerToken] permissions."]
 
 module GetRegistryCatalogData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_registry_catalog_data_request,
       get_registry_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_registry_catalog_data_request ->
-    ( get_registry_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (get_registry_catalog_data_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_registry_catalog_data_request ->
     ( get_registry_catalog_data_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves catalog metadata for a public registry."]
 
 module GetRepositoryCatalogData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryCatalogDataNotFoundException of repository_catalog_data_not_found_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_repository_catalog_data_request,
       get_repository_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryCatalogDataNotFoundException of repository_catalog_data_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_repository_catalog_data_request ->
-    ( get_repository_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryCatalogDataNotFoundException of repository_catalog_data_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (get_repository_catalog_data_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_repository_catalog_data_request ->
     ( get_repository_catalog_data_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryCatalogDataNotFoundException of repository_catalog_data_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1151,99 +915,67 @@ end
    publicly in the Amazon ECR Public Gallery."]
 
 module GetRepositoryPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_repository_policy_request,
       get_repository_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_repository_policy_request ->
-    ( get_repository_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (get_repository_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_repository_policy_request ->
     ( get_repository_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `RepositoryPolicyNotFoundException of repository_policy_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the repository policy for the specified repository."]
 
 module InitiateLayerUpload : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RegistryNotFoundException of registry_not_found_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( initiate_layer_upload_request,
       initiate_layer_upload_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     initiate_layer_upload_request ->
-    ( initiate_layer_upload_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (initiate_layer_upload_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     initiate_layer_upload_request ->
     ( initiate_layer_upload_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1256,52 +988,39 @@ end
    push images."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "List the tags for an Amazon ECR Public resource."]
 
 module PutImage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ImageAlreadyExistsException of image_already_exists_exception
     | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
@@ -1313,63 +1032,21 @@ module PutImage : sig
     | `RegistryNotFoundException of registry_not_found_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_image_request,
-      put_image_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageAlreadyExistsException of image_already_exists_exception
-      | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
-      | `ImageTagAlreadyExistsException of image_tag_already_exists_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LayersNotFoundException of layers_not_found_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ReferencedImagesNotFoundException of referenced_images_not_found_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_image_request, put_image_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    put_image_request ->
-    ( put_image_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageAlreadyExistsException of image_already_exists_exception
-      | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
-      | `ImageTagAlreadyExistsException of image_tag_already_exists_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LayersNotFoundException of layers_not_found_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ReferencedImagesNotFoundException of referenced_images_not_found_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> put_image_request -> (put_image_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_image_request ->
-    ( put_image_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ImageAlreadyExistsException of image_already_exists_exception
-      | `ImageDigestDoesNotMatchException of image_digest_does_not_match_exception
-      | `ImageTagAlreadyExistsException of image_tag_already_exists_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LayersNotFoundException of layers_not_found_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ReferencedImagesNotFoundException of referenced_images_not_found_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_image_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates or updates the image manifest and tags that are associated with an image.\n\n\
@@ -1381,132 +1058,96 @@ end
    push images."]
 
 module PutRegistryCatalogData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_registry_catalog_data_request,
       put_registry_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_registry_catalog_data_request ->
-    ( put_registry_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (put_registry_catalog_data_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_registry_catalog_data_request ->
     ( put_registry_catalog_data_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Create or update the catalog data for a public registry."]
 
 module PutRepositoryCatalogData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_repository_catalog_data_request,
       put_repository_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_repository_catalog_data_request ->
-    ( put_repository_catalog_data_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (put_repository_catalog_data_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_repository_catalog_data_request ->
     ( put_repository_catalog_data_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates or updates the catalog data for a repository in a public registry."]
 
 module SetRepositoryPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_repository_policy_request,
       set_repository_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_repository_policy_request ->
-    ( set_repository_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (set_repository_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_repository_policy_request ->
     ( set_repository_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1516,55 +1157,30 @@ end
    Repository Policies} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidTagParameterException of invalid_tag_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Associates the specified tags to a resource with the specified \
@@ -1573,61 +1189,37 @@ end
    associated with that resource are also deleted."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParameterException of invalid_parameter_exception
     | `InvalidTagParameterException of invalid_tag_parameter_exception
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `UnsupportedCommandException of unsupported_command_exception ] ->
-    string
+    | `UnsupportedCommandException of unsupported_command_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParameterException of invalid_parameter_exception
-      | `InvalidTagParameterException of invalid_tag_parameter_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedCommandException of unsupported_command_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes specified tags from a resource."]
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UploadLayerPart : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidLayerPartException of invalid_layer_part_exception
     | `InvalidParameterException of invalid_parameter_exception
@@ -1636,53 +1228,25 @@ module UploadLayerPart : sig
     | `RepositoryNotFoundException of repository_not_found_exception
     | `ServerException of server_exception
     | `UnsupportedCommandException of unsupported_command_exception
-    | `UploadNotFoundException of upload_not_found_exception ] ->
-    string
+    | `UploadNotFoundException of upload_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( upload_layer_part_request,
-      upload_layer_part_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidLayerPartException of invalid_layer_part_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception
-      | `UploadNotFoundException of upload_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (upload_layer_part_request, upload_layer_part_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     upload_layer_part_request ->
-    ( upload_layer_part_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidLayerPartException of invalid_layer_part_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception
-      | `UploadNotFoundException of upload_not_found_exception ] )
-    result
+    (upload_layer_part_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     upload_layer_part_request ->
     ( upload_layer_part_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidLayerPartException of invalid_layer_part_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `RegistryNotFoundException of registry_not_found_exception
-      | `RepositoryNotFoundException of repository_not_found_exception
-      | `ServerException of server_exception
-      | `UnsupportedCommandException of unsupported_command_exception
-      | `UploadNotFoundException of upload_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

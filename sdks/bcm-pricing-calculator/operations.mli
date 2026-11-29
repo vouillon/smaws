@@ -1,173 +1,144 @@
 open Types
 
+module Errors : sig
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
 module GetPreferences : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_preferences_request,
-      get_preferences_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    Smaws_Lib.Operation.t
+    (get_preferences_request, get_preferences_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_preferences_request ->
-    ( get_preferences_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
+    (get_preferences_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_preferences_request ->
     ( get_preferences_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the current preferences for Pricing Calculator."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists all tags associated with a specified resource."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Adds one or more tags to a specified resource."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes one or more tags from a specified resource."]
 
 module UpdatePreferences : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_preferences_request,
-      update_preferences_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (update_preferences_request, update_preferences_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_preferences_request ->
-    ( update_preferences_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (update_preferences_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_preferences_request ->
     ( update_preferences_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the preferences for Pricing Calculator."]
@@ -175,42 +146,29 @@ end
 [@@@ocaml.text "{2:resource-billestimate BillEstimate}"]
 
 module CreateBillEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_bill_estimate_request,
-      create_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (create_bill_estimate_request, create_bill_estimate_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_bill_estimate_request ->
-    ( create_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_bill_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_bill_estimate_request ->
     ( create_bill_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -223,126 +181,91 @@ end
    any applicable discounts applied."]
 
 module DeleteBillEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
-    | `DataUnavailableException of data_unavailable_exception ] ->
-    string
+    | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_bill_estimate_request,
-      delete_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_bill_estimate_request, delete_bill_estimate_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bill_estimate_request ->
-    ( delete_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
+    (delete_bill_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_bill_estimate_request ->
     ( delete_bill_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an existing bill estimate."]
 
 module GetBillEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_bill_estimate_request,
-      get_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_bill_estimate_request, get_bill_estimate_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bill_estimate_request ->
-    ( get_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_bill_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_bill_estimate_request ->
     ( get_bill_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves details of a specific bill estimate."]
 
 module ListBillEstimates : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_bill_estimates_request,
-      list_bill_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    Smaws_Lib.Operation.t
+    (list_bill_estimates_request, list_bill_estimates_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimates_request ->
-    ( list_bill_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
+    (list_bill_estimates_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimates_request ->
     ( list_bill_estimates_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_bill_estimates_request,
-      list_bill_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_bill_estimates_request, list_bill_estimates_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimates_request ->
-    ( list_bill_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
-    Seq.t
+    (list_bill_estimates_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -353,42 +276,29 @@ end
 [@@ocaml.doc "Lists all bill estimates for the account."]
 
 module UpdateBillEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_bill_estimate_request,
-      update_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_bill_estimate_request, update_bill_estimate_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_bill_estimate_request ->
-    ( update_bill_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_bill_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_bill_estimate_request ->
     ( update_bill_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates an existing bill estimate."]
@@ -396,46 +306,37 @@ end
 [@@@ocaml.text "{2:resource-billestimatecommitment BillEstimateCommitment}"]
 
 module ListBillEstimateCommitments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_bill_estimate_commitments_request,
       list_bill_estimate_commitments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_commitments_request ->
-    ( list_bill_estimate_commitments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_bill_estimate_commitments_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_commitments_request ->
     ( list_bill_estimate_commitments_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_bill_estimate_commitments_request,
       list_bill_estimate_commitments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -443,12 +344,7 @@ module ListBillEstimateCommitments : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_commitments_request ->
-    ( list_bill_estimate_commitments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_bill_estimate_commitments_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -462,46 +358,37 @@ end
 "{2:resource-billestimateinputcommitmentmodification BillEstimateInputCommitmentModification}"]
 
 module ListBillEstimateInputCommitmentModifications : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_bill_estimate_input_commitment_modifications_request,
       list_bill_estimate_input_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_commitment_modifications_request ->
-    ( list_bill_estimate_input_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_bill_estimate_input_commitment_modifications_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_commitment_modifications_request ->
     ( list_bill_estimate_input_commitment_modifications_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_bill_estimate_input_commitment_modifications_request,
       list_bill_estimate_input_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -509,12 +396,7 @@ module ListBillEstimateInputCommitmentModifications : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_commitment_modifications_request ->
-    ( list_bill_estimate_input_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_bill_estimate_input_commitment_modifications_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -529,46 +411,37 @@ end
 [@@@ocaml.text "{2:resource-billestimateinputusagemodification BillEstimateInputUsageModification}"]
 
 module ListBillEstimateInputUsageModifications : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_bill_estimate_input_usage_modifications_request,
       list_bill_estimate_input_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_usage_modifications_request ->
-    ( list_bill_estimate_input_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_bill_estimate_input_usage_modifications_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_usage_modifications_request ->
     ( list_bill_estimate_input_usage_modifications_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_bill_estimate_input_usage_modifications_request,
       list_bill_estimate_input_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -576,12 +449,7 @@ module ListBillEstimateInputUsageModifications : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_input_usage_modifications_request ->
-    ( list_bill_estimate_input_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_bill_estimate_input_usage_modifications_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -596,46 +464,37 @@ end
 [@@@ocaml.text "{2:resource-billestimatelineitem BillEstimateLineItem}"]
 
 module ListBillEstimateLineItems : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_bill_estimate_line_items_request,
       list_bill_estimate_line_items_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_line_items_request ->
-    ( list_bill_estimate_line_items_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_bill_estimate_line_items_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_line_items_request ->
     ( list_bill_estimate_line_items_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_bill_estimate_line_items_request,
       list_bill_estimate_line_items_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -643,12 +502,7 @@ module ListBillEstimateLineItems : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_estimate_line_items_request ->
-    ( list_bill_estimate_line_items_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_bill_estimate_line_items_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -661,168 +515,120 @@ end
 [@@@ocaml.text "{2:resource-billscenario BillScenario}"]
 
 module CreateBillScenario : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_bill_scenario_request,
-      create_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_bill_scenario_request, create_bill_scenario_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_bill_scenario_request ->
-    ( create_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (create_bill_scenario_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_bill_scenario_request ->
     ( create_bill_scenario_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs."]
 
 module DeleteBillScenario : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
-    | `DataUnavailableException of data_unavailable_exception ] ->
-    string
+    | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_bill_scenario_request,
-      delete_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_bill_scenario_request, delete_bill_scenario_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bill_scenario_request ->
-    ( delete_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
+    (delete_bill_scenario_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_bill_scenario_request ->
     ( delete_bill_scenario_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an existing bill scenario."]
 
 module GetBillScenario : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_bill_scenario_request,
-      get_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_bill_scenario_request, get_bill_scenario_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bill_scenario_request ->
-    ( get_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_bill_scenario_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_bill_scenario_request ->
     ( get_bill_scenario_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves details of a specific bill scenario."]
 
 module ListBillScenarios : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_bill_scenarios_request,
-      list_bill_scenarios_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    Smaws_Lib.Operation.t
+    (list_bill_scenarios_request, list_bill_scenarios_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenarios_request ->
-    ( list_bill_scenarios_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
+    (list_bill_scenarios_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenarios_request ->
     ( list_bill_scenarios_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_bill_scenarios_request,
-      list_bill_scenarios_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_bill_scenarios_request, list_bill_scenarios_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenarios_request ->
-    ( list_bill_scenarios_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
-    Seq.t
+    (list_bill_scenarios_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -833,42 +639,29 @@ end
 [@@ocaml.doc "Lists all bill scenarios for the account."]
 
 module UpdateBillScenario : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_bill_scenario_request,
-      update_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_bill_scenario_request, update_bill_scenario_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_bill_scenario_request ->
-    ( update_bill_scenario_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_bill_scenario_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_bill_scenario_request ->
     ( update_bill_scenario_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates an existing bill scenario."]
@@ -876,42 +669,32 @@ end
 [@@@ocaml.text "{2:resource-billscenariocommitmentmodification BillScenarioCommitmentModification}"]
 
 module BatchCreateBillScenarioCommitmentModification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_create_bill_scenario_commitment_modification_request,
       batch_create_bill_scenario_commitment_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_create_bill_scenario_commitment_modification_request ->
-    ( batch_create_bill_scenario_commitment_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (batch_create_bill_scenario_commitment_modification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_create_bill_scenario_commitment_modification_request ->
     ( batch_create_bill_scenario_commitment_modification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -922,42 +705,32 @@ end
    permission [bcm-pricing-calculator:CreateBillScenarioCommitmentModification] in your policies."]
 
 module BatchDeleteBillScenarioCommitmentModification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_delete_bill_scenario_commitment_modification_request,
       batch_delete_bill_scenario_commitment_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_bill_scenario_commitment_modification_request ->
-    ( batch_delete_bill_scenario_commitment_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (batch_delete_bill_scenario_commitment_modification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_bill_scenario_commitment_modification_request ->
     ( batch_delete_bill_scenario_commitment_modification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -973,42 +746,32 @@ end
    permission [bcm-pricing-calculator:DeleteBillScenarioCommitmentModification] in your policies."]
 
 module BatchUpdateBillScenarioCommitmentModification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_update_bill_scenario_commitment_modification_request,
       batch_update_bill_scenario_commitment_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_update_bill_scenario_commitment_modification_request ->
-    ( batch_update_bill_scenario_commitment_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (batch_update_bill_scenario_commitment_modification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_update_bill_scenario_commitment_modification_request ->
     ( batch_update_bill_scenario_commitment_modification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1019,46 +782,37 @@ end
    permission [bcm-pricing-calculator:UpdateBillScenarioCommitmentModification] in your policies."]
 
 module ListBillScenarioCommitmentModifications : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_bill_scenario_commitment_modifications_request,
       list_bill_scenario_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_commitment_modifications_request ->
-    ( list_bill_scenario_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_bill_scenario_commitment_modifications_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_commitment_modifications_request ->
     ( list_bill_scenario_commitment_modifications_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_bill_scenario_commitment_modifications_request,
       list_bill_scenario_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1066,12 +820,7 @@ module ListBillScenarioCommitmentModifications : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_commitment_modifications_request ->
-    ( list_bill_scenario_commitment_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_bill_scenario_commitment_modifications_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1086,46 +835,33 @@ end
 [@@@ocaml.text "{2:resource-billscenariousagemodification BillScenarioUsageModification}"]
 
 module BatchCreateBillScenarioUsageModification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_create_bill_scenario_usage_modification_request,
       batch_create_bill_scenario_usage_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_create_bill_scenario_usage_modification_request ->
-    ( batch_create_bill_scenario_usage_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (batch_create_bill_scenario_usage_modification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_create_bill_scenario_usage_modification_request ->
     ( batch_create_bill_scenario_usage_modification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1135,46 +871,33 @@ end
    permission [bcm-pricing-calculator:CreateBillScenarioUsageModification] in your policies."]
 
 module BatchDeleteBillScenarioUsageModification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_delete_bill_scenario_usage_modification_request,
       batch_delete_bill_scenario_usage_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_bill_scenario_usage_modification_request ->
-    ( batch_delete_bill_scenario_usage_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (batch_delete_bill_scenario_usage_modification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_bill_scenario_usage_modification_request ->
     ( batch_delete_bill_scenario_usage_modification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1188,46 +911,33 @@ end
    permission [bcm-pricing-calculator:DeleteBillScenarioUsageModification] in your policies."]
 
 module BatchUpdateBillScenarioUsageModification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_update_bill_scenario_usage_modification_request,
       batch_update_bill_scenario_usage_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_update_bill_scenario_usage_modification_request ->
-    ( batch_update_bill_scenario_usage_modification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (batch_update_bill_scenario_usage_modification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_update_bill_scenario_usage_modification_request ->
     ( batch_update_bill_scenario_usage_modification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1238,46 +948,37 @@ end
    permission [bcm-pricing-calculator:UpdateBillScenarioUsageModification] in your policies."]
 
 module ListBillScenarioUsageModifications : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_bill_scenario_usage_modifications_request,
       list_bill_scenario_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_usage_modifications_request ->
-    ( list_bill_scenario_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_bill_scenario_usage_modifications_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_usage_modifications_request ->
     ( list_bill_scenario_usage_modifications_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_bill_scenario_usage_modifications_request,
       list_bill_scenario_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1285,12 +986,7 @@ module ListBillScenarioUsageModifications : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_bill_scenario_usage_modifications_request ->
-    ( list_bill_scenario_usage_modifications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_bill_scenario_usage_modifications_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1304,150 +1000,124 @@ end
 [@@@ocaml.text "{2:resource-workloadestimate WorkloadEstimate}"]
 
 module CreateWorkloadEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_workload_estimate_request,
       create_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_workload_estimate_request ->
-    ( create_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (create_workload_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_workload_estimate_request ->
     ( create_workload_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new workload estimate to model costs for a specific workload."]
 
 module DeleteWorkloadEstimate : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_workload_estimate_request,
       delete_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_workload_estimate_request ->
-    ( delete_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
+    (delete_workload_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_workload_estimate_request ->
     ( delete_workload_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an existing workload estimate."]
 
 module GetWorkloadEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_workload_estimate_request,
       get_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workload_estimate_request ->
-    ( get_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_workload_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_workload_estimate_request ->
     ( get_workload_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves details of a specific workload estimate."]
 
 module ListWorkloadEstimates : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_workload_estimates_request,
       list_workload_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_workload_estimates_request ->
-    ( list_workload_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
+    (list_workload_estimates_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_workload_estimates_request ->
     ( list_workload_estimates_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_workload_estimates_request,
       list_workload_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1455,11 +1125,7 @@ module ListWorkloadEstimates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_workload_estimates_request ->
-    ( list_workload_estimates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception ] )
-    result
-    Seq.t
+    (list_workload_estimates_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1470,42 +1136,32 @@ end
 [@@ocaml.doc "Lists all workload estimates for the account."]
 
 module UpdateWorkloadEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_workload_estimate_request,
       update_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_workload_estimate_request ->
-    ( update_workload_estimate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_workload_estimate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_workload_estimate_request ->
     ( update_workload_estimate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates an existing workload estimate."]
@@ -1513,46 +1169,33 @@ end
 [@@@ocaml.text "{2:resource-workloadestimateusage WorkloadEstimateUsage}"]
 
 module BatchCreateWorkloadEstimateUsage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_create_workload_estimate_usage_request,
       batch_create_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_create_workload_estimate_usage_request ->
-    ( batch_create_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (batch_create_workload_estimate_usage_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_create_workload_estimate_usage_request ->
     ( batch_create_workload_estimate_usage_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1562,42 +1205,32 @@ end
    [bcm-pricing-calculator:CreateWorkloadEstimateUsage] in your policies."]
 
 module BatchDeleteWorkloadEstimateUsage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_delete_workload_estimate_usage_request,
       batch_delete_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_workload_estimate_usage_request ->
-    ( batch_delete_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (batch_delete_workload_estimate_usage_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_workload_estimate_usage_request ->
     ( batch_delete_workload_estimate_usage_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1611,42 +1244,32 @@ end
    [bcm-pricing-calculator:DeleteWorkloadEstimateUsage] in your policies."]
 
 module BatchUpdateWorkloadEstimateUsage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ] ->
-    string
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_update_workload_estimate_usage_request,
       batch_update_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_update_workload_estimate_usage_request ->
-    ( batch_update_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ] )
-    result
+    (batch_update_workload_estimate_usage_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_update_workload_estimate_usage_request ->
     ( batch_update_workload_estimate_usage_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1657,46 +1280,37 @@ end
    [bcm-pricing-calculator:UpdateWorkloadEstimateUsage] in your policies."]
 
 module ListWorkloadEstimateUsage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_workload_estimate_usage_request,
       list_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_workload_estimate_usage_request ->
-    ( list_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_workload_estimate_usage_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_workload_estimate_usage_request ->
     ( list_workload_estimate_usage_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_workload_estimate_usage_request,
       list_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1704,12 +1318,7 @@ module ListWorkloadEstimateUsage : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_workload_estimate_usage_request ->
-    ( list_workload_estimate_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DataUnavailableException of data_unavailable_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_workload_estimate_usage_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]

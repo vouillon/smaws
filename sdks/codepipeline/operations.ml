@@ -1,11 +1,113 @@
 open Types
 open Service_metadata
 
-module AcknowledgeJob = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNonceException of invalid_nonce_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception
+    | `InvalidClientTokenException of invalid_client_token_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidTagsException of invalid_tags_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `InvalidActionDeclarationException of invalid_action_declaration_exception
+    | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
+    | `InvalidStageDeclarationException of invalid_stage_declaration_exception
+    | `InvalidStructureException of invalid_structure_exception
+    | `PipelineNameInUseException of pipeline_name_in_use_exception
+    | `WebhookNotFoundException of webhook_not_found_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `ActionTypeNotFoundException of action_type_not_found_exception
+    | `PipelineVersionNotFoundException of pipeline_version_not_found_exception
+    | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+    | `InvalidJobException of invalid_job_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ActionExecutionNotFoundException of action_execution_not_found_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ConcurrentPipelineExecutionsLimitExceededException of
+      concurrent_pipeline_executions_limit_exceeded_exception
+    | `ConditionNotOverridableException of condition_not_overridable_exception
+    | `ConflictException of conflict_exception
+    | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
+    | `ActionNotFoundException of action_not_found_exception
+    | `ApprovalAlreadyCompletedException of approval_already_completed_exception
+    | `InvalidApprovalTokenException of invalid_approval_token_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `OutputVariablesSizeExceededException of output_variables_size_exceeded_exception
+    | `InvalidWebhookAuthenticationParametersException of
+      invalid_webhook_authentication_parameters_exception
+    | `InvalidWebhookFilterPatternException of invalid_webhook_filter_pattern_exception
+    | `StageNotRetryableException of stage_not_retryable_exception
+    | `PipelineExecutionOutdatedException of pipeline_execution_outdated_exception
+    | `UnableToRollbackStageException of unable_to_rollback_stage_exception
+    | `DuplicatedStopRequestException of duplicated_stop_request_exception
+    | `PipelineExecutionNotStoppableException of pipeline_execution_not_stoppable_exception
+    | `RequestFailedException of request_failed_exception ]
+
   let error_to_string = function
     | `InvalidNonceException _ -> "com.amazonaws.codepipeline#InvalidNonceException"
     | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
     | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
+    | `InvalidClientTokenException _ -> "com.amazonaws.codepipeline#InvalidClientTokenException"
+    | `ConcurrentModificationException _ ->
+        "com.amazonaws.codepipeline#ConcurrentModificationException"
+    | `InvalidTagsException _ -> "com.amazonaws.codepipeline#InvalidTagsException"
+    | `LimitExceededException _ -> "com.amazonaws.codepipeline#LimitExceededException"
+    | `TooManyTagsException _ -> "com.amazonaws.codepipeline#TooManyTagsException"
+    | `InvalidActionDeclarationException _ ->
+        "com.amazonaws.codepipeline#InvalidActionDeclarationException"
+    | `InvalidBlockerDeclarationException _ ->
+        "com.amazonaws.codepipeline#InvalidBlockerDeclarationException"
+    | `InvalidStageDeclarationException _ ->
+        "com.amazonaws.codepipeline#InvalidStageDeclarationException"
+    | `InvalidStructureException _ -> "com.amazonaws.codepipeline#InvalidStructureException"
+    | `PipelineNameInUseException _ -> "com.amazonaws.codepipeline#PipelineNameInUseException"
+    | `WebhookNotFoundException _ -> "com.amazonaws.codepipeline#WebhookNotFoundException"
+    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
+    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
+    | `ActionTypeNotFoundException _ -> "com.amazonaws.codepipeline#ActionTypeNotFoundException"
+    | `PipelineVersionNotFoundException _ ->
+        "com.amazonaws.codepipeline#PipelineVersionNotFoundException"
+    | `PipelineExecutionNotFoundException _ ->
+        "com.amazonaws.codepipeline#PipelineExecutionNotFoundException"
+    | `InvalidJobException _ -> "com.amazonaws.codepipeline#InvalidJobException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
+    | `ActionExecutionNotFoundException _ ->
+        "com.amazonaws.codepipeline#ActionExecutionNotFoundException"
+    | `InvalidArnException _ -> "com.amazonaws.codepipeline#InvalidArnException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.codepipeline#ResourceNotFoundException"
+    | `ConcurrentPipelineExecutionsLimitExceededException _ ->
+        "com.amazonaws.codepipeline#ConcurrentPipelineExecutionsLimitExceededException"
+    | `ConditionNotOverridableException _ ->
+        "com.amazonaws.codepipeline#ConditionNotOverridableException"
+    | `ConflictException _ -> "com.amazonaws.codepipeline#ConflictException"
+    | `NotLatestPipelineExecutionException _ ->
+        "com.amazonaws.codepipeline#NotLatestPipelineExecutionException"
+    | `ActionNotFoundException _ -> "com.amazonaws.codepipeline#ActionNotFoundException"
+    | `ApprovalAlreadyCompletedException _ ->
+        "com.amazonaws.codepipeline#ApprovalAlreadyCompletedException"
+    | `InvalidApprovalTokenException _ -> "com.amazonaws.codepipeline#InvalidApprovalTokenException"
+    | `InvalidJobStateException _ -> "com.amazonaws.codepipeline#InvalidJobStateException"
+    | `OutputVariablesSizeExceededException _ ->
+        "com.amazonaws.codepipeline#OutputVariablesSizeExceededException"
+    | `InvalidWebhookAuthenticationParametersException _ ->
+        "com.amazonaws.codepipeline#InvalidWebhookAuthenticationParametersException"
+    | `InvalidWebhookFilterPatternException _ ->
+        "com.amazonaws.codepipeline#InvalidWebhookFilterPatternException"
+    | `StageNotRetryableException _ -> "com.amazonaws.codepipeline#StageNotRetryableException"
+    | `PipelineExecutionOutdatedException _ ->
+        "com.amazonaws.codepipeline#PipelineExecutionOutdatedException"
+    | `UnableToRollbackStageException _ ->
+        "com.amazonaws.codepipeline#UnableToRollbackStageException"
+    | `DuplicatedStopRequestException _ ->
+        "com.amazonaws.codepipeline#DuplicatedStopRequestException"
+    | `PipelineExecutionNotStoppableException _ ->
+        "com.amazonaws.codepipeline#PipelineExecutionNotStoppableException"
+    | `RequestFailedException _ -> "com.amazonaws.codepipeline#RequestFailedException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -16,10 +118,135 @@ module AcknowledgeJob = struct
           `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "InvalidClientTokenException" ->
+          `InvalidClientTokenException
+            (Json_deserializers.invalid_client_token_exception_of_yojson tree path)
+      | _, "ConcurrentModificationException" ->
+          `ConcurrentModificationException
+            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
+      | _, "InvalidTagsException" ->
+          `InvalidTagsException (Json_deserializers.invalid_tags_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "InvalidActionDeclarationException" ->
+          `InvalidActionDeclarationException
+            (Json_deserializers.invalid_action_declaration_exception_of_yojson tree path)
+      | _, "InvalidBlockerDeclarationException" ->
+          `InvalidBlockerDeclarationException
+            (Json_deserializers.invalid_blocker_declaration_exception_of_yojson tree path)
+      | _, "InvalidStageDeclarationException" ->
+          `InvalidStageDeclarationException
+            (Json_deserializers.invalid_stage_declaration_exception_of_yojson tree path)
+      | _, "InvalidStructureException" ->
+          `InvalidStructureException
+            (Json_deserializers.invalid_structure_exception_of_yojson tree path)
+      | _, "PipelineNameInUseException" ->
+          `PipelineNameInUseException
+            (Json_deserializers.pipeline_name_in_use_exception_of_yojson tree path)
+      | _, "WebhookNotFoundException" ->
+          `WebhookNotFoundException
+            (Json_deserializers.webhook_not_found_exception_of_yojson tree path)
+      | _, "PipelineNotFoundException" ->
+          `PipelineNotFoundException
+            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
+      | _, "StageNotFoundException" ->
+          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
+      | _, "ActionTypeNotFoundException" ->
+          `ActionTypeNotFoundException
+            (Json_deserializers.action_type_not_found_exception_of_yojson tree path)
+      | _, "PipelineVersionNotFoundException" ->
+          `PipelineVersionNotFoundException
+            (Json_deserializers.pipeline_version_not_found_exception_of_yojson tree path)
+      | _, "PipelineExecutionNotFoundException" ->
+          `PipelineExecutionNotFoundException
+            (Json_deserializers.pipeline_execution_not_found_exception_of_yojson tree path)
+      | _, "InvalidJobException" ->
+          `InvalidJobException (Json_deserializers.invalid_job_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "ActionExecutionNotFoundException" ->
+          `ActionExecutionNotFoundException
+            (Json_deserializers.action_execution_not_found_exception_of_yojson tree path)
+      | _, "InvalidArnException" ->
+          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ConcurrentPipelineExecutionsLimitExceededException" ->
+          `ConcurrentPipelineExecutionsLimitExceededException
+            (Json_deserializers.concurrent_pipeline_executions_limit_exceeded_exception_of_yojson
+               tree path)
+      | _, "ConditionNotOverridableException" ->
+          `ConditionNotOverridableException
+            (Json_deserializers.condition_not_overridable_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "NotLatestPipelineExecutionException" ->
+          `NotLatestPipelineExecutionException
+            (Json_deserializers.not_latest_pipeline_execution_exception_of_yojson tree path)
+      | _, "ActionNotFoundException" ->
+          `ActionNotFoundException
+            (Json_deserializers.action_not_found_exception_of_yojson tree path)
+      | _, "ApprovalAlreadyCompletedException" ->
+          `ApprovalAlreadyCompletedException
+            (Json_deserializers.approval_already_completed_exception_of_yojson tree path)
+      | _, "InvalidApprovalTokenException" ->
+          `InvalidApprovalTokenException
+            (Json_deserializers.invalid_approval_token_exception_of_yojson tree path)
+      | _, "InvalidJobStateException" ->
+          `InvalidJobStateException
+            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
+      | _, "OutputVariablesSizeExceededException" ->
+          `OutputVariablesSizeExceededException
+            (Json_deserializers.output_variables_size_exceeded_exception_of_yojson tree path)
+      | _, "InvalidWebhookAuthenticationParametersException" ->
+          `InvalidWebhookAuthenticationParametersException
+            (Json_deserializers.invalid_webhook_authentication_parameters_exception_of_yojson tree
+               path)
+      | _, "InvalidWebhookFilterPatternException" ->
+          `InvalidWebhookFilterPatternException
+            (Json_deserializers.invalid_webhook_filter_pattern_exception_of_yojson tree path)
+      | _, "StageNotRetryableException" ->
+          `StageNotRetryableException
+            (Json_deserializers.stage_not_retryable_exception_of_yojson tree path)
+      | _, "PipelineExecutionOutdatedException" ->
+          `PipelineExecutionOutdatedException
+            (Json_deserializers.pipeline_execution_outdated_exception_of_yojson tree path)
+      | _, "UnableToRollbackStageException" ->
+          `UnableToRollbackStageException
+            (Json_deserializers.unable_to_rollback_stage_exception_of_yojson tree path)
+      | _, "DuplicatedStopRequestException" ->
+          `DuplicatedStopRequestException
+            (Json_deserializers.duplicated_stop_request_exception_of_yojson tree path)
+      | _, "PipelineExecutionNotStoppableException" ->
+          `PipelineExecutionNotStoppableException
+            (Json_deserializers.pipeline_execution_not_stoppable_exception_of_yojson tree path)
+      | _, "RequestFailedException" ->
+          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcknowledgeJob = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNonceException of invalid_nonce_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -37,28 +264,21 @@ module AcknowledgeJob = struct
 end
 
 module AcknowledgeThirdPartyJob = struct
-  let error_to_string = function
-    | `InvalidClientTokenException _ -> "com.amazonaws.codepipeline#InvalidClientTokenException"
-    | `InvalidNonceException _ -> "com.amazonaws.codepipeline#InvalidNonceException"
-    | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidClientTokenException of invalid_client_token_exception
+    | `InvalidNonceException of invalid_nonce_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidClientTokenException" ->
-          `InvalidClientTokenException
-            (Json_deserializers.invalid_client_token_exception_of_yojson tree path)
-      | _, "InvalidNonceException" ->
-          `InvalidNonceException (Json_deserializers.invalid_nonce_exception_of_yojson tree path)
-      | _, "JobNotFoundException" ->
-          `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -77,32 +297,22 @@ module AcknowledgeThirdPartyJob = struct
 end
 
 module CreateCustomActionType = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `InvalidTagsException _ -> "com.amazonaws.codepipeline#InvalidTagsException"
-    | `LimitExceededException _ -> "com.amazonaws.codepipeline#LimitExceededException"
-    | `TooManyTagsException _ -> "com.amazonaws.codepipeline#TooManyTagsException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidTagsException of invalid_tags_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidTagsException" ->
-          `InvalidTagsException (Json_deserializers.invalid_tags_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -121,55 +331,27 @@ module CreateCustomActionType = struct
 end
 
 module CreatePipeline = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `InvalidActionDeclarationException _ ->
-        "com.amazonaws.codepipeline#InvalidActionDeclarationException"
-    | `InvalidBlockerDeclarationException _ ->
-        "com.amazonaws.codepipeline#InvalidBlockerDeclarationException"
-    | `InvalidStageDeclarationException _ ->
-        "com.amazonaws.codepipeline#InvalidStageDeclarationException"
-    | `InvalidStructureException _ -> "com.amazonaws.codepipeline#InvalidStructureException"
-    | `InvalidTagsException _ -> "com.amazonaws.codepipeline#InvalidTagsException"
-    | `LimitExceededException _ -> "com.amazonaws.codepipeline#LimitExceededException"
-    | `PipelineNameInUseException _ -> "com.amazonaws.codepipeline#PipelineNameInUseException"
-    | `TooManyTagsException _ -> "com.amazonaws.codepipeline#TooManyTagsException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidActionDeclarationException of invalid_action_declaration_exception
+    | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
+    | `InvalidStageDeclarationException of invalid_stage_declaration_exception
+    | `InvalidStructureException of invalid_structure_exception
+    | `InvalidTagsException of invalid_tags_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PipelineNameInUseException of pipeline_name_in_use_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidActionDeclarationException" ->
-          `InvalidActionDeclarationException
-            (Json_deserializers.invalid_action_declaration_exception_of_yojson tree path)
-      | _, "InvalidBlockerDeclarationException" ->
-          `InvalidBlockerDeclarationException
-            (Json_deserializers.invalid_blocker_declaration_exception_of_yojson tree path)
-      | _, "InvalidStageDeclarationException" ->
-          `InvalidStageDeclarationException
-            (Json_deserializers.invalid_stage_declaration_exception_of_yojson tree path)
-      | _, "InvalidStructureException" ->
-          `InvalidStructureException
-            (Json_deserializers.invalid_structure_exception_of_yojson tree path)
-      | _, "InvalidTagsException" ->
-          `InvalidTagsException (Json_deserializers.invalid_tags_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "PipelineNameInUseException" ->
-          `PipelineNameInUseException
-            (Json_deserializers.pipeline_name_in_use_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -187,23 +369,19 @@ module CreatePipeline = struct
 end
 
 module DeleteCustomActionType = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -222,23 +400,19 @@ module DeleteCustomActionType = struct
 end
 
 module DeletePipeline = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -257,23 +431,19 @@ module DeletePipeline = struct
 end
 
 module DeleteWebhook = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -291,22 +461,19 @@ module DeleteWebhook = struct
 end
 
 module DeregisterWebhookWithThirdParty = struct
-  let error_to_string = function
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | `WebhookNotFoundException _ -> "com.amazonaws.codepipeline#WebhookNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ValidationException of validation_exception
+    | `WebhookNotFoundException of webhook_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _, "WebhookNotFoundException" ->
-          `WebhookNotFoundException
-            (Json_deserializers.webhook_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -325,25 +492,20 @@ module DeregisterWebhookWithThirdParty = struct
 end
 
 module DisableStageTransition = struct
-  let error_to_string = function
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "StageNotFoundException" ->
-          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -362,25 +524,20 @@ module DisableStageTransition = struct
 end
 
 module EnableStageTransition = struct
-  let error_to_string = function
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "StageNotFoundException" ->
-          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -399,22 +556,19 @@ module EnableStageTransition = struct
 end
 
 module GetActionType = struct
-  let error_to_string = function
-    | `ActionTypeNotFoundException _ -> "com.amazonaws.codepipeline#ActionTypeNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActionTypeNotFoundException of action_type_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActionTypeNotFoundException" ->
-          `ActionTypeNotFoundException
-            (Json_deserializers.action_type_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -432,21 +586,19 @@ module GetActionType = struct
 end
 
 module GetJobDetails = struct
-  let error_to_string = function
-    | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "JobNotFoundException" ->
-          `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -464,27 +616,20 @@ module GetJobDetails = struct
 end
 
 module GetPipeline = struct
-  let error_to_string = function
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `PipelineVersionNotFoundException _ ->
-        "com.amazonaws.codepipeline#PipelineVersionNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `PipelineVersionNotFoundException of pipeline_version_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "PipelineVersionNotFoundException" ->
-          `PipelineVersionNotFoundException
-            (Json_deserializers.pipeline_version_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -502,27 +647,20 @@ module GetPipeline = struct
 end
 
 module GetPipelineExecution = struct
-  let error_to_string = function
-    | `PipelineExecutionNotFoundException _ ->
-        "com.amazonaws.codepipeline#PipelineExecutionNotFoundException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "PipelineExecutionNotFoundException" ->
-          `PipelineExecutionNotFoundException
-            (Json_deserializers.pipeline_execution_not_found_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -541,22 +679,19 @@ module GetPipelineExecution = struct
 end
 
 module GetPipelineState = struct
-  let error_to_string = function
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -575,28 +710,21 @@ module GetPipelineState = struct
 end
 
 module GetThirdPartyJobDetails = struct
-  let error_to_string = function
-    | `InvalidClientTokenException _ -> "com.amazonaws.codepipeline#InvalidClientTokenException"
-    | `InvalidJobException _ -> "com.amazonaws.codepipeline#InvalidJobException"
-    | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidClientTokenException of invalid_client_token_exception
+    | `InvalidJobException of invalid_job_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidClientTokenException" ->
-          `InvalidClientTokenException
-            (Json_deserializers.invalid_client_token_exception_of_yojson tree path)
-      | _, "InvalidJobException" ->
-          `InvalidJobException (Json_deserializers.invalid_job_exception_of_yojson tree path)
-      | _, "JobNotFoundException" ->
-          `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -615,31 +743,21 @@ module GetThirdPartyJobDetails = struct
 end
 
 module ListActionExecutions = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `PipelineExecutionNotFoundException _ ->
-        "com.amazonaws.codepipeline#PipelineExecutionNotFoundException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "PipelineExecutionNotFoundException" ->
-          `PipelineExecutionNotFoundException
-            (Json_deserializers.pipeline_execution_not_found_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -676,22 +794,19 @@ module ListActionExecutions = struct
 end
 
 module ListActionTypes = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -727,31 +842,21 @@ module ListActionTypes = struct
 end
 
 module ListDeployActionExecutionTargets = struct
-  let error_to_string = function
-    | `ActionExecutionNotFoundException _ ->
-        "com.amazonaws.codepipeline#ActionExecutionNotFoundException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActionExecutionNotFoundException of action_execution_not_found_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActionExecutionNotFoundException" ->
-          `ActionExecutionNotFoundException
-            (Json_deserializers.action_execution_not_found_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -790,26 +895,20 @@ module ListDeployActionExecutionTargets = struct
 end
 
 module ListPipelineExecutions = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -846,22 +945,19 @@ module ListPipelineExecutions = struct
 end
 
 module ListPipelines = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -896,31 +992,21 @@ module ListPipelines = struct
 end
 
 module ListRuleExecutions = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `PipelineExecutionNotFoundException _ ->
-        "com.amazonaws.codepipeline#PipelineExecutionNotFoundException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "PipelineExecutionNotFoundException" ->
-          `PipelineExecutionNotFoundException
-            (Json_deserializers.pipeline_execution_not_found_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -957,22 +1043,19 @@ module ListRuleExecutions = struct
 end
 
 module ListRuleTypes = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -990,29 +1073,21 @@ module ListRuleTypes = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.codepipeline#InvalidArnException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codepipeline#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1049,22 +1124,19 @@ module ListTagsForResource = struct
 end
 
 module ListWebhooks = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.codepipeline#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1099,44 +1171,25 @@ module ListWebhooks = struct
 end
 
 module OverrideStageCondition = struct
-  let error_to_string = function
-    | `ConcurrentPipelineExecutionsLimitExceededException _ ->
-        "com.amazonaws.codepipeline#ConcurrentPipelineExecutionsLimitExceededException"
-    | `ConditionNotOverridableException _ ->
-        "com.amazonaws.codepipeline#ConditionNotOverridableException"
-    | `ConflictException _ -> "com.amazonaws.codepipeline#ConflictException"
-    | `NotLatestPipelineExecutionException _ ->
-        "com.amazonaws.codepipeline#NotLatestPipelineExecutionException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentPipelineExecutionsLimitExceededException of
+      concurrent_pipeline_executions_limit_exceeded_exception
+    | `ConditionNotOverridableException of condition_not_overridable_exception
+    | `ConflictException of conflict_exception
+    | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentPipelineExecutionsLimitExceededException" ->
-          `ConcurrentPipelineExecutionsLimitExceededException
-            (Json_deserializers.concurrent_pipeline_executions_limit_exceeded_exception_of_yojson
-               tree path)
-      | _, "ConditionNotOverridableException" ->
-          `ConditionNotOverridableException
-            (Json_deserializers.condition_not_overridable_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "NotLatestPipelineExecutionException" ->
-          `NotLatestPipelineExecutionException
-            (Json_deserializers.not_latest_pipeline_execution_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "StageNotFoundException" ->
-          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1155,22 +1208,19 @@ module OverrideStageCondition = struct
 end
 
 module PollForJobs = struct
-  let error_to_string = function
-    | `ActionTypeNotFoundException _ -> "com.amazonaws.codepipeline#ActionTypeNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActionTypeNotFoundException of action_type_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActionTypeNotFoundException" ->
-          `ActionTypeNotFoundException
-            (Json_deserializers.action_type_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1188,22 +1238,19 @@ module PollForJobs = struct
 end
 
 module PollForThirdPartyJobs = struct
-  let error_to_string = function
-    | `ActionTypeNotFoundException _ -> "com.amazonaws.codepipeline#ActionTypeNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActionTypeNotFoundException of action_type_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActionTypeNotFoundException" ->
-          `ActionTypeNotFoundException
-            (Json_deserializers.action_type_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1222,35 +1269,23 @@ module PollForThirdPartyJobs = struct
 end
 
 module PutActionRevision = struct
-  let error_to_string = function
-    | `ActionNotFoundException _ -> "com.amazonaws.codepipeline#ActionNotFoundException"
-    | `ConcurrentPipelineExecutionsLimitExceededException _ ->
-        "com.amazonaws.codepipeline#ConcurrentPipelineExecutionsLimitExceededException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActionNotFoundException of action_not_found_exception
+    | `ConcurrentPipelineExecutionsLimitExceededException of
+      concurrent_pipeline_executions_limit_exceeded_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActionNotFoundException" ->
-          `ActionNotFoundException
-            (Json_deserializers.action_not_found_exception_of_yojson tree path)
-      | _, "ConcurrentPipelineExecutionsLimitExceededException" ->
-          `ConcurrentPipelineExecutionsLimitExceededException
-            (Json_deserializers.concurrent_pipeline_executions_limit_exceeded_exception_of_yojson
-               tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "StageNotFoundException" ->
-          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1269,38 +1304,23 @@ module PutActionRevision = struct
 end
 
 module PutApprovalResult = struct
-  let error_to_string = function
-    | `ActionNotFoundException _ -> "com.amazonaws.codepipeline#ActionNotFoundException"
-    | `ApprovalAlreadyCompletedException _ ->
-        "com.amazonaws.codepipeline#ApprovalAlreadyCompletedException"
-    | `InvalidApprovalTokenException _ -> "com.amazonaws.codepipeline#InvalidApprovalTokenException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActionNotFoundException of action_not_found_exception
+    | `ApprovalAlreadyCompletedException of approval_already_completed_exception
+    | `InvalidApprovalTokenException of invalid_approval_token_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActionNotFoundException" ->
-          `ActionNotFoundException
-            (Json_deserializers.action_not_found_exception_of_yojson tree path)
-      | _, "ApprovalAlreadyCompletedException" ->
-          `ApprovalAlreadyCompletedException
-            (Json_deserializers.approval_already_completed_exception_of_yojson tree path)
-      | _, "InvalidApprovalTokenException" ->
-          `InvalidApprovalTokenException
-            (Json_deserializers.invalid_approval_token_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "StageNotFoundException" ->
-          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1319,25 +1339,20 @@ module PutApprovalResult = struct
 end
 
 module PutJobFailureResult = struct
-  let error_to_string = function
-    | `InvalidJobStateException _ -> "com.amazonaws.codepipeline#InvalidJobStateException"
-    | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "JobNotFoundException" ->
-          `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1356,30 +1371,21 @@ module PutJobFailureResult = struct
 end
 
 module PutJobSuccessResult = struct
-  let error_to_string = function
-    | `InvalidJobStateException _ -> "com.amazonaws.codepipeline#InvalidJobStateException"
-    | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
-    | `OutputVariablesSizeExceededException _ ->
-        "com.amazonaws.codepipeline#OutputVariablesSizeExceededException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `OutputVariablesSizeExceededException of output_variables_size_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "JobNotFoundException" ->
-          `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
-      | _, "OutputVariablesSizeExceededException" ->
-          `OutputVariablesSizeExceededException
-            (Json_deserializers.output_variables_size_exceeded_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1398,29 +1404,21 @@ module PutJobSuccessResult = struct
 end
 
 module PutThirdPartyJobFailureResult = struct
-  let error_to_string = function
-    | `InvalidClientTokenException _ -> "com.amazonaws.codepipeline#InvalidClientTokenException"
-    | `InvalidJobStateException _ -> "com.amazonaws.codepipeline#InvalidJobStateException"
-    | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidClientTokenException of invalid_client_token_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidClientTokenException" ->
-          `InvalidClientTokenException
-            (Json_deserializers.invalid_client_token_exception_of_yojson tree path)
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "JobNotFoundException" ->
-          `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1439,29 +1437,21 @@ module PutThirdPartyJobFailureResult = struct
 end
 
 module PutThirdPartyJobSuccessResult = struct
-  let error_to_string = function
-    | `InvalidClientTokenException _ -> "com.amazonaws.codepipeline#InvalidClientTokenException"
-    | `InvalidJobStateException _ -> "com.amazonaws.codepipeline#InvalidJobStateException"
-    | `JobNotFoundException _ -> "com.amazonaws.codepipeline#JobNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidClientTokenException of invalid_client_token_exception
+    | `InvalidJobStateException of invalid_job_state_exception
+    | `JobNotFoundException of job_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidClientTokenException" ->
-          `InvalidClientTokenException
-            (Json_deserializers.invalid_client_token_exception_of_yojson tree path)
-      | _, "InvalidJobStateException" ->
-          `InvalidJobStateException
-            (Json_deserializers.invalid_job_state_exception_of_yojson tree path)
-      | _, "JobNotFoundException" ->
-          `JobNotFoundException (Json_deserializers.job_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1480,47 +1470,26 @@ module PutThirdPartyJobSuccessResult = struct
 end
 
 module PutWebhook = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `InvalidTagsException _ -> "com.amazonaws.codepipeline#InvalidTagsException"
-    | `InvalidWebhookAuthenticationParametersException _ ->
-        "com.amazonaws.codepipeline#InvalidWebhookAuthenticationParametersException"
-    | `InvalidWebhookFilterPatternException _ ->
-        "com.amazonaws.codepipeline#InvalidWebhookFilterPatternException"
-    | `LimitExceededException _ -> "com.amazonaws.codepipeline#LimitExceededException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.codepipeline#TooManyTagsException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidTagsException of invalid_tags_exception
+    | `InvalidWebhookAuthenticationParametersException of
+      invalid_webhook_authentication_parameters_exception
+    | `InvalidWebhookFilterPatternException of invalid_webhook_filter_pattern_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidTagsException" ->
-          `InvalidTagsException (Json_deserializers.invalid_tags_exception_of_yojson tree path)
-      | _, "InvalidWebhookAuthenticationParametersException" ->
-          `InvalidWebhookAuthenticationParametersException
-            (Json_deserializers.invalid_webhook_authentication_parameters_exception_of_yojson tree
-               path)
-      | _, "InvalidWebhookFilterPatternException" ->
-          `InvalidWebhookFilterPatternException
-            (Json_deserializers.invalid_webhook_filter_pattern_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1538,22 +1507,19 @@ module PutWebhook = struct
 end
 
 module RegisterWebhookWithThirdParty = struct
-  let error_to_string = function
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | `WebhookNotFoundException _ -> "com.amazonaws.codepipeline#WebhookNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ValidationException of validation_exception
+    | `WebhookNotFoundException of webhook_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _, "WebhookNotFoundException" ->
-          `WebhookNotFoundException
-            (Json_deserializers.webhook_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1572,43 +1538,25 @@ module RegisterWebhookWithThirdParty = struct
 end
 
 module RetryStageExecution = struct
-  let error_to_string = function
-    | `ConcurrentPipelineExecutionsLimitExceededException _ ->
-        "com.amazonaws.codepipeline#ConcurrentPipelineExecutionsLimitExceededException"
-    | `ConflictException _ -> "com.amazonaws.codepipeline#ConflictException"
-    | `NotLatestPipelineExecutionException _ ->
-        "com.amazonaws.codepipeline#NotLatestPipelineExecutionException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
-    | `StageNotRetryableException _ -> "com.amazonaws.codepipeline#StageNotRetryableException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentPipelineExecutionsLimitExceededException of
+      concurrent_pipeline_executions_limit_exceeded_exception
+    | `ConflictException of conflict_exception
+    | `NotLatestPipelineExecutionException of not_latest_pipeline_execution_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `StageNotRetryableException of stage_not_retryable_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentPipelineExecutionsLimitExceededException" ->
-          `ConcurrentPipelineExecutionsLimitExceededException
-            (Json_deserializers.concurrent_pipeline_executions_limit_exceeded_exception_of_yojson
-               tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "NotLatestPipelineExecutionException" ->
-          `NotLatestPipelineExecutionException
-            (Json_deserializers.not_latest_pipeline_execution_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "StageNotFoundException" ->
-          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
-      | _, "StageNotRetryableException" ->
-          `StageNotRetryableException
-            (Json_deserializers.stage_not_retryable_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1627,43 +1575,24 @@ module RetryStageExecution = struct
 end
 
 module RollbackStage = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.codepipeline#ConflictException"
-    | `PipelineExecutionNotFoundException _ ->
-        "com.amazonaws.codepipeline#PipelineExecutionNotFoundException"
-    | `PipelineExecutionOutdatedException _ ->
-        "com.amazonaws.codepipeline#PipelineExecutionOutdatedException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `StageNotFoundException _ -> "com.amazonaws.codepipeline#StageNotFoundException"
-    | `UnableToRollbackStageException _ ->
-        "com.amazonaws.codepipeline#UnableToRollbackStageException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+    | `PipelineExecutionOutdatedException of pipeline_execution_outdated_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `StageNotFoundException of stage_not_found_exception
+    | `UnableToRollbackStageException of unable_to_rollback_stage_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "PipelineExecutionNotFoundException" ->
-          `PipelineExecutionNotFoundException
-            (Json_deserializers.pipeline_execution_not_found_exception_of_yojson tree path)
-      | _, "PipelineExecutionOutdatedException" ->
-          `PipelineExecutionOutdatedException
-            (Json_deserializers.pipeline_execution_outdated_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "StageNotFoundException" ->
-          `StageNotFoundException (Json_deserializers.stage_not_found_exception_of_yojson tree path)
-      | _, "UnableToRollbackStageException" ->
-          `UnableToRollbackStageException
-            (Json_deserializers.unable_to_rollback_stage_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1681,31 +1610,22 @@ module RollbackStage = struct
 end
 
 module StartPipelineExecution = struct
-  let error_to_string = function
-    | `ConcurrentPipelineExecutionsLimitExceededException _ ->
-        "com.amazonaws.codepipeline#ConcurrentPipelineExecutionsLimitExceededException"
-    | `ConflictException _ -> "com.amazonaws.codepipeline#ConflictException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentPipelineExecutionsLimitExceededException of
+      concurrent_pipeline_executions_limit_exceeded_exception
+    | `ConflictException of conflict_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentPipelineExecutionsLimitExceededException" ->
-          `ConcurrentPipelineExecutionsLimitExceededException
-            (Json_deserializers.concurrent_pipeline_executions_limit_exceeded_exception_of_yojson
-               tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1724,35 +1644,22 @@ module StartPipelineExecution = struct
 end
 
 module StopPipelineExecution = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.codepipeline#ConflictException"
-    | `DuplicatedStopRequestException _ ->
-        "com.amazonaws.codepipeline#DuplicatedStopRequestException"
-    | `PipelineExecutionNotStoppableException _ ->
-        "com.amazonaws.codepipeline#PipelineExecutionNotStoppableException"
-    | `PipelineNotFoundException _ -> "com.amazonaws.codepipeline#PipelineNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DuplicatedStopRequestException of duplicated_stop_request_exception
+    | `PipelineExecutionNotStoppableException of pipeline_execution_not_stoppable_exception
+    | `PipelineNotFoundException of pipeline_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "DuplicatedStopRequestException" ->
-          `DuplicatedStopRequestException
-            (Json_deserializers.duplicated_stop_request_exception_of_yojson tree path)
-      | _, "PipelineExecutionNotStoppableException" ->
-          `PipelineExecutionNotStoppableException
-            (Json_deserializers.pipeline_execution_not_stoppable_exception_of_yojson tree path)
-      | _, "PipelineNotFoundException" ->
-          `PipelineNotFoundException
-            (Json_deserializers.pipeline_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1771,36 +1678,23 @@ module StopPipelineExecution = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `InvalidArnException _ -> "com.amazonaws.codepipeline#InvalidArnException"
-    | `InvalidTagsException _ -> "com.amazonaws.codepipeline#InvalidTagsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codepipeline#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.codepipeline#TooManyTagsException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidTagsException of invalid_tags_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidTagsException" ->
-          `InvalidTagsException (Json_deserializers.invalid_tags_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1818,33 +1712,22 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.codepipeline#ConcurrentModificationException"
-    | `InvalidArnException _ -> "com.amazonaws.codepipeline#InvalidArnException"
-    | `InvalidTagsException _ -> "com.amazonaws.codepipeline#InvalidTagsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.codepipeline#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidTagsException of invalid_tags_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidTagsException" ->
-          `InvalidTagsException (Json_deserializers.invalid_tags_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1862,25 +1745,20 @@ module UntagResource = struct
 end
 
 module UpdateActionType = struct
-  let error_to_string = function
-    | `ActionTypeNotFoundException _ -> "com.amazonaws.codepipeline#ActionTypeNotFoundException"
-    | `RequestFailedException _ -> "com.amazonaws.codepipeline#RequestFailedException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActionTypeNotFoundException of action_type_not_found_exception
+    | `RequestFailedException of request_failed_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActionTypeNotFoundException" ->
-          `ActionTypeNotFoundException
-            (Json_deserializers.action_type_not_found_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1899,40 +1777,23 @@ module UpdateActionType = struct
 end
 
 module UpdatePipeline = struct
-  let error_to_string = function
-    | `InvalidActionDeclarationException _ ->
-        "com.amazonaws.codepipeline#InvalidActionDeclarationException"
-    | `InvalidBlockerDeclarationException _ ->
-        "com.amazonaws.codepipeline#InvalidBlockerDeclarationException"
-    | `InvalidStageDeclarationException _ ->
-        "com.amazonaws.codepipeline#InvalidStageDeclarationException"
-    | `InvalidStructureException _ -> "com.amazonaws.codepipeline#InvalidStructureException"
-    | `LimitExceededException _ -> "com.amazonaws.codepipeline#LimitExceededException"
-    | `ValidationException _ -> "com.amazonaws.codepipeline#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidActionDeclarationException of invalid_action_declaration_exception
+    | `InvalidBlockerDeclarationException of invalid_blocker_declaration_exception
+    | `InvalidStageDeclarationException of invalid_stage_declaration_exception
+    | `InvalidStructureException of invalid_structure_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidActionDeclarationException" ->
-          `InvalidActionDeclarationException
-            (Json_deserializers.invalid_action_declaration_exception_of_yojson tree path)
-      | _, "InvalidBlockerDeclarationException" ->
-          `InvalidBlockerDeclarationException
-            (Json_deserializers.invalid_blocker_declaration_exception_of_yojson tree path)
-      | _, "InvalidStageDeclarationException" ->
-          `InvalidStageDeclarationException
-            (Json_deserializers.invalid_stage_declaration_exception_of_yojson tree path)
-      | _, "InvalidStructureException" ->
-          `InvalidStructureException
-            (Json_deserializers.invalid_structure_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

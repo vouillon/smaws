@@ -1,7 +1,16 @@
 open Types
 open Service_metadata
 
-module DescribeReportCreation = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception
+    | `PaginationTokenExpiredException of pagination_token_expired_exception
+    | `ConcurrentModificationException of concurrent_modification_exception ]
+
   let error_to_string = function
     | `ConstraintViolationException _ ->
         "com.amazonaws.resourcegroupstaggingapi#ConstraintViolationException"
@@ -10,6 +19,10 @@ module DescribeReportCreation = struct
     | `InvalidParameterException _ ->
         "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
     | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
+    | `PaginationTokenExpiredException _ ->
+        "com.amazonaws.resourcegroupstaggingapi#PaginationTokenExpiredException"
+    | `ConcurrentModificationException _ ->
+        "com.amazonaws.resourcegroupstaggingapi#ConcurrentModificationException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -25,10 +38,34 @@ module DescribeReportCreation = struct
             (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
       | _, "ThrottledException" ->
           `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
+      | _, "PaginationTokenExpiredException" ->
+          `PaginationTokenExpiredException
+            (Json_deserializers.pagination_token_expired_exception_of_yojson tree path)
+      | _, "ConcurrentModificationException" ->
+          `ConcurrentModificationException
+            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DescribeReportCreation = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -47,33 +84,21 @@ module DescribeReportCreation = struct
 end
 
 module GetComplianceSummary = struct
-  let error_to_string = function
-    | `ConstraintViolationException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#ConstraintViolationException"
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -110,33 +135,21 @@ module GetComplianceSummary = struct
 end
 
 module GetResources = struct
-  let error_to_string = function
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `PaginationTokenExpiredException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#PaginationTokenExpiredException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PaginationTokenExpiredException of pagination_token_expired_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PaginationTokenExpiredException" ->
-          `PaginationTokenExpiredException
-            (Json_deserializers.pagination_token_expired_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -171,33 +184,21 @@ module GetResources = struct
 end
 
 module GetTagKeys = struct
-  let error_to_string = function
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `PaginationTokenExpiredException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#PaginationTokenExpiredException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PaginationTokenExpiredException of pagination_token_expired_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PaginationTokenExpiredException" ->
-          `PaginationTokenExpiredException
-            (Json_deserializers.pagination_token_expired_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -232,33 +233,21 @@ module GetTagKeys = struct
 end
 
 module GetTagValues = struct
-  let error_to_string = function
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `PaginationTokenExpiredException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#PaginationTokenExpiredException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PaginationTokenExpiredException of pagination_token_expired_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PaginationTokenExpiredException" ->
-          `PaginationTokenExpiredException
-            (Json_deserializers.pagination_token_expired_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -293,33 +282,21 @@ module GetTagValues = struct
 end
 
 module ListRequiredTags = struct
-  let error_to_string = function
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `PaginationTokenExpiredException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#PaginationTokenExpiredException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PaginationTokenExpiredException of pagination_token_expired_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PaginationTokenExpiredException" ->
-          `PaginationTokenExpiredException
-            (Json_deserializers.pagination_token_expired_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -356,38 +333,22 @@ module ListRequiredTags = struct
 end
 
 module StartReportCreation = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#ConcurrentModificationException"
-    | `ConstraintViolationException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#ConstraintViolationException"
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ConstraintViolationException of constraint_violation_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ConstraintViolationException" ->
-          `ConstraintViolationException
-            (Json_deserializers.constraint_violation_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -406,28 +367,20 @@ module StartReportCreation = struct
 end
 
 module TagResources = struct
-  let error_to_string = function
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -445,28 +398,20 @@ module TagResources = struct
 end
 
 module UntagResources = struct
-  let error_to_string = function
-    | `InternalServiceException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InternalServiceException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.resourcegroupstaggingapi#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.resourcegroupstaggingapi#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ThrottledException" ->
-          `ThrottledException (Json_deserializers.throttled_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

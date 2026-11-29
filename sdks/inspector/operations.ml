@@ -1,7 +1,21 @@
 open Types
 open Service_metadata
 
-module AddAttributesToFindings = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception
+    | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PreviewGenerationInProgressException of preview_generation_in_progress_exception
+    | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception
+    | `AgentsAlreadyRunningAssessmentException of agents_already_running_assessment_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
     | `InternalException _ -> "com.amazonaws.inspector#InternalException"
@@ -9,6 +23,16 @@ module AddAttributesToFindings = struct
     | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
     | `ServiceTemporarilyUnavailableException _ ->
         "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
+    | `InvalidCrossAccountRoleException _ ->
+        "com.amazonaws.inspector#InvalidCrossAccountRoleException"
+    | `LimitExceededException _ -> "com.amazonaws.inspector#LimitExceededException"
+    | `PreviewGenerationInProgressException _ ->
+        "com.amazonaws.inspector#PreviewGenerationInProgressException"
+    | `AssessmentRunInProgressException _ ->
+        "com.amazonaws.inspector#AssessmentRunInProgressException"
+    | `UnsupportedFeatureException _ -> "com.amazonaws.inspector#UnsupportedFeatureException"
+    | `AgentsAlreadyRunningAssessmentException _ ->
+        "com.amazonaws.inspector#AgentsAlreadyRunningAssessmentException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -24,10 +48,46 @@ module AddAttributesToFindings = struct
       | _, "ServiceTemporarilyUnavailableException" ->
           `ServiceTemporarilyUnavailableException
             (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
+      | _, "InvalidCrossAccountRoleException" ->
+          `InvalidCrossAccountRoleException
+            (Json_deserializers.invalid_cross_account_role_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "PreviewGenerationInProgressException" ->
+          `PreviewGenerationInProgressException
+            (Json_deserializers.preview_generation_in_progress_exception_of_yojson tree path)
+      | _, "AssessmentRunInProgressException" ->
+          `AssessmentRunInProgressException
+            (Json_deserializers.assessment_run_in_progress_exception_of_yojson tree path)
+      | _, "UnsupportedFeatureException" ->
+          `UnsupportedFeatureException
+            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
+      | _, "AgentsAlreadyRunningAssessmentException" ->
+          `AgentsAlreadyRunningAssessmentException
+            (Json_deserializers.agents_already_running_assessment_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddAttributesToFindings = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -46,40 +106,24 @@ module AddAttributesToFindings = struct
 end
 
 module CreateAssessmentTarget = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidCrossAccountRoleException _ ->
-        "com.amazonaws.inspector#InvalidCrossAccountRoleException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.inspector#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidCrossAccountRoleException" ->
-          `InvalidCrossAccountRoleException
-            (Json_deserializers.invalid_cross_account_role_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -98,35 +142,23 @@ module CreateAssessmentTarget = struct
 end
 
 module CreateAssessmentTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.inspector#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -145,37 +177,23 @@ module CreateAssessmentTemplate = struct
 end
 
 module CreateExclusionsPreview = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `PreviewGenerationInProgressException _ ->
-        "com.amazonaws.inspector#PreviewGenerationInProgressException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `PreviewGenerationInProgressException of preview_generation_in_progress_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "PreviewGenerationInProgressException" ->
-          `PreviewGenerationInProgressException
-            (Json_deserializers.preview_generation_in_progress_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -194,32 +212,22 @@ module CreateExclusionsPreview = struct
 end
 
 module CreateResourceGroup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.inspector#LimitExceededException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -238,37 +246,23 @@ module CreateResourceGroup = struct
 end
 
 module DeleteAssessmentRun = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `AssessmentRunInProgressException _ ->
-        "com.amazonaws.inspector#AssessmentRunInProgressException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AssessmentRunInProgressException" ->
-          `AssessmentRunInProgressException
-            (Json_deserializers.assessment_run_in_progress_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -287,37 +281,23 @@ module DeleteAssessmentRun = struct
 end
 
 module DeleteAssessmentTarget = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `AssessmentRunInProgressException _ ->
-        "com.amazonaws.inspector#AssessmentRunInProgressException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AssessmentRunInProgressException" ->
-          `AssessmentRunInProgressException
-            (Json_deserializers.assessment_run_in_progress_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -336,37 +316,23 @@ module DeleteAssessmentTarget = struct
 end
 
 module DeleteAssessmentTemplate = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `AssessmentRunInProgressException _ ->
-        "com.amazonaws.inspector#AssessmentRunInProgressException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AssessmentRunInProgressException" ->
-          `AssessmentRunInProgressException
-            (Json_deserializers.assessment_run_in_progress_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -385,21 +351,19 @@ module DeleteAssessmentTemplate = struct
 end
 
 module DescribeAssessmentRuns = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -418,21 +382,19 @@ module DescribeAssessmentRuns = struct
 end
 
 module DescribeAssessmentTargets = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -451,21 +413,19 @@ module DescribeAssessmentTargets = struct
 end
 
 module DescribeAssessmentTemplates = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -484,18 +444,16 @@ module DescribeAssessmentTemplates = struct
 end
 
 module DescribeCrossAccountAccessRole = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -514,21 +472,19 @@ module DescribeCrossAccountAccessRole = struct
 end
 
 module DescribeExclusions = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -547,21 +503,19 @@ module DescribeExclusions = struct
 end
 
 module DescribeFindings = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -580,21 +534,19 @@ module DescribeFindings = struct
 end
 
 module DescribeResourceGroups = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -613,21 +565,19 @@ module DescribeResourceGroups = struct
 end
 
 module DescribeRulesPackages = struct
-  let error_to_string = function
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -646,41 +596,24 @@ module DescribeRulesPackages = struct
 end
 
 module GetAssessmentReport = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `AssessmentRunInProgressException _ ->
-        "com.amazonaws.inspector#AssessmentRunInProgressException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.inspector#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AssessmentRunInProgressException of assessment_run_in_progress_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AssessmentRunInProgressException" ->
-          `AssessmentRunInProgressException
-            (Json_deserializers.assessment_run_in_progress_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -699,27 +632,21 @@ module GetAssessmentReport = struct
 end
 
 module GetExclusionsPreview = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -753,27 +680,21 @@ module GetExclusionsPreview = struct
 end
 
 module GetTelemetryMetadata = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -792,27 +713,21 @@ module GetTelemetryMetadata = struct
 end
 
 module ListAssessmentRunAgents = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -848,27 +763,21 @@ module ListAssessmentRunAgents = struct
 end
 
 module ListAssessmentRuns = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -902,24 +811,20 @@ module ListAssessmentRuns = struct
 end
 
 module ListAssessmentTargets = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -955,27 +860,21 @@ module ListAssessmentTargets = struct
 end
 
 module ListAssessmentTemplates = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1011,27 +910,21 @@ module ListAssessmentTemplates = struct
 end
 
 module ListEventSubscriptions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1067,27 +960,21 @@ module ListEventSubscriptions = struct
 end
 
 module ListExclusions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1120,27 +1007,21 @@ module ListExclusions = struct
 end
 
 module ListFindings = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1172,24 +1053,20 @@ module ListFindings = struct
 end
 
 module ListRulesPackages = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1223,27 +1100,21 @@ module ListRulesPackages = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1262,32 +1133,22 @@ module ListTagsForResource = struct
 end
 
 module PreviewAgents = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidCrossAccountRoleException _ ->
-        "com.amazonaws.inspector#InvalidCrossAccountRoleException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidCrossAccountRoleException" ->
-          `InvalidCrossAccountRoleException
-            (Json_deserializers.invalid_cross_account_role_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1320,34 +1181,22 @@ module PreviewAgents = struct
 end
 
 module RegisterCrossAccountAccessRole = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidCrossAccountRoleException _ ->
-        "com.amazonaws.inspector#InvalidCrossAccountRoleException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidCrossAccountRoleException" ->
-          `InvalidCrossAccountRoleException
-            (Json_deserializers.invalid_cross_account_role_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1366,32 +1215,22 @@ module RegisterCrossAccountAccessRole = struct
 end
 
 module RemoveAttributesFromFindings = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1410,32 +1249,22 @@ module RemoveAttributesFromFindings = struct
 end
 
 module SetTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1454,45 +1283,25 @@ module SetTagsForResource = struct
 end
 
 module StartAssessmentRun = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `AgentsAlreadyRunningAssessmentException _ ->
-        "com.amazonaws.inspector#AgentsAlreadyRunningAssessmentException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidCrossAccountRoleException _ ->
-        "com.amazonaws.inspector#InvalidCrossAccountRoleException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.inspector#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AgentsAlreadyRunningAssessmentException of agents_already_running_assessment_exception
+    | `InternalException of internal_exception
+    | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AgentsAlreadyRunningAssessmentException" ->
-          `AgentsAlreadyRunningAssessmentException
-            (Json_deserializers.agents_already_running_assessment_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidCrossAccountRoleException" ->
-          `InvalidCrossAccountRoleException
-            (Json_deserializers.invalid_cross_account_role_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1511,32 +1320,22 @@ module StartAssessmentRun = struct
 end
 
 module StopAssessmentRun = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1555,35 +1354,23 @@ module StopAssessmentRun = struct
 end
 
 module SubscribeToEvent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `LimitExceededException _ -> "com.amazonaws.inspector#LimitExceededException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1602,32 +1389,22 @@ module SubscribeToEvent = struct
 end
 
 module UnsubscribeFromEvent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1646,32 +1423,22 @@ module UnsubscribeFromEvent = struct
 end
 
 module UpdateAssessmentTarget = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.inspector#AccessDeniedException"
-    | `InternalException _ -> "com.amazonaws.inspector#InternalException"
-    | `InvalidInputException _ -> "com.amazonaws.inspector#InvalidInputException"
-    | `NoSuchEntityException _ -> "com.amazonaws.inspector#NoSuchEntityException"
-    | `ServiceTemporarilyUnavailableException _ ->
-        "com.amazonaws.inspector#ServiceTemporarilyUnavailableException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalException of internal_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceTemporarilyUnavailableException of service_temporarily_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalException" ->
-          `InternalException (Json_deserializers.internal_exception_of_yojson tree path)
-      | _, "InvalidInputException" ->
-          `InvalidInputException (Json_deserializers.invalid_input_exception_of_yojson tree path)
-      | _, "NoSuchEntityException" ->
-          `NoSuchEntityException (Json_deserializers.no_such_entity_exception_of_yojson tree path)
-      | _, "ServiceTemporarilyUnavailableException" ->
-          `ServiceTemporarilyUnavailableException
-            (Json_deserializers.service_temporarily_unavailable_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

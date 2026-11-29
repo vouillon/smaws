@@ -1,7 +1,33 @@
 open Types
 open Service_metadata
 
-module AssociateDelegateToResource = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `EmailAddressInUseException of email_address_in_use_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MailDomainNotFoundException of mail_domain_not_found_exception
+    | `MailDomainStateException of mail_domain_state_exception
+    | `NameAvailabilityException of name_availability_exception
+    | `ReservedNameException of reserved_name_exception
+    | `DirectoryInUseException of directory_in_use_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `InvalidCustomSesConfigurationException of invalid_custom_ses_configuration_exception
+    | `MailDomainInUseException of mail_domain_in_use_exception
+    | `EntityAlreadyRegisteredException of entity_already_registered_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `InvalidConfigurationException of invalid_configuration_exception ]
+
   let error_to_string = function
     | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
     | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
@@ -9,6 +35,25 @@ module AssociateDelegateToResource = struct
     | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
     | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
     | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
+    | `DirectoryServiceAuthenticationFailedException _ ->
+        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
+    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
+    | `EmailAddressInUseException _ -> "com.amazonaws.workmail#EmailAddressInUseException"
+    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
+    | `MailDomainNotFoundException _ -> "com.amazonaws.workmail#MailDomainNotFoundException"
+    | `MailDomainStateException _ -> "com.amazonaws.workmail#MailDomainStateException"
+    | `NameAvailabilityException _ -> "com.amazonaws.workmail#NameAvailabilityException"
+    | `ReservedNameException _ -> "com.amazonaws.workmail#ReservedNameException"
+    | `DirectoryInUseException _ -> "com.amazonaws.workmail#DirectoryInUseException"
+    | `InvalidPasswordException _ -> "com.amazonaws.workmail#InvalidPasswordException"
+    | `InvalidCustomSesConfigurationException _ ->
+        "com.amazonaws.workmail#InvalidCustomSesConfigurationException"
+    | `MailDomainInUseException _ -> "com.amazonaws.workmail#MailDomainInUseException"
+    | `EntityAlreadyRegisteredException _ ->
+        "com.amazonaws.workmail#EntityAlreadyRegisteredException"
+    | `TooManyTagsException _ -> "com.amazonaws.workmail#TooManyTagsException"
+    | `InvalidConfigurationException _ -> "com.amazonaws.workmail#InvalidConfigurationException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -30,10 +75,76 @@ module AssociateDelegateToResource = struct
       | _, "UnsupportedOperationException" ->
           `UnsupportedOperationException
             (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
+      | _, "DirectoryServiceAuthenticationFailedException" ->
+          `DirectoryServiceAuthenticationFailedException
+            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
+               path)
+      | _, "DirectoryUnavailableException" ->
+          `DirectoryUnavailableException
+            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "EmailAddressInUseException" ->
+          `EmailAddressInUseException
+            (Json_deserializers.email_address_in_use_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "MailDomainNotFoundException" ->
+          `MailDomainNotFoundException
+            (Json_deserializers.mail_domain_not_found_exception_of_yojson tree path)
+      | _, "MailDomainStateException" ->
+          `MailDomainStateException
+            (Json_deserializers.mail_domain_state_exception_of_yojson tree path)
+      | _, "NameAvailabilityException" ->
+          `NameAvailabilityException
+            (Json_deserializers.name_availability_exception_of_yojson tree path)
+      | _, "ReservedNameException" ->
+          `ReservedNameException (Json_deserializers.reserved_name_exception_of_yojson tree path)
+      | _, "DirectoryInUseException" ->
+          `DirectoryInUseException
+            (Json_deserializers.directory_in_use_exception_of_yojson tree path)
+      | _, "InvalidPasswordException" ->
+          `InvalidPasswordException
+            (Json_deserializers.invalid_password_exception_of_yojson tree path)
+      | _, "InvalidCustomSesConfigurationException" ->
+          `InvalidCustomSesConfigurationException
+            (Json_deserializers.invalid_custom_ses_configuration_exception_of_yojson tree path)
+      | _, "MailDomainInUseException" ->
+          `MailDomainInUseException
+            (Json_deserializers.mail_domain_in_use_exception_of_yojson tree path)
+      | _, "EntityAlreadyRegisteredException" ->
+          `EntityAlreadyRegisteredException
+            (Json_deserializers.entity_already_registered_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "InvalidConfigurationException" ->
+          `InvalidConfigurationException
+            (Json_deserializers.invalid_configuration_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateDelegateToResource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -52,48 +163,26 @@ module AssociateDelegateToResource = struct
 end
 
 module AssociateMemberToGroup = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -112,31 +201,21 @@ module AssociateMemberToGroup = struct
 end
 
 module AssumeImpersonationRole = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -155,31 +234,21 @@ module AssumeImpersonationRole = struct
 end
 
 module CancelMailboxExportJob = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -198,49 +267,26 @@ module CancelMailboxExportJob = struct
 end
 
 module CreateAlias = struct
-  let error_to_string = function
-    | `EmailAddressInUseException _ -> "com.amazonaws.workmail#EmailAddressInUseException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `MailDomainNotFoundException _ -> "com.amazonaws.workmail#MailDomainNotFoundException"
-    | `MailDomainStateException _ -> "com.amazonaws.workmail#MailDomainStateException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EmailAddressInUseException of email_address_in_use_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MailDomainNotFoundException of mail_domain_not_found_exception
+    | `MailDomainStateException of mail_domain_state_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EmailAddressInUseException" ->
-          `EmailAddressInUseException
-            (Json_deserializers.email_address_in_use_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MailDomainNotFoundException" ->
-          `MailDomainNotFoundException
-            (Json_deserializers.mail_domain_not_found_exception_of_yojson tree path)
-      | _, "MailDomainStateException" ->
-          `MailDomainStateException
-            (Json_deserializers.mail_domain_state_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -258,34 +304,22 @@ module CreateAlias = struct
 end
 
 module CreateAvailabilityConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `NameAvailabilityException _ -> "com.amazonaws.workmail#NameAvailabilityException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NameAvailabilityException of name_availability_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NameAvailabilityException" ->
-          `NameAvailabilityException
-            (Json_deserializers.name_availability_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -304,48 +338,26 @@ module CreateAvailabilityConfiguration = struct
 end
 
 module CreateGroup = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `NameAvailabilityException _ -> "com.amazonaws.workmail#NameAvailabilityException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ReservedNameException _ -> "com.amazonaws.workmail#ReservedNameException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NameAvailabilityException of name_availability_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ReservedNameException of reserved_name_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NameAvailabilityException" ->
-          `NameAvailabilityException
-            (Json_deserializers.name_availability_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ReservedNameException" ->
-          `ReservedNameException (Json_deserializers.reserved_name_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -363,19 +375,17 @@ module CreateGroup = struct
 end
 
 module CreateIdentityCenterApplication = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -394,37 +404,23 @@ module CreateIdentityCenterApplication = struct
 end
 
 module CreateImpersonationRole = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -443,30 +439,21 @@ module CreateImpersonationRole = struct
 end
 
 module CreateMobileDeviceAccessRule = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -485,34 +472,22 @@ module CreateMobileDeviceAccessRule = struct
 end
 
 module CreateOrganization = struct
-  let error_to_string = function
-    | `DirectoryInUseException _ -> "com.amazonaws.workmail#DirectoryInUseException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `NameAvailabilityException _ -> "com.amazonaws.workmail#NameAvailabilityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryInUseException of directory_in_use_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NameAvailabilityException of name_availability_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryInUseException" ->
-          `DirectoryInUseException
-            (Json_deserializers.directory_in_use_exception_of_yojson tree path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NameAvailabilityException" ->
-          `NameAvailabilityException
-            (Json_deserializers.name_availability_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -531,48 +506,26 @@ module CreateOrganization = struct
 end
 
 module CreateResource = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `NameAvailabilityException _ -> "com.amazonaws.workmail#NameAvailabilityException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ReservedNameException _ -> "com.amazonaws.workmail#ReservedNameException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NameAvailabilityException of name_availability_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ReservedNameException of reserved_name_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NameAvailabilityException" ->
-          `NameAvailabilityException
-            (Json_deserializers.name_availability_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ReservedNameException" ->
-          `ReservedNameException (Json_deserializers.reserved_name_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -590,52 +543,27 @@ module CreateResource = struct
 end
 
 module CreateUser = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `InvalidPasswordException _ -> "com.amazonaws.workmail#InvalidPasswordException"
-    | `NameAvailabilityException _ -> "com.amazonaws.workmail#NameAvailabilityException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ReservedNameException _ -> "com.amazonaws.workmail#ReservedNameException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `NameAvailabilityException of name_availability_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ReservedNameException of reserved_name_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "NameAvailabilityException" ->
-          `NameAvailabilityException
-            (Json_deserializers.name_availability_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ReservedNameException" ->
-          `ReservedNameException (Json_deserializers.reserved_name_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -653,23 +581,19 @@ module CreateUser = struct
 end
 
 module DeleteAccessControlRule = struct
-  let error_to_string = function
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -688,34 +612,22 @@ module DeleteAccessControlRule = struct
 end
 
 module DeleteAlias = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -733,23 +645,19 @@ module DeleteAlias = struct
 end
 
 module DeleteAvailabilityConfiguration = struct
-  let error_to_string = function
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -768,27 +676,20 @@ module DeleteAvailabilityConfiguration = struct
 end
 
 module DeleteEmailMonitoringConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -808,44 +709,25 @@ module DeleteEmailMonitoringConfiguration = struct
 end
 
 module DeleteGroup = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -863,23 +745,19 @@ module DeleteGroup = struct
 end
 
 module DeleteIdentityCenterApplication = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -898,27 +776,20 @@ module DeleteIdentityCenterApplication = struct
 end
 
 module DeleteIdentityProviderConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -938,27 +809,20 @@ module DeleteIdentityProviderConfiguration = struct
 end
 
 module DeleteImpersonationRole = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -977,34 +841,22 @@ module DeleteImpersonationRole = struct
 end
 
 module DeleteMailboxPermissions = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1023,31 +875,21 @@ module DeleteMailboxPermissions = struct
 end
 
 module DeleteMobileDeviceAccessOverride = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1067,27 +909,20 @@ module DeleteMobileDeviceAccessOverride = struct
 end
 
 module DeleteMobileDeviceAccessRule = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1106,27 +941,20 @@ module DeleteMobileDeviceAccessRule = struct
 end
 
 module DeleteOrganization = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1145,27 +973,20 @@ module DeleteOrganization = struct
 end
 
 module DeletePersonalAccessToken = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1184,34 +1005,22 @@ module DeletePersonalAccessToken = struct
 end
 
 module DeleteResource = struct
-  let error_to_string = function
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1229,27 +1038,20 @@ module DeleteResource = struct
 end
 
 module DeleteRetentionPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1268,44 +1070,25 @@ module DeleteRetentionPolicy = struct
 end
 
 module DeleteUser = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1323,34 +1106,22 @@ module DeleteUser = struct
 end
 
 module DeregisterFromWorkMail = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1369,36 +1140,22 @@ module DeregisterFromWorkMail = struct
 end
 
 module DeregisterMailDomain = struct
-  let error_to_string = function
-    | `InvalidCustomSesConfigurationException _ ->
-        "com.amazonaws.workmail#InvalidCustomSesConfigurationException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `MailDomainInUseException _ -> "com.amazonaws.workmail#MailDomainInUseException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidCustomSesConfigurationException of invalid_custom_ses_configuration_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `MailDomainInUseException of mail_domain_in_use_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidCustomSesConfigurationException" ->
-          `InvalidCustomSesConfigurationException
-            (Json_deserializers.invalid_custom_ses_configuration_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "MailDomainInUseException" ->
-          `MailDomainInUseException
-            (Json_deserializers.mail_domain_in_use_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1417,31 +1174,21 @@ module DeregisterMailDomain = struct
 end
 
 module DescribeEmailMonitoringConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1461,31 +1208,21 @@ module DescribeEmailMonitoringConfiguration = struct
 end
 
 module DescribeEntity = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1503,31 +1240,21 @@ module DescribeEntity = struct
 end
 
 module DescribeGroup = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1545,31 +1272,21 @@ module DescribeGroup = struct
 end
 
 module DescribeIdentityProviderConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1589,23 +1306,19 @@ module DescribeIdentityProviderConfiguration = struct
 end
 
 module DescribeInboundDmarcSettings = struct
-  let error_to_string = function
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1624,31 +1337,21 @@ module DescribeInboundDmarcSettings = struct
 end
 
 module DescribeMailboxExportJob = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1667,23 +1370,19 @@ module DescribeMailboxExportJob = struct
 end
 
 module DescribeOrganization = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1702,35 +1401,22 @@ module DescribeOrganization = struct
 end
 
 module DescribeResource = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1749,41 +1435,24 @@ module DescribeResource = struct
 end
 
 module DescribeUser = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1801,38 +1470,23 @@ module DescribeUser = struct
 end
 
 module DisassociateDelegateFromResource = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1851,48 +1505,26 @@ module DisassociateDelegateFromResource = struct
 end
 
 module DisassociateMemberFromGroup = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1911,35 +1543,22 @@ module DisassociateMemberFromGroup = struct
 end
 
 module GetAccessControlEffect = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1958,31 +1577,21 @@ module GetAccessControlEffect = struct
 end
 
 module GetDefaultRetentionPolicy = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2001,31 +1610,21 @@ module GetDefaultRetentionPolicy = struct
 end
 
 module GetImpersonationRole = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2044,38 +1643,23 @@ module GetImpersonationRole = struct
 end
 
 module GetImpersonationRoleEffect = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2094,31 +1678,21 @@ module GetImpersonationRoleEffect = struct
 end
 
 module GetMailboxDetails = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2137,31 +1711,21 @@ module GetMailboxDetails = struct
 end
 
 module GetMailDomain = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `MailDomainNotFoundException _ -> "com.amazonaws.workmail#MailDomainNotFoundException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `MailDomainNotFoundException of mail_domain_not_found_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "MailDomainNotFoundException" ->
-          `MailDomainNotFoundException
-            (Json_deserializers.mail_domain_not_found_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2179,27 +1743,20 @@ module GetMailDomain = struct
 end
 
 module GetMobileDeviceAccessEffect = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2218,35 +1775,22 @@ module GetMobileDeviceAccessEffect = struct
 end
 
 module GetMobileDeviceAccessOverride = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2265,31 +1809,21 @@ module GetMobileDeviceAccessOverride = struct
 end
 
 module GetPersonalAccessTokenMetadata = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2308,23 +1842,19 @@ module GetPersonalAccessTokenMetadata = struct
 end
 
 module ListAccessControlRules = struct
-  let error_to_string = function
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2343,34 +1873,22 @@ module ListAccessControlRules = struct
 end
 
 module ListAliases = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2402,27 +1920,20 @@ module ListAliases = struct
 end
 
 module ListAvailabilityConfigurations = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2461,34 +1972,22 @@ module ListAvailabilityConfigurations = struct
 end
 
 module ListGroupMembers = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2522,31 +2021,21 @@ module ListGroupMembers = struct
 end
 
 module ListGroups = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2578,34 +2067,22 @@ module ListGroups = struct
 end
 
 module ListGroupsForEntity = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2639,27 +2116,20 @@ module ListGroupsForEntity = struct
 end
 
 module ListImpersonationRoles = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2695,27 +2165,20 @@ module ListImpersonationRoles = struct
 end
 
 module ListMailboxExportJobs = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2751,31 +2214,21 @@ module ListMailboxExportJobs = struct
 end
 
 module ListMailboxPermissions = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2811,27 +2264,20 @@ module ListMailboxPermissions = struct
 end
 
 module ListMailDomains = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2865,31 +2311,21 @@ module ListMailDomains = struct
 end
 
 module ListMobileDeviceAccessOverrides = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2925,27 +2361,20 @@ module ListMobileDeviceAccessOverrides = struct
 end
 
 module ListMobileDeviceAccessRules = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2964,19 +2393,17 @@ module ListMobileDeviceAccessRules = struct
 end
 
 module ListOrganizations = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3010,34 +2437,22 @@ module ListOrganizations = struct
 end
 
 module ListPersonalAccessTokens = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3076,38 +2491,23 @@ module ListPersonalAccessTokens = struct
 end
 
 module ListResourceDelegates = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3143,31 +2543,21 @@ module ListResourceDelegates = struct
 end
 
 module ListResources = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3200,19 +2590,18 @@ module ListResources = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3231,27 +2620,20 @@ module ListTagsForResource = struct
 end
 
 module ListUsers = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3283,38 +2665,23 @@ module ListUsers = struct
 end
 
 module PutAccessControlRule = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3333,31 +2700,21 @@ module PutAccessControlRule = struct
 end
 
 module PutEmailMonitoringConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3376,31 +2733,21 @@ module PutEmailMonitoringConfiguration = struct
 end
 
 module PutIdentityProviderConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3419,23 +2766,19 @@ module PutIdentityProviderConfiguration = struct
 end
 
 module PutInboundDmarcSettings = struct
-  let error_to_string = function
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3454,34 +2797,22 @@ module PutInboundDmarcSettings = struct
 end
 
 module PutMailboxPermissions = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3500,34 +2831,22 @@ module PutMailboxPermissions = struct
 end
 
 module PutMobileDeviceAccessOverride = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3546,30 +2865,21 @@ module PutMobileDeviceAccessOverride = struct
 end
 
 module PutRetentionPolicy = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3588,34 +2898,22 @@ module PutRetentionPolicy = struct
 end
 
 module RegisterMailDomain = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `MailDomainInUseException _ -> "com.amazonaws.workmail#MailDomainInUseException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MailDomainInUseException of mail_domain_in_use_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MailDomainInUseException" ->
-          `MailDomainInUseException
-            (Json_deserializers.mail_domain_in_use_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3634,65 +2932,30 @@ module RegisterMailDomain = struct
 end
 
 module RegisterToWorkMail = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EmailAddressInUseException _ -> "com.amazonaws.workmail#EmailAddressInUseException"
-    | `EntityAlreadyRegisteredException _ ->
-        "com.amazonaws.workmail#EntityAlreadyRegisteredException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `MailDomainNotFoundException _ -> "com.amazonaws.workmail#MailDomainNotFoundException"
-    | `MailDomainStateException _ -> "com.amazonaws.workmail#MailDomainStateException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EmailAddressInUseException of email_address_in_use_exception
+    | `EntityAlreadyRegisteredException of entity_already_registered_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `MailDomainNotFoundException of mail_domain_not_found_exception
+    | `MailDomainStateException of mail_domain_state_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EmailAddressInUseException" ->
-          `EmailAddressInUseException
-            (Json_deserializers.email_address_in_use_exception_of_yojson tree path)
-      | _, "EntityAlreadyRegisteredException" ->
-          `EntityAlreadyRegisteredException
-            (Json_deserializers.entity_already_registered_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "MailDomainNotFoundException" ->
-          `MailDomainNotFoundException
-            (Json_deserializers.mail_domain_not_found_exception_of_yojson tree path)
-      | _, "MailDomainStateException" ->
-          `MailDomainStateException
-            (Json_deserializers.mail_domain_state_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3711,52 +2974,27 @@ module RegisterToWorkMail = struct
 end
 
 module ResetPassword = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `InvalidPasswordException _ -> "com.amazonaws.workmail#InvalidPasswordException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidPasswordException of invalid_password_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidPasswordException" ->
-          `InvalidPasswordException
-            (Json_deserializers.invalid_password_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3774,34 +3012,22 @@ module ResetPassword = struct
 end
 
 module StartMailboxExportJob = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3820,30 +3046,21 @@ module StartMailboxExportJob = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.workmail#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3861,31 +3078,21 @@ module TagResource = struct
 end
 
 module TestAvailabilityConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3904,19 +3111,18 @@ module TestAvailabilityConfiguration = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3934,31 +3140,21 @@ module UntagResource = struct
 end
 
 module UpdateAvailabilityConfiguration = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3977,35 +3173,22 @@ module UpdateAvailabilityConfiguration = struct
 end
 
 module UpdateDefaultMailDomain = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `MailDomainNotFoundException _ -> "com.amazonaws.workmail#MailDomainNotFoundException"
-    | `MailDomainStateException _ -> "com.amazonaws.workmail#MailDomainStateException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `MailDomainNotFoundException of mail_domain_not_found_exception
+    | `MailDomainStateException of mail_domain_state_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "MailDomainNotFoundException" ->
-          `MailDomainNotFoundException
-            (Json_deserializers.mail_domain_not_found_exception_of_yojson tree path)
-      | _, "MailDomainStateException" ->
-          `MailDomainStateException
-            (Json_deserializers.mail_domain_state_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4024,38 +3207,23 @@ module UpdateDefaultMailDomain = struct
 end
 
 module UpdateGroup = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4073,41 +3241,24 @@ module UpdateGroup = struct
 end
 
 module UpdateImpersonationRole = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.workmail#LimitExceededException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.workmail#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4126,34 +3277,22 @@ module UpdateImpersonationRole = struct
 end
 
 module UpdateMailboxQuota = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4172,31 +3311,21 @@ module UpdateMailboxQuota = struct
 end
 
 module UpdateMobileDeviceAccessRule = struct
-  let error_to_string = function
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4215,60 +3344,29 @@ module UpdateMobileDeviceAccessRule = struct
 end
 
 module UpdatePrimaryEmailAddress = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EmailAddressInUseException _ -> "com.amazonaws.workmail#EmailAddressInUseException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `MailDomainNotFoundException _ -> "com.amazonaws.workmail#MailDomainNotFoundException"
-    | `MailDomainStateException _ -> "com.amazonaws.workmail#MailDomainStateException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EmailAddressInUseException of email_address_in_use_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `MailDomainNotFoundException of mail_domain_not_found_exception
+    | `MailDomainStateException of mail_domain_state_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EmailAddressInUseException" ->
-          `EmailAddressInUseException
-            (Json_deserializers.email_address_in_use_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "MailDomainNotFoundException" ->
-          `MailDomainNotFoundException
-            (Json_deserializers.mail_domain_not_found_exception_of_yojson tree path)
-      | _, "MailDomainStateException" ->
-          `MailDomainStateException
-            (Json_deserializers.mail_domain_state_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4287,62 +3385,29 @@ module UpdatePrimaryEmailAddress = struct
 end
 
 module UpdateResource = struct
-  let error_to_string = function
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EmailAddressInUseException _ -> "com.amazonaws.workmail#EmailAddressInUseException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidConfigurationException _ -> "com.amazonaws.workmail#InvalidConfigurationException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `MailDomainNotFoundException _ -> "com.amazonaws.workmail#MailDomainNotFoundException"
-    | `MailDomainStateException _ -> "com.amazonaws.workmail#MailDomainStateException"
-    | `NameAvailabilityException _ -> "com.amazonaws.workmail#NameAvailabilityException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EmailAddressInUseException of email_address_in_use_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidConfigurationException of invalid_configuration_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `MailDomainNotFoundException of mail_domain_not_found_exception
+    | `MailDomainStateException of mail_domain_state_exception
+    | `NameAvailabilityException of name_availability_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EmailAddressInUseException" ->
-          `EmailAddressInUseException
-            (Json_deserializers.email_address_in_use_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidConfigurationException" ->
-          `InvalidConfigurationException
-            (Json_deserializers.invalid_configuration_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "MailDomainNotFoundException" ->
-          `MailDomainNotFoundException
-            (Json_deserializers.mail_domain_not_found_exception_of_yojson tree path)
-      | _, "MailDomainStateException" ->
-          `MailDomainStateException
-            (Json_deserializers.mail_domain_state_exception_of_yojson tree path)
-      | _, "NameAvailabilityException" ->
-          `NameAvailabilityException
-            (Json_deserializers.name_availability_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4360,48 +3425,26 @@ module UpdateResource = struct
 end
 
 module UpdateUser = struct
-  let error_to_string = function
-    | `DirectoryServiceAuthenticationFailedException _ ->
-        "com.amazonaws.workmail#DirectoryServiceAuthenticationFailedException"
-    | `DirectoryUnavailableException _ -> "com.amazonaws.workmail#DirectoryUnavailableException"
-    | `EntityNotFoundException _ -> "com.amazonaws.workmail#EntityNotFoundException"
-    | `EntityStateException _ -> "com.amazonaws.workmail#EntityStateException"
-    | `InvalidParameterException _ -> "com.amazonaws.workmail#InvalidParameterException"
-    | `OrganizationNotFoundException _ -> "com.amazonaws.workmail#OrganizationNotFoundException"
-    | `OrganizationStateException _ -> "com.amazonaws.workmail#OrganizationStateException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.workmail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectoryServiceAuthenticationFailedException of
+      directory_service_authentication_failed_exception
+    | `DirectoryUnavailableException of directory_unavailable_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `EntityStateException of entity_state_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationStateException of organization_state_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectoryServiceAuthenticationFailedException" ->
-          `DirectoryServiceAuthenticationFailedException
-            (Json_deserializers.directory_service_authentication_failed_exception_of_yojson tree
-               path)
-      | _, "DirectoryUnavailableException" ->
-          `DirectoryUnavailableException
-            (Json_deserializers.directory_unavailable_exception_of_yojson tree path)
-      | _, "EntityNotFoundException" ->
-          `EntityNotFoundException
-            (Json_deserializers.entity_not_found_exception_of_yojson tree path)
-      | _, "EntityStateException" ->
-          `EntityStateException (Json_deserializers.entity_state_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OrganizationNotFoundException" ->
-          `OrganizationNotFoundException
-            (Json_deserializers.organization_not_found_exception_of_yojson tree path)
-      | _, "OrganizationStateException" ->
-          `OrganizationStateException
-            (Json_deserializers.organization_state_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

@@ -1,50 +1,50 @@
 open Types
 
-module AssociateAdminAccount : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `InvalidTypeException of invalid_type_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AssociateAdminAccount : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_admin_account_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_admin_account_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_admin_account_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -58,46 +58,33 @@ end
    Firewall Manager administrators} in the {i Firewall Manager Developer Guide}."]
 
 module AssociateThirdPartyFirewall : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_third_party_firewall_request,
       associate_third_party_firewall_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_third_party_firewall_request ->
-    ( associate_third_party_firewall_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (associate_third_party_firewall_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_third_party_firewall_request ->
     ( associate_third_party_firewall_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -106,177 +93,125 @@ end
    with your Amazon Web Services customer account."]
 
 module BatchAssociateResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_associate_resource_request,
       batch_associate_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_resource_request ->
-    ( batch_associate_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (batch_associate_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_resource_request ->
     ( batch_associate_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Associate resources to a Firewall Manager resource set."]
 
 module BatchDisassociateResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_disassociate_resource_request,
       batch_disassociate_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_disassociate_resource_request ->
-    ( batch_disassociate_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (batch_disassociate_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_disassociate_resource_request ->
     ( batch_disassociate_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Disassociates resources from a Firewall Manager resource set."]
 
 module DeleteAppsList : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_apps_list_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_apps_list_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_apps_list_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_apps_list_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Permanently deletes an Firewall Manager applications list."]
 
 module DeleteNotificationChannel : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_notification_channel_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_notification_channel_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_notification_channel_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -284,177 +219,125 @@ end
    Service (SNS) topic that is used to record Firewall Manager SNS logs."]
 
 module DeletePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Permanently deletes an Firewall Manager policy."]
 
 module DeleteProtocolsList : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_protocols_list_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_protocols_list_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_protocols_list_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Permanently deletes an Firewall Manager protocols list."]
 
 module DeleteResourceSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_resource_set_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_set_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_set_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified {!Types.type-resource_set}."]
 
 module DisassociateAdminAccount : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_admin_account_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_admin_account_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_admin_account_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -467,46 +350,33 @@ end
    organization must first disassociate their accounts before you can disassociate your account."]
 
 module DisassociateThirdPartyFirewall : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_third_party_firewall_request,
       disassociate_third_party_firewall_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_third_party_firewall_request ->
-    ( disassociate_third_party_firewall_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (disassociate_third_party_firewall_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_third_party_firewall_request ->
     ( disassociate_third_party_firewall_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -515,42 +385,29 @@ end
    of the firewalls that are associated with the account."]
 
 module GetAdminAccount : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_admin_account_request,
-      get_admin_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_admin_account_request, get_admin_account_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_admin_account_request ->
-    ( get_admin_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_admin_account_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_admin_account_request ->
     ( get_admin_account_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -558,50 +415,31 @@ end
    Manager default administrator."]
 
 module GetAdminScope : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_admin_scope_request,
-      get_admin_scope_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_admin_scope_request, get_admin_scope_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_admin_scope_request ->
-    ( get_admin_scope_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_admin_scope_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_admin_scope_request ->
     ( get_admin_scope_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -609,87 +447,58 @@ end
    scope defines the resources that an Firewall Manager administrator can manage."]
 
 module GetAppsList : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_apps_list_request,
-      get_apps_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_apps_list_request, get_apps_list_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_apps_list_request ->
-    ( get_apps_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_apps_list_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_apps_list_request ->
-    ( get_apps_list_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_apps_list_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about the specified Firewall Manager applications list."]
 
 module GetComplianceDetail : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_compliance_detail_request,
       get_compliance_detail_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_compliance_detail_request ->
-    ( get_compliance_detail_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_compliance_detail_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_compliance_detail_request ->
     ( get_compliance_detail_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -699,42 +508,32 @@ end
    type."]
 
 module GetNotificationChannel : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_notification_channel_request,
       get_notification_channel_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_notification_channel_request ->
-    ( get_notification_channel_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_notification_channel_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_notification_channel_request ->
     ( get_notification_channel_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -742,87 +541,58 @@ end
    Firewall Manager SNS logs."]
 
 module GetPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
     | `InvalidTypeException of invalid_type_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_policy_request,
-      get_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_policy_request, get_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_policy_request ->
-    ( get_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_policy_request ->
-    ( get_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_policy_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about the specified Firewall Manager policy."]
 
 module GetProtectionStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_protection_status_request,
       get_protection_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_protection_status_request ->
-    ( get_protection_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_protection_status_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_protection_status_request ->
     ( get_protection_status_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -830,174 +600,122 @@ end
    event of a potential DDoS attack. Other policy types are currently unsupported."]
 
 module GetProtocolsList : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_protocols_list_request,
-      get_protocols_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_protocols_list_request, get_protocols_list_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_protocols_list_request ->
-    ( get_protocols_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_protocols_list_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_protocols_list_request ->
     ( get_protocols_list_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about the specified Firewall Manager protocols list."]
 
 module GetResourceSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_resource_set_request,
-      get_resource_set_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_resource_set_request, get_resource_set_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_set_request ->
-    ( get_resource_set_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_resource_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_resource_set_request ->
     ( get_resource_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about a specific resource set."]
 
 module GetThirdPartyFirewallAssociationStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_third_party_firewall_association_status_request,
       get_third_party_firewall_association_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_third_party_firewall_association_status_request ->
-    ( get_third_party_firewall_association_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_third_party_firewall_association_status_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_third_party_firewall_association_status_request ->
     ( get_third_party_firewall_association_status_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "The onboarding status of a Firewall Manager admin account to third-party firewall vendor tenant."]
 
 module GetViolationDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_violation_details_request,
       get_violation_details_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_violation_details_request ->
-    ( get_violation_details_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_violation_details_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_violation_details_request ->
     ( get_violation_details_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1005,56 +723,39 @@ end
    Web Services account."]
 
 module ListAdminAccountsForOrganization : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_admin_accounts_for_organization_request,
       list_admin_accounts_for_organization_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_admin_accounts_for_organization_request ->
-    ( list_admin_accounts_for_organization_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_admin_accounts_for_organization_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_admin_accounts_for_organization_request ->
     ( list_admin_accounts_for_organization_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_admin_accounts_for_organization_request,
       list_admin_accounts_for_organization_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1062,14 +763,7 @@ module ListAdminAccountsForOrganization : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_admin_accounts_for_organization_request ->
-    ( list_admin_accounts_for_organization_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_admin_accounts_for_organization_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1084,51 +778,38 @@ end
   \ This operation can be called only from the organization's management account."]
 
 module ListAdminsManagingAccount : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_admins_managing_account_request,
       list_admins_managing_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_admins_managing_account_request ->
-    ( list_admins_managing_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_admins_managing_account_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_admins_managing_account_request ->
     ( list_admins_managing_account_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_admins_managing_account_request,
       list_admins_managing_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1136,13 +817,7 @@ module ListAdminsManagingAccount : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_admins_managing_account_request ->
-    ( list_admins_managing_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_admins_managing_account_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1157,71 +832,41 @@ end
    {!Types.type-admin_scope}."]
 
 module ListAppsLists : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_apps_lists_request,
-      list_apps_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_apps_lists_request, list_apps_lists_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_apps_lists_request ->
-    ( list_apps_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_apps_lists_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_apps_lists_request ->
     ( list_apps_lists_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_apps_lists_request,
-      list_apps_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_apps_lists_request, list_apps_lists_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_apps_lists_request ->
-    ( list_apps_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_apps_lists_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1232,46 +877,37 @@ end
 [@@ocaml.doc "Returns an array of {!Types.type-apps_list_data_summary} objects."]
 
 module ListComplianceStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_compliance_status_request,
       list_compliance_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_compliance_status_request ->
-    ( list_compliance_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_compliance_status_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_compliance_status_request ->
     ( list_compliance_status_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_compliance_status_request,
       list_compliance_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1279,12 +915,7 @@ module ListComplianceStatus : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_compliance_status_request ->
-    ( list_compliance_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_compliance_status_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1298,42 +929,32 @@ end
    by the specified policy."]
 
 module ListDiscoveredResources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
-    | `InvalidOperationException of invalid_operation_exception ] ->
-    string
+    | `InvalidOperationException of invalid_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_discovered_resources_request,
       list_discovered_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_discovered_resources_request ->
-    ( list_discovered_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception ] )
-    result
+    (list_discovered_resources_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_discovered_resources_request ->
     ( list_discovered_resources_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1341,59 +962,39 @@ end
    associated with a resource set."]
 
 module ListMemberAccounts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_member_accounts_request,
-      list_member_accounts_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_member_accounts_request, list_member_accounts_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_member_accounts_request ->
-    ( list_member_accounts_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_member_accounts_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_member_accounts_request ->
     ( list_member_accounts_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_member_accounts_request,
-      list_member_accounts_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_member_accounts_request, list_member_accounts_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_member_accounts_request ->
-    ( list_member_accounts_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_member_accounts_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1408,71 +1009,37 @@ end
    this request."]
 
 module ListPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_policies_request,
-      list_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_policies_request, list_policies_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_policies_request ->
-    ( list_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_policies_request ->
-    ( list_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_policies_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_policies_request,
-      list_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_policies_request, list_policies_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_policies_request ->
-    ( list_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1483,65 +1050,40 @@ end
 [@@ocaml.doc "Returns an array of {!Types.type-policy_summary} objects."]
 
 module ListProtocolsLists : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_protocols_lists_request,
-      list_protocols_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_protocols_lists_request, list_protocols_lists_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_protocols_lists_request ->
-    ( list_protocols_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_protocols_lists_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_protocols_lists_request ->
     ( list_protocols_lists_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_protocols_lists_request,
-      list_protocols_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_protocols_lists_request, list_protocols_lists_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_protocols_lists_request ->
-    ( list_protocols_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_protocols_lists_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1552,187 +1094,131 @@ end
 [@@ocaml.doc "Returns an array of {!Types.type-protocols_list_data_summary} objects."]
 
 module ListResourceSetResources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_resource_set_resources_request,
       list_resource_set_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resource_set_resources_request ->
-    ( list_resource_set_resources_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_resource_set_resources_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_resource_set_resources_request ->
     ( list_resource_set_resources_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns an array of resources that are currently associated to a resource set."]
 
 module ListResourceSets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
-    | `InvalidOperationException of invalid_operation_exception ] ->
-    string
+    | `InvalidOperationException of invalid_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_resource_sets_request,
-      list_resource_sets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_resource_sets_request, list_resource_sets_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resource_sets_request ->
-    ( list_resource_sets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception ] )
-    result
+    (list_resource_sets_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_resource_sets_request ->
     ( list_resource_sets_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns an array of {!Types.type-resource_set_summary} objects."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the list of tags for the specified Amazon Web Services resource."]
 
 module ListThirdPartyFirewallFirewallPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_third_party_firewall_firewall_policies_request,
       list_third_party_firewall_firewall_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_third_party_firewall_firewall_policies_request ->
-    ( list_third_party_firewall_firewall_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_third_party_firewall_firewall_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_third_party_firewall_firewall_policies_request ->
     ( list_third_party_firewall_firewall_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_third_party_firewall_firewall_policies_request,
       list_third_party_firewall_firewall_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1740,14 +1226,7 @@ module ListThirdPartyFirewallFirewallPolicies : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_third_party_firewall_firewall_policies_request ->
-    ( list_third_party_firewall_firewall_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_third_party_firewall_firewall_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1761,46 +1240,30 @@ end
    third-party firewall administrator's account."]
 
 module PutAdminAccount : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_admin_account_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (put_admin_account_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_admin_account_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_admin_account_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1815,91 +1278,59 @@ end
    the Amazon Web Services Accounts in Your Organization}."]
 
 module PutAppsList : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_apps_list_request,
-      put_apps_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_apps_list_request, put_apps_list_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_apps_list_request ->
-    ( put_apps_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (put_apps_list_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_apps_list_request ->
-    ( put_apps_list_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_apps_list_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates an Firewall Manager applications list."]
 
 module PutNotificationChannel : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_notification_channel_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_notification_channel_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_notification_channel_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1915,55 +1346,30 @@ end
    }Service roles for Firewall Manager} in the {i Firewall Manager Developer Guide}."]
 
 module PutPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `InvalidTypeException of invalid_type_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_policy_request,
-      put_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_policy_request, put_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_policy_request ->
-    ( put_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (put_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_policy_request ->
-    ( put_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `InvalidTypeException of invalid_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_policy_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an Firewall Manager policy.\n\n\
@@ -1998,95 +1404,60 @@ end
    prevention, smart web application firewalls (WAF), and API protection.}}}}"]
 
 module PutProtocolsList : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_protocols_list_request,
-      put_protocols_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (put_protocols_list_request, put_protocols_list_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_protocols_list_request ->
-    ( put_protocols_list_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (put_protocols_list_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_protocols_list_request ->
     ( put_protocols_list_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates an Firewall Manager protocols list."]
 
 module PutResourceSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_resource_set_request,
-      put_resource_set_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (put_resource_set_request, put_resource_set_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_set_request ->
-    ( put_resource_set_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (put_resource_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_resource_set_request ->
     ( put_resource_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2095,95 +1466,55 @@ end
    policy from another Amazon Web Services service."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Adds one or more tags to an Amazon Web Services resource."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalErrorException of internal_error_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidOperationException of invalid_operation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalErrorException of internal_error_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidOperationException of invalid_operation_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes one or more tags from an Amazon Web Services resource."]

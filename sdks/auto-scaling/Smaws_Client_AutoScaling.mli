@@ -1362,39 +1362,50 @@ val make_attach_instances_query :
   attach_instances_query
 (** {1:operations Operations} *)
 
-module AttachInstances : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure
+    | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
+    | `AlreadyExistsFault of already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
+    | `ResourceInUseFault of resource_in_use_fault
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault
+    | `InvalidNextToken of invalid_next_token
+    | `IdempotentParameterMismatchError of idempotent_parameter_mismatch_error
+    | `IrreversibleInstanceRefreshFault of irreversible_instance_refresh_fault ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AttachInstances : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceContentionFault of resource_contention_fault
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( attach_instances_query,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    Smaws_Lib.Operation.t
+    (attach_instances_query, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_instances_query ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_instances_query ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1410,42 +1421,32 @@ end
    }Detach or attach instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module AttachLoadBalancers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_load_balancers_type,
       attach_load_balancers_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancers_type ->
-    ( attach_load_balancers_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (attach_load_balancers_result_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancers_type ->
     ( attach_load_balancers_result_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1471,42 +1472,32 @@ end
    in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module AttachLoadBalancerTargetGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_load_balancer_target_groups_type,
       attach_load_balancer_target_groups_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancer_target_groups_type ->
-    ( attach_load_balancer_target_groups_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (attach_load_balancer_target_groups_result_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancer_target_groups_type ->
     ( attach_load_balancer_target_groups_result_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1538,42 +1529,32 @@ end
    in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module AttachTrafficSources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_traffic_sources_type,
       attach_traffic_sources_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_traffic_sources_type ->
-    ( attach_traffic_sources_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (attach_traffic_sources_result_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_traffic_sources_type ->
     ( attach_traffic_sources_result_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1593,114 +1574,91 @@ end
    }DetachTrafficSources} API."]
 
 module BatchDeleteScheduledAction : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_delete_scheduled_action_type,
       batch_delete_scheduled_action_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_scheduled_action_type ->
-    ( batch_delete_scheduled_action_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (batch_delete_scheduled_action_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_scheduled_action_type ->
     ( batch_delete_scheduled_action_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes one or more scheduled actions for the specified Auto Scaling group."]
 
 module BatchPutScheduledUpdateGroupAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsFault of already_exists_fault
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_put_scheduled_update_group_action_type,
       batch_put_scheduled_update_group_action_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_put_scheduled_update_group_action_type ->
-    ( batch_put_scheduled_update_group_action_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (batch_put_scheduled_update_group_action_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_put_scheduled_update_group_action_type ->
     ( batch_put_scheduled_update_group_action_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates or updates one or more scheduled scaling actions for an Auto Scaling group."]
 
 module CancelInstanceRefresh : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( cancel_instance_refresh_type,
       cancel_instance_refresh_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_instance_refresh_type ->
-    ( cancel_instance_refresh_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (cancel_instance_refresh_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_instance_refresh_type ->
     ( cancel_instance_refresh_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1715,32 +1673,29 @@ end
    }RollbackInstanceRefresh} API to roll back instead."]
 
 module CompleteLifecycleAction : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( complete_lifecycle_action_type,
       complete_lifecycle_action_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     complete_lifecycle_action_type ->
-    ( complete_lifecycle_action_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (complete_lifecycle_action_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     complete_lifecycle_action_type ->
     ( complete_lifecycle_action_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1764,46 +1719,33 @@ end
    a lifecycle action} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module CreateAutoScalingGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsFault of already_exists_fault
     | `LimitExceededFault of limit_exceeded_fault
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_auto_scaling_group_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_auto_scaling_group_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_auto_scaling_group_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1828,42 +1770,32 @@ end
    for weighting instances."]
 
 module CreateLaunchConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsFault of already_exists_fault
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_launch_configuration_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_launch_configuration_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_launch_configuration_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1885,46 +1817,33 @@ end
    in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module CreateOrUpdateTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsFault of already_exists_fault
     | `LimitExceededFault of limit_exceeded_fault
     | `ResourceContentionFault of resource_contention_fault
-    | `ResourceInUseFault of resource_in_use_fault ] ->
-    string
+    | `ResourceInUseFault of resource_in_use_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_or_update_tags_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_or_update_tags_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_or_update_tags_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1936,42 +1855,32 @@ end
    Scaling groups and instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DeleteAutoScalingGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
     | `ResourceInUseFault of resource_in_use_fault
-    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] ->
-    string
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_auto_scaling_group_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_auto_scaling_group_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_auto_scaling_group_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1995,38 +1904,31 @@ end
    Auto Scaling infrastructure} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DeleteLaunchConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ResourceInUseFault of resource_in_use_fault ] ->
-    string
+    | `ResourceInUseFault of resource_in_use_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( launch_configuration_name_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     launch_configuration_name_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     launch_configuration_name_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2035,32 +1937,26 @@ end
    completes, the launch configuration is no longer available for use."]
 
 module DeleteLifecycleHook : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_lifecycle_hook_type,
-      delete_lifecycle_hook_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    Smaws_Lib.Operation.t
+    (delete_lifecycle_hook_type, delete_lifecycle_hook_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_lifecycle_hook_type ->
-    ( delete_lifecycle_hook_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (delete_lifecycle_hook_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_lifecycle_hook_type ->
     ( delete_lifecycle_hook_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2069,69 +1965,56 @@ end
    launching instances, [CONTINUE] for terminating instances)."]
 
 module DeleteNotificationConfiguration : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_notification_configuration_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_notification_configuration_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_notification_configuration_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified notification."]
 
 module DeletePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_policy_type,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    Smaws_Lib.Operation.t
+    (delete_policy_type, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2143,115 +2026,84 @@ end
    scaling policy} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DeleteScheduledAction : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_scheduled_action_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_scheduled_action_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_scheduled_action_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified scheduled action."]
 
 module DeleteTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ResourceInUseFault of resource_in_use_fault ] ->
-    string
+    | `ResourceInUseFault of resource_in_use_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_tags_type,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    Smaws_Lib.Operation.t
+    (delete_tags_type, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_tags_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_tags_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified tags."]
 
 module DeleteWarmPool : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededFault of limit_exceeded_fault
     | `ResourceContentionFault of resource_contention_fault
     | `ResourceInUseFault of resource_in_use_fault
-    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] ->
-    string
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_warm_pool_type,
-      delete_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    Smaws_Lib.Operation.t
+    (delete_warm_pool_type, delete_warm_pool_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_warm_pool_type ->
-    ( delete_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    result
+    (delete_warm_pool_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_warm_pool_type ->
-    ( delete_warm_pool_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_warm_pool_answer Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the warm pool for the specified Auto Scaling group.\n\n\
@@ -2260,32 +2112,29 @@ end
    pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeAccountLimits : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_account_limits_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_account_limits_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (describe_account_limits_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_account_limits_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2297,32 +2146,29 @@ end
    Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeAdjustmentTypes : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_adjustment_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_adjustment_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (describe_adjustment_types_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_adjustment_types_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2332,59 +2178,39 @@ end
    {ul {- [ChangeInCapacity]} {- [ExactCapacity]} {- [PercentChangeInCapacity]}}"]
 
 module DescribeAutoScalingGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( auto_scaling_group_names_type,
-      auto_scaling_groups_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (auto_scaling_group_names_type, auto_scaling_groups_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     auto_scaling_group_names_type ->
-    ( auto_scaling_groups_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (auto_scaling_groups_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     auto_scaling_group_names_type ->
     ( auto_scaling_groups_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( auto_scaling_group_names_type,
-      auto_scaling_groups_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Paginator.t
+    (auto_scaling_group_names_type, auto_scaling_groups_type, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     auto_scaling_group_names_type ->
-    ( auto_scaling_groups_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (auto_scaling_groups_type, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2404,46 +2230,37 @@ end
    }DescribeWarmPool} API."]
 
 module DescribeAutoScalingInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_auto_scaling_instances_type,
       auto_scaling_instances_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_auto_scaling_instances_type ->
-    ( auto_scaling_instances_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (auto_scaling_instances_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_auto_scaling_instances_type ->
     ( auto_scaling_instances_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_auto_scaling_instances_type,
       auto_scaling_instances_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2451,12 +2268,7 @@ module DescribeAutoScalingInstances : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_auto_scaling_instances_type ->
-    ( auto_scaling_instances_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (auto_scaling_instances_type, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2467,77 +2279,65 @@ end
 [@@ocaml.doc "Gets information about the Auto Scaling instances in the account and Region."]
 
 module DescribeAutoScalingNotificationTypes : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_auto_scaling_notification_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_auto_scaling_notification_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (describe_auto_scaling_notification_types_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_auto_scaling_notification_types_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the notification types that are supported by Amazon EC2 Auto Scaling."]
 
 module DescribeInstanceRefreshes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_instance_refreshes_type,
       describe_instance_refreshes_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_instance_refreshes_type ->
-    ( describe_instance_refreshes_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (describe_instance_refreshes_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_instance_refreshes_type ->
     ( describe_instance_refreshes_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_instance_refreshes_type,
       describe_instance_refreshes_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2545,12 +2345,7 @@ module DescribeInstanceRefreshes : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_instance_refreshes_type ->
-    ( describe_instance_refreshes_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (describe_instance_refreshes_answer, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2570,59 +2365,39 @@ end
    information about the rollback of the instance refresh."]
 
 module DescribeLaunchConfigurations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( launch_configuration_names_type,
-      launch_configurations_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (launch_configuration_names_type, launch_configurations_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     launch_configuration_names_type ->
-    ( launch_configurations_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (launch_configurations_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     launch_configuration_names_type ->
     ( launch_configurations_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( launch_configuration_names_type,
-      launch_configurations_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Paginator.t
+    (launch_configuration_names_type, launch_configurations_type, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     launch_configuration_names_type ->
-    ( launch_configurations_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (launch_configurations_type, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2633,32 +2408,29 @@ end
 [@@ocaml.doc "Gets information about the launch configurations in the account and Region."]
 
 module DescribeLifecycleHookTypes : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_lifecycle_hook_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_lifecycle_hook_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (describe_lifecycle_hook_types_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_lifecycle_hook_types_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2668,77 +2440,65 @@ end
    {ul {- [autoscaling:EC2_INSTANCE_LAUNCHING]} {- [autoscaling:EC2_INSTANCE_TERMINATING]}}"]
 
 module DescribeLifecycleHooks : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_lifecycle_hooks_type,
       describe_lifecycle_hooks_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_lifecycle_hooks_type ->
-    ( describe_lifecycle_hooks_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (describe_lifecycle_hooks_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_lifecycle_hooks_type ->
     ( describe_lifecycle_hooks_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about the lifecycle hooks for the specified Auto Scaling group."]
 
 module DescribeLoadBalancerTargetGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_load_balancer_target_groups_request,
       describe_load_balancer_target_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_target_groups_request ->
-    ( describe_load_balancer_target_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (describe_load_balancer_target_groups_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_target_groups_request ->
     ( describe_load_balancer_target_groups_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_load_balancer_target_groups_request,
       describe_load_balancer_target_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2746,12 +2506,7 @@ module DescribeLoadBalancerTargetGroups : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_target_groups_request ->
-    ( describe_load_balancer_target_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (describe_load_balancer_target_groups_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2794,46 +2549,37 @@ end
    }AttachTrafficSources}."]
 
 module DescribeLoadBalancers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_load_balancers_request,
       describe_load_balancers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancers_request ->
-    ( describe_load_balancers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (describe_load_balancers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancers_request ->
     ( describe_load_balancers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_load_balancers_request,
       describe_load_balancers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2841,12 +2587,7 @@ module DescribeLoadBalancers : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancers_request ->
-    ( describe_load_balancers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (describe_load_balancers_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2888,77 +2629,65 @@ end
    in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeMetricCollectionTypes : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_metric_collection_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_metric_collection_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (describe_metric_collection_types_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_metric_collection_types_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the available CloudWatch metrics for Amazon EC2 Auto Scaling."]
 
 module DescribeNotificationConfigurations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_notification_configurations_type,
       describe_notification_configurations_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_notification_configurations_type ->
-    ( describe_notification_configurations_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (describe_notification_configurations_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_notification_configurations_type ->
     ( describe_notification_configurations_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_notification_configurations_type,
       describe_notification_configurations_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2966,12 +2695,7 @@ module DescribeNotificationConfigurations : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_notification_configurations_type ->
-    ( describe_notification_configurations_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (describe_notification_configurations_answer, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2984,65 +2708,34 @@ end
    Scaling groups."]
 
 module DescribePolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_policies_type,
-      policies_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_policies_type, policies_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_policies_type ->
-    ( policies_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    'http_type Smaws_Lib.Context.t -> describe_policies_type -> (policies_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_policies_type ->
-    ( policies_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (policies_type Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( describe_policies_type,
-      policies_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (describe_policies_type, policies_type, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_policies_type ->
-    ( policies_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
-    Seq.t
+    (policies_type, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3053,59 +2746,37 @@ end
 [@@ocaml.doc "Gets information about the scaling policies in the account and Region."]
 
 module DescribeScalingActivities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_scaling_activities_type,
-      activities_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (describe_scaling_activities_type, activities_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_activities_type ->
-    ( activities_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (activities_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_activities_type ->
-    ( activities_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (activities_type Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( describe_scaling_activities_type,
-      activities_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Paginator.t
+    (describe_scaling_activities_type, activities_type, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_activities_type ->
-    ( activities_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (activities_type, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3127,33 +2798,25 @@ end
    }Troubleshooting Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeScalingProcessTypes : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      processes_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    Smaws_Lib.Operation.t
+    (Smaws_Lib.Smithy_api.Types.unit_, processes_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( processes_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (processes_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( processes_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (processes_type Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Describes the scaling process types for use with the {{: \
@@ -3163,59 +2826,37 @@ end
    }SuspendProcesses} APIs."]
 
 module DescribeScheduledActions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_scheduled_actions_type,
-      scheduled_actions_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (describe_scheduled_actions_type, scheduled_actions_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scheduled_actions_type ->
-    ( scheduled_actions_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (scheduled_actions_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_scheduled_actions_type ->
-    ( scheduled_actions_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (scheduled_actions_type Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( describe_scheduled_actions_type,
-      scheduled_actions_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Paginator.t
+    (describe_scheduled_actions_type, scheduled_actions_type, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_scheduled_actions_type ->
-    ( scheduled_actions_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (scheduled_actions_type, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3231,59 +2872,31 @@ end
    }DescribeScalingActivities} API."]
 
 module DescribeTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_tags_type,
-      tags_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_tags_type, tags_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_tags_type ->
-    ( tags_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    'http_type Smaws_Lib.Context.t -> describe_tags_type -> (tags_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_type ->
-    ( tags_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tags_type Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( describe_tags_type,
-      tags_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (describe_tags_type, tags_type, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
-    'http_type Smaws_Lib.Context.t ->
-    describe_tags_type ->
-    ( tags_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    'http_type Smaws_Lib.Context.t -> describe_tags_type -> (tags_type, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3303,32 +2916,29 @@ end
    Scaling groups and instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeTerminationPolicyTypes : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_termination_policy_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_termination_policy_types_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (describe_termination_policy_types_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_termination_policy_types_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3339,46 +2949,37 @@ end
    User Guide}."]
 
 module DescribeTrafficSources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_traffic_sources_request,
       describe_traffic_sources_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_traffic_sources_request ->
-    ( describe_traffic_sources_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (describe_traffic_sources_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_traffic_sources_request ->
     ( describe_traffic_sources_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_traffic_sources_request,
       describe_traffic_sources_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3386,12 +2987,7 @@ module DescribeTrafficSources : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_traffic_sources_request ->
-    ( describe_traffic_sources_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (describe_traffic_sources_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3404,65 +3000,40 @@ end
    for the specified Auto Scaling group."]
 
 module DescribeWarmPool : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidNextToken of invalid_next_token
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_warm_pool_type,
-      describe_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (describe_warm_pool_type, describe_warm_pool_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_warm_pool_type ->
-    ( describe_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (describe_warm_pool_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_warm_pool_type ->
     ( describe_warm_pool_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_warm_pool_type,
-      describe_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Paginator.t
+    (describe_warm_pool_type, describe_warm_pool_answer, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_warm_pool_type ->
-    ( describe_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
-    Seq.t
+    (describe_warm_pool_answer, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3477,33 +3048,25 @@ end
    pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DetachInstances : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( detach_instances_query,
-      detach_instances_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    Smaws_Lib.Operation.t
+    (detach_instances_query, detach_instances_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_instances_query ->
-    ( detach_instances_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (detach_instances_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_instances_query ->
-    ( detach_instances_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (detach_instances_answer Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes one or more instances from the specified Auto Scaling group.\n\n\
@@ -3518,32 +3081,29 @@ end
    }Detach or attach instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DetachLoadBalancerTargetGroups : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_load_balancer_target_groups_type,
       detach_load_balancer_target_groups_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_load_balancer_target_groups_type ->
-    ( detach_load_balancer_target_groups_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (detach_load_balancer_target_groups_result_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_load_balancer_target_groups_type ->
     ( detach_load_balancer_target_groups_result_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3567,32 +3127,29 @@ end
    }AttachTrafficSources}."]
 
 module DetachLoadBalancers : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_load_balancers_type,
       detach_load_balancers_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_load_balancers_type ->
-    ( detach_load_balancers_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (detach_load_balancers_result_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_load_balancers_type ->
     ( detach_load_balancers_result_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3615,32 +3172,29 @@ end
    }DescribeLoadBalancers} API call. The instances remain running."]
 
 module DetachTrafficSources : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_traffic_sources_type,
       detach_traffic_sources_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_traffic_sources_type ->
-    ( detach_traffic_sources_result_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (detach_traffic_sources_result_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_traffic_sources_type ->
     ( detach_traffic_sources_result_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3652,63 +3206,57 @@ end
    }DescribeTrafficSources} API call. The instances continue to run."]
 
 module DisableMetricsCollection : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_metrics_collection_query,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_metrics_collection_query ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_metrics_collection_query ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Disables group metrics collection for the specified Auto Scaling group."]
 
 module EnableMetricsCollection : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_metrics_collection_query,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_metrics_collection_query ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_metrics_collection_query ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3721,33 +3269,24 @@ end
    Auto Scaling User Guide}."]
 
 module EnterStandby : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( enter_standby_query,
-      enter_standby_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (enter_standby_query, enter_standby_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enter_standby_query ->
-    ( enter_standby_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (enter_standby_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enter_standby_query ->
-    ( enter_standby_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (enter_standby_answer Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Moves the specified instances into the standby state.\n\n\
@@ -3761,71 +3300,52 @@ end
    removing instances from your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module ExecutePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] ->
-    string
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( execute_policy_type,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    Smaws_Lib.Operation.t
+    (execute_policy_type, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_policy_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     execute_policy_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Executes the specified policy. This can be useful for testing the design of your scaling policy."]
 
 module ExitStandby : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( exit_standby_query,
-      exit_standby_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (exit_standby_query, exit_standby_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     exit_standby_query ->
-    ( exit_standby_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (exit_standby_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     exit_standby_query ->
-    ( exit_standby_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (exit_standby_answer Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Moves the specified instances out of the standby state.\n\n\
@@ -3835,32 +3355,29 @@ end
    removing instances from your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module GetPredictiveScalingForecast : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_predictive_scaling_forecast_type,
       get_predictive_scaling_forecast_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_predictive_scaling_forecast_type ->
-    ( get_predictive_scaling_forecast_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (get_predictive_scaling_forecast_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_predictive_scaling_forecast_type ->
     ( get_predictive_scaling_forecast_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3876,77 +3393,55 @@ end
    }Predictive scaling for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module LaunchInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `IdempotentParameterMismatchError of idempotent_parameter_mismatch_error
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( launch_instances_request,
-      launch_instances_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IdempotentParameterMismatchError of idempotent_parameter_mismatch_error
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (launch_instances_request, launch_instances_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     launch_instances_request ->
-    ( launch_instances_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IdempotentParameterMismatchError of idempotent_parameter_mismatch_error
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (launch_instances_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     launch_instances_request ->
-    ( launch_instances_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IdempotentParameterMismatchError of idempotent_parameter_mismatch_error
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (launch_instances_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Launches a specified number of instances in an Auto Scaling group. Returns instance IDs and \
    other details if launch is successful or error details if launch is unsuccessful."]
 
 module PutLifecycleHook : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_lifecycle_hook_type,
-      put_lifecycle_hook_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (put_lifecycle_hook_type, put_lifecycle_hook_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_lifecycle_hook_type ->
-    ( put_lifecycle_hook_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (put_lifecycle_hook_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_lifecycle_hook_type ->
     ( put_lifecycle_hook_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3983,42 +3478,32 @@ end
    }DeleteLifecycleHook} API."]
 
 module PutNotificationConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededFault of limit_exceeded_fault
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_notification_configuration_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_notification_configuration_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_notification_configuration_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4034,43 +3519,27 @@ end
    fails."]
 
 module PutScalingPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededFault of limit_exceeded_fault
     | `ResourceContentionFault of resource_contention_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_scaling_policy_type,
-      policy_arn_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_scaling_policy_type, policy_arn_type, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_scaling_policy_type ->
-    ( policy_arn_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (policy_arn_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_scaling_policy_type ->
-    ( policy_arn_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (policy_arn_type Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates or updates a scaling policy for an Auto Scaling group. Scaling policies are used to \
@@ -4092,42 +3561,32 @@ end
    }DeletePolicy} API."]
 
 module PutScheduledUpdateGroupAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AlreadyExistsFault of already_exists_fault
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_scheduled_update_group_action_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_scheduled_update_group_action_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_scheduled_update_group_action_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AlreadyExistsFault of already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4145,43 +3604,27 @@ end
    message."]
 
 module PutWarmPool : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_warm_pool_type,
-      put_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_warm_pool_type, put_warm_pool_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_warm_pool_type ->
-    ( put_warm_pool_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (put_warm_pool_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_warm_pool_type ->
-    ( put_warm_pool_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_warm_pool_answer Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates or updates a warm pool for the specified Auto Scaling group. A warm pool is a pool of \
@@ -4200,32 +3643,29 @@ end
    pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module RecordLifecycleActionHeartbeat : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( record_lifecycle_action_heartbeat_type,
       record_lifecycle_action_heartbeat_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     record_lifecycle_action_heartbeat_type ->
-    ( record_lifecycle_action_heartbeat_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (record_lifecycle_action_heartbeat_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     record_lifecycle_action_heartbeat_type ->
     ( record_lifecycle_action_heartbeat_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4252,38 +3692,28 @@ end
    Scaling lifecycle hooks} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module ResumeProcesses : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ResourceInUseFault of resource_in_use_fault ] ->
-    string
+    | `ResourceInUseFault of resource_in_use_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( scaling_process_query,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    Smaws_Lib.Operation.t
+    (scaling_process_query, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     scaling_process_query ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     scaling_process_query ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4294,46 +3724,33 @@ end
    and resume Amazon EC2 Auto Scaling processes} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module RollbackInstanceRefresh : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
     | `IrreversibleInstanceRefreshFault of irreversible_instance_refresh_fault
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( rollback_instance_refresh_type,
       rollback_instance_refresh_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
-      | `IrreversibleInstanceRefreshFault of irreversible_instance_refresh_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     rollback_instance_refresh_type ->
-    ( rollback_instance_refresh_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
-      | `IrreversibleInstanceRefreshFault of irreversible_instance_refresh_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (rollback_instance_refresh_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     rollback_instance_refresh_type ->
     ( rollback_instance_refresh_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ActiveInstanceRefreshNotFoundFault of active_instance_refresh_not_found_fault
-      | `IrreversibleInstanceRefreshFault of irreversible_instance_refresh_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4357,38 +3774,28 @@ end
    }DescribeInstanceRefreshes} API operation."]
 
 module SetDesiredCapacity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] ->
-    string
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( set_desired_capacity_type,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    Smaws_Lib.Operation.t
+    (set_desired_capacity_type, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_desired_capacity_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_desired_capacity_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4402,32 +3809,26 @@ end
    }Manual scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module SetInstanceHealth : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( set_instance_health_query,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    Smaws_Lib.Operation.t
+    (set_instance_health_query, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_instance_health_query ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_instance_health_query ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4438,38 +3839,31 @@ end
    Guide}."]
 
 module SetInstanceProtection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_instance_protection_query,
       set_instance_protection_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_instance_protection_query ->
-    ( set_instance_protection_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (set_instance_protection_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_instance_protection_query ->
     ( set_instance_protection_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4482,42 +3876,29 @@ end
    fails."]
 
 module StartInstanceRefresh : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
     | `LimitExceededFault of limit_exceeded_fault
-    | `ResourceContentionFault of resource_contention_fault ] ->
-    string
+    | `ResourceContentionFault of resource_contention_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_instance_refresh_type,
-      start_instance_refresh_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    Smaws_Lib.Operation.t
+    (start_instance_refresh_type, start_instance_refresh_answer, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_instance_refresh_type ->
-    ( start_instance_refresh_answer,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ] )
-    result
+    (start_instance_refresh_answer, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_instance_refresh_type ->
     ( start_instance_refresh_answer Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InstanceRefreshInProgressFault of instance_refresh_in_progress_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `ResourceContentionFault of resource_contention_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4552,38 +3933,28 @@ end
    }RollbackInstanceRefresh} API."]
 
 module SuspendProcesses : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ResourceInUseFault of resource_in_use_fault ] ->
-    string
+    | `ResourceInUseFault of resource_in_use_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( scaling_process_query,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    Smaws_Lib.Operation.t
+    (scaling_process_query, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     scaling_process_query ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     scaling_process_query ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ResourceInUseFault of resource_in_use_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4598,39 +3969,30 @@ end
    }ResumeProcesses} API."]
 
 module TerminateInstanceInAutoScalingGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
-    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] ->
-    string
+    | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( terminate_instance_in_auto_scaling_group_type,
       activity_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     terminate_instance_in_auto_scaling_group_type ->
-    ( activity_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ] )
-    result
+    (activity_type, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     terminate_instance_in_auto_scaling_group_type ->
-    ( activity_type Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (activity_type Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Terminates the specified instance and optionally adjusts the desired group size. This operation \
@@ -4648,42 +4010,32 @@ end
    }Manual scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module UpdateAutoScalingGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ResourceContentionFault of resource_contention_fault
     | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault
-    | `ServiceLinkedRoleFailure of service_linked_role_failure ] ->
-    string
+    | `ServiceLinkedRoleFailure of service_linked_role_failure ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_auto_scaling_group_type,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_auto_scaling_group_type ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_auto_scaling_group_type ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceContentionFault of resource_contention_fault
-      | `ScalingActivityInProgressFault of scaling_activity_in_progress_fault
-      | `ServiceLinkedRoleFailure of service_linked_role_failure ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4735,9 +4087,7 @@ module Waiters : sig
   val group_exists :
     ( auto_scaling_group_names_type,
       auto_scaling_groups_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> DescribeAutoScalingGroups.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_group_exists :
@@ -4745,12 +4095,7 @@ module Waiters : sig
     max_wait:float ->
     auto_scaling_group_names_type ->
     ( ( auto_scaling_groups_type Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `InvalidNextToken of invalid_next_token
-         | `ResourceContentionFault of resource_contention_fault ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeAutoScalingGroups.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (auto_scaling_groups_type, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -4761,9 +4106,7 @@ module Waiters : sig
   val group_in_service :
     ( auto_scaling_group_names_type,
       auto_scaling_groups_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> DescribeAutoScalingGroups.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_group_in_service :
@@ -4771,12 +4114,7 @@ module Waiters : sig
     max_wait:float ->
     auto_scaling_group_names_type ->
     ( ( auto_scaling_groups_type Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `InvalidNextToken of invalid_next_token
-         | `ResourceContentionFault of resource_contention_fault ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeAutoScalingGroups.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (auto_scaling_groups_type, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -4787,9 +4125,7 @@ module Waiters : sig
   val group_not_exists :
     ( auto_scaling_group_names_type,
       auto_scaling_groups_type,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidNextToken of invalid_next_token
-      | `ResourceContentionFault of resource_contention_fault ] )
+      [> DescribeAutoScalingGroups.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_group_not_exists :
@@ -4797,12 +4133,7 @@ module Waiters : sig
     max_wait:float ->
     auto_scaling_group_names_type ->
     ( ( auto_scaling_groups_type Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `InvalidNextToken of invalid_next_token
-         | `ResourceContentionFault of resource_contention_fault ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeAutoScalingGroups.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (auto_scaling_groups_type, 'error) Smaws_Lib.Waiter.failure )
     result

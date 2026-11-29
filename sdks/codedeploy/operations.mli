@@ -1,7 +1,7 @@
 open Types
 
-module AddTagsToOnPremisesInstances : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InstanceLimitExceededException of instance_limit_exceeded_exception
     | `InstanceNameRequiredException of instance_name_required_exception
@@ -9,103 +9,190 @@ module AddTagsToOnPremisesInstances : sig
     | `InvalidInstanceNameException of invalid_instance_name_exception
     | `InvalidTagException of invalid_tag_exception
     | `TagLimitExceededException of tag_limit_exceeded_exception
-    | `TagRequiredException of tag_required_exception ] ->
-    string
+    | `TagRequiredException of tag_required_exception
+    | `ApplicationDoesNotExistException of application_does_not_exist_exception
+    | `ApplicationNameRequiredException of application_name_required_exception
+    | `BatchLimitExceededException of batch_limit_exceeded_exception
+    | `InvalidApplicationNameException of invalid_application_name_exception
+    | `InvalidRevisionException of invalid_revision_exception
+    | `RevisionRequiredException of revision_required_exception
+    | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
+    | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+    | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+    | `DeploymentIdRequiredException of deployment_id_required_exception
+    | `InstanceIdRequiredException of instance_id_required_exception
+    | `InvalidComputePlatformException of invalid_compute_platform_exception
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception
+    | `DeploymentNotStartedException of deployment_not_started_exception
+    | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
+    | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
+    | `DeploymentTargetListSizeExceededException of deployment_target_list_size_exceeded_exception
+    | `InstanceDoesNotExistException of instance_does_not_exist_exception
+    | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception
+    | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
+    | `DeploymentIsNotInReadyStateException of deployment_is_not_in_ready_state_exception
+    | `InvalidDeploymentStatusException of invalid_deployment_status_exception
+    | `InvalidDeploymentWaitTypeException of invalid_deployment_wait_type_exception
+    | `UnsupportedActionForDeploymentTypeException of
+      unsupported_action_for_deployment_type_exception
+    | `ApplicationAlreadyExistsException of application_already_exists_exception
+    | `ApplicationLimitExceededException of application_limit_exceeded_exception
+    | `InvalidTagsToAddException of invalid_tags_to_add_exception
+    | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
+    | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+    | `DeploymentLimitExceededException of deployment_limit_exceeded_exception
+    | `DescriptionTooLongException of description_too_long_exception
+    | `InvalidAlarmConfigException of invalid_alarm_config_exception
+    | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
+    | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
+    | `InvalidFileExistsBehaviorException of invalid_file_exists_behavior_exception
+    | `InvalidGitHubAccountTokenException of invalid_git_hub_account_token_exception
+    | `InvalidIgnoreApplicationStopFailuresValueException of
+      invalid_ignore_application_stop_failures_value_exception
+    | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `InvalidTargetInstancesException of invalid_target_instances_exception
+    | `InvalidTrafficRoutingConfigurationException of
+      invalid_traffic_routing_configuration_exception
+    | `InvalidUpdateOutdatedInstancesOnlyValueException of
+      invalid_update_outdated_instances_only_value_exception
+    | `RevisionDoesNotExistException of revision_does_not_exist_exception
+    | `ThrottlingException of throttling_exception
+    | `DeploymentConfigAlreadyExistsException of deployment_config_already_exists_exception
+    | `DeploymentConfigLimitExceededException of deployment_config_limit_exceeded_exception
+    | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
+    | `InvalidMinimumHealthyHostValueException of invalid_minimum_healthy_host_value_exception
+    | `InvalidZonalDeploymentConfigurationException of
+      invalid_zonal_deployment_configuration_exception
+    | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
+    | `DeploymentGroupLimitExceededException of deployment_group_limit_exceeded_exception
+    | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
+    | `InvalidBlueGreenDeploymentConfigurationException of
+      invalid_blue_green_deployment_configuration_exception
+    | `InvalidDeploymentStyleException of invalid_deployment_style_exception
+    | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
+    | `InvalidEC2TagException of invalid_ec2_tag_exception
+    | `InvalidECSServiceException of invalid_ecs_service_exception
+    | `InvalidInputException of invalid_input_exception
+    | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
+    | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
+    | `InvalidTriggerConfigException of invalid_trigger_config_exception
+    | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
+    | `RoleRequiredException of role_required_exception
+    | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
+    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception
+    | `DeploymentConfigInUseException of deployment_config_in_use_exception
+    | `InvalidOperationException of invalid_operation_exception
+    | `GitHubAccountTokenDoesNotExistException of git_hub_account_token_does_not_exist_exception
+    | `GitHubAccountTokenNameRequiredException of git_hub_account_token_name_required_exception
+    | `InvalidGitHubAccountTokenNameException of invalid_git_hub_account_token_name_exception
+    | `OperationNotSupportedException of operation_not_supported_exception
+    | `ResourceValidationException of resource_validation_exception
+    | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
+    | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
+    | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
+    | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidSortByException of invalid_sort_by_exception
+    | `InvalidSortOrderException of invalid_sort_order_exception
+    | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
+    | `InvalidInstanceStatusException of invalid_instance_status_exception
+    | `InvalidInstanceTypeException of invalid_instance_type_exception
+    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception
+    | `InvalidExternalIdException of invalid_external_id_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception
+    | `InvalidRegistrationStatusException of invalid_registration_status_exception
+    | `InvalidTagFilterException of invalid_tag_filter_exception
+    | `ArnNotSupportedException of arn_not_supported_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `ResourceArnRequiredException of resource_arn_required_exception
+    | `InvalidLifecycleEventHookExecutionIdException of
+      invalid_lifecycle_event_hook_execution_id_exception
+    | `InvalidLifecycleEventHookExecutionStatusException of
+      invalid_lifecycle_event_hook_execution_status_exception
+    | `LifecycleEventAlreadyCompletedException of lifecycle_event_already_completed_exception
+    | `IamArnRequiredException of iam_arn_required_exception
+    | `IamSessionArnAlreadyRegisteredException of iam_session_arn_already_registered_exception
+    | `IamUserArnAlreadyRegisteredException of iam_user_arn_already_registered_exception
+    | `IamUserArnRequiredException of iam_user_arn_required_exception
+    | `InstanceNameAlreadyRegisteredException of instance_name_already_registered_exception
+    | `InvalidIamSessionArnException of invalid_iam_session_arn_exception
+    | `InvalidIamUserArnException of invalid_iam_user_arn_exception
+    | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AddTagsToOnPremisesInstances : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceLimitExceededException of instance_limit_exceeded_exception
+    | `InstanceNameRequiredException of instance_name_required_exception
+    | `InstanceNotRegisteredException of instance_not_registered_exception
+    | `InvalidInstanceNameException of invalid_instance_name_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagRequiredException of tag_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_tags_to_on_premises_instances_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceLimitExceededException of instance_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception
-      | `TagRequiredException of tag_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_tags_to_on_premises_instances_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceLimitExceededException of instance_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception
-      | `TagRequiredException of tag_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_tags_to_on_premises_instances_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceLimitExceededException of instance_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception
-      | `TagRequiredException of tag_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Adds tags to on-premises instances."]
 
 module BatchGetApplicationRevisions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
     | `BatchLimitExceededException of batch_limit_exceeded_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
     | `InvalidRevisionException of invalid_revision_exception
-    | `RevisionRequiredException of revision_required_exception ] ->
-    string
+    | `RevisionRequiredException of revision_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_application_revisions_input,
       batch_get_application_revisions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionRequiredException of revision_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_application_revisions_input ->
-    ( batch_get_application_revisions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionRequiredException of revision_required_exception ] )
-    result
+    (batch_get_application_revisions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_application_revisions_input ->
     ( batch_get_application_revisions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionRequiredException of revision_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -113,46 +200,30 @@ end
    revisions that can be returned is 25."]
 
 module BatchGetApplications : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
     | `BatchLimitExceededException of batch_limit_exceeded_exception
-    | `InvalidApplicationNameException of invalid_application_name_exception ] ->
-    string
+    | `InvalidApplicationNameException of invalid_application_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_applications_input,
-      batch_get_applications_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_applications_input, batch_get_applications_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_applications_input ->
-    ( batch_get_applications_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ] )
-    result
+    (batch_get_applications_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_applications_input ->
     ( batch_get_applications_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -160,7 +231,7 @@ end
    returned is 100."]
 
 module BatchGetDeploymentGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
@@ -168,56 +239,34 @@ module BatchGetDeploymentGroups : sig
     | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
     | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
-    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ] ->
-    string
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_deployment_groups_input,
       batch_get_deployment_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployment_groups_input ->
-    ( batch_get_deployment_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ] )
-    result
+    (batch_get_deployment_groups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployment_groups_input ->
     ( batch_get_deployment_groups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about one or more deployment groups."]
 
 module BatchGetDeploymentInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BatchLimitExceededException of batch_limit_exceeded_exception
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
@@ -225,50 +274,28 @@ module BatchGetDeploymentInstances : sig
     | `InstanceIdRequiredException of instance_id_required_exception
     | `InvalidComputePlatformException of invalid_compute_platform_exception
     | `InvalidDeploymentIdException of invalid_deployment_id_exception
-    | `InvalidInstanceNameException of invalid_instance_name_exception ] ->
-    string
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_deployment_instances_input,
       batch_get_deployment_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InstanceIdRequiredException of instance_id_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployment_instances_input ->
-    ( batch_get_deployment_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InstanceIdRequiredException of instance_id_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
-    result
+    (batch_get_deployment_instances_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployment_instances_input ->
     ( batch_get_deployment_instances_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InstanceIdRequiredException of instance_id_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -279,42 +306,29 @@ end
    instances that can be returned is 25."]
 
 module BatchGetDeployments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BatchLimitExceededException of batch_limit_exceeded_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
-    | `InvalidDeploymentIdException of invalid_deployment_id_exception ] ->
-    string
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_deployments_input,
-      batch_get_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_deployments_input, batch_get_deployments_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployments_input ->
-    ( batch_get_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception ] )
-    result
+    (batch_get_deployments_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployments_input ->
     ( batch_get_deployments_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -322,7 +336,7 @@ end
    returned is 25."]
 
 module BatchGetDeploymentTargets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
@@ -332,56 +346,28 @@ module BatchGetDeploymentTargets : sig
     | `DeploymentTargetListSizeExceededException of deployment_target_list_size_exceeded_exception
     | `InstanceDoesNotExistException of instance_does_not_exist_exception
     | `InvalidDeploymentIdException of invalid_deployment_id_exception
-    | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception ] ->
-    string
+    | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_deployment_targets_input,
       batch_get_deployment_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
-      | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
-      | `DeploymentTargetListSizeExceededException of deployment_target_list_size_exceeded_exception
-      | `InstanceDoesNotExistException of instance_does_not_exist_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployment_targets_input ->
-    ( batch_get_deployment_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
-      | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
-      | `DeploymentTargetListSizeExceededException of deployment_target_list_size_exceeded_exception
-      | `InstanceDoesNotExistException of instance_does_not_exist_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception ] )
-    result
+    (batch_get_deployment_targets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_deployment_targets_input ->
     ( batch_get_deployment_targets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
-      | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
-      | `DeploymentTargetListSizeExceededException of deployment_target_list_size_exceeded_exception
-      | `InstanceDoesNotExistException of instance_does_not_exist_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -398,42 +384,32 @@ end
    initiated by a CloudFormation stack update.}}"]
 
 module BatchGetOnPremisesInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BatchLimitExceededException of batch_limit_exceeded_exception
     | `InstanceNameRequiredException of instance_name_required_exception
-    | `InvalidInstanceNameException of invalid_instance_name_exception ] ->
-    string
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_on_premises_instances_input,
       batch_get_on_premises_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_on_premises_instances_input ->
-    ( batch_get_on_premises_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
-    result
+    (batch_get_on_premises_instances_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_on_premises_instances_input ->
     ( batch_get_on_premises_instances_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchLimitExceededException of batch_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -441,7 +417,7 @@ end
    instances that can be returned is 25."]
 
 module ContinueDeployment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
@@ -451,56 +427,25 @@ module ContinueDeployment : sig
     | `InvalidDeploymentStatusException of invalid_deployment_status_exception
     | `InvalidDeploymentWaitTypeException of invalid_deployment_wait_type_exception
     | `UnsupportedActionForDeploymentTypeException of
-      unsupported_action_for_deployment_type_exception ] ->
-    string
+      unsupported_action_for_deployment_type_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( continue_deployment_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentIsNotInReadyStateException of deployment_is_not_in_ready_state_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidDeploymentWaitTypeException of invalid_deployment_wait_type_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
-    Smaws_Lib.Operation.t
+    (continue_deployment_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     continue_deployment_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentIsNotInReadyStateException of deployment_is_not_in_ready_state_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidDeploymentWaitTypeException of invalid_deployment_wait_type_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     continue_deployment_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentIsNotInReadyStateException of deployment_is_not_in_ready_state_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidDeploymentWaitTypeException of invalid_deployment_wait_type_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -511,60 +456,38 @@ end
    a status of Ready.)"]
 
 module CreateApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationAlreadyExistsException of application_already_exists_exception
     | `ApplicationLimitExceededException of application_limit_exceeded_exception
     | `ApplicationNameRequiredException of application_name_required_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
     | `InvalidComputePlatformException of invalid_compute_platform_exception
-    | `InvalidTagsToAddException of invalid_tags_to_add_exception ] ->
-    string
+    | `InvalidTagsToAddException of invalid_tags_to_add_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_application_input,
-      create_application_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationAlreadyExistsException of application_already_exists_exception
-      | `ApplicationLimitExceededException of application_limit_exceeded_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception ] )
-    Smaws_Lib.Operation.t
+    (create_application_input, create_application_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_application_input ->
-    ( create_application_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationAlreadyExistsException of application_already_exists_exception
-      | `ApplicationLimitExceededException of application_limit_exceeded_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception ] )
-    result
+    (create_application_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_application_input ->
     ( create_application_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationAlreadyExistsException of application_already_exists_exception
-      | `ApplicationLimitExceededException of application_limit_exceeded_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates an application."]
 
 module CreateDeployment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
@@ -594,122 +517,31 @@ module CreateDeployment : sig
       invalid_update_outdated_instances_only_value_exception
     | `RevisionDoesNotExistException of revision_does_not_exist_exception
     | `RevisionRequiredException of revision_required_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_deployment_input,
-      create_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `DeploymentLimitExceededException of deployment_limit_exceeded_exception
-      | `DescriptionTooLongException of description_too_long_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidFileExistsBehaviorException of invalid_file_exists_behavior_exception
-      | `InvalidGitHubAccountTokenException of invalid_git_hub_account_token_exception
-      | `InvalidIgnoreApplicationStopFailuresValueException of
-        invalid_ignore_application_stop_failures_value_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTargetInstancesException of invalid_target_instances_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidUpdateOutdatedInstancesOnlyValueException of
-        invalid_update_outdated_instances_only_value_exception
-      | `RevisionDoesNotExistException of revision_does_not_exist_exception
-      | `RevisionRequiredException of revision_required_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (create_deployment_input, create_deployment_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_deployment_input ->
-    ( create_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `DeploymentLimitExceededException of deployment_limit_exceeded_exception
-      | `DescriptionTooLongException of description_too_long_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidFileExistsBehaviorException of invalid_file_exists_behavior_exception
-      | `InvalidGitHubAccountTokenException of invalid_git_hub_account_token_exception
-      | `InvalidIgnoreApplicationStopFailuresValueException of
-        invalid_ignore_application_stop_failures_value_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTargetInstancesException of invalid_target_instances_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidUpdateOutdatedInstancesOnlyValueException of
-        invalid_update_outdated_instances_only_value_exception
-      | `RevisionDoesNotExistException of revision_does_not_exist_exception
-      | `RevisionRequiredException of revision_required_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_deployment_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_deployment_input ->
     ( create_deployment_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `DeploymentLimitExceededException of deployment_limit_exceeded_exception
-      | `DescriptionTooLongException of description_too_long_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidFileExistsBehaviorException of invalid_file_exists_behavior_exception
-      | `InvalidGitHubAccountTokenException of invalid_git_hub_account_token_exception
-      | `InvalidIgnoreApplicationStopFailuresValueException of
-        invalid_ignore_application_stop_failures_value_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTargetInstancesException of invalid_target_instances_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidUpdateOutdatedInstancesOnlyValueException of
-        invalid_update_outdated_instances_only_value_exception
-      | `RevisionDoesNotExistException of revision_does_not_exist_exception
-      | `RevisionRequiredException of revision_required_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deploys an application revision through the specified deployment group."]
 
 module CreateDeploymentConfig : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentConfigAlreadyExistsException of deployment_config_already_exists_exception
     | `DeploymentConfigLimitExceededException of deployment_config_limit_exceeded_exception
@@ -720,65 +552,34 @@ module CreateDeploymentConfig : sig
     | `InvalidTrafficRoutingConfigurationException of
       invalid_traffic_routing_configuration_exception
     | `InvalidZonalDeploymentConfigurationException of
-      invalid_zonal_deployment_configuration_exception ] ->
-    string
+      invalid_zonal_deployment_configuration_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_deployment_config_input,
       create_deployment_config_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigAlreadyExistsException of deployment_config_already_exists_exception
-      | `DeploymentConfigLimitExceededException of deployment_config_limit_exceeded_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidMinimumHealthyHostValueException of invalid_minimum_healthy_host_value_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidZonalDeploymentConfigurationException of
-        invalid_zonal_deployment_configuration_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_deployment_config_input ->
-    ( create_deployment_config_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigAlreadyExistsException of deployment_config_already_exists_exception
-      | `DeploymentConfigLimitExceededException of deployment_config_limit_exceeded_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidMinimumHealthyHostValueException of invalid_minimum_healthy_host_value_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidZonalDeploymentConfigurationException of
-        invalid_zonal_deployment_configuration_exception ] )
-    result
+    (create_deployment_config_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_deployment_config_input ->
     ( create_deployment_config_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigAlreadyExistsException of deployment_config_already_exists_exception
-      | `DeploymentConfigLimitExceededException of deployment_config_limit_exceeded_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidMinimumHealthyHostValueException of invalid_minimum_healthy_host_value_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidZonalDeploymentConfigurationException of
-        invalid_zonal_deployment_configuration_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a deployment configuration."]
 
 module CreateDeploymentGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
@@ -814,220 +615,88 @@ module CreateDeploymentGroup : sig
     | `RoleRequiredException of role_required_exception
     | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ] ->
-    string
+    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_deployment_group_input,
       create_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
-      | `DeploymentGroupLimitExceededException of deployment_group_limit_exceeded_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidBlueGreenDeploymentConfigurationException of
-        invalid_blue_green_deployment_configuration_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStyleException of invalid_deployment_style_exception
-      | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
-      | `InvalidEC2TagException of invalid_ec2_tag_exception
-      | `InvalidECSServiceException of invalid_ecs_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidTriggerConfigException of invalid_trigger_config_exception
-      | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
-      | `RoleRequiredException of role_required_exception
-      | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_deployment_group_input ->
-    ( create_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
-      | `DeploymentGroupLimitExceededException of deployment_group_limit_exceeded_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidBlueGreenDeploymentConfigurationException of
-        invalid_blue_green_deployment_configuration_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStyleException of invalid_deployment_style_exception
-      | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
-      | `InvalidEC2TagException of invalid_ec2_tag_exception
-      | `InvalidECSServiceException of invalid_ecs_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidTriggerConfigException of invalid_trigger_config_exception
-      | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
-      | `RoleRequiredException of role_required_exception
-      | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ] )
-    result
+    (create_deployment_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_deployment_group_input ->
     ( create_deployment_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
-      | `DeploymentGroupLimitExceededException of deployment_group_limit_exceeded_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidBlueGreenDeploymentConfigurationException of
-        invalid_blue_green_deployment_configuration_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStyleException of invalid_deployment_style_exception
-      | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
-      | `InvalidEC2TagException of invalid_ec2_tag_exception
-      | `InvalidECSServiceException of invalid_ecs_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidTriggerConfigException of invalid_trigger_config_exception
-      | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
-      | `RoleRequiredException of role_required_exception
-      | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a deployment group to which application revisions are deployed."]
 
 module DeleteApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationNameRequiredException of application_name_required_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
-    | `InvalidRoleException of invalid_role_exception ] ->
-    string
+    | `InvalidRoleException of invalid_role_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_application_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRoleException of invalid_role_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_application_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRoleException of invalid_role_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRoleException of invalid_role_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an application."]
 
 module DeleteDeploymentConfig : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentConfigInUseException of deployment_config_in_use_exception
     | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
     | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-    | `InvalidOperationException of invalid_operation_exception ] ->
-    string
+    | `InvalidOperationException of invalid_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_deployment_config_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigInUseException of deployment_config_in_use_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidOperationException of invalid_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_deployment_config_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigInUseException of deployment_config_in_use_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidOperationException of invalid_operation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_deployment_config_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigInUseException of deployment_config_in_use_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidOperationException of invalid_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1036,123 +705,94 @@ end
    configurations cannot be deleted."]
 
 module DeleteDeploymentGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationNameRequiredException of application_name_required_exception
     | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
     | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-    | `InvalidRoleException of invalid_role_exception ] ->
-    string
+    | `InvalidRoleException of invalid_role_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_deployment_group_input,
       delete_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidRoleException of invalid_role_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_deployment_group_input ->
-    ( delete_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidRoleException of invalid_role_exception ] )
-    result
+    (delete_deployment_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_deployment_group_input ->
     ( delete_deployment_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidRoleException of invalid_role_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a deployment group."]
 
 module DeleteGitHubAccountToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GitHubAccountTokenDoesNotExistException of git_hub_account_token_does_not_exist_exception
     | `GitHubAccountTokenNameRequiredException of git_hub_account_token_name_required_exception
     | `InvalidGitHubAccountTokenNameException of invalid_git_hub_account_token_name_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceValidationException of resource_validation_exception ] ->
-    string
+    | `ResourceValidationException of resource_validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_git_hub_account_token_input,
       delete_git_hub_account_token_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GitHubAccountTokenDoesNotExistException of git_hub_account_token_does_not_exist_exception
-      | `GitHubAccountTokenNameRequiredException of git_hub_account_token_name_required_exception
-      | `InvalidGitHubAccountTokenNameException of invalid_git_hub_account_token_name_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceValidationException of resource_validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_git_hub_account_token_input ->
-    ( delete_git_hub_account_token_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GitHubAccountTokenDoesNotExistException of git_hub_account_token_does_not_exist_exception
-      | `GitHubAccountTokenNameRequiredException of git_hub_account_token_name_required_exception
-      | `InvalidGitHubAccountTokenNameException of invalid_git_hub_account_token_name_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceValidationException of resource_validation_exception ] )
-    result
+    (delete_git_hub_account_token_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_git_hub_account_token_input ->
     ( delete_git_hub_account_token_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GitHubAccountTokenDoesNotExistException of git_hub_account_token_does_not_exist_exception
-      | `GitHubAccountTokenNameRequiredException of git_hub_account_token_name_required_exception
-      | `InvalidGitHubAccountTokenNameException of invalid_git_hub_account_token_name_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceValidationException of resource_validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a GitHub account connection."]
 
 module DeleteResourcesByExternalId : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_resources_by_external_id_input,
       delete_resources_by_external_id_output,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resources_by_external_id_input ->
-    (delete_resources_by_external_id_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (delete_resources_by_external_id_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_resources_by_external_id_input ->
     ( delete_resources_by_external_id_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1163,174 +803,116 @@ end
    resources to comply with General Data Protection Regulation (GDPR) requirements."]
 
 module DeregisterOnPremisesInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InstanceNameRequiredException of instance_name_required_exception
-    | `InvalidInstanceNameException of invalid_instance_name_exception ] ->
-    string
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deregister_on_premises_instance_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_on_premises_instance_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_on_premises_instance_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deregisters an on-premises instance."]
 
 module GetApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
-    | `InvalidApplicationNameException of invalid_application_name_exception ] ->
-    string
+    | `InvalidApplicationNameException of invalid_application_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_application_input,
-      get_application_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_application_input, get_application_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_application_input ->
-    ( get_application_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ] )
-    result
+    (get_application_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_application_input ->
-    ( get_application_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_application_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Gets information about an application."]
 
 module GetApplicationRevision : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
     | `InvalidRevisionException of invalid_revision_exception
     | `RevisionDoesNotExistException of revision_does_not_exist_exception
-    | `RevisionRequiredException of revision_required_exception ] ->
-    string
+    | `RevisionRequiredException of revision_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_application_revision_input,
       get_application_revision_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionDoesNotExistException of revision_does_not_exist_exception
-      | `RevisionRequiredException of revision_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_application_revision_input ->
-    ( get_application_revision_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionDoesNotExistException of revision_does_not_exist_exception
-      | `RevisionRequiredException of revision_required_exception ] )
-    result
+    (get_application_revision_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_application_revision_input ->
     ( get_application_revision_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionDoesNotExistException of revision_does_not_exist_exception
-      | `RevisionRequiredException of revision_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about an application revision."]
 
 module GetDeployment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
-    | `InvalidDeploymentIdException of invalid_deployment_id_exception ] ->
-    string
+    | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_deployment_input,
-      get_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_deployment_input, get_deployment_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_input ->
-    ( get_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception ] )
-    result
+    (get_deployment_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_input ->
-    ( get_deployment_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_deployment_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Gets information about a deployment.\n\n\
@@ -1339,52 +921,36 @@ end
    [appSpecContent] object to get the content of the deployment\226\128\153s AppSpec file."]
 
 module GetDeploymentConfig : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
     | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
     | `InvalidComputePlatformException of invalid_compute_platform_exception
-    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception ] ->
-    string
+    | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_deployment_config_input,
-      get_deployment_config_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception ] )
-    Smaws_Lib.Operation.t
+    (get_deployment_config_input, get_deployment_config_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_config_input ->
-    ( get_deployment_config_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception ] )
-    result
+    (get_deployment_config_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_config_input ->
     ( get_deployment_config_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentConfigNameRequiredException of deployment_config_name_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about a deployment configuration."]
 
 module GetDeploymentGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
@@ -1392,56 +958,31 @@ module GetDeploymentGroup : sig
     | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
     | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
-    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ] ->
-    string
+    | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_deployment_group_input,
-      get_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ] )
-    Smaws_Lib.Operation.t
+    (get_deployment_group_input, get_deployment_group_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_group_input ->
-    ( get_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ] )
-    result
+    (get_deployment_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_group_input ->
     ( get_deployment_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about a deployment group."]
 
 module GetDeploymentInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
@@ -1449,56 +990,34 @@ module GetDeploymentInstance : sig
     | `InstanceIdRequiredException of instance_id_required_exception
     | `InvalidComputePlatformException of invalid_compute_platform_exception
     | `InvalidDeploymentIdException of invalid_deployment_id_exception
-    | `InvalidInstanceNameException of invalid_instance_name_exception ] ->
-    string
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_deployment_instance_input,
       get_deployment_instance_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InstanceDoesNotExistException of instance_does_not_exist_exception
-      | `InstanceIdRequiredException of instance_id_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_instance_input ->
-    ( get_deployment_instance_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InstanceDoesNotExistException of instance_does_not_exist_exception
-      | `InstanceIdRequiredException of instance_id_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
-    result
+    (get_deployment_instance_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_instance_input ->
     ( get_deployment_instance_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InstanceDoesNotExistException of instance_does_not_exist_exception
-      | `InstanceIdRequiredException of instance_id_required_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about an instance as part of a deployment."]
 
 module GetDeploymentTarget : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
@@ -1507,100 +1026,62 @@ module GetDeploymentTarget : sig
     | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
     | `InvalidDeploymentIdException of invalid_deployment_id_exception
     | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception
-    | `InvalidInstanceNameException of invalid_instance_name_exception ] ->
-    string
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_deployment_target_input,
-      get_deployment_target_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
-      | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
-    Smaws_Lib.Operation.t
+    (get_deployment_target_input, get_deployment_target_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_target_input ->
-    ( get_deployment_target_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
-      | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
-    result
+    (get_deployment_target_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_deployment_target_input ->
     ( get_deployment_target_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `DeploymentTargetDoesNotExistException of deployment_target_does_not_exist_exception
-      | `DeploymentTargetIdRequiredException of deployment_target_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentTargetIdException of invalid_deployment_target_id_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about a deployment target."]
 
 module GetOnPremisesInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InstanceNameRequiredException of instance_name_required_exception
     | `InstanceNotRegisteredException of instance_not_registered_exception
-    | `InvalidInstanceNameException of invalid_instance_name_exception ] ->
-    string
+    | `InvalidInstanceNameException of invalid_instance_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_on_premises_instance_input,
       get_on_premises_instance_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_on_premises_instance_input ->
-    ( get_on_premises_instance_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ] )
-    result
+    (get_on_premises_instance_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_on_premises_instance_input ->
     ( get_on_premises_instance_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about an on-premises instance."]
 
 module ListApplicationRevisions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
@@ -1611,75 +1092,34 @@ module ListApplicationRevisions : sig
     | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidSortByException of invalid_sort_by_exception
-    | `InvalidSortOrderException of invalid_sort_order_exception ] ->
-    string
+    | `InvalidSortOrderException of invalid_sort_order_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_application_revisions_input,
       list_application_revisions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
-      | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
-      | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidSortByException of invalid_sort_by_exception
-      | `InvalidSortOrderException of invalid_sort_order_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_application_revisions_input ->
-    ( list_application_revisions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
-      | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
-      | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidSortByException of invalid_sort_by_exception
-      | `InvalidSortOrderException of invalid_sort_order_exception ] )
-    result
+    (list_application_revisions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_application_revisions_input ->
     ( list_application_revisions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
-      | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
-      | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidSortByException of invalid_sort_by_exception
-      | `InvalidSortOrderException of invalid_sort_order_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_application_revisions_input,
       list_application_revisions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
-      | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
-      | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidSortByException of invalid_sort_by_exception
-      | `InvalidSortOrderException of invalid_sort_order_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1687,20 +1127,7 @@ module ListApplicationRevisions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_application_revisions_input ->
-    ( list_application_revisions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
-      | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
-      | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidSortByException of invalid_sort_by_exception
-      | `InvalidSortOrderException of invalid_sort_order_exception ] )
-    result
-    Seq.t
+    (list_application_revisions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1711,53 +1138,38 @@ end
 [@@ocaml.doc "Lists information about revisions for an application."]
 
 module ListApplications : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_applications_input,
-      list_applications_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_applications_input, list_applications_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_applications_input ->
-    ( list_applications_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_applications_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_applications_input ->
     ( list_applications_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_applications_input,
-      list_applications_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_applications_input, list_applications_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_applications_input ->
-    ( list_applications_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_applications_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1768,41 +1180,36 @@ end
 [@@ocaml.doc "Lists the applications registered with the user or Amazon Web Services account."]
 
 module ListDeploymentConfigs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_deployment_configs_input,
       list_deployment_configs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_configs_input ->
-    ( list_deployment_configs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_deployment_configs_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_configs_input ->
     ( list_deployment_configs_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_deployment_configs_input,
       list_deployment_configs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1810,11 +1217,7 @@ module ListDeploymentConfigs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_configs_input ->
-    ( list_deployment_configs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_deployment_configs_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1825,71 +1228,41 @@ end
 [@@ocaml.doc "Lists the deployment configurations with the user or Amazon Web Services account."]
 
 module ListDeploymentGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ] ->
-    string
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_deployment_groups_input,
-      list_deployment_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Operation.t
+    (list_deployment_groups_input, list_deployment_groups_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_groups_input ->
-    ( list_deployment_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
+    (list_deployment_groups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_groups_input ->
     ( list_deployment_groups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_deployment_groups_input,
-      list_deployment_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_deployment_groups_input, list_deployment_groups_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_groups_input ->
-    ( list_deployment_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidNextTokenException of invalid_next_token_exception ] )
-    result
-    Seq.t
+    (list_deployment_groups_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1902,7 +1275,7 @@ end
    Amazon Web Services account."]
 
 module ListDeploymentInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
@@ -1913,75 +1286,34 @@ module ListDeploymentInstances : sig
     | `InvalidInstanceStatusException of invalid_instance_status_exception
     | `InvalidInstanceTypeException of invalid_instance_type_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] ->
-    string
+    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_deployment_instances_input,
       list_deployment_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_instances_input ->
-    ( list_deployment_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
-    result
+    (list_deployment_instances_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_instances_input ->
     ( list_deployment_instances_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_deployment_instances_input,
       list_deployment_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1989,20 +1321,7 @@ module ListDeploymentInstances : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_instances_input ->
-    ( list_deployment_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidComputePlatformException of invalid_compute_platform_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
-    result
-    Seq.t
+    (list_deployment_instances_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2017,7 +1336,7 @@ end
   \   Lists the instance for a deployment associated with the user or Amazon Web Services account."]
 
 module ListDeploymentTargets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
@@ -2027,62 +1346,34 @@ module ListDeploymentTargets : sig
     | `InvalidInstanceStatusException of invalid_instance_status_exception
     | `InvalidInstanceTypeException of invalid_instance_type_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] ->
-    string
+    | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_deployment_targets_input,
       list_deployment_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_targets_input ->
-    ( list_deployment_targets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
-    result
+    (list_deployment_targets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_deployment_targets_input ->
     ( list_deployment_targets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
-      | `InvalidInstanceStatusException of invalid_instance_status_exception
-      | `InvalidInstanceTypeException of invalid_instance_type_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns an array of target IDs that are associated a deployment."]
 
 module ListDeployments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
@@ -2094,101 +1385,34 @@ module ListDeployments : sig
     | `InvalidExternalIdException of invalid_external_id_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidTimeRangeException of invalid_time_range_exception ] ->
-    string
+    | `InvalidTimeRangeException of invalid_time_range_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_deployments_input,
-      list_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidExternalIdException of invalid_external_id_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTimeRangeException of invalid_time_range_exception ] )
-    Smaws_Lib.Operation.t
+    (list_deployments_input, list_deployments_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_deployments_input ->
-    ( list_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidExternalIdException of invalid_external_id_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTimeRangeException of invalid_time_range_exception ] )
-    result
+    (list_deployments_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_deployments_input ->
-    ( list_deployments_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidExternalIdException of invalid_external_id_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTimeRangeException of invalid_time_range_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_deployments_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_deployments_input,
-      list_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidExternalIdException of invalid_external_id_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTimeRangeException of invalid_time_range_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_deployments_input, list_deployments_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_deployments_input ->
-    ( list_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
-      | `InvalidExternalIdException of invalid_external_id_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidTimeRangeException of invalid_time_range_exception ] )
-    result
-    Seq.t
+    (list_deployments_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2201,83 +1425,63 @@ end
    Amazon Web Services account."]
 
 module ListGitHubAccountTokenNames : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceValidationException of resource_validation_exception ] ->
-    string
+    | `ResourceValidationException of resource_validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_git_hub_account_token_names_input,
       list_git_hub_account_token_names_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceValidationException of resource_validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_git_hub_account_token_names_input ->
-    ( list_git_hub_account_token_names_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceValidationException of resource_validation_exception ] )
-    result
+    (list_git_hub_account_token_names_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_git_hub_account_token_names_input ->
     ( list_git_hub_account_token_names_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceValidationException of resource_validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists the names of stored connections to GitHub accounts."]
 
 module ListOnPremisesInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidRegistrationStatusException of invalid_registration_status_exception
-    | `InvalidTagFilterException of invalid_tag_filter_exception ] ->
-    string
+    | `InvalidTagFilterException of invalid_tag_filter_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_on_premises_instances_input,
       list_on_premises_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRegistrationStatusException of invalid_registration_status_exception
-      | `InvalidTagFilterException of invalid_tag_filter_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_on_premises_instances_input ->
-    ( list_on_premises_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRegistrationStatusException of invalid_registration_status_exception
-      | `InvalidTagFilterException of invalid_tag_filter_exception ] )
-    result
+    (list_on_premises_instances_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_on_premises_instances_input ->
     ( list_on_premises_instances_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRegistrationStatusException of invalid_registration_status_exception
-      | `InvalidTagFilterException of invalid_tag_filter_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2287,42 +1491,29 @@ end
    registration status parameter."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ArnNotSupportedException of arn_not_supported_exception
     | `InvalidArnException of invalid_arn_exception
-    | `ResourceArnRequiredException of resource_arn_required_exception ] ->
-    string
+    | `ResourceArnRequiredException of resource_arn_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_tags_for_resource_input,
-      list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception ] )
-    Smaws_Lib.Operation.t
+    (list_tags_for_resource_input, list_tags_for_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
-    ( list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception ] )
-    result
+    (list_tags_for_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
     ( list_tags_for_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2330,7 +1521,7 @@ end
    Tags are used to organize and categorize your CodeDeploy resources."]
 
 module PutLifecycleEventHookExecutionStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
     | `DeploymentIdRequiredException of deployment_id_required_exception
@@ -2341,59 +1532,28 @@ module PutLifecycleEventHookExecutionStatus : sig
       invalid_lifecycle_event_hook_execution_status_exception
     | `LifecycleEventAlreadyCompletedException of lifecycle_event_already_completed_exception
     | `UnsupportedActionForDeploymentTypeException of
-      unsupported_action_for_deployment_type_exception ] ->
-    string
+      unsupported_action_for_deployment_type_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_lifecycle_event_hook_execution_status_input,
       put_lifecycle_event_hook_execution_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidLifecycleEventHookExecutionIdException of
-        invalid_lifecycle_event_hook_execution_id_exception
-      | `InvalidLifecycleEventHookExecutionStatusException of
-        invalid_lifecycle_event_hook_execution_status_exception
-      | `LifecycleEventAlreadyCompletedException of lifecycle_event_already_completed_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_lifecycle_event_hook_execution_status_input ->
-    ( put_lifecycle_event_hook_execution_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidLifecycleEventHookExecutionIdException of
-        invalid_lifecycle_event_hook_execution_id_exception
-      | `InvalidLifecycleEventHookExecutionStatusException of
-        invalid_lifecycle_event_hook_execution_status_exception
-      | `LifecycleEventAlreadyCompletedException of lifecycle_event_already_completed_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
-    result
+    (put_lifecycle_event_hook_execution_status_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_lifecycle_event_hook_execution_status_input ->
     ( put_lifecycle_event_hook_execution_status_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `InvalidLifecycleEventHookExecutionIdException of
-        invalid_lifecycle_event_hook_execution_id_exception
-      | `InvalidLifecycleEventHookExecutionStatusException of
-        invalid_lifecycle_event_hook_execution_status_exception
-      | `LifecycleEventAlreadyCompletedException of lifecycle_event_already_completed_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2409,60 +1569,41 @@ end
    }AppSpec 'hooks' Section for an Amazon ECS Deployment}."]
 
 module RegisterApplicationRevision : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
     | `DescriptionTooLongException of description_too_long_exception
     | `InvalidApplicationNameException of invalid_application_name_exception
     | `InvalidRevisionException of invalid_revision_exception
-    | `RevisionRequiredException of revision_required_exception ] ->
-    string
+    | `RevisionRequiredException of revision_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_application_revision_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DescriptionTooLongException of description_too_long_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionRequiredException of revision_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_application_revision_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DescriptionTooLongException of description_too_long_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionRequiredException of revision_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_application_revision_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DescriptionTooLongException of description_too_long_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidRevisionException of invalid_revision_exception
-      | `RevisionRequiredException of revision_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Registers with CodeDeploy a revision for the specified application."]
 
 module RegisterOnPremisesInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `IamArnRequiredException of iam_arn_required_exception
     | `IamSessionArnAlreadyRegisteredException of iam_session_arn_already_registered_exception
@@ -2473,59 +1614,28 @@ module RegisterOnPremisesInstance : sig
     | `InvalidIamSessionArnException of invalid_iam_session_arn_exception
     | `InvalidIamUserArnException of invalid_iam_user_arn_exception
     | `InvalidInstanceNameException of invalid_instance_name_exception
-    | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ] ->
-    string
+    | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_on_premises_instance_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IamArnRequiredException of iam_arn_required_exception
-      | `IamSessionArnAlreadyRegisteredException of iam_session_arn_already_registered_exception
-      | `IamUserArnAlreadyRegisteredException of iam_user_arn_already_registered_exception
-      | `IamUserArnRequiredException of iam_user_arn_required_exception
-      | `InstanceNameAlreadyRegisteredException of instance_name_already_registered_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidIamSessionArnException of invalid_iam_session_arn_exception
-      | `InvalidIamUserArnException of invalid_iam_user_arn_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_on_premises_instance_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IamArnRequiredException of iam_arn_required_exception
-      | `IamSessionArnAlreadyRegisteredException of iam_session_arn_already_registered_exception
-      | `IamUserArnAlreadyRegisteredException of iam_user_arn_already_registered_exception
-      | `IamUserArnRequiredException of iam_user_arn_required_exception
-      | `InstanceNameAlreadyRegisteredException of instance_name_already_registered_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidIamSessionArnException of invalid_iam_session_arn_exception
-      | `InvalidIamUserArnException of invalid_iam_user_arn_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_on_premises_instance_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `IamArnRequiredException of iam_arn_required_exception
-      | `IamSessionArnAlreadyRegisteredException of iam_session_arn_already_registered_exception
-      | `IamUserArnAlreadyRegisteredException of iam_user_arn_already_registered_exception
-      | `IamUserArnRequiredException of iam_user_arn_required_exception
-      | `InstanceNameAlreadyRegisteredException of instance_name_already_registered_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InvalidIamSessionArnException of invalid_iam_session_arn_exception
-      | `InvalidIamUserArnException of invalid_iam_user_arn_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `MultipleIamArnsProvidedException of multiple_iam_arns_provided_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2534,7 +1644,7 @@ end
    use both."]
 
 module RemoveTagsFromOnPremisesInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InstanceLimitExceededException of instance_limit_exceeded_exception
     | `InstanceNameRequiredException of instance_name_required_exception
@@ -2542,56 +1652,34 @@ module RemoveTagsFromOnPremisesInstances : sig
     | `InvalidInstanceNameException of invalid_instance_name_exception
     | `InvalidTagException of invalid_tag_exception
     | `TagLimitExceededException of tag_limit_exceeded_exception
-    | `TagRequiredException of tag_required_exception ] ->
-    string
+    | `TagRequiredException of tag_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_tags_from_on_premises_instances_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceLimitExceededException of instance_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception
-      | `TagRequiredException of tag_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_from_on_premises_instances_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceLimitExceededException of instance_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception
-      | `TagRequiredException of tag_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_from_on_premises_instances_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InstanceLimitExceededException of instance_limit_exceeded_exception
-      | `InstanceNameRequiredException of instance_name_required_exception
-      | `InstanceNotRegisteredException of instance_not_registered_exception
-      | `InvalidInstanceNameException of invalid_instance_name_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `TagLimitExceededException of tag_limit_exceeded_exception
-      | `TagRequiredException of tag_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes one or more tags from one or more on-premises instances."]
 
 module SkipWaitTimeForInstanceTermination : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
@@ -2599,50 +1687,28 @@ module SkipWaitTimeForInstanceTermination : sig
     | `DeploymentNotStartedException of deployment_not_started_exception
     | `InvalidDeploymentIdException of invalid_deployment_id_exception
     | `UnsupportedActionForDeploymentTypeException of
-      unsupported_action_for_deployment_type_exception ] ->
-    string
+      unsupported_action_for_deployment_type_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( skip_wait_time_for_instance_termination_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     skip_wait_time_for_instance_termination_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     skip_wait_time_for_instance_termination_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `DeploymentNotStartedException of deployment_not_started_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2650,7 +1716,7 @@ end
    immediately after the traffic routing is complete."]
 
 module StopDeployment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
     | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
@@ -2658,56 +1724,28 @@ module StopDeployment : sig
     | `DeploymentIdRequiredException of deployment_id_required_exception
     | `InvalidDeploymentIdException of invalid_deployment_id_exception
     | `UnsupportedActionForDeploymentTypeException of
-      unsupported_action_for_deployment_type_exception ] ->
-    string
+      unsupported_action_for_deployment_type_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( stop_deployment_input,
-      stop_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (stop_deployment_input, stop_deployment_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_deployment_input ->
-    ( stop_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ] )
-    result
+    (stop_deployment_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_deployment_input ->
-    ( stop_deployment_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentAlreadyCompletedException of deployment_already_completed_exception
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception
-      | `UnsupportedActionForDeploymentTypeException of
-        unsupported_action_for_deployment_type_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_deployment_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Attempts to stop an ongoing deployment."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ArnNotSupportedException of arn_not_supported_exception
@@ -2716,61 +1754,30 @@ module TagResource : sig
     | `InvalidArnException of invalid_arn_exception
     | `InvalidTagsToAddException of invalid_tags_to_add_exception
     | `ResourceArnRequiredException of resource_arn_required_exception
-    | `TagRequiredException of tag_required_exception ] ->
-    string
+    | `TagRequiredException of tag_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_input,
-      tag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagRequiredException of tag_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_input, tag_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagRequiredException of tag_required_exception ] )
-    result
+    (tag_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagRequiredException of tag_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Associates the list of tags in the input {!Types.type-tag_resource_input.tags} parameter with \
    the resource identified by the {!Types.type-tag_resource_input.resource_arn} input parameter."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ArnNotSupportedException of arn_not_supported_exception
@@ -2779,54 +1786,23 @@ module UntagResource : sig
     | `InvalidArnException of invalid_arn_exception
     | `InvalidTagsToAddException of invalid_tags_to_add_exception
     | `ResourceArnRequiredException of resource_arn_required_exception
-    | `TagRequiredException of tag_required_exception ] ->
-    string
+    | `TagRequiredException of tag_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( untag_resource_input,
-      untag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagRequiredException of tag_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (untag_resource_input, untag_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagRequiredException of tag_required_exception ] )
-    result
+    (untag_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ArnNotSupportedException of arn_not_supported_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidTagsToAddException of invalid_tags_to_add_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagRequiredException of tag_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Disassociates a resource from a list of tags. The resource is identified by the \
@@ -2834,52 +1810,36 @@ end
    list of keys in the {!Types.type-untag_resource_input.tag_keys} input parameter."]
 
 module UpdateApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApplicationAlreadyExistsException of application_already_exists_exception
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
     | `ApplicationNameRequiredException of application_name_required_exception
-    | `InvalidApplicationNameException of invalid_application_name_exception ] ->
-    string
+    | `InvalidApplicationNameException of invalid_application_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_application_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationAlreadyExistsException of application_already_exists_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ] )
-    Smaws_Lib.Operation.t
+    (update_application_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_application_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationAlreadyExistsException of application_already_exists_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_application_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApplicationAlreadyExistsException of application_already_exists_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Changes the name of an application."]
 
 module UpdateDeploymentGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
     | `ApplicationDoesNotExistException of application_does_not_exist_exception
@@ -2913,154 +1873,42 @@ module UpdateDeploymentGroup : sig
     | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
     | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ] ->
-    string
+    | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_deployment_group_input,
       update_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidBlueGreenDeploymentConfigurationException of
-        invalid_blue_green_deployment_configuration_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStyleException of invalid_deployment_style_exception
-      | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
-      | `InvalidEC2TagException of invalid_ec2_tag_exception
-      | `InvalidECSServiceException of invalid_ecs_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidTriggerConfigException of invalid_trigger_config_exception
-      | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
-      | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_deployment_group_input ->
-    ( update_deployment_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidBlueGreenDeploymentConfigurationException of
-        invalid_blue_green_deployment_configuration_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStyleException of invalid_deployment_style_exception
-      | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
-      | `InvalidEC2TagException of invalid_ec2_tag_exception
-      | `InvalidECSServiceException of invalid_ecs_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidTriggerConfigException of invalid_trigger_config_exception
-      | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
-      | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ] )
-    result
+    (update_deployment_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_deployment_group_input ->
     ( update_deployment_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlarmsLimitExceededException of alarms_limit_exceeded_exception
-      | `ApplicationDoesNotExistException of application_does_not_exist_exception
-      | `ApplicationNameRequiredException of application_name_required_exception
-      | `DeploymentConfigDoesNotExistException of deployment_config_does_not_exist_exception
-      | `DeploymentGroupAlreadyExistsException of deployment_group_already_exists_exception
-      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
-      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
-      | `ECSServiceMappingLimitExceededException of ecs_service_mapping_limit_exceeded_exception
-      | `InvalidAlarmConfigException of invalid_alarm_config_exception
-      | `InvalidApplicationNameException of invalid_application_name_exception
-      | `InvalidAutoRollbackConfigException of invalid_auto_rollback_config_exception
-      | `InvalidAutoScalingGroupException of invalid_auto_scaling_group_exception
-      | `InvalidBlueGreenDeploymentConfigurationException of
-        invalid_blue_green_deployment_configuration_exception
-      | `InvalidDeploymentConfigNameException of invalid_deployment_config_name_exception
-      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
-      | `InvalidDeploymentStyleException of invalid_deployment_style_exception
-      | `InvalidEC2TagCombinationException of invalid_ec2_tag_combination_exception
-      | `InvalidEC2TagException of invalid_ec2_tag_exception
-      | `InvalidECSServiceException of invalid_ecs_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidLoadBalancerInfoException of invalid_load_balancer_info_exception
-      | `InvalidOnPremisesTagCombinationException of invalid_on_premises_tag_combination_exception
-      | `InvalidRoleException of invalid_role_exception
-      | `InvalidTagException of invalid_tag_exception
-      | `InvalidTargetGroupPairException of invalid_target_group_pair_exception
-      | `InvalidTrafficRoutingConfigurationException of
-        invalid_traffic_routing_configuration_exception
-      | `InvalidTriggerConfigException of invalid_trigger_config_exception
-      | `LifecycleHookLimitExceededException of lifecycle_hook_limit_exceeded_exception
-      | `TagSetListLimitExceededException of tag_set_list_limit_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `TriggerTargetsLimitExceededException of trigger_targets_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Changes information about a deployment group."]
 
 module Waiters : sig
   val deployment_successful :
-    ( get_deployment_input,
-      get_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-      | `DeploymentIdRequiredException of deployment_id_required_exception
-      | `InvalidDeploymentIdException of invalid_deployment_id_exception ] )
-    Smaws_Lib.Waiter.t
+    (get_deployment_input, get_deployment_output, [> GetDeployment.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_deployment_successful :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     get_deployment_input ->
     ( ( get_deployment_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
-         | `DeploymentIdRequiredException of deployment_id_required_exception
-         | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetDeployment.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_deployment_output, 'error) Smaws_Lib.Waiter.failure )
     result

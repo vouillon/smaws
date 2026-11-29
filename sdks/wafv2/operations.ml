@@ -1,7 +1,32 @@
 open Types
 open Service_metadata
 
-module AssociateWebACL = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFFeatureNotIncludedInPricingPlanException of
+      waf_feature_not_included_in_pricing_plan_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception
+    | `WAFExpiredManagedRuleGroupVersionException of
+      waf_expired_managed_rule_group_version_exception
+    | `WAFInvalidResourceException of waf_invalid_resource_exception
+    | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception
+    | `WAFConfigurationWarningException of waf_configuration_warning_exception
+    | `WAFAssociatedItemException of waf_associated_item_exception
+    | `WAFUnsupportedAggregateKeyTypeException of waf_unsupported_aggregate_key_type_exception
+    | `WAFLogDestinationPermissionIssueException of waf_log_destination_permission_issue_exception
+    | `WAFServiceLinkedRoleErrorException of waf_service_linked_role_error_exception
+    | `WAFInvalidPermissionPolicyException of waf_invalid_permission_policy_exception ]
+
   let error_to_string = function
     | `WAFFeatureNotIncludedInPricingPlanException _ ->
         "com.amazonaws.wafv2#WAFFeatureNotIncludedInPricingPlanException"
@@ -11,6 +36,25 @@ module AssociateWebACL = struct
     | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
     | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
     | `WAFUnavailableEntityException _ -> "com.amazonaws.wafv2#WAFUnavailableEntityException"
+    | `WAFExpiredManagedRuleGroupVersionException _ ->
+        "com.amazonaws.wafv2#WAFExpiredManagedRuleGroupVersionException"
+    | `WAFInvalidResourceException _ -> "com.amazonaws.wafv2#WAFInvalidResourceException"
+    | `WAFSubscriptionNotFoundException _ -> "com.amazonaws.wafv2#WAFSubscriptionNotFoundException"
+    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
+    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
+    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
+    | `WAFTagOperationInternalErrorException _ ->
+        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
+    | `WAFConfigurationWarningException _ -> "com.amazonaws.wafv2#WAFConfigurationWarningException"
+    | `WAFAssociatedItemException _ -> "com.amazonaws.wafv2#WAFAssociatedItemException"
+    | `WAFUnsupportedAggregateKeyTypeException _ ->
+        "com.amazonaws.wafv2#WAFUnsupportedAggregateKeyTypeException"
+    | `WAFLogDestinationPermissionIssueException _ ->
+        "com.amazonaws.wafv2#WAFLogDestinationPermissionIssueException"
+    | `WAFServiceLinkedRoleErrorException _ ->
+        "com.amazonaws.wafv2#WAFServiceLinkedRoleErrorException"
+    | `WAFInvalidPermissionPolicyException _ ->
+        "com.amazonaws.wafv2#WAFInvalidPermissionPolicyException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -37,10 +81,71 @@ module AssociateWebACL = struct
       | _, "WAFUnavailableEntityException" ->
           `WAFUnavailableEntityException
             (Json_deserializers.waf_unavailable_entity_exception_of_yojson tree path)
+      | _, "WAFExpiredManagedRuleGroupVersionException" ->
+          `WAFExpiredManagedRuleGroupVersionException
+            (Json_deserializers.waf_expired_managed_rule_group_version_exception_of_yojson tree path)
+      | _, "WAFInvalidResourceException" ->
+          `WAFInvalidResourceException
+            (Json_deserializers.waf_invalid_resource_exception_of_yojson tree path)
+      | _, "WAFSubscriptionNotFoundException" ->
+          `WAFSubscriptionNotFoundException
+            (Json_deserializers.waf_subscription_not_found_exception_of_yojson tree path)
+      | _, "WAFDuplicateItemException" ->
+          `WAFDuplicateItemException
+            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
+      | _, "WAFOptimisticLockException" ->
+          `WAFOptimisticLockException
+            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
+      | _, "WAFTagOperationException" ->
+          `WAFTagOperationException
+            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
+      | _, "WAFTagOperationInternalErrorException" ->
+          `WAFTagOperationInternalErrorException
+            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
+      | _, "WAFConfigurationWarningException" ->
+          `WAFConfigurationWarningException
+            (Json_deserializers.waf_configuration_warning_exception_of_yojson tree path)
+      | _, "WAFAssociatedItemException" ->
+          `WAFAssociatedItemException
+            (Json_deserializers.waf_associated_item_exception_of_yojson tree path)
+      | _, "WAFUnsupportedAggregateKeyTypeException" ->
+          `WAFUnsupportedAggregateKeyTypeException
+            (Json_deserializers.waf_unsupported_aggregate_key_type_exception_of_yojson tree path)
+      | _, "WAFLogDestinationPermissionIssueException" ->
+          `WAFLogDestinationPermissionIssueException
+            (Json_deserializers.waf_log_destination_permission_issue_exception_of_yojson tree path)
+      | _, "WAFServiceLinkedRoleErrorException" ->
+          `WAFServiceLinkedRoleErrorException
+            (Json_deserializers.waf_service_linked_role_error_exception_of_yojson tree path)
+      | _, "WAFInvalidPermissionPolicyException" ->
+          `WAFInvalidPermissionPolicyException
+            (Json_deserializers.waf_invalid_permission_policy_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateWebACL = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFFeatureNotIncludedInPricingPlanException of
+      waf_feature_not_included_in_pricing_plan_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -59,52 +164,27 @@ module AssociateWebACL = struct
 end
 
 module CheckCapacity = struct
-  let error_to_string = function
-    | `WAFExpiredManagedRuleGroupVersionException _ ->
-        "com.amazonaws.wafv2#WAFExpiredManagedRuleGroupVersionException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFInvalidResourceException _ -> "com.amazonaws.wafv2#WAFInvalidResourceException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFSubscriptionNotFoundException _ -> "com.amazonaws.wafv2#WAFSubscriptionNotFoundException"
-    | `WAFUnavailableEntityException _ -> "com.amazonaws.wafv2#WAFUnavailableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFExpiredManagedRuleGroupVersionException of
+      waf_expired_managed_rule_group_version_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFInvalidResourceException of waf_invalid_resource_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFExpiredManagedRuleGroupVersionException" ->
-          `WAFExpiredManagedRuleGroupVersionException
-            (Json_deserializers.waf_expired_managed_rule_group_version_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFInvalidResourceException" ->
-          `WAFInvalidResourceException
-            (Json_deserializers.waf_invalid_resource_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFSubscriptionNotFoundException" ->
-          `WAFSubscriptionNotFoundException
-            (Json_deserializers.waf_subscription_not_found_exception_of_yojson tree path)
-      | _, "WAFUnavailableEntityException" ->
-          `WAFUnavailableEntityException
-            (Json_deserializers.waf_unavailable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -122,31 +202,21 @@ module CheckCapacity = struct
 end
 
 module CreateAPIKey = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -164,48 +234,25 @@ module CreateAPIKey = struct
 end
 
 module CreateIPSet = struct
-  let error_to_string = function
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -223,48 +270,25 @@ module CreateIPSet = struct
 end
 
 module CreateRegexPatternSet = struct
-  let error_to_string = function
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -283,60 +307,28 @@ module CreateRegexPatternSet = struct
 end
 
 module CreateRuleGroup = struct
-  let error_to_string = function
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFSubscriptionNotFoundException _ -> "com.amazonaws.wafv2#WAFSubscriptionNotFoundException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | `WAFUnavailableEntityException _ -> "com.amazonaws.wafv2#WAFUnavailableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFSubscriptionNotFoundException" ->
-          `WAFSubscriptionNotFoundException
-            (Json_deserializers.waf_subscription_not_found_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _, "WAFUnavailableEntityException" ->
-          `WAFUnavailableEntityException
-            (Json_deserializers.waf_unavailable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -355,73 +347,32 @@ module CreateRuleGroup = struct
 end
 
 module CreateWebACL = struct
-  let error_to_string = function
-    | `WAFConfigurationWarningException _ -> "com.amazonaws.wafv2#WAFConfigurationWarningException"
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFExpiredManagedRuleGroupVersionException _ ->
-        "com.amazonaws.wafv2#WAFExpiredManagedRuleGroupVersionException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFInvalidResourceException _ -> "com.amazonaws.wafv2#WAFInvalidResourceException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFSubscriptionNotFoundException _ -> "com.amazonaws.wafv2#WAFSubscriptionNotFoundException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | `WAFUnavailableEntityException _ -> "com.amazonaws.wafv2#WAFUnavailableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFConfigurationWarningException of waf_configuration_warning_exception
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFExpiredManagedRuleGroupVersionException of
+      waf_expired_managed_rule_group_version_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFInvalidResourceException of waf_invalid_resource_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFConfigurationWarningException" ->
-          `WAFConfigurationWarningException
-            (Json_deserializers.waf_configuration_warning_exception_of_yojson tree path)
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFExpiredManagedRuleGroupVersionException" ->
-          `WAFExpiredManagedRuleGroupVersionException
-            (Json_deserializers.waf_expired_managed_rule_group_version_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFInvalidResourceException" ->
-          `WAFInvalidResourceException
-            (Json_deserializers.waf_invalid_resource_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFSubscriptionNotFoundException" ->
-          `WAFSubscriptionNotFoundException
-            (Json_deserializers.waf_subscription_not_found_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _, "WAFUnavailableEntityException" ->
-          `WAFUnavailableEntityException
-            (Json_deserializers.waf_unavailable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -439,35 +390,22 @@ module CreateWebACL = struct
 end
 
 module DeleteAPIKey = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -485,35 +423,22 @@ module DeleteAPIKey = struct
 end
 
 module DeleteFirewallManagerRuleGroups = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -532,48 +457,25 @@ module DeleteFirewallManagerRuleGroups = struct
 end
 
 module DeleteIPSet = struct
-  let error_to_string = function
-    | `WAFAssociatedItemException _ -> "com.amazonaws.wafv2#WAFAssociatedItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFAssociatedItemException of waf_associated_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFAssociatedItemException" ->
-          `WAFAssociatedItemException
-            (Json_deserializers.waf_associated_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -591,35 +493,22 @@ module DeleteIPSet = struct
 end
 
 module DeleteLoggingConfiguration = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -638,27 +527,20 @@ module DeleteLoggingConfiguration = struct
 end
 
 module DeletePermissionPolicy = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -677,48 +559,25 @@ module DeletePermissionPolicy = struct
 end
 
 module DeleteRegexPatternSet = struct
-  let error_to_string = function
-    | `WAFAssociatedItemException _ -> "com.amazonaws.wafv2#WAFAssociatedItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFAssociatedItemException of waf_associated_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFAssociatedItemException" ->
-          `WAFAssociatedItemException
-            (Json_deserializers.waf_associated_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -737,48 +596,25 @@ module DeleteRegexPatternSet = struct
 end
 
 module DeleteRuleGroup = struct
-  let error_to_string = function
-    | `WAFAssociatedItemException _ -> "com.amazonaws.wafv2#WAFAssociatedItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFAssociatedItemException of waf_associated_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFAssociatedItemException" ->
-          `WAFAssociatedItemException
-            (Json_deserializers.waf_associated_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -797,48 +633,25 @@ module DeleteRuleGroup = struct
 end
 
 module DeleteWebACL = struct
-  let error_to_string = function
-    | `WAFAssociatedItemException _ -> "com.amazonaws.wafv2#WAFAssociatedItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFAssociatedItemException of waf_associated_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFAssociatedItemException" ->
-          `WAFAssociatedItemException
-            (Json_deserializers.waf_associated_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -856,27 +669,20 @@ module DeleteWebACL = struct
 end
 
 module DescribeAllManagedProducts = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -895,27 +701,20 @@ module DescribeAllManagedProducts = struct
 end
 
 module DescribeManagedProductsByVendor = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -934,40 +733,24 @@ module DescribeManagedProductsByVendor = struct
 end
 
 module DescribeManagedRuleGroup = struct
-  let error_to_string = function
-    | `WAFExpiredManagedRuleGroupVersionException _ ->
-        "com.amazonaws.wafv2#WAFExpiredManagedRuleGroupVersionException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFInvalidResourceException _ -> "com.amazonaws.wafv2#WAFInvalidResourceException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFExpiredManagedRuleGroupVersionException of
+      waf_expired_managed_rule_group_version_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFInvalidResourceException of waf_invalid_resource_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFExpiredManagedRuleGroupVersionException" ->
-          `WAFExpiredManagedRuleGroupVersionException
-            (Json_deserializers.waf_expired_managed_rule_group_version_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFInvalidResourceException" ->
-          `WAFInvalidResourceException
-            (Json_deserializers.waf_invalid_resource_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -986,31 +769,21 @@ module DescribeManagedRuleGroup = struct
 end
 
 module DisassociateWebACL = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1029,31 +802,21 @@ module DisassociateWebACL = struct
 end
 
 module GenerateMobileSdkReleaseUrl = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1072,35 +835,22 @@ module GenerateMobileSdkReleaseUrl = struct
 end
 
 module GetDecryptedAPIKey = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFInvalidResourceException _ -> "com.amazonaws.wafv2#WAFInvalidResourceException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFInvalidResourceException of waf_invalid_resource_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFInvalidResourceException" ->
-          `WAFInvalidResourceException
-            (Json_deserializers.waf_invalid_resource_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1119,31 +869,21 @@ module GetDecryptedAPIKey = struct
 end
 
 module GetIPSet = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1161,31 +901,21 @@ module GetIPSet = struct
 end
 
 module GetLoggingConfiguration = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1204,31 +934,21 @@ module GetLoggingConfiguration = struct
 end
 
 module GetManagedRuleSet = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1247,31 +967,21 @@ module GetManagedRuleSet = struct
 end
 
 module GetMobileSdkRelease = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1290,27 +1000,20 @@ module GetMobileSdkRelease = struct
 end
 
 module GetPermissionPolicy = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1329,36 +1032,22 @@ module GetPermissionPolicy = struct
 end
 
 module GetRateBasedStatementManagedKeys = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFUnsupportedAggregateKeyTypeException _ ->
-        "com.amazonaws.wafv2#WAFUnsupportedAggregateKeyTypeException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFUnsupportedAggregateKeyTypeException of waf_unsupported_aggregate_key_type_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFUnsupportedAggregateKeyTypeException" ->
-          `WAFUnsupportedAggregateKeyTypeException
-            (Json_deserializers.waf_unsupported_aggregate_key_type_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1378,31 +1067,21 @@ module GetRateBasedStatementManagedKeys = struct
 end
 
 module GetRegexPatternSet = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1421,31 +1100,21 @@ module GetRegexPatternSet = struct
 end
 
 module GetRevenueStatistics = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1464,31 +1133,21 @@ module GetRevenueStatistics = struct
 end
 
 module GetRevenueStatisticsSummary = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1507,31 +1166,21 @@ module GetRevenueStatisticsSummary = struct
 end
 
 module GetRevenueStatisticsTimeSeries = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1550,31 +1199,21 @@ module GetRevenueStatisticsTimeSeries = struct
 end
 
 module GetRuleGroup = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1592,27 +1231,20 @@ module GetRuleGroup = struct
 end
 
 module GetSampledRequests = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1631,37 +1263,23 @@ module GetSampledRequests = struct
 end
 
 module GetTopPathStatisticsByTraffic = struct
-  let error_to_string = function
-    | `WAFFeatureNotIncludedInPricingPlanException _ ->
-        "com.amazonaws.wafv2#WAFFeatureNotIncludedInPricingPlanException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFFeatureNotIncludedInPricingPlanException of
+      waf_feature_not_included_in_pricing_plan_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFFeatureNotIncludedInPricingPlanException" ->
-          `WAFFeatureNotIncludedInPricingPlanException
-            (Json_deserializers.waf_feature_not_included_in_pricing_plan_exception_of_yojson tree
-               path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1680,31 +1298,21 @@ module GetTopPathStatisticsByTraffic = struct
 end
 
 module GetWebACL = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1722,35 +1330,22 @@ module GetWebACL = struct
 end
 
 module GetWebACLForResource = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFUnavailableEntityException _ -> "com.amazonaws.wafv2#WAFUnavailableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFUnavailableEntityException" ->
-          `WAFUnavailableEntityException
-            (Json_deserializers.waf_unavailable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1769,31 +1364,21 @@ module GetWebACLForResource = struct
 end
 
 module ListAPIKeys = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFInvalidResourceException _ -> "com.amazonaws.wafv2#WAFInvalidResourceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFInvalidResourceException of waf_invalid_resource_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFInvalidResourceException" ->
-          `WAFInvalidResourceException
-            (Json_deserializers.waf_invalid_resource_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1811,31 +1396,21 @@ module ListAPIKeys = struct
 end
 
 module ListAvailableManagedRuleGroupVersions = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1855,27 +1430,20 @@ module ListAvailableManagedRuleGroupVersions = struct
 end
 
 module ListAvailableManagedRuleGroups = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1894,27 +1462,20 @@ module ListAvailableManagedRuleGroups = struct
 end
 
 module ListIPSets = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1932,27 +1493,20 @@ module ListIPSets = struct
 end
 
 module ListLoggingConfigurations = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1971,27 +1525,20 @@ module ListLoggingConfigurations = struct
 end
 
 module ListManagedRuleSets = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2010,27 +1557,20 @@ module ListManagedRuleSets = struct
 end
 
 module ListMobileSdkReleases = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2049,27 +1589,20 @@ module ListMobileSdkReleases = struct
 end
 
 module ListRegexPatternSets = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2088,31 +1621,21 @@ module ListRegexPatternSets = struct
 end
 
 module ListResourcesForWebACL = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2131,27 +1654,20 @@ module ListResourcesForWebACL = struct
 end
 
 module ListRuleGroups = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2170,31 +1686,21 @@ module ListRuleGroups = struct
 end
 
 module ListSettlementRecords = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2213,40 +1719,23 @@ module ListSettlementRecords = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2265,27 +1754,20 @@ module ListTagsForResource = struct
 end
 
 module ListWebACLs = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2303,55 +1785,27 @@ module ListWebACLs = struct
 end
 
 module PutLoggingConfiguration = struct
-  let error_to_string = function
-    | `WAFFeatureNotIncludedInPricingPlanException _ ->
-        "com.amazonaws.wafv2#WAFFeatureNotIncludedInPricingPlanException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFLogDestinationPermissionIssueException _ ->
-        "com.amazonaws.wafv2#WAFLogDestinationPermissionIssueException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFServiceLinkedRoleErrorException _ ->
-        "com.amazonaws.wafv2#WAFServiceLinkedRoleErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFFeatureNotIncludedInPricingPlanException of
+      waf_feature_not_included_in_pricing_plan_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFLogDestinationPermissionIssueException of waf_log_destination_permission_issue_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFServiceLinkedRoleErrorException of waf_service_linked_role_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFFeatureNotIncludedInPricingPlanException" ->
-          `WAFFeatureNotIncludedInPricingPlanException
-            (Json_deserializers.waf_feature_not_included_in_pricing_plan_exception_of_yojson tree
-               path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFLogDestinationPermissionIssueException" ->
-          `WAFLogDestinationPermissionIssueException
-            (Json_deserializers.waf_log_destination_permission_issue_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFServiceLinkedRoleErrorException" ->
-          `WAFServiceLinkedRoleErrorException
-            (Json_deserializers.waf_service_linked_role_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2370,35 +1824,22 @@ module PutLoggingConfiguration = struct
 end
 
 module PutManagedRuleSetVersions = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2417,32 +1858,21 @@ module PutManagedRuleSetVersions = struct
 end
 
 module PutPermissionPolicy = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFInvalidPermissionPolicyException _ ->
-        "com.amazonaws.wafv2#WAFInvalidPermissionPolicyException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFInvalidPermissionPolicyException of waf_invalid_permission_policy_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFInvalidPermissionPolicyException" ->
-          `WAFInvalidPermissionPolicyException
-            (Json_deserializers.waf_invalid_permission_policy_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2461,44 +1891,24 @@ module PutPermissionPolicy = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2516,40 +1926,23 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFTagOperationException _ -> "com.amazonaws.wafv2#WAFTagOperationException"
-    | `WAFTagOperationInternalErrorException _ ->
-        "com.amazonaws.wafv2#WAFTagOperationInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFTagOperationException of waf_tag_operation_exception
+    | `WAFTagOperationInternalErrorException of waf_tag_operation_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFTagOperationException" ->
-          `WAFTagOperationException
-            (Json_deserializers.waf_tag_operation_exception_of_yojson tree path)
-      | _, "WAFTagOperationInternalErrorException" ->
-          `WAFTagOperationInternalErrorException
-            (Json_deserializers.waf_tag_operation_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2567,43 +1960,24 @@ module UntagResource = struct
 end
 
 module UpdateIPSet = struct
-  let error_to_string = function
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2621,35 +1995,22 @@ module UpdateIPSet = struct
 end
 
 module UpdateManagedRuleSetVersionExpiryDate = struct
-  let error_to_string = function
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2670,43 +2031,24 @@ module UpdateManagedRuleSetVersionExpiryDate = struct
 end
 
 module UpdateRegexPatternSet = struct
-  let error_to_string = function
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2725,55 +2067,27 @@ module UpdateRegexPatternSet = struct
 end
 
 module UpdateRuleGroup = struct
-  let error_to_string = function
-    | `WAFConfigurationWarningException _ -> "com.amazonaws.wafv2#WAFConfigurationWarningException"
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFSubscriptionNotFoundException _ -> "com.amazonaws.wafv2#WAFSubscriptionNotFoundException"
-    | `WAFUnavailableEntityException _ -> "com.amazonaws.wafv2#WAFUnavailableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFConfigurationWarningException of waf_configuration_warning_exception
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFConfigurationWarningException" ->
-          `WAFConfigurationWarningException
-            (Json_deserializers.waf_configuration_warning_exception_of_yojson tree path)
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFSubscriptionNotFoundException" ->
-          `WAFSubscriptionNotFoundException
-            (Json_deserializers.waf_subscription_not_found_exception_of_yojson tree path)
-      | _, "WAFUnavailableEntityException" ->
-          `WAFUnavailableEntityException
-            (Json_deserializers.waf_unavailable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2792,70 +2106,32 @@ module UpdateRuleGroup = struct
 end
 
 module UpdateWebACL = struct
-  let error_to_string = function
-    | `WAFConfigurationWarningException _ -> "com.amazonaws.wafv2#WAFConfigurationWarningException"
-    | `WAFDuplicateItemException _ -> "com.amazonaws.wafv2#WAFDuplicateItemException"
-    | `WAFExpiredManagedRuleGroupVersionException _ ->
-        "com.amazonaws.wafv2#WAFExpiredManagedRuleGroupVersionException"
-    | `WAFFeatureNotIncludedInPricingPlanException _ ->
-        "com.amazonaws.wafv2#WAFFeatureNotIncludedInPricingPlanException"
-    | `WAFInternalErrorException _ -> "com.amazonaws.wafv2#WAFInternalErrorException"
-    | `WAFInvalidOperationException _ -> "com.amazonaws.wafv2#WAFInvalidOperationException"
-    | `WAFInvalidParameterException _ -> "com.amazonaws.wafv2#WAFInvalidParameterException"
-    | `WAFInvalidResourceException _ -> "com.amazonaws.wafv2#WAFInvalidResourceException"
-    | `WAFLimitsExceededException _ -> "com.amazonaws.wafv2#WAFLimitsExceededException"
-    | `WAFNonexistentItemException _ -> "com.amazonaws.wafv2#WAFNonexistentItemException"
-    | `WAFOptimisticLockException _ -> "com.amazonaws.wafv2#WAFOptimisticLockException"
-    | `WAFSubscriptionNotFoundException _ -> "com.amazonaws.wafv2#WAFSubscriptionNotFoundException"
-    | `WAFUnavailableEntityException _ -> "com.amazonaws.wafv2#WAFUnavailableEntityException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `WAFConfigurationWarningException of waf_configuration_warning_exception
+    | `WAFDuplicateItemException of waf_duplicate_item_exception
+    | `WAFExpiredManagedRuleGroupVersionException of
+      waf_expired_managed_rule_group_version_exception
+    | `WAFFeatureNotIncludedInPricingPlanException of
+      waf_feature_not_included_in_pricing_plan_exception
+    | `WAFInternalErrorException of waf_internal_error_exception
+    | `WAFInvalidOperationException of waf_invalid_operation_exception
+    | `WAFInvalidParameterException of waf_invalid_parameter_exception
+    | `WAFInvalidResourceException of waf_invalid_resource_exception
+    | `WAFLimitsExceededException of waf_limits_exceeded_exception
+    | `WAFNonexistentItemException of waf_nonexistent_item_exception
+    | `WAFOptimisticLockException of waf_optimistic_lock_exception
+    | `WAFSubscriptionNotFoundException of waf_subscription_not_found_exception
+    | `WAFUnavailableEntityException of waf_unavailable_entity_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "WAFConfigurationWarningException" ->
-          `WAFConfigurationWarningException
-            (Json_deserializers.waf_configuration_warning_exception_of_yojson tree path)
-      | _, "WAFDuplicateItemException" ->
-          `WAFDuplicateItemException
-            (Json_deserializers.waf_duplicate_item_exception_of_yojson tree path)
-      | _, "WAFExpiredManagedRuleGroupVersionException" ->
-          `WAFExpiredManagedRuleGroupVersionException
-            (Json_deserializers.waf_expired_managed_rule_group_version_exception_of_yojson tree path)
-      | _, "WAFFeatureNotIncludedInPricingPlanException" ->
-          `WAFFeatureNotIncludedInPricingPlanException
-            (Json_deserializers.waf_feature_not_included_in_pricing_plan_exception_of_yojson tree
-               path)
-      | _, "WAFInternalErrorException" ->
-          `WAFInternalErrorException
-            (Json_deserializers.waf_internal_error_exception_of_yojson tree path)
-      | _, "WAFInvalidOperationException" ->
-          `WAFInvalidOperationException
-            (Json_deserializers.waf_invalid_operation_exception_of_yojson tree path)
-      | _, "WAFInvalidParameterException" ->
-          `WAFInvalidParameterException
-            (Json_deserializers.waf_invalid_parameter_exception_of_yojson tree path)
-      | _, "WAFInvalidResourceException" ->
-          `WAFInvalidResourceException
-            (Json_deserializers.waf_invalid_resource_exception_of_yojson tree path)
-      | _, "WAFLimitsExceededException" ->
-          `WAFLimitsExceededException
-            (Json_deserializers.waf_limits_exceeded_exception_of_yojson tree path)
-      | _, "WAFNonexistentItemException" ->
-          `WAFNonexistentItemException
-            (Json_deserializers.waf_nonexistent_item_exception_of_yojson tree path)
-      | _, "WAFOptimisticLockException" ->
-          `WAFOptimisticLockException
-            (Json_deserializers.waf_optimistic_lock_exception_of_yojson tree path)
-      | _, "WAFSubscriptionNotFoundException" ->
-          `WAFSubscriptionNotFoundException
-            (Json_deserializers.waf_subscription_not_found_exception_of_yojson tree path)
-      | _, "WAFUnavailableEntityException" ->
-          `WAFUnavailableEntityException
-            (Json_deserializers.waf_unavailable_entity_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

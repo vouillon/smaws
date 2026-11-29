@@ -1,25 +1,37 @@
 open Types
 
+module Errors : sig
+  type t = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
 module AcceptConnectionProposal : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( accept_connection_proposal_request,
       accept_connection_proposal_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_connection_proposal_request ->
-    (accept_connection_proposal_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (accept_connection_proposal_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     accept_connection_proposal_request ->
     ( accept_connection_proposal_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -30,63 +42,63 @@ end
    the selected Attach Point and the network previously selected network on the partner's portal."]
 
 module DescribeConnectionProposal : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_connection_proposal_request,
       describe_connection_proposal_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_connection_proposal_request ->
-    (describe_connection_proposal_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (describe_connection_proposal_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_connection_proposal_request ->
     ( describe_connection_proposal_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the details of a connection proposal generated at a partner's portal."]
 
 module ListAttachPoints : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_attach_points_request,
-      list_attach_points_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (list_attach_points_request, list_attach_points_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_attach_points_request ->
-    (list_attach_points_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (list_attach_points_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_attach_points_request ->
     ( list_attach_points_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_attach_points_request,
-      list_attach_points_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Paginator.t
+    (list_attach_points_request, list_attach_points_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_attach_points_request ->
-    (list_attach_points_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+    (list_attach_points_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -99,25 +111,28 @@ end
    {!Types.type-environment}."]
 
 module ListTagsForResource : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    (list_tags_for_resource_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -125,75 +140,70 @@ end
    {!Types.type-connection} resources."]
 
 module TagResource : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    (tag_resource_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Add new tags to the specified resource."]
 
 module UntagResource : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    (untag_resource_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes tags from the specified resource."]
 
 [@@@ocaml.text "{2:resource-connection Connection}"]
 
 module CreateConnection : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_connection_request,
-      create_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (create_connection_request, create_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_connection_request ->
-    (create_connection_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (create_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_connection_request ->
     ( create_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -209,25 +219,25 @@ end
    to the partner portal)."]
 
 module DeleteConnection : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_connection_request,
-      delete_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (delete_connection_request, delete_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_connection_request ->
-    (delete_connection_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (delete_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_connection_request ->
     ( delete_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -237,63 +247,58 @@ end
    the network connectivity provided by the {!Types.type-connection} will cease to exist."]
 
 module GetConnection : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_connection_request,
-      get_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (get_connection_request, get_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_connection_request ->
-    (get_connection_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (get_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_connection_request ->
-    ( get_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
-    result
+    (get_connection_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Describes the current state of a Connection resource as specified by the identifier."]
 
 module ListConnections : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_connections_request,
-      list_connections_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (list_connections_request, list_connections_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_connections_request ->
-    (list_connections_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (list_connections_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_connections_request ->
     ( list_connections_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_connections_request,
-      list_connections_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Paginator.t
+    (list_connections_request, list_connections_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_connections_request ->
-    (list_connections_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+    (list_connections_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -311,25 +316,25 @@ end
   \ Only {!Types.type-connection} objects matching all filters will be returned."]
 
 module UpdateConnection : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_connection_request,
-      update_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (update_connection_request, update_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_connection_request ->
-    (update_connection_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (update_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_connection_request ->
     ( update_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -339,63 +344,60 @@ end
 [@@@ocaml.text "{2:resource-environment Environment}"]
 
 module GetEnvironment : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_environment_request,
-      get_environment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (get_environment_request, get_environment_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_environment_request ->
-    (get_environment_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (get_environment_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_environment_request ->
     ( get_environment_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes a specific {!Types.type-environment}"]
 
 module ListEnvironments : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_environments_request,
-      list_environments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Operation.t
+    (list_environments_request, list_environments_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_environments_request ->
-    (list_environments_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    (list_environments_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_environments_request ->
     ( list_environments_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_environments_request,
-      list_environments_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Paginator.t
+    (list_environments_request, list_environments_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_environments_request ->
-    (list_environments_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+    (list_environments_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -409,17 +411,14 @@ end
 
 module Waiters : sig
   val connection_available :
-    ( get_connection_request,
-      get_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Waiter.t
+    (get_connection_request, get_connection_response, [> GetConnection.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_connection_available :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     get_connection_request ->
     ( ( get_connection_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+        ([> GetConnection.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_connection_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -428,17 +427,14 @@ module Waiters : sig
      s in between."]
 
   val connection_deleted :
-    ( get_connection_request,
-      get_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error ] )
-    Smaws_Lib.Waiter.t
+    (get_connection_request, get_connection_response, [> GetConnection.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_connection_deleted :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     get_connection_request ->
     ( ( get_connection_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+        ([> GetConnection.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_connection_response, 'error) Smaws_Lib.Waiter.failure )
     result

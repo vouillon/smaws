@@ -1,13 +1,44 @@
 open Types
 open Service_metadata
 
-module AddTagsToStream = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception
+    | `ExpiredIteratorException of expired_iterator_exception
+    | `InternalFailureException of internal_failure_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ExpiredNextTokenException of expired_next_token_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
     | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
     | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
     | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
     | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
+    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
+    | `ExpiredIteratorException _ -> "com.amazonaws.kinesis#ExpiredIteratorException"
+    | `InternalFailureException _ -> "com.amazonaws.kinesis#InternalFailureException"
+    | `KMSAccessDeniedException _ -> "com.amazonaws.kinesis#KMSAccessDeniedException"
+    | `KMSDisabledException _ -> "com.amazonaws.kinesis#KMSDisabledException"
+    | `KMSInvalidStateException _ -> "com.amazonaws.kinesis#KMSInvalidStateException"
+    | `KMSNotFoundException _ -> "com.amazonaws.kinesis#KMSNotFoundException"
+    | `KMSOptInRequired _ -> "com.amazonaws.kinesis#KMSOptInRequired"
+    | `KMSThrottlingException _ -> "com.amazonaws.kinesis#KMSThrottlingException"
+    | `ProvisionedThroughputExceededException _ ->
+        "com.amazonaws.kinesis#ProvisionedThroughputExceededException"
+    | `ExpiredNextTokenException _ -> "com.amazonaws.kinesis#ExpiredNextTokenException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -24,10 +55,57 @@ module AddTagsToStream = struct
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ExpiredIteratorException" ->
+          `ExpiredIteratorException
+            (Json_deserializers.expired_iterator_exception_of_yojson tree path)
+      | _, "InternalFailureException" ->
+          `InternalFailureException
+            (Json_deserializers.internal_failure_exception_of_yojson tree path)
+      | _, "KMSAccessDeniedException" ->
+          `KMSAccessDeniedException
+            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
+      | _, "KMSDisabledException" ->
+          `KMSDisabledException (Json_deserializers.kms_disabled_exception_of_yojson tree path)
+      | _, "KMSInvalidStateException" ->
+          `KMSInvalidStateException
+            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
+      | _, "KMSNotFoundException" ->
+          `KMSNotFoundException (Json_deserializers.kms_not_found_exception_of_yojson tree path)
+      | _, "KMSOptInRequired" ->
+          `KMSOptInRequired (Json_deserializers.kms_opt_in_required_of_yojson tree path)
+      | _, "KMSThrottlingException" ->
+          `KMSThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
+      | _, "ProvisionedThroughputExceededException" ->
+          `ProvisionedThroughputExceededException
+            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
+      | _, "ExpiredNextTokenException" ->
+          `ExpiredNextTokenException
+            (Json_deserializers.expired_next_token_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddTagsToStream = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -52,28 +130,21 @@ module AddTagsToStream = struct
 end
 
 module CreateStream = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -92,32 +163,22 @@ module CreateStream = struct
 end
 
 module DecreaseStreamRetentionPeriod = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -142,32 +203,22 @@ module DecreaseStreamRetentionPeriod = struct
 end
 
 module DeleteResourcePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -192,32 +243,22 @@ module DeleteResourcePolicy = struct
 end
 
 module DeleteStream = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -242,26 +283,20 @@ module DeleteStream = struct
 end
 
 module DeregisterStreamConsumer = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -289,18 +324,17 @@ module DeregisterStreamConsumer = struct
 end
 
 module DescribeAccountSettings = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -319,18 +353,17 @@ module DescribeAccountSettings = struct
 end
 
 module DescribeLimits = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -348,29 +381,21 @@ module DescribeLimits = struct
 end
 
 module DescribeStream = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -394,26 +419,20 @@ module DescribeStream = struct
 end
 
 module DescribeStreamConsumer = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -441,29 +460,21 @@ module DescribeStreamConsumer = struct
 end
 
 module DescribeStreamSummary = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -488,32 +499,22 @@ module DescribeStreamSummary = struct
 end
 
 module DisableEnhancedMonitoring = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -538,32 +539,22 @@ module DisableEnhancedMonitoring = struct
 end
 
 module EnableEnhancedMonitoring = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -588,59 +579,29 @@ module EnableEnhancedMonitoring = struct
 end
 
 module GetRecords = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `ExpiredIteratorException _ -> "com.amazonaws.kinesis#ExpiredIteratorException"
-    | `InternalFailureException _ -> "com.amazonaws.kinesis#InternalFailureException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `KMSAccessDeniedException _ -> "com.amazonaws.kinesis#KMSAccessDeniedException"
-    | `KMSDisabledException _ -> "com.amazonaws.kinesis#KMSDisabledException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kinesis#KMSInvalidStateException"
-    | `KMSNotFoundException _ -> "com.amazonaws.kinesis#KMSNotFoundException"
-    | `KMSOptInRequired _ -> "com.amazonaws.kinesis#KMSOptInRequired"
-    | `KMSThrottlingException _ -> "com.amazonaws.kinesis#KMSThrottlingException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.kinesis#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredIteratorException of expired_iterator_exception
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ExpiredIteratorException" ->
-          `ExpiredIteratorException
-            (Json_deserializers.expired_iterator_exception_of_yojson tree path)
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "KMSAccessDeniedException" ->
-          `KMSAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KMSDisabledException" ->
-          `KMSDisabledException (Json_deserializers.kms_disabled_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KMSNotFoundException" ->
-          `KMSNotFoundException (Json_deserializers.kms_not_found_exception_of_yojson tree path)
-      | _, "KMSOptInRequired" ->
-          `KMSOptInRequired (Json_deserializers.kms_opt_in_required_of_yojson tree path)
-      | _, "KMSThrottlingException" ->
-          `KMSThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -664,32 +625,22 @@ module GetRecords = struct
 end
 
 module GetResourcePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -714,35 +665,22 @@ module GetResourcePolicy = struct
 end
 
 module GetShardIterator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InternalFailureException _ -> "com.amazonaws.kinesis#InternalFailureException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.kinesis#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -767,32 +705,22 @@ module GetShardIterator = struct
 end
 
 module IncreaseStreamRetentionPeriod = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -817,36 +745,23 @@ module IncreaseStreamRetentionPeriod = struct
 end
 
 module ListShards = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `ExpiredNextTokenException _ -> "com.amazonaws.kinesis#ExpiredNextTokenException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ExpiredNextTokenException" ->
-          `ExpiredNextTokenException
-            (Json_deserializers.expired_next_token_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -870,33 +785,22 @@ module ListShards = struct
 end
 
 module ListStreamConsumers = struct
-  let error_to_string = function
-    | `ExpiredNextTokenException _ -> "com.amazonaws.kinesis#ExpiredNextTokenException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExpiredNextTokenException" ->
-          `ExpiredNextTokenException
-            (Json_deserializers.expired_next_token_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -936,26 +840,20 @@ module ListStreamConsumers = struct
 end
 
 module ListStreams = struct
-  let error_to_string = function
-    | `ExpiredNextTokenException _ -> "com.amazonaws.kinesis#ExpiredNextTokenException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ExpiredNextTokenException" ->
-          `ExpiredNextTokenException
-            (Json_deserializers.expired_next_token_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -987,32 +885,22 @@ module ListStreams = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1037,29 +925,21 @@ module ListTagsForResource = struct
 end
 
 module ListTagsForStream = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1084,35 +964,23 @@ module ListTagsForStream = struct
 end
 
 module MergeShards = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1137,55 +1005,28 @@ module MergeShards = struct
 end
 
 module PutRecord = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InternalFailureException _ -> "com.amazonaws.kinesis#InternalFailureException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `KMSAccessDeniedException _ -> "com.amazonaws.kinesis#KMSAccessDeniedException"
-    | `KMSDisabledException _ -> "com.amazonaws.kinesis#KMSDisabledException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kinesis#KMSInvalidStateException"
-    | `KMSNotFoundException _ -> "com.amazonaws.kinesis#KMSNotFoundException"
-    | `KMSOptInRequired _ -> "com.amazonaws.kinesis#KMSOptInRequired"
-    | `KMSThrottlingException _ -> "com.amazonaws.kinesis#KMSThrottlingException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.kinesis#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "KMSAccessDeniedException" ->
-          `KMSAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KMSDisabledException" ->
-          `KMSDisabledException (Json_deserializers.kms_disabled_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KMSNotFoundException" ->
-          `KMSNotFoundException (Json_deserializers.kms_not_found_exception_of_yojson tree path)
-      | _, "KMSOptInRequired" ->
-          `KMSOptInRequired (Json_deserializers.kms_opt_in_required_of_yojson tree path)
-      | _, "KMSThrottlingException" ->
-          `KMSThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1209,55 +1050,28 @@ module PutRecord = struct
 end
 
 module PutRecords = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InternalFailureException _ -> "com.amazonaws.kinesis#InternalFailureException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `KMSAccessDeniedException _ -> "com.amazonaws.kinesis#KMSAccessDeniedException"
-    | `KMSDisabledException _ -> "com.amazonaws.kinesis#KMSDisabledException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kinesis#KMSInvalidStateException"
-    | `KMSNotFoundException _ -> "com.amazonaws.kinesis#KMSNotFoundException"
-    | `KMSOptInRequired _ -> "com.amazonaws.kinesis#KMSOptInRequired"
-    | `KMSThrottlingException _ -> "com.amazonaws.kinesis#KMSThrottlingException"
-    | `ProvisionedThroughputExceededException _ ->
-        "com.amazonaws.kinesis#ProvisionedThroughputExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalFailureException of internal_failure_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalFailureException" ->
-          `InternalFailureException
-            (Json_deserializers.internal_failure_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "KMSAccessDeniedException" ->
-          `KMSAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KMSDisabledException" ->
-          `KMSDisabledException (Json_deserializers.kms_disabled_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KMSNotFoundException" ->
-          `KMSNotFoundException (Json_deserializers.kms_not_found_exception_of_yojson tree path)
-      | _, "KMSOptInRequired" ->
-          `KMSOptInRequired (Json_deserializers.kms_opt_in_required_of_yojson tree path)
-      | _, "KMSThrottlingException" ->
-          `KMSThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "ProvisionedThroughputExceededException" ->
-          `ProvisionedThroughputExceededException
-            (Json_deserializers.provisioned_throughput_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1281,32 +1095,22 @@ module PutRecords = struct
 end
 
 module PutResourcePolicy = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1331,29 +1135,21 @@ module PutResourcePolicy = struct
 end
 
 module RegisterStreamConsumer = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1378,32 +1174,22 @@ module RegisterStreamConsumer = struct
 end
 
 module RemoveTagsFromStream = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1428,35 +1214,23 @@ module RemoveTagsFromStream = struct
 end
 
 module SplitShard = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1481,52 +1255,28 @@ module SplitShard = struct
 end
 
 module StartStreamEncryption = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `KMSAccessDeniedException _ -> "com.amazonaws.kinesis#KMSAccessDeniedException"
-    | `KMSDisabledException _ -> "com.amazonaws.kinesis#KMSDisabledException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.kinesis#KMSInvalidStateException"
-    | `KMSNotFoundException _ -> "com.amazonaws.kinesis#KMSNotFoundException"
-    | `KMSOptInRequired _ -> "com.amazonaws.kinesis#KMSOptInRequired"
-    | `KMSThrottlingException _ -> "com.amazonaws.kinesis#KMSThrottlingException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "KMSAccessDeniedException" ->
-          `KMSAccessDeniedException
-            (Json_deserializers.kms_access_denied_exception_of_yojson tree path)
-      | _, "KMSDisabledException" ->
-          `KMSDisabledException (Json_deserializers.kms_disabled_exception_of_yojson tree path)
-      | _, "KMSInvalidStateException" ->
-          `KMSInvalidStateException
-            (Json_deserializers.kms_invalid_state_exception_of_yojson tree path)
-      | _, "KMSNotFoundException" ->
-          `KMSNotFoundException (Json_deserializers.kms_not_found_exception_of_yojson tree path)
-      | _, "KMSOptInRequired" ->
-          `KMSOptInRequired (Json_deserializers.kms_opt_in_required_of_yojson tree path)
-      | _, "KMSThrottlingException" ->
-          `KMSThrottlingException (Json_deserializers.kms_throttling_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1551,32 +1301,22 @@ module StartStreamEncryption = struct
 end
 
 module StopStreamEncryption = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1601,32 +1341,22 @@ module StopStreamEncryption = struct
 end
 
 module SubscribeToShard = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1651,32 +1381,22 @@ module SubscribeToShard = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1701,32 +1421,22 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1751,25 +1461,20 @@ module UntagResource = struct
 end
 
 module UpdateAccountSettings = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1788,35 +1493,23 @@ module UpdateAccountSettings = struct
 end
 
 module UpdateMaxRecordSize = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1841,35 +1534,23 @@ module UpdateMaxRecordSize = struct
 end
 
 module UpdateShardCount = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1894,32 +1575,22 @@ module UpdateShardCount = struct
 end
 
 module UpdateStreamMode = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1944,35 +1615,23 @@ module UpdateStreamMode = struct
 end
 
 module UpdateStreamWarmThroughput = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.kinesis#AccessDeniedException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesis#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesis#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesis#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesis#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.kinesis#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

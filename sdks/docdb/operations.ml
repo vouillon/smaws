@@ -3,10 +3,140 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AddSourceIdentifierToSubscription = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `SourceNotFoundFault of source_not_found_fault
+    | `SubscriptionNotFoundFault of subscription_not_found_fault
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault
+    | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+    | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault
+    | `DBClusterSnapshotAlreadyExistsFault of db_cluster_snapshot_already_exists_fault
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault
+    | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+    | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+    | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+    | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+    | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+    | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+    | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault
+    | `InvalidSubnet of invalid_subnet
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `NetworkTypeNotSupported of network_type_not_supported
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+    | `AuthorizationNotFoundFault of authorization_not_found_fault
+    | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+    | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+    | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+    | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+    | `StorageTypeNotSupportedFault of storage_type_not_supported_fault
+    | `DBSubnetGroupAlreadyExistsFault of db_subnet_group_already_exists_fault
+    | `DBSubnetGroupQuotaExceededFault of db_subnet_group_quota_exceeded_fault
+    | `DBSubnetQuotaExceededFault of db_subnet_quota_exceeded_fault
+    | `EventSubscriptionQuotaExceededFault of event_subscription_quota_exceeded_fault
+    | `SNSInvalidTopicFault of sns_invalid_topic_fault
+    | `SNSNoAuthorizationFault of sns_no_authorization_fault
+    | `SNSTopicArnNotFoundFault of sns_topic_arn_not_found_fault
+    | `SubscriptionAlreadyExistFault of subscription_already_exist_fault
+    | `SubscriptionCategoryNotFoundFault of subscription_category_not_found_fault
+    | `GlobalClusterAlreadyExistsFault of global_cluster_already_exists_fault
+    | `GlobalClusterQuotaExceededFault of global_cluster_quota_exceeded_fault
+    | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault
+    | `DBSnapshotAlreadyExistsFault of db_snapshot_already_exists_fault
+    | `InvalidDBSubnetStateFault of invalid_db_subnet_state_fault
+    | `InvalidEventSubscriptionStateFault of invalid_event_subscription_state_fault
+    | `CertificateNotFoundFault of certificate_not_found_fault
+    | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault
+    | `SharedSnapshotQuotaExceededFault of shared_snapshot_quota_exceeded_fault
+    | `DBUpgradeDependencyFailureFault of db_upgrade_dependency_failure_fault
+    | `SubnetAlreadyInUse of subnet_already_in_use
+    | `InsufficientDBClusterCapacityFault of insufficient_db_cluster_capacity_fault
+    | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+    | `InvalidRestoreFault of invalid_restore_fault ]
+
   let error_to_string = function
     | `SourceNotFoundFault _ -> "com.amazonaws.docdb#SourceNotFoundFault"
     | `SubscriptionNotFoundFault _ -> "com.amazonaws.docdb#SubscriptionNotFoundFault"
+    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
+    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
+    | `DBSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBSnapshotNotFoundFault"
+    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
+    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
+    | `ResourceNotFoundFault _ -> "com.amazonaws.docdb#ResourceNotFoundFault"
+    | `DBParameterGroupAlreadyExistsFault _ ->
+        "com.amazonaws.docdb#DBParameterGroupAlreadyExistsFault"
+    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
+    | `DBParameterGroupQuotaExceededFault _ ->
+        "com.amazonaws.docdb#DBParameterGroupQuotaExceededFault"
+    | `DBClusterSnapshotAlreadyExistsFault _ ->
+        "com.amazonaws.docdb#DBClusterSnapshotAlreadyExistsFault"
+    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
+    | `InvalidDBClusterSnapshotStateFault _ ->
+        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
+    | `KMSKeyNotAccessibleFault _ -> "com.amazonaws.docdb#KMSKeyNotAccessibleFault"
+    | `SnapshotQuotaExceededFault _ -> "com.amazonaws.docdb#SnapshotQuotaExceededFault"
+    | `DBClusterAlreadyExistsFault _ -> "com.amazonaws.docdb#DBClusterAlreadyExistsFault"
+    | `DBClusterParameterGroupNotFoundFault _ ->
+        "com.amazonaws.docdb#DBClusterParameterGroupNotFoundFault"
+    | `DBClusterQuotaExceededFault _ -> "com.amazonaws.docdb#DBClusterQuotaExceededFault"
+    | `DBSubnetGroupDoesNotCoverEnoughAZs _ ->
+        "com.amazonaws.docdb#DBSubnetGroupDoesNotCoverEnoughAZs"
+    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
+    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
+    | `InsufficientStorageClusterCapacityFault _ ->
+        "com.amazonaws.docdb#InsufficientStorageClusterCapacityFault"
+    | `InvalidDBSubnetGroupStateFault _ -> "com.amazonaws.docdb#InvalidDBSubnetGroupStateFault"
+    | `InvalidGlobalClusterStateFault _ -> "com.amazonaws.docdb#InvalidGlobalClusterStateFault"
+    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
+    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.docdb#InvalidVPCNetworkStateFault"
+    | `NetworkTypeNotSupported _ -> "com.amazonaws.docdb#NetworkTypeNotSupported"
+    | `StorageQuotaExceededFault _ -> "com.amazonaws.docdb#StorageQuotaExceededFault"
+    | `AuthorizationNotFoundFault _ -> "com.amazonaws.docdb#AuthorizationNotFoundFault"
+    | `DBInstanceAlreadyExistsFault _ -> "com.amazonaws.docdb#DBInstanceAlreadyExistsFault"
+    | `DBSecurityGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSecurityGroupNotFoundFault"
+    | `InstanceQuotaExceededFault _ -> "com.amazonaws.docdb#InstanceQuotaExceededFault"
+    | `InsufficientDBInstanceCapacityFault _ ->
+        "com.amazonaws.docdb#InsufficientDBInstanceCapacityFault"
+    | `StorageTypeNotSupportedFault _ -> "com.amazonaws.docdb#StorageTypeNotSupportedFault"
+    | `DBSubnetGroupAlreadyExistsFault _ -> "com.amazonaws.docdb#DBSubnetGroupAlreadyExistsFault"
+    | `DBSubnetGroupQuotaExceededFault _ -> "com.amazonaws.docdb#DBSubnetGroupQuotaExceededFault"
+    | `DBSubnetQuotaExceededFault _ -> "com.amazonaws.docdb#DBSubnetQuotaExceededFault"
+    | `EventSubscriptionQuotaExceededFault _ ->
+        "com.amazonaws.docdb#EventSubscriptionQuotaExceededFault"
+    | `SNSInvalidTopicFault _ -> "com.amazonaws.docdb#SNSInvalidTopicFault"
+    | `SNSNoAuthorizationFault _ -> "com.amazonaws.docdb#SNSNoAuthorizationFault"
+    | `SNSTopicArnNotFoundFault _ -> "com.amazonaws.docdb#SNSTopicArnNotFoundFault"
+    | `SubscriptionAlreadyExistFault _ -> "com.amazonaws.docdb#SubscriptionAlreadyExistFault"
+    | `SubscriptionCategoryNotFoundFault _ ->
+        "com.amazonaws.docdb#SubscriptionCategoryNotFoundFault"
+    | `GlobalClusterAlreadyExistsFault _ -> "com.amazonaws.docdb#GlobalClusterAlreadyExistsFault"
+    | `GlobalClusterQuotaExceededFault _ -> "com.amazonaws.docdb#GlobalClusterQuotaExceededFault"
+    | `InvalidDBParameterGroupStateFault _ ->
+        "com.amazonaws.docdb#InvalidDBParameterGroupStateFault"
+    | `DBSnapshotAlreadyExistsFault _ -> "com.amazonaws.docdb#DBSnapshotAlreadyExistsFault"
+    | `InvalidDBSubnetStateFault _ -> "com.amazonaws.docdb#InvalidDBSubnetStateFault"
+    | `InvalidEventSubscriptionStateFault _ ->
+        "com.amazonaws.docdb#InvalidEventSubscriptionStateFault"
+    | `CertificateNotFoundFault _ -> "com.amazonaws.docdb#CertificateNotFoundFault"
+    | `InvalidDBSecurityGroupStateFault _ -> "com.amazonaws.docdb#InvalidDBSecurityGroupStateFault"
+    | `SharedSnapshotQuotaExceededFault _ -> "com.amazonaws.docdb#SharedSnapshotQuotaExceededFault"
+    | `DBUpgradeDependencyFailureFault _ -> "com.amazonaws.docdb#DBUpgradeDependencyFailureFault"
+    | `SubnetAlreadyInUse _ -> "com.amazonaws.docdb#SubnetAlreadyInUse"
+    | `InsufficientDBClusterCapacityFault _ ->
+        "com.amazonaws.docdb#InsufficientDBClusterCapacityFault"
+    | `InvalidDBSnapshotStateFault _ -> "com.amazonaws.docdb#InvalidDBSnapshotStateFault"
+    | `InvalidRestoreFault _ -> "com.amazonaws.docdb#InvalidRestoreFault"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -25,33 +155,6 @@ module AddSourceIdentifierToSubscription = struct
         with
         | Ok s -> `SubscriptionNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_source_identifier_to_subscription_message) -> [])
-      ~input_serializer:(fun (request : add_source_identifier_to_subscription_message) ->
-        add_source_identifier_to_subscription_message_to_query [] request)
-      ~action:"AddSourceIdentifierToSubscription"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~output_deserializer:add_source_identifier_to_subscription_result_of_xml ~error_deserializer
-
-  let request context (request : add_source_identifier_to_subscription_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_source_identifier_to_subscription_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AddTagsToResource = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | `DBSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBSnapshotNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "DBClusterNotFoundFault" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -73,32 +176,6 @@ module AddTagsToResource = struct
         with
         | Ok s -> `DBSnapshotNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_tags_to_resource_message) -> [])
-      ~input_serializer:(fun (request : add_tags_to_resource_message) ->
-        add_tags_to_resource_message_to_query [] request)
-      ~action:"AddTagsToResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : add_tags_to_resource_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_tags_to_resource_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ApplyPendingMaintenanceAction = struct
-  let error_to_string = function
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | `ResourceNotFoundFault _ -> "com.amazonaws.docdb#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "InvalidDBClusterStateFault" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -120,35 +197,6 @@ module ApplyPendingMaintenanceAction = struct
         with
         | Ok s -> `ResourceNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : apply_pending_maintenance_action_message) -> [])
-      ~input_serializer:(fun (request : apply_pending_maintenance_action_message) ->
-        apply_pending_maintenance_action_message_to_query [] request)
-      ~action:"ApplyPendingMaintenanceAction"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~output_deserializer:apply_pending_maintenance_action_result_of_xml ~error_deserializer
-
-  let request context (request : apply_pending_maintenance_action_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : apply_pending_maintenance_action_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CopyDBClusterParameterGroup = struct
-  let error_to_string = function
-    | `DBParameterGroupAlreadyExistsFault _ ->
-        "com.amazonaws.docdb#DBParameterGroupAlreadyExistsFault"
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | `DBParameterGroupQuotaExceededFault _ ->
-        "com.amazonaws.docdb#DBParameterGroupQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "DBParameterGroupAlreadyExists" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -170,38 +218,6 @@ module CopyDBClusterParameterGroup = struct
         with
         | Ok s -> `DBParameterGroupQuotaExceededFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : copy_db_cluster_parameter_group_message) -> [])
-      ~input_serializer:(fun (request : copy_db_cluster_parameter_group_message) ->
-        copy_db_cluster_parameter_group_message_to_query [] request)
-      ~action:"CopyDBClusterParameterGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~output_deserializer:copy_db_cluster_parameter_group_result_of_xml
-      ~error_deserializer
-
-  let request context (request : copy_db_cluster_parameter_group_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : copy_db_cluster_parameter_group_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CopyDBClusterSnapshot = struct
-  let error_to_string = function
-    | `DBClusterSnapshotAlreadyExistsFault _ ->
-        "com.amazonaws.docdb#DBClusterSnapshotAlreadyExistsFault"
-    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
-    | `InvalidDBClusterSnapshotStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `KMSKeyNotAccessibleFault _ -> "com.amazonaws.docdb#KMSKeyNotAccessibleFault"
-    | `SnapshotQuotaExceededFault _ -> "com.amazonaws.docdb#SnapshotQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "DBClusterSnapshotAlreadyExistsFault" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -223,13 +239,6 @@ module CopyDBClusterSnapshot = struct
         with
         | Ok s -> `InvalidDBClusterSnapshotStateFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "KMSKeyNotAccessibleFault" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -244,63 +253,12 @@ module CopyDBClusterSnapshot = struct
         with
         | Ok s -> `SnapshotQuotaExceededFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : copy_db_cluster_snapshot_message) -> [])
-      ~input_serializer:(fun (request : copy_db_cluster_snapshot_message) ->
-        copy_db_cluster_snapshot_message_to_query [] request)
-      ~action:"CopyDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~output_deserializer:copy_db_cluster_snapshot_result_of_xml ~error_deserializer
-
-  let request context (request : copy_db_cluster_snapshot_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : copy_db_cluster_snapshot_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateDBCluster = struct
-  let error_to_string = function
-    | `DBClusterAlreadyExistsFault _ -> "com.amazonaws.docdb#DBClusterAlreadyExistsFault"
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBClusterParameterGroupNotFoundFault _ ->
-        "com.amazonaws.docdb#DBClusterParameterGroupNotFoundFault"
-    | `DBClusterQuotaExceededFault _ -> "com.amazonaws.docdb#DBClusterQuotaExceededFault"
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | `DBSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.docdb#DBSubnetGroupDoesNotCoverEnoughAZs"
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
-    | `InsufficientStorageClusterCapacityFault _ ->
-        "com.amazonaws.docdb#InsufficientStorageClusterCapacityFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | `InvalidDBSubnetGroupStateFault _ -> "com.amazonaws.docdb#InvalidDBSubnetGroupStateFault"
-    | `InvalidGlobalClusterStateFault _ -> "com.amazonaws.docdb#InvalidGlobalClusterStateFault"
-    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
-    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.docdb#InvalidVPCNetworkStateFault"
-    | `KMSKeyNotAccessibleFault _ -> "com.amazonaws.docdb#KMSKeyNotAccessibleFault"
-    | `NetworkTypeNotSupported _ -> "com.amazonaws.docdb#NetworkTypeNotSupported"
-    | `StorageQuotaExceededFault _ -> "com.amazonaws.docdb#StorageQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "DBClusterAlreadyExistsFault" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:db_cluster_already_exists_fault_of_xml
         with
         | Ok s -> `DBClusterAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "DBClusterParameterGroupNotFound" -> (
         match
@@ -315,13 +273,6 @@ module CreateDBCluster = struct
             ~structParser:db_cluster_quota_exceeded_fault_of_xml
         with
         | Ok s -> `DBClusterQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBInstanceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_not_found_fault_of_xml
-        with
-        | Ok s -> `DBInstanceNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "DBSubnetGroupDoesNotCoverEnoughAZs" -> (
         match
@@ -351,20 +302,6 @@ module CreateDBCluster = struct
         with
         | Ok s -> `InsufficientStorageClusterCapacityFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "InvalidDBSubnetGroupStateFault" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -393,13 +330,6 @@ module CreateDBCluster = struct
         with
         | Ok s -> `InvalidVPCNetworkStateFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSKeyNotAccessibleFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_key_not_accessible_fault_of_xml
-        with
-        | Ok s -> `KMSKeyNotAccessibleFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "NetworkTypeNotSupported" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -414,166 +344,12 @@ module CreateDBCluster = struct
         with
         | Ok s -> `StorageQuotaExceededFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_db_cluster_message) -> [])
-      ~input_serializer:(fun (request : create_db_cluster_message) ->
-        create_db_cluster_message_to_query [] request)
-      ~action:"CreateDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~output_deserializer:create_db_cluster_result_of_xml ~error_deserializer
-
-  let request context (request : create_db_cluster_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_db_cluster_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateDBClusterParameterGroup = struct
-  let error_to_string = function
-    | `DBParameterGroupAlreadyExistsFault _ ->
-        "com.amazonaws.docdb#DBParameterGroupAlreadyExistsFault"
-    | `DBParameterGroupQuotaExceededFault _ ->
-        "com.amazonaws.docdb#DBParameterGroupQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBParameterGroupAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBParameterGroupQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_db_cluster_parameter_group_message) -> [])
-      ~input_serializer:(fun (request : create_db_cluster_parameter_group_message) ->
-        create_db_cluster_parameter_group_message_to_query [] request)
-      ~action:"CreateDBClusterParameterGroup"
-      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~output_deserializer:create_db_cluster_parameter_group_result_of_xml ~error_deserializer
-
-  let request context (request : create_db_cluster_parameter_group_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_db_cluster_parameter_group_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateDBClusterSnapshot = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBClusterSnapshotAlreadyExistsFault _ ->
-        "com.amazonaws.docdb#DBClusterSnapshotAlreadyExistsFault"
-    | `InvalidDBClusterSnapshotStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `SnapshotQuotaExceededFault _ -> "com.amazonaws.docdb#SnapshotQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterSnapshotAlreadyExistsFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterSnapshotStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SnapshotQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:snapshot_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `SnapshotQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_db_cluster_snapshot_message) -> [])
-      ~input_serializer:(fun (request : create_db_cluster_snapshot_message) ->
-        create_db_cluster_snapshot_message_to_query [] request)
-      ~action:"CreateDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~output_deserializer:create_db_cluster_snapshot_result_of_xml ~error_deserializer
-
-  let request context (request : create_db_cluster_snapshot_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_db_cluster_snapshot_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateDBInstance = struct
-  let error_to_string = function
-    | `AuthorizationNotFoundFault _ -> "com.amazonaws.docdb#AuthorizationNotFoundFault"
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBInstanceAlreadyExistsFault _ -> "com.amazonaws.docdb#DBInstanceAlreadyExistsFault"
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | `DBSecurityGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSecurityGroupNotFoundFault"
-    | `DBSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.docdb#DBSubnetGroupDoesNotCoverEnoughAZs"
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | `InstanceQuotaExceededFault _ -> "com.amazonaws.docdb#InstanceQuotaExceededFault"
-    | `InsufficientDBInstanceCapacityFault _ ->
-        "com.amazonaws.docdb#InsufficientDBInstanceCapacityFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
-    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.docdb#InvalidVPCNetworkStateFault"
-    | `KMSKeyNotAccessibleFault _ -> "com.amazonaws.docdb#KMSKeyNotAccessibleFault"
-    | `StorageQuotaExceededFault _ -> "com.amazonaws.docdb#StorageQuotaExceededFault"
-    | `StorageTypeNotSupportedFault _ -> "com.amazonaws.docdb#StorageTypeNotSupportedFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "AuthorizationNotFound" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:authorization_not_found_fault_of_xml
         with
         | Ok s -> `AuthorizationNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "DBInstanceAlreadyExists" -> (
         match
@@ -582,33 +358,12 @@ module CreateDBInstance = struct
         with
         | Ok s -> `DBInstanceAlreadyExistsFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "DBSecurityGroupNotFound" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:db_security_group_not_found_fault_of_xml
         with
         | Ok s -> `DBSecurityGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetGroupDoesNotCoverEnoughAZs" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_does_not_cover_enough_a_zs_of_xml
-        with
-        | Ok s -> `DBSubnetGroupDoesNotCoverEnoughAZs s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetGroupNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSubnetGroupNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "InstanceQuotaExceeded" -> (
         match
@@ -624,41 +379,6 @@ module CreateDBInstance = struct
         with
         | Ok s -> `InsufficientDBInstanceCapacityFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_of_xml
-        with
-        | Ok s -> `InvalidSubnet s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidVPCNetworkStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_vpc_network_state_fault_of_xml
-        with
-        | Ok s -> `InvalidVPCNetworkStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSKeyNotAccessibleFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_key_not_accessible_fault_of_xml
-        with
-        | Ok s -> `KMSKeyNotAccessibleFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StorageQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:storage_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `StorageQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "StorageTypeNotSupported" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -666,48 +386,12 @@ module CreateDBInstance = struct
         with
         | Ok s -> `StorageTypeNotSupportedFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_db_instance_message) -> [])
-      ~input_serializer:(fun (request : create_db_instance_message) ->
-        create_db_instance_message_to_query [] request)
-      ~action:"CreateDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
-      ~output_deserializer:create_db_instance_result_of_xml ~error_deserializer
-
-  let request context (request : create_db_instance_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_db_instance_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateDBSubnetGroup = struct
-  let error_to_string = function
-    | `DBSubnetGroupAlreadyExistsFault _ -> "com.amazonaws.docdb#DBSubnetGroupAlreadyExistsFault"
-    | `DBSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.docdb#DBSubnetGroupDoesNotCoverEnoughAZs"
-    | `DBSubnetGroupQuotaExceededFault _ -> "com.amazonaws.docdb#DBSubnetGroupQuotaExceededFault"
-    | `DBSubnetQuotaExceededFault _ -> "com.amazonaws.docdb#DBSubnetQuotaExceededFault"
-    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "DBSubnetGroupAlreadyExists" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:db_subnet_group_already_exists_fault_of_xml
         with
         | Ok s -> `DBSubnetGroupAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetGroupDoesNotCoverEnoughAZs" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_does_not_cover_enough_a_zs_of_xml
-        with
-        | Ok s -> `DBSubnetGroupDoesNotCoverEnoughAZs s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "DBSubnetGroupQuotaExceeded" -> (
         match
@@ -723,45 +407,6 @@ module CreateDBSubnetGroup = struct
         with
         | Ok s -> `DBSubnetQuotaExceededFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_of_xml
-        with
-        | Ok s -> `InvalidSubnet s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_db_subnet_group_message) -> [])
-      ~input_serializer:(fun (request : create_db_subnet_group_message) ->
-        create_db_subnet_group_message_to_query [] request)
-      ~action:"CreateDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
-      ~service ~output_deserializer:create_db_subnet_group_result_of_xml ~error_deserializer
-
-  let request context (request : create_db_subnet_group_message) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_db_subnet_group_message) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateEventSubscription = struct
-  let error_to_string = function
-    | `EventSubscriptionQuotaExceededFault _ ->
-        "com.amazonaws.docdb#EventSubscriptionQuotaExceededFault"
-    | `SNSInvalidTopicFault _ -> "com.amazonaws.docdb#SNSInvalidTopicFault"
-    | `SNSNoAuthorizationFault _ -> "com.amazonaws.docdb#SNSNoAuthorizationFault"
-    | `SNSTopicArnNotFoundFault _ -> "com.amazonaws.docdb#SNSTopicArnNotFoundFault"
-    | `SourceNotFoundFault _ -> "com.amazonaws.docdb#SourceNotFoundFault"
-    | `SubscriptionAlreadyExistFault _ -> "com.amazonaws.docdb#SubscriptionAlreadyExistFault"
-    | `SubscriptionCategoryNotFoundFault _ ->
-        "com.amazonaws.docdb#SubscriptionCategoryNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
     | "EventSubscriptionQuotaExceeded" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -790,13 +435,6 @@ module CreateEventSubscription = struct
         with
         | Ok s -> `SNSTopicArnNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:source_not_found_fault_of_xml
-        with
-        | Ok s -> `SourceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "SubscriptionAlreadyExist" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
@@ -811,6 +449,449 @@ module CreateEventSubscription = struct
         with
         | Ok s -> `SubscriptionCategoryNotFoundFault s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "GlobalClusterAlreadyExistsFault" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:global_cluster_already_exists_fault_of_xml
+        with
+        | Ok s -> `GlobalClusterAlreadyExistsFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "GlobalClusterQuotaExceededFault" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:global_cluster_quota_exceeded_fault_of_xml
+        with
+        | Ok s -> `GlobalClusterQuotaExceededFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidDBParameterGroupState" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_db_parameter_group_state_fault_of_xml
+        with
+        | Ok s -> `InvalidDBParameterGroupStateFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DBSnapshotAlreadyExists" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:db_snapshot_already_exists_fault_of_xml
+        with
+        | Ok s -> `DBSnapshotAlreadyExistsFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidDBSubnetStateFault" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_db_subnet_state_fault_of_xml
+        with
+        | Ok s -> `InvalidDBSubnetStateFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidEventSubscriptionState" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_event_subscription_state_fault_of_xml
+        with
+        | Ok s -> `InvalidEventSubscriptionStateFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CertificateNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:certificate_not_found_fault_of_xml
+        with
+        | Ok s -> `CertificateNotFoundFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidDBSecurityGroupState" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_db_security_group_state_fault_of_xml
+        with
+        | Ok s -> `InvalidDBSecurityGroupStateFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "SharedSnapshotQuotaExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:shared_snapshot_quota_exceeded_fault_of_xml
+        with
+        | Ok s -> `SharedSnapshotQuotaExceededFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DBUpgradeDependencyFailure" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:db_upgrade_dependency_failure_fault_of_xml
+        with
+        | Ok s -> `DBUpgradeDependencyFailureFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "SubnetAlreadyInUse" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:subnet_already_in_use_of_xml
+        with
+        | Ok s -> `SubnetAlreadyInUse s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InsufficientDBClusterCapacityFault" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:insufficient_db_cluster_capacity_fault_of_xml
+        with
+        | Ok s -> `InsufficientDBClusterCapacityFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidDBSnapshotState" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_db_snapshot_state_fault_of_xml
+        with
+        | Ok s -> `InvalidDBSnapshotStateFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidRestoreFault" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_restore_fault_of_xml
+        with
+        | Ok s -> `InvalidRestoreFault s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AddSourceIdentifierToSubscription = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `SourceNotFoundFault of source_not_found_fault
+    | `SubscriptionNotFoundFault of subscription_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_source_identifier_to_subscription_message) -> [])
+      ~input_serializer:(fun (request : add_source_identifier_to_subscription_message) ->
+        add_source_identifier_to_subscription_message_to_query [] request)
+      ~action:"AddSourceIdentifierToSubscription"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
+      ~output_deserializer:add_source_identifier_to_subscription_result_of_xml ~error_deserializer
+
+  let request context (request : add_source_identifier_to_subscription_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_source_identifier_to_subscription_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AddTagsToResource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_tags_to_resource_message) -> [])
+      ~input_serializer:(fun (request : add_tags_to_resource_message) ->
+        add_tags_to_resource_message_to_query [] request)
+      ~action:"AddTagsToResource" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : add_tags_to_resource_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_tags_to_resource_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ApplyPendingMaintenanceAction = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+    | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : apply_pending_maintenance_action_message) -> [])
+      ~input_serializer:(fun (request : apply_pending_maintenance_action_message) ->
+        apply_pending_maintenance_action_message_to_query [] request)
+      ~action:"ApplyPendingMaintenanceAction"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
+      ~output_deserializer:apply_pending_maintenance_action_result_of_xml ~error_deserializer
+
+  let request context (request : apply_pending_maintenance_action_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : apply_pending_maintenance_action_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CopyDBClusterParameterGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+    | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : copy_db_cluster_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : copy_db_cluster_parameter_group_message) ->
+        copy_db_cluster_parameter_group_message_to_query [] request)
+      ~action:"CopyDBClusterParameterGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:copy_db_cluster_parameter_group_result_of_xml
+      ~error_deserializer
+
+  let request context (request : copy_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : copy_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CopyDBClusterSnapshot = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterSnapshotAlreadyExistsFault of db_cluster_snapshot_already_exists_fault
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : copy_db_cluster_snapshot_message) -> [])
+      ~input_serializer:(fun (request : copy_db_cluster_snapshot_message) ->
+        copy_db_cluster_snapshot_message_to_query [] request)
+      ~action:"CopyDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:copy_db_cluster_snapshot_result_of_xml ~error_deserializer
+
+  let request context (request : copy_db_cluster_snapshot_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : copy_db_cluster_snapshot_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDBCluster = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+    | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+    | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+    | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+    | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault
+    | `InvalidSubnet of invalid_subnet
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `NetworkTypeNotSupported of network_type_not_supported
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_cluster_message) -> [])
+      ~input_serializer:(fun (request : create_db_cluster_message) ->
+        create_db_cluster_message_to_query [] request)
+      ~action:"CreateDBCluster" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
+      ~output_deserializer:create_db_cluster_result_of_xml ~error_deserializer
+
+  let request context (request : create_db_cluster_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_db_cluster_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDBClusterParameterGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBParameterGroupAlreadyExistsFault of db_parameter_group_already_exists_fault
+    | `DBParameterGroupQuotaExceededFault of db_parameter_group_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_cluster_parameter_group_message) -> [])
+      ~input_serializer:(fun (request : create_db_cluster_parameter_group_message) ->
+        create_db_cluster_parameter_group_message_to_query [] request)
+      ~action:"CreateDBClusterParameterGroup"
+      ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
+      ~output_deserializer:create_db_cluster_parameter_group_result_of_xml ~error_deserializer
+
+  let request context (request : create_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_db_cluster_parameter_group_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDBClusterSnapshot = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBClusterSnapshotAlreadyExistsFault of db_cluster_snapshot_already_exists_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_cluster_snapshot_message) -> [])
+      ~input_serializer:(fun (request : create_db_cluster_snapshot_message) ->
+        create_db_cluster_snapshot_message_to_query [] request)
+      ~action:"CreateDBClusterSnapshot" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:create_db_cluster_snapshot_result_of_xml ~error_deserializer
+
+  let request context (request : create_db_cluster_snapshot_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_db_cluster_snapshot_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDBInstance = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationNotFoundFault of authorization_not_found_fault
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+    | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+    | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `InstanceQuotaExceededFault of instance_quota_exceeded_fault
+    | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidSubnet of invalid_subnet
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+    | `StorageTypeNotSupportedFault of storage_type_not_supported_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_instance_message) -> [])
+      ~input_serializer:(fun (request : create_db_instance_message) ->
+        create_db_instance_message_to_query [] request)
+      ~action:"CreateDBInstance" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/" ~service
+      ~output_deserializer:create_db_instance_result_of_xml ~error_deserializer
+
+  let request context (request : create_db_instance_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_db_instance_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDBSubnetGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBSubnetGroupAlreadyExistsFault of db_subnet_group_already_exists_fault
+    | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+    | `DBSubnetGroupQuotaExceededFault of db_subnet_group_quota_exceeded_fault
+    | `DBSubnetQuotaExceededFault of db_subnet_quota_exceeded_fault
+    | `InvalidSubnet of invalid_subnet ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_db_subnet_group_message) -> [])
+      ~input_serializer:(fun (request : create_db_subnet_group_message) ->
+        create_db_subnet_group_message_to_query [] request)
+      ~action:"CreateDBSubnetGroup" ~xmlNamespace:"http://rds.amazonaws.com/doc/2014-10-31/"
+      ~service ~output_deserializer:create_db_subnet_group_result_of_xml ~error_deserializer
+
+  let request context (request : create_db_subnet_group_message) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_db_subnet_group_message) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateEventSubscription = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EventSubscriptionQuotaExceededFault of event_subscription_quota_exceeded_fault
+    | `SNSInvalidTopicFault of sns_invalid_topic_fault
+    | `SNSNoAuthorizationFault of sns_no_authorization_fault
+    | `SNSTopicArnNotFoundFault of sns_topic_arn_not_found_fault
+    | `SourceNotFoundFault of source_not_found_fault
+    | `SubscriptionAlreadyExistFault of subscription_already_exist_fault
+    | `SubscriptionCategoryNotFoundFault of subscription_category_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -829,43 +910,18 @@ module CreateEventSubscription = struct
 end
 
 module CreateGlobalCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `GlobalClusterAlreadyExistsFault _ -> "com.amazonaws.docdb#GlobalClusterAlreadyExistsFault"
-    | `GlobalClusterQuotaExceededFault _ -> "com.amazonaws.docdb#GlobalClusterQuotaExceededFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `GlobalClusterAlreadyExistsFault of global_cluster_already_exists_fault
+    | `GlobalClusterQuotaExceededFault of global_cluster_quota_exceeded_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "GlobalClusterAlreadyExistsFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_already_exists_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "GlobalClusterQuotaExceededFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -884,53 +940,19 @@ module CreateGlobalCluster = struct
 end
 
 module DeleteDBCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBClusterSnapshotAlreadyExistsFault _ ->
-        "com.amazonaws.docdb#DBClusterSnapshotAlreadyExistsFault"
-    | `InvalidDBClusterSnapshotStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `SnapshotQuotaExceededFault _ -> "com.amazonaws.docdb#SnapshotQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBClusterSnapshotAlreadyExistsFault of db_cluster_snapshot_already_exists_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterSnapshotAlreadyExistsFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterSnapshotStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SnapshotQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:snapshot_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `SnapshotQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -949,28 +971,16 @@ module DeleteDBCluster = struct
 end
 
 module DeleteDBClusterParameterGroup = struct
-  let error_to_string = function
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | `InvalidDBParameterGroupStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBParameterGroupStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+    | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBParameterGroupState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_parameter_group_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBParameterGroupStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -990,28 +1000,16 @@ module DeleteDBClusterParameterGroup = struct
 end
 
 module DeleteDBClusterSnapshot = struct
-  let error_to_string = function
-    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
-    | `InvalidDBClusterSnapshotStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterSnapshotNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterSnapshotStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1030,51 +1028,19 @@ module DeleteDBClusterSnapshot = struct
 end
 
 module DeleteDBInstance = struct
-  let error_to_string = function
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | `DBSnapshotAlreadyExistsFault _ -> "com.amazonaws.docdb#DBSnapshotAlreadyExistsFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | `SnapshotQuotaExceededFault _ -> "com.amazonaws.docdb#SnapshotQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `DBSnapshotAlreadyExistsFault of db_snapshot_already_exists_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+    | `SnapshotQuotaExceededFault of snapshot_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBInstanceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_not_found_fault_of_xml
-        with
-        | Ok s -> `DBInstanceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSnapshotAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_snapshot_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBSnapshotAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SnapshotQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:snapshot_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `SnapshotQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1093,35 +1059,17 @@ module DeleteDBInstance = struct
 end
 
 module DeleteDBSubnetGroup = struct
-  let error_to_string = function
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | `InvalidDBSubnetGroupStateFault _ -> "com.amazonaws.docdb#InvalidDBSubnetGroupStateFault"
-    | `InvalidDBSubnetStateFault _ -> "com.amazonaws.docdb#InvalidDBSubnetStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+    | `InvalidDBSubnetStateFault of invalid_db_subnet_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBSubnetGroupNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSubnetGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBSubnetGroupStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_subnet_group_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBSubnetGroupStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBSubnetStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_subnet_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBSubnetStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1141,28 +1089,16 @@ module DeleteDBSubnetGroup = struct
 end
 
 module DeleteEventSubscription = struct
-  let error_to_string = function
-    | `InvalidEventSubscriptionStateFault _ ->
-        "com.amazonaws.docdb#InvalidEventSubscriptionStateFault"
-    | `SubscriptionNotFoundFault _ -> "com.amazonaws.docdb#SubscriptionNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidEventSubscriptionStateFault of invalid_event_subscription_state_fault
+    | `SubscriptionNotFoundFault of subscription_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidEventSubscriptionState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_event_subscription_state_fault_of_xml
-        with
-        | Ok s -> `InvalidEventSubscriptionStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubscriptionNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subscription_not_found_fault_of_xml
-        with
-        | Ok s -> `SubscriptionNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1181,27 +1117,16 @@ module DeleteEventSubscription = struct
 end
 
 module DeleteGlobalCluster = struct
-  let error_to_string = function
-    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
-    | `InvalidGlobalClusterStateFault _ -> "com.amazonaws.docdb#InvalidGlobalClusterStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+    | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "GlobalClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidGlobalClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_global_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidGlobalClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1220,19 +1145,14 @@ module DeleteGlobalCluster = struct
 end
 
 module DescribeCertificates = struct
-  let error_to_string = function
-    | `CertificateNotFoundFault _ -> "com.amazonaws.docdb#CertificateNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CertificateNotFoundFault of certificate_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CertificateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:certificate_not_found_fault_of_xml
-        with
-        | Ok s -> `CertificateNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1269,19 +1189,15 @@ module DescribeCertificates = struct
 end
 
 module DescribeDBClusterParameterGroups = struct
-  let error_to_string = function
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1321,19 +1237,15 @@ module DescribeDBClusterParameterGroups = struct
 end
 
 module DescribeDBClusterParameters = struct
-  let error_to_string = function
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1372,19 +1284,15 @@ module DescribeDBClusterParameters = struct
 end
 
 module DescribeDBClusterSnapshotAttributes = struct
-  let error_to_string = function
-    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterSnapshotNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1404,19 +1312,15 @@ module DescribeDBClusterSnapshotAttributes = struct
 end
 
 module DescribeDBClusterSnapshots = struct
-  let error_to_string = function
-    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterSnapshotNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1455,19 +1359,14 @@ module DescribeDBClusterSnapshots = struct
 end
 
 module DescribeDBClusters = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1504,9 +1403,11 @@ module DescribeDBClusters = struct
 end
 
 module DescribeDBEngineVersions = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1543,19 +1444,14 @@ module DescribeDBEngineVersions = struct
 end
 
 module DescribeDBInstances = struct
-  let error_to_string = function
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `DBInstanceNotFoundFault of db_instance_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBInstanceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_not_found_fault_of_xml
-        with
-        | Ok s -> `DBInstanceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1592,19 +1488,15 @@ module DescribeDBInstances = struct
 end
 
 module DescribeDBSubnetGroups = struct
-  let error_to_string = function
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBSubnetGroupNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSubnetGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1641,9 +1533,11 @@ module DescribeDBSubnetGroups = struct
 end
 
 module DescribeEngineDefaultClusterParameters = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1664,9 +1558,11 @@ module DescribeEngineDefaultClusterParameters = struct
 end
 
 module DescribeEventCategories = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1685,19 +1581,15 @@ module DescribeEventCategories = struct
 end
 
 module DescribeEventSubscriptions = struct
-  let error_to_string = function
-    | `SubscriptionNotFoundFault _ -> "com.amazonaws.docdb#SubscriptionNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `SubscriptionNotFoundFault of subscription_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "SubscriptionNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subscription_not_found_fault_of_xml
-        with
-        | Ok s -> `SubscriptionNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1736,9 +1628,11 @@ module DescribeEventSubscriptions = struct
 end
 
 module DescribeEvents = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1774,19 +1668,15 @@ module DescribeEvents = struct
 end
 
 module DescribeGlobalClusters = struct
-  let error_to_string = function
-    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "GlobalClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1823,9 +1713,11 @@ module DescribeGlobalClusters = struct
 end
 
 module DescribeOrderableDBInstanceOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1865,19 +1757,14 @@ module DescribeOrderableDBInstanceOptions = struct
 end
 
 module DescribePendingMaintenanceActions = struct
-  let error_to_string = function
-    | `ResourceNotFoundFault _ -> "com.amazonaws.docdb#ResourceNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceNotFoundFault of resource_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_fault_of_xml
-        with
-        | Ok s -> `ResourceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1917,35 +1804,17 @@ module DescribePendingMaintenanceActions = struct
 end
 
 module FailoverDBCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1964,43 +1833,18 @@ module FailoverDBCluster = struct
 end
 
 module FailoverGlobalCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidGlobalClusterStateFault _ -> "com.amazonaws.docdb#InvalidGlobalClusterStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "GlobalClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidGlobalClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_global_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidGlobalClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2019,35 +1863,17 @@ module FailoverGlobalCluster = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | `DBSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBSnapshotNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBInstanceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_not_found_fault_of_xml
-        with
-        | Ok s -> `DBInstanceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSnapshotNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2066,108 +1892,26 @@ module ListTagsForResource = struct
 end
 
 module ModifyDBCluster = struct
-  let error_to_string = function
-    | `DBClusterAlreadyExistsFault _ -> "com.amazonaws.docdb#DBClusterAlreadyExistsFault"
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBClusterParameterGroupNotFoundFault _ ->
-        "com.amazonaws.docdb#DBClusterParameterGroupNotFoundFault"
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | `InvalidDBSecurityGroupStateFault _ -> "com.amazonaws.docdb#InvalidDBSecurityGroupStateFault"
-    | `InvalidDBSubnetGroupStateFault _ -> "com.amazonaws.docdb#InvalidDBSubnetGroupStateFault"
-    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
-    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.docdb#InvalidVPCNetworkStateFault"
-    | `NetworkTypeNotSupported _ -> "com.amazonaws.docdb#NetworkTypeNotSupported"
-    | `StorageQuotaExceededFault _ -> "com.amazonaws.docdb#StorageQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBClusterParameterGroupNotFoundFault of db_cluster_parameter_group_not_found_fault
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+    | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault
+    | `InvalidDBSubnetGroupStateFault of invalid_db_subnet_group_state_fault
+    | `InvalidSubnet of invalid_subnet
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `NetworkTypeNotSupported of network_type_not_supported
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterAlreadyExistsFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBClusterAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetGroupNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSubnetGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBSecurityGroupState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_security_group_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBSecurityGroupStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBSubnetGroupStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_subnet_group_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBSubnetGroupStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_of_xml
-        with
-        | Ok s -> `InvalidSubnet s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidVPCNetworkStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_vpc_network_state_fault_of_xml
-        with
-        | Ok s -> `InvalidVPCNetworkStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NetworkTypeNotSupported" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:network_type_not_supported_of_xml
-        with
-        | Ok s -> `NetworkTypeNotSupported s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StorageQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:storage_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `StorageQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2186,28 +1930,16 @@ module ModifyDBCluster = struct
 end
 
 module ModifyDBClusterParameterGroup = struct
-  let error_to_string = function
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | `InvalidDBParameterGroupStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBParameterGroupStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+    | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBParameterGroupState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_parameter_group_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBParameterGroupStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2227,36 +1959,17 @@ module ModifyDBClusterParameterGroup = struct
 end
 
 module ModifyDBClusterSnapshotAttribute = struct
-  let error_to_string = function
-    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
-    | `InvalidDBClusterSnapshotStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
-    | `SharedSnapshotQuotaExceededFault _ -> "com.amazonaws.docdb#SharedSnapshotQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+    | `SharedSnapshotQuotaExceededFault of shared_snapshot_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterSnapshotNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterSnapshotStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SharedSnapshotQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:shared_snapshot_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `SharedSnapshotQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2276,116 +1989,27 @@ module ModifyDBClusterSnapshotAttribute = struct
 end
 
 module ModifyDBInstance = struct
-  let error_to_string = function
-    | `AuthorizationNotFoundFault _ -> "com.amazonaws.docdb#AuthorizationNotFoundFault"
-    | `CertificateNotFoundFault _ -> "com.amazonaws.docdb#CertificateNotFoundFault"
-    | `DBInstanceAlreadyExistsFault _ -> "com.amazonaws.docdb#DBInstanceAlreadyExistsFault"
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | `DBSecurityGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSecurityGroupNotFoundFault"
-    | `DBUpgradeDependencyFailureFault _ -> "com.amazonaws.docdb#DBUpgradeDependencyFailureFault"
-    | `InsufficientDBInstanceCapacityFault _ ->
-        "com.amazonaws.docdb#InsufficientDBInstanceCapacityFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | `InvalidDBSecurityGroupStateFault _ -> "com.amazonaws.docdb#InvalidDBSecurityGroupStateFault"
-    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.docdb#InvalidVPCNetworkStateFault"
-    | `StorageQuotaExceededFault _ -> "com.amazonaws.docdb#StorageQuotaExceededFault"
-    | `StorageTypeNotSupportedFault _ -> "com.amazonaws.docdb#StorageTypeNotSupportedFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationNotFoundFault of authorization_not_found_fault
+    | `CertificateNotFoundFault of certificate_not_found_fault
+    | `DBInstanceAlreadyExistsFault of db_instance_already_exists_fault
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+    | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault
+    | `DBUpgradeDependencyFailureFault of db_upgrade_dependency_failure_fault
+    | `InsufficientDBInstanceCapacityFault of insufficient_db_instance_capacity_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault
+    | `InvalidDBSecurityGroupStateFault of invalid_db_security_group_state_fault
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault
+    | `StorageTypeNotSupportedFault of storage_type_not_supported_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_not_found_fault_of_xml
-        with
-        | Ok s -> `AuthorizationNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CertificateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:certificate_not_found_fault_of_xml
-        with
-        | Ok s -> `CertificateNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBInstanceAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBInstanceAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBInstanceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_not_found_fault_of_xml
-        with
-        | Ok s -> `DBInstanceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSecurityGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_security_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSecurityGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBUpgradeDependencyFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_upgrade_dependency_failure_fault_of_xml
-        with
-        | Ok s -> `DBUpgradeDependencyFailureFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientDBInstanceCapacity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_db_instance_capacity_fault_of_xml
-        with
-        | Ok s -> `InsufficientDBInstanceCapacityFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBSecurityGroupState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_security_group_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBSecurityGroupStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidVPCNetworkStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_vpc_network_state_fault_of_xml
-        with
-        | Ok s -> `InvalidVPCNetworkStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StorageQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:storage_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `StorageQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StorageTypeNotSupported" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:storage_type_not_supported_fault_of_xml
-        with
-        | Ok s -> `StorageTypeNotSupportedFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2404,52 +2028,19 @@ module ModifyDBInstance = struct
 end
 
 module ModifyDBSubnetGroup = struct
-  let error_to_string = function
-    | `DBSubnetGroupDoesNotCoverEnoughAZs _ ->
-        "com.amazonaws.docdb#DBSubnetGroupDoesNotCoverEnoughAZs"
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | `DBSubnetQuotaExceededFault _ -> "com.amazonaws.docdb#DBSubnetQuotaExceededFault"
-    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
-    | `SubnetAlreadyInUse _ -> "com.amazonaws.docdb#SubnetAlreadyInUse"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBSubnetGroupDoesNotCoverEnoughAZs of db_subnet_group_does_not_cover_enough_a_zs
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `DBSubnetQuotaExceededFault of db_subnet_quota_exceeded_fault
+    | `InvalidSubnet of invalid_subnet
+    | `SubnetAlreadyInUse of subnet_already_in_use ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBSubnetGroupDoesNotCoverEnoughAZs" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_does_not_cover_enough_a_zs_of_xml
-        with
-        | Ok s -> `DBSubnetGroupDoesNotCoverEnoughAZs s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetGroupNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSubnetGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetQuotaExceededFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `DBSubnetQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_of_xml
-        with
-        | Ok s -> `InvalidSubnet s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubnetAlreadyInUse" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subnet_already_in_use_of_xml
-        with
-        | Ok s -> `SubnetAlreadyInUse s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2468,61 +2059,20 @@ module ModifyDBSubnetGroup = struct
 end
 
 module ModifyEventSubscription = struct
-  let error_to_string = function
-    | `EventSubscriptionQuotaExceededFault _ ->
-        "com.amazonaws.docdb#EventSubscriptionQuotaExceededFault"
-    | `SNSInvalidTopicFault _ -> "com.amazonaws.docdb#SNSInvalidTopicFault"
-    | `SNSNoAuthorizationFault _ -> "com.amazonaws.docdb#SNSNoAuthorizationFault"
-    | `SNSTopicArnNotFoundFault _ -> "com.amazonaws.docdb#SNSTopicArnNotFoundFault"
-    | `SubscriptionCategoryNotFoundFault _ ->
-        "com.amazonaws.docdb#SubscriptionCategoryNotFoundFault"
-    | `SubscriptionNotFoundFault _ -> "com.amazonaws.docdb#SubscriptionNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `EventSubscriptionQuotaExceededFault of event_subscription_quota_exceeded_fault
+    | `SNSInvalidTopicFault of sns_invalid_topic_fault
+    | `SNSNoAuthorizationFault of sns_no_authorization_fault
+    | `SNSTopicArnNotFoundFault of sns_topic_arn_not_found_fault
+    | `SubscriptionCategoryNotFoundFault of subscription_category_not_found_fault
+    | `SubscriptionNotFoundFault of subscription_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "EventSubscriptionQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:event_subscription_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `EventSubscriptionQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SNSInvalidTopic" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:sns_invalid_topic_fault_of_xml
-        with
-        | Ok s -> `SNSInvalidTopicFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SNSNoAuthorization" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:sns_no_authorization_fault_of_xml
-        with
-        | Ok s -> `SNSNoAuthorizationFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SNSTopicArnNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:sns_topic_arn_not_found_fault_of_xml
-        with
-        | Ok s -> `SNSTopicArnNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubscriptionCategoryNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subscription_category_not_found_fault_of_xml
-        with
-        | Ok s -> `SubscriptionCategoryNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubscriptionNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subscription_not_found_fault_of_xml
-        with
-        | Ok s -> `SubscriptionNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2541,27 +2091,16 @@ module ModifyEventSubscription = struct
 end
 
 module ModifyGlobalCluster = struct
-  let error_to_string = function
-    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
-    | `InvalidGlobalClusterStateFault _ -> "com.amazonaws.docdb#InvalidGlobalClusterStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+    | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "GlobalClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidGlobalClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_global_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidGlobalClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2580,27 +2119,16 @@ module ModifyGlobalCluster = struct
 end
 
 module RebootDBInstance = struct
-  let error_to_string = function
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBInstanceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_not_found_fault_of_xml
-        with
-        | Ok s -> `DBInstanceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2619,35 +2147,17 @@ module RebootDBInstance = struct
 end
 
 module RemoveFromGlobalCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
-    | `InvalidGlobalClusterStateFault _ -> "com.amazonaws.docdb#InvalidGlobalClusterStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+    | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "GlobalClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidGlobalClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_global_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidGlobalClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2666,27 +2176,16 @@ module RemoveFromGlobalCluster = struct
 end
 
 module RemoveSourceIdentifierFromSubscription = struct
-  let error_to_string = function
-    | `SourceNotFoundFault _ -> "com.amazonaws.docdb#SourceNotFoundFault"
-    | `SubscriptionNotFoundFault _ -> "com.amazonaws.docdb#SubscriptionNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `SourceNotFoundFault of source_not_found_fault
+    | `SubscriptionNotFoundFault of subscription_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "SourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:source_not_found_fault_of_xml
-        with
-        | Ok s -> `SourceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubscriptionNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subscription_not_found_fault_of_xml
-        with
-        | Ok s -> `SubscriptionNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2707,35 +2206,17 @@ module RemoveSourceIdentifierFromSubscription = struct
 end
 
 module RemoveTagsFromResource = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBInstanceNotFoundFault _ -> "com.amazonaws.docdb#DBInstanceNotFoundFault"
-    | `DBSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBSnapshotNotFoundFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBInstanceNotFoundFault of db_instance_not_found_fault
+    | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBInstanceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_instance_not_found_fault_of_xml
-        with
-        | Ok s -> `DBInstanceNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSnapshotNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2755,28 +2236,16 @@ module RemoveTagsFromResource = struct
 end
 
 module ResetDBClusterParameterGroup = struct
-  let error_to_string = function
-    | `DBParameterGroupNotFoundFault _ -> "com.amazonaws.docdb#DBParameterGroupNotFoundFault"
-    | `InvalidDBParameterGroupStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBParameterGroupStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault
+    | `InvalidDBParameterGroupStateFault of invalid_db_parameter_group_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBParameterGroupNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_parameter_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBParameterGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBParameterGroupState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_parameter_group_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBParameterGroupStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2796,134 +2265,29 @@ module ResetDBClusterParameterGroup = struct
 end
 
 module RestoreDBClusterFromSnapshot = struct
-  let error_to_string = function
-    | `DBClusterAlreadyExistsFault _ -> "com.amazonaws.docdb#DBClusterAlreadyExistsFault"
-    | `DBClusterQuotaExceededFault _ -> "com.amazonaws.docdb#DBClusterQuotaExceededFault"
-    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
-    | `DBSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBSnapshotNotFoundFault"
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | `InsufficientDBClusterCapacityFault _ ->
-        "com.amazonaws.docdb#InsufficientDBClusterCapacityFault"
-    | `InsufficientStorageClusterCapacityFault _ ->
-        "com.amazonaws.docdb#InsufficientStorageClusterCapacityFault"
-    | `InvalidDBClusterSnapshotStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
-    | `InvalidDBSnapshotStateFault _ -> "com.amazonaws.docdb#InvalidDBSnapshotStateFault"
-    | `InvalidRestoreFault _ -> "com.amazonaws.docdb#InvalidRestoreFault"
-    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
-    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.docdb#InvalidVPCNetworkStateFault"
-    | `KMSKeyNotAccessibleFault _ -> "com.amazonaws.docdb#KMSKeyNotAccessibleFault"
-    | `NetworkTypeNotSupported _ -> "com.amazonaws.docdb#NetworkTypeNotSupported"
-    | `StorageQuotaExceededFault _ -> "com.amazonaws.docdb#StorageQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+    | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+    | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `InsufficientDBClusterCapacityFault of insufficient_db_cluster_capacity_fault
+    | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+    | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+    | `InvalidRestoreFault of invalid_restore_fault
+    | `InvalidSubnet of invalid_subnet
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `NetworkTypeNotSupported of network_type_not_supported
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterAlreadyExistsFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBClusterAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterQuotaExceededFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `DBClusterQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterSnapshotNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSnapshotNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetGroupNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSubnetGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientDBClusterCapacityFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_db_cluster_capacity_fault_of_xml
-        with
-        | Ok s -> `InsufficientDBClusterCapacityFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientStorageClusterCapacity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_storage_cluster_capacity_fault_of_xml
-        with
-        | Ok s -> `InsufficientStorageClusterCapacityFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterSnapshotStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBSnapshotState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidRestoreFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_restore_fault_of_xml
-        with
-        | Ok s -> `InvalidRestoreFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_of_xml
-        with
-        | Ok s -> `InvalidSubnet s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidVPCNetworkStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_vpc_network_state_fault_of_xml
-        with
-        | Ok s -> `InvalidVPCNetworkStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSKeyNotAccessibleFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_key_not_accessible_fault_of_xml
-        with
-        | Ok s -> `KMSKeyNotAccessibleFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NetworkTypeNotSupported" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:network_type_not_supported_of_xml
-        with
-        | Ok s -> `NetworkTypeNotSupported s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StorageQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:storage_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `StorageQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2943,142 +2307,30 @@ module RestoreDBClusterFromSnapshot = struct
 end
 
 module RestoreDBClusterToPointInTime = struct
-  let error_to_string = function
-    | `DBClusterAlreadyExistsFault _ -> "com.amazonaws.docdb#DBClusterAlreadyExistsFault"
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `DBClusterQuotaExceededFault _ -> "com.amazonaws.docdb#DBClusterQuotaExceededFault"
-    | `DBClusterSnapshotNotFoundFault _ -> "com.amazonaws.docdb#DBClusterSnapshotNotFoundFault"
-    | `DBSubnetGroupNotFoundFault _ -> "com.amazonaws.docdb#DBSubnetGroupNotFoundFault"
-    | `InsufficientDBClusterCapacityFault _ ->
-        "com.amazonaws.docdb#InsufficientDBClusterCapacityFault"
-    | `InsufficientStorageClusterCapacityFault _ ->
-        "com.amazonaws.docdb#InsufficientStorageClusterCapacityFault"
-    | `InvalidDBClusterSnapshotStateFault _ ->
-        "com.amazonaws.docdb#InvalidDBClusterSnapshotStateFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBSnapshotStateFault _ -> "com.amazonaws.docdb#InvalidDBSnapshotStateFault"
-    | `InvalidRestoreFault _ -> "com.amazonaws.docdb#InvalidRestoreFault"
-    | `InvalidSubnet _ -> "com.amazonaws.docdb#InvalidSubnet"
-    | `InvalidVPCNetworkStateFault _ -> "com.amazonaws.docdb#InvalidVPCNetworkStateFault"
-    | `KMSKeyNotAccessibleFault _ -> "com.amazonaws.docdb#KMSKeyNotAccessibleFault"
-    | `NetworkTypeNotSupported _ -> "com.amazonaws.docdb#NetworkTypeNotSupported"
-    | `StorageQuotaExceededFault _ -> "com.amazonaws.docdb#StorageQuotaExceededFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterAlreadyExistsFault of db_cluster_already_exists_fault
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `DBClusterQuotaExceededFault of db_cluster_quota_exceeded_fault
+    | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault
+    | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault
+    | `InsufficientDBClusterCapacityFault of insufficient_db_cluster_capacity_fault
+    | `InsufficientStorageClusterCapacityFault of insufficient_storage_cluster_capacity_fault
+    | `InvalidDBClusterSnapshotStateFault of invalid_db_cluster_snapshot_state_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBSnapshotStateFault of invalid_db_snapshot_state_fault
+    | `InvalidRestoreFault of invalid_restore_fault
+    | `InvalidSubnet of invalid_subnet
+    | `InvalidVPCNetworkStateFault of invalid_vpc_network_state_fault
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `NetworkTypeNotSupported of network_type_not_supported
+    | `StorageQuotaExceededFault of storage_quota_exceeded_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterAlreadyExistsFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_already_exists_fault_of_xml
-        with
-        | Ok s -> `DBClusterAlreadyExistsFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterQuotaExceededFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `DBClusterQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBClusterSnapshotNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_snapshot_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterSnapshotNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DBSubnetGroupNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_subnet_group_not_found_fault_of_xml
-        with
-        | Ok s -> `DBSubnetGroupNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientDBClusterCapacityFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_db_cluster_capacity_fault_of_xml
-        with
-        | Ok s -> `InsufficientDBClusterCapacityFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientStorageClusterCapacity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_storage_cluster_capacity_fault_of_xml
-        with
-        | Ok s -> `InsufficientStorageClusterCapacityFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterSnapshotStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBSnapshotState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_snapshot_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBSnapshotStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidRestoreFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_restore_fault_of_xml
-        with
-        | Ok s -> `InvalidRestoreFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_of_xml
-        with
-        | Ok s -> `InvalidSubnet s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidVPCNetworkStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_vpc_network_state_fault_of_xml
-        with
-        | Ok s -> `InvalidVPCNetworkStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSKeyNotAccessibleFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_key_not_accessible_fault_of_xml
-        with
-        | Ok s -> `KMSKeyNotAccessibleFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NetworkTypeNotSupported" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:network_type_not_supported_of_xml
-        with
-        | Ok s -> `NetworkTypeNotSupported s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StorageQuotaExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:storage_quota_exceeded_fault_of_xml
-        with
-        | Ok s -> `StorageQuotaExceededFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3098,35 +2350,17 @@ module RestoreDBClusterToPointInTime = struct
 end
 
 module StartDBCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3145,35 +2379,17 @@ module StartDBCluster = struct
 end
 
 module StopDBCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidDBInstanceStateFault _ -> "com.amazonaws.docdb#InvalidDBInstanceStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidDBInstanceStateFault of invalid_db_instance_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBInstanceState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_instance_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBInstanceStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3192,43 +2408,18 @@ module StopDBCluster = struct
 end
 
 module SwitchoverGlobalCluster = struct
-  let error_to_string = function
-    | `DBClusterNotFoundFault _ -> "com.amazonaws.docdb#DBClusterNotFoundFault"
-    | `GlobalClusterNotFoundFault _ -> "com.amazonaws.docdb#GlobalClusterNotFoundFault"
-    | `InvalidDBClusterStateFault _ -> "com.amazonaws.docdb#InvalidDBClusterStateFault"
-    | `InvalidGlobalClusterStateFault _ -> "com.amazonaws.docdb#InvalidGlobalClusterStateFault"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `DBClusterNotFoundFault of db_cluster_not_found_fault
+    | `GlobalClusterNotFoundFault of global_cluster_not_found_fault
+    | `InvalidDBClusterStateFault of invalid_db_cluster_state_fault
+    | `InvalidGlobalClusterStateFault of invalid_global_cluster_state_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "DBClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:db_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `DBClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "GlobalClusterNotFoundFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:global_cluster_not_found_fault_of_xml
-        with
-        | Ok s -> `GlobalClusterNotFoundFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidDBClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_db_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidDBClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidGlobalClusterStateFault" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_global_cluster_state_fault_of_xml
-        with
-        | Ok s -> `InvalidGlobalClusterStateFault s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

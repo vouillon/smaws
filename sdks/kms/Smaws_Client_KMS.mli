@@ -810,51 +810,94 @@ val make_cancel_key_deletion_response : ?key_id:key_id_type -> unit -> cancel_ke
 val make_cancel_key_deletion_request : key_id:key_id_type -> unit -> cancel_key_deletion_request
 (** {1:operations Operations} *)
 
-module CancelKeyDeletion : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception
+    | `CloudHsmClusterInvalidConfigurationException of
+      cloud_hsm_cluster_invalid_configuration_exception
+    | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
+    | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
+    | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+    | `AlreadyExistsException of already_exists_exception
+    | `InvalidAliasNameException of invalid_alias_name_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `CloudHsmClusterInUseException of cloud_hsm_cluster_in_use_exception
+    | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
+    | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
+    | `IncorrectTrustAnchorException of incorrect_trust_anchor_exception
+    | `XksProxyIncorrectAuthenticationCredentialException of
+      xks_proxy_incorrect_authentication_credential_exception
+    | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
+    | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
+    | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
+    | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
+    | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
+    | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
+    | `XksProxyVpcEndpointServiceInvalidConfigurationException of
+      xks_proxy_vpc_endpoint_service_invalid_configuration_exception
+    | `XksProxyVpcEndpointServiceNotFoundException of
+      xks_proxy_vpc_endpoint_service_not_found_exception
+    | `DisabledException of disabled_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `InvalidGrantTokenException of invalid_grant_token_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `TagException of tag_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `XksKeyAlreadyInUseException of xks_key_already_in_use_exception
+    | `XksKeyInvalidConfigurationException of xks_key_invalid_configuration_exception
+    | `XksKeyNotFoundException of xks_key_not_found_exception
+    | `IncorrectKeyException of incorrect_key_exception
+    | `InvalidCiphertextException of invalid_ciphertext_exception
+    | `InvalidKeyUsageException of invalid_key_usage_exception
+    | `KeyUnavailableException of key_unavailable_exception
+    | `CustomKeyStoreHasCMKsException of custom_key_store_has_cm_ks_exception
+    | `InvalidMarkerException of invalid_marker_exception
+    | `ExpiredImportTokenException of expired_import_token_exception
+    | `IncorrectKeyMaterialException of incorrect_key_material_exception
+    | `InvalidImportTokenException of invalid_import_token_exception
+    | `InvalidGrantIdException of invalid_grant_id_exception
+    | `ConflictException of conflict_exception
+    | `CloudHsmClusterNotRelatedException of cloud_hsm_cluster_not_related_exception
+    | `KMSInvalidSignatureException of kms_invalid_signature_exception
+    | `KMSInvalidMacException of kms_invalid_mac_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CancelKeyDeletion : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DependencyTimeoutException of dependency_timeout_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `KMSInternalException of kms_internal_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( cancel_key_deletion_request,
-      cancel_key_deletion_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (cancel_key_deletion_request, cancel_key_deletion_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_key_deletion_request ->
-    ( cancel_key_deletion_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (cancel_key_deletion_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_key_deletion_request ->
     ( cancel_key_deletion_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -878,54 +921,35 @@ end
    }KMS eventual consistency}."]
 
 module ConnectCustomKeyStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CloudHsmClusterInvalidConfigurationException of
       cloud_hsm_cluster_invalid_configuration_exception
     | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
     | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
     | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-    | `KMSInternalException of kms_internal_exception ] ->
-    string
+    | `KMSInternalException of kms_internal_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( connect_custom_key_store_request,
       connect_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     connect_custom_key_store_request ->
-    ( connect_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    result
+    (connect_custom_key_store_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     connect_custom_key_store_request ->
     ( connect_custom_key_store_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1000,7 +1024,7 @@ end
    }KMS eventual consistency}."]
 
 module CreateAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `DependencyTimeoutException of dependency_timeout_exception
@@ -1008,50 +1032,25 @@ module CreateAlias : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_alias_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidAliasNameException of invalid_alias_name_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (create_alias_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_alias_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidAliasNameException of invalid_alias_name_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_alias_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidAliasNameException of invalid_alias_name_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1098,7 +1097,7 @@ end
    }KMS eventual consistency}."]
 
 module CreateCustomKeyStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CloudHsmClusterInUseException of cloud_hsm_cluster_in_use_exception
     | `CloudHsmClusterInvalidConfigurationException of
@@ -1120,92 +1119,28 @@ module CreateCustomKeyStore : sig
     | `XksProxyVpcEndpointServiceInvalidConfigurationException of
       xks_proxy_vpc_endpoint_service_invalid_configuration_exception
     | `XksProxyVpcEndpointServiceNotFoundException of
-      xks_proxy_vpc_endpoint_service_not_found_exception ] ->
-    string
+      xks_proxy_vpc_endpoint_service_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_custom_key_store_request,
       create_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInUseException of cloud_hsm_cluster_in_use_exception
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
-      | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
-      | `IncorrectTrustAnchorException of incorrect_trust_anchor_exception
-      | `KMSInternalException of kms_internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `XksProxyIncorrectAuthenticationCredentialException of
-        xks_proxy_incorrect_authentication_credential_exception
-      | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
-      | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
-      | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
-      | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
-      | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
-      | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
-      | `XksProxyVpcEndpointServiceInvalidConfigurationException of
-        xks_proxy_vpc_endpoint_service_invalid_configuration_exception
-      | `XksProxyVpcEndpointServiceNotFoundException of
-        xks_proxy_vpc_endpoint_service_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_key_store_request ->
-    ( create_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInUseException of cloud_hsm_cluster_in_use_exception
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
-      | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
-      | `IncorrectTrustAnchorException of incorrect_trust_anchor_exception
-      | `KMSInternalException of kms_internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `XksProxyIncorrectAuthenticationCredentialException of
-        xks_proxy_incorrect_authentication_credential_exception
-      | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
-      | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
-      | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
-      | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
-      | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
-      | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
-      | `XksProxyVpcEndpointServiceInvalidConfigurationException of
-        xks_proxy_vpc_endpoint_service_invalid_configuration_exception
-      | `XksProxyVpcEndpointServiceNotFoundException of
-        xks_proxy_vpc_endpoint_service_not_found_exception ] )
-    result
+    (create_custom_key_store_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_custom_key_store_request ->
     ( create_custom_key_store_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInUseException of cloud_hsm_cluster_in_use_exception
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
-      | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
-      | `IncorrectTrustAnchorException of incorrect_trust_anchor_exception
-      | `KMSInternalException of kms_internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `XksProxyIncorrectAuthenticationCredentialException of
-        xks_proxy_incorrect_authentication_credential_exception
-      | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
-      | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
-      | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
-      | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
-      | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
-      | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
-      | `XksProxyVpcEndpointServiceInvalidConfigurationException of
-        xks_proxy_vpc_endpoint_service_invalid_configuration_exception
-      | `XksProxyVpcEndpointServiceNotFoundException of
-        xks_proxy_vpc_endpoint_service_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1285,7 +1220,7 @@ end
    }KMS eventual consistency}."]
 
 module CreateGrant : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -1295,57 +1230,23 @@ module CreateGrant : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_grant_request,
-      create_grant_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_grant_request, create_grant_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_grant_request ->
-    ( create_grant_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (create_grant_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_grant_request ->
-    ( create_grant_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_grant_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds a grant to a KMS key. \n\n\
@@ -1399,7 +1300,7 @@ end
    }KMS eventual consistency}."]
 
 module CreateKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CloudHsmClusterInvalidConfigurationException of
       cloud_hsm_cluster_invalid_configuration_exception
@@ -1414,72 +1315,23 @@ module CreateKey : sig
     | `UnsupportedOperationException of unsupported_operation_exception
     | `XksKeyAlreadyInUseException of xks_key_already_in_use_exception
     | `XksKeyInvalidConfigurationException of xks_key_invalid_configuration_exception
-    | `XksKeyNotFoundException of xks_key_not_found_exception ] ->
-    string
+    | `XksKeyNotFoundException of xks_key_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_key_request,
-      create_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `TagException of tag_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `XksKeyAlreadyInUseException of xks_key_already_in_use_exception
-      | `XksKeyInvalidConfigurationException of xks_key_invalid_configuration_exception
-      | `XksKeyNotFoundException of xks_key_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_key_request, create_key_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_key_request ->
-    ( create_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `TagException of tag_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `XksKeyAlreadyInUseException of xks_key_already_in_use_exception
-      | `XksKeyInvalidConfigurationException of xks_key_invalid_configuration_exception
-      | `XksKeyNotFoundException of xks_key_not_found_exception ] )
-    result
+    (create_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_key_request ->
-    ( create_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `TagException of tag_exception
-      | `UnsupportedOperationException of unsupported_operation_exception
-      | `XksKeyAlreadyInUseException of xks_key_already_in_use_exception
-      | `XksKeyInvalidConfigurationException of xks_key_invalid_configuration_exception
-      | `XksKeyNotFoundException of xks_key_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_key_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a unique customer managed {{: \
@@ -1627,7 +1479,7 @@ end
    }KMS eventual consistency}."]
 
 module Decrypt : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -1639,63 +1491,21 @@ module Decrypt : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( decrypt_request,
-      decrypt_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `IncorrectKeyException of incorrect_key_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (decrypt_request, decrypt_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    decrypt_request ->
-    ( decrypt_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `IncorrectKeyException of incorrect_key_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> decrypt_request -> (decrypt_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     decrypt_request ->
-    ( decrypt_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `IncorrectKeyException of incorrect_key_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (decrypt_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Decrypts ciphertext that was encrypted by a KMS key using any of the following operations:\n\n\
@@ -1771,46 +1581,30 @@ end
    }KMS eventual consistency}."]
 
 module DeleteAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_alias_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_alias_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_alias_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_alias_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1846,46 +1640,33 @@ end
    }KMS eventual consistency}."]
 
 module DeleteCustomKeyStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CustomKeyStoreHasCMKsException of custom_key_store_has_cm_ks_exception
     | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
     | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-    | `KMSInternalException of kms_internal_exception ] ->
-    string
+    | `KMSInternalException of kms_internal_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_custom_key_store_request,
       delete_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreHasCMKsException of custom_key_store_has_cm_ks_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_key_store_request ->
-    ( delete_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreHasCMKsException of custom_key_store_has_cm_ks_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    result
+    (delete_custom_key_store_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_key_store_request ->
     ( delete_custom_key_store_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreHasCMKsException of custom_key_store_has_cm_ks_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1935,54 +1716,35 @@ end
    }KMS eventual consistency}."]
 
 module DeleteImportedKeyMaterial : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_imported_key_material_request,
       delete_imported_key_material_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_imported_key_material_request ->
-    ( delete_imported_key_material_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (delete_imported_key_material_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_imported_key_material_request ->
     ( delete_imported_key_material_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2017,7 +1779,7 @@ end
    }KMS eventual consistency}."]
 
 module DeriveSharedSecret : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -2027,56 +1789,25 @@ module DeriveSharedSecret : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( derive_shared_secret_request,
-      derive_shared_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (derive_shared_secret_request, derive_shared_secret_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     derive_shared_secret_request ->
-    ( derive_shared_secret_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (derive_shared_secret_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     derive_shared_secret_request ->
     ( derive_shared_secret_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2135,51 +1866,38 @@ end
    }KMS eventual consistency}."]
 
 module DescribeCustomKeyStores : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
     | `InvalidMarkerException of invalid_marker_exception
-    | `KMSInternalException of kms_internal_exception ] ->
-    string
+    | `KMSInternalException of kms_internal_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_custom_key_stores_request,
       describe_custom_key_stores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_key_stores_request ->
-    ( describe_custom_key_stores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    result
+    (describe_custom_key_stores_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_key_stores_request ->
     ( describe_custom_key_stores_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_custom_key_stores_request,
       describe_custom_key_stores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2187,13 +1905,7 @@ module DescribeCustomKeyStores : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_custom_key_stores_request ->
-    ( describe_custom_key_stores_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    result
-    Seq.t
+    (describe_custom_key_stores_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2246,47 +1958,28 @@ end
    }KMS eventual consistency}."]
 
 module DescribeKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_key_request,
-      describe_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_key_request, describe_key_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_key_request ->
-    ( describe_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (describe_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_key_request ->
-    ( describe_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_key_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Provides detailed information about a KMS key. You can run {!module-DescribeKey} on a {{: \
@@ -2339,50 +2032,31 @@ end
    }KMS eventual consistency}."]
 
 module DisableKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( disable_key_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (disable_key_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_key_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_key_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2406,7 +2080,7 @@ end
    }KMS eventual consistency}."]
 
 module DisableKeyRotation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -2414,50 +2088,28 @@ module DisableKeyRotation : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_key_rotation_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_key_rotation_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_key_rotation_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2503,42 +2155,32 @@ end
    }KMS eventual consistency}."]
 
 module DisconnectCustomKeyStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
     | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-    | `KMSInternalException of kms_internal_exception ] ->
-    string
+    | `KMSInternalException of kms_internal_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disconnect_custom_key_store_request,
       disconnect_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disconnect_custom_key_store_request ->
-    ( disconnect_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    result
+    (disconnect_custom_key_store_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disconnect_custom_key_store_request ->
     ( disconnect_custom_key_store_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2578,54 +2220,32 @@ end
    }KMS eventual consistency}."]
 
 module EnableKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( enable_key_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (enable_key_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_key_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_key_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2647,7 +2267,7 @@ end
    }KMS eventual consistency}."]
 
 module EnableKeyRotation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -2655,50 +2275,28 @@ module EnableKeyRotation : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_key_rotation_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_key_rotation_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_key_rotation_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2760,7 +2358,7 @@ end
    }KMS eventual consistency}."]
 
 module Encrypt : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -2770,57 +2368,21 @@ module Encrypt : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( encrypt_request,
-      encrypt_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (encrypt_request, encrypt_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    encrypt_request ->
-    ( encrypt_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> encrypt_request -> (encrypt_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     encrypt_request ->
-    ( encrypt_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (encrypt_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Encrypts plaintext of up to 4,096 bytes using a KMS key. You can use a symmetric or asymmetric \
@@ -2878,7 +2440,7 @@ end
    }KMS eventual consistency}."]
 
 module GenerateDataKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -2888,56 +2450,25 @@ module GenerateDataKey : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( generate_data_key_request,
-      generate_data_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (generate_data_key_request, generate_data_key_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_request ->
-    ( generate_data_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (generate_data_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_request ->
     ( generate_data_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3023,7 +2554,7 @@ end
    }KMS eventual consistency}."]
 
 module GenerateDataKeyPair : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -3034,59 +2565,28 @@ module GenerateDataKeyPair : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( generate_data_key_pair_request,
       generate_data_key_pair_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_pair_request ->
-    ( generate_data_key_pair_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (generate_data_key_pair_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_pair_request ->
     ( generate_data_key_pair_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3164,7 +2664,7 @@ end
    }KMS eventual consistency}."]
 
 module GenerateDataKeyPairWithoutPlaintext : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -3175,59 +2675,28 @@ module GenerateDataKeyPairWithoutPlaintext : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( generate_data_key_pair_without_plaintext_request,
       generate_data_key_pair_without_plaintext_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_pair_without_plaintext_request ->
-    ( generate_data_key_pair_without_plaintext_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (generate_data_key_pair_without_plaintext_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_pair_without_plaintext_request ->
     ( generate_data_key_pair_without_plaintext_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3280,7 +2749,7 @@ end
    }KMS eventual consistency}."]
 
 module GenerateDataKeyWithoutPlaintext : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -3290,56 +2759,28 @@ module GenerateDataKeyWithoutPlaintext : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( generate_data_key_without_plaintext_request,
       generate_data_key_without_plaintext_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_without_plaintext_request ->
-    ( generate_data_key_without_plaintext_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (generate_data_key_without_plaintext_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_data_key_without_plaintext_request ->
     ( generate_data_key_without_plaintext_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3402,7 +2843,7 @@ end
    }KMS eventual consistency}."]
 
 module GenerateMac : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DisabledException of disabled_exception
     | `DryRunOperationException of dry_run_operation_exception
@@ -3411,54 +2852,23 @@ module GenerateMac : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( generate_mac_request,
-      generate_mac_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (generate_mac_request, generate_mac_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_mac_request ->
-    ( generate_mac_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (generate_mac_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_mac_request ->
-    ( generate_mac_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (generate_mac_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Generates a hash-based message authentication code (HMAC) for a message using an HMAC KMS key \
@@ -3493,50 +2903,31 @@ end
    }KMS eventual consistency}."]
 
 module GenerateRandom : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
     | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
     | `DependencyTimeoutException of dependency_timeout_exception
     | `KMSInternalException of kms_internal_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( generate_random_request,
-      generate_random_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (generate_random_request, generate_random_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_random_request ->
-    ( generate_random_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (generate_random_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_random_request ->
     ( generate_random_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3573,46 +2964,30 @@ end
    }KMS eventual consistency}."]
 
 module GetKeyLastUsage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_key_last_usage_request,
-      get_key_last_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_key_last_usage_request, get_key_last_usage_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_key_last_usage_request ->
-    ( get_key_last_usage_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_key_last_usage_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_key_last_usage_request ->
     ( get_key_last_usage_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3666,51 +3041,30 @@ end
    }KMS eventual consistency}."]
 
 module GetKeyPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_key_policy_request,
-      get_key_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_key_policy_request, get_key_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_key_policy_request ->
-    ( get_key_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_key_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_key_policy_request ->
-    ( get_key_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_key_policy_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Gets a key policy attached to the specified KMS key.\n\n\
@@ -3727,54 +3081,35 @@ end
    }KMS eventual consistency}."]
 
 module GetKeyRotationStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_key_rotation_status_request,
       get_key_rotation_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_key_rotation_status_request ->
-    ( get_key_rotation_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (get_key_rotation_status_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_key_rotation_status_request ->
     ( get_key_rotation_status_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3835,54 +3170,35 @@ end
    }KMS eventual consistency}."]
 
 module GetParametersForImport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_parameters_for_import_request,
       get_parameters_for_import_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_parameters_for_import_request ->
-    ( get_parameters_for_import_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (get_parameters_for_import_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_parameters_for_import_request ->
     ( get_parameters_for_import_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3940,7 +3256,7 @@ end
    }KMS eventual consistency}."]
 
 module GetPublicKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -3951,60 +3267,24 @@ module GetPublicKey : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_public_key_request,
-      get_public_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (get_public_key_request, get_public_key_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_public_key_request ->
-    ( get_public_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (get_public_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_public_key_request ->
-    ( get_public_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_public_key_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the public key of an asymmetric KMS key. Unlike the private key of a asymmetric KMS \
@@ -4062,7 +3342,7 @@ end
    }KMS eventual consistency}."]
 
 module ImportKeyMaterial : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `ExpiredImportTokenException of expired_import_token_exception
@@ -4073,59 +3353,25 @@ module ImportKeyMaterial : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( import_key_material_request,
-      import_key_material_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `ExpiredImportTokenException of expired_import_token_exception
-      | `IncorrectKeyMaterialException of incorrect_key_material_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidImportTokenException of invalid_import_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (import_key_material_request, import_key_material_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_key_material_request ->
-    ( import_key_material_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `ExpiredImportTokenException of expired_import_token_exception
-      | `IncorrectKeyMaterialException of incorrect_key_material_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidImportTokenException of invalid_import_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (import_key_material_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     import_key_material_request ->
     ( import_key_material_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `ExpiredImportTokenException of expired_import_token_exception
-      | `IncorrectKeyMaterialException of incorrect_key_material_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidImportTokenException of invalid_import_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4231,77 +3477,38 @@ end
    }KMS eventual consistency}."]
 
 module ListAliases : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidMarkerException of invalid_marker_exception
     | `KMSInternalException of kms_internal_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_aliases_request,
-      list_aliases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_aliases_request, list_aliases_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_aliases_request ->
-    ( list_aliases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (list_aliases_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_aliases_request ->
-    ( list_aliases_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_aliases_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_aliases_request,
-      list_aliases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_aliases_request, list_aliases_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_aliases_request ->
-    ( list_aliases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
-    Seq.t
+    (list_aliases_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4341,7 +3548,7 @@ end
    }KMS eventual consistency}."]
 
 module ListGrants : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
@@ -4349,81 +3556,32 @@ module ListGrants : sig
     | `InvalidMarkerException of invalid_marker_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_grants_request,
-      list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_grants_request, list_grants_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_grants_request ->
-    ( list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (list_grants_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_grants_request ->
-    ( list_grants_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_grants_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_grants_request,
-      list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_grants_request, list_grants_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_grants_request ->
-    ( list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
-    Seq.t
+    (list_grants_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4471,77 +3629,42 @@ end
    }KMS eventual consistency}."]
 
 module ListKeyPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_key_policies_request,
-      list_key_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_key_policies_request, list_key_policies_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_key_policies_request ->
-    ( list_key_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (list_key_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_key_policies_request ->
     ( list_key_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_key_policies_request,
-      list_key_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_key_policies_request, list_key_policies_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_key_policies_request ->
-    ( list_key_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
-    Seq.t
+    (list_key_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4568,83 +3691,43 @@ end
    }KMS eventual consistency}."]
 
 module ListKeyRotations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidMarkerException of invalid_marker_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_key_rotations_request,
-      list_key_rotations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_key_rotations_request, list_key_rotations_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_key_rotations_request ->
-    ( list_key_rotations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (list_key_rotations_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_key_rotations_request ->
     ( list_key_rotations_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_key_rotations_request,
-      list_key_rotations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_key_rotations_request, list_key_rotations_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_key_rotations_request ->
-    ( list_key_rotations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
-    Seq.t
+    (list_key_rotations_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4677,65 +3760,34 @@ end
    }KMS eventual consistency}."]
 
 module ListKeys : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidMarkerException of invalid_marker_exception
-    | `KMSInternalException of kms_internal_exception ] ->
-    string
+    | `KMSInternalException of kms_internal_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_keys_request,
-      list_keys_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_keys_request, list_keys_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_keys_request ->
-    ( list_keys_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> list_keys_request -> (list_keys_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_keys_request ->
-    ( list_keys_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_keys_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_keys_request,
-      list_keys_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_keys_request, list_keys_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_keys_request ->
-    ( list_keys_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception ] )
-    result
-    Seq.t
+    (list_keys_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4760,71 +3812,41 @@ end
    }KMS eventual consistency}."]
 
 module ListResourceTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `InvalidMarkerException of invalid_marker_exception
     | `KMSInternalException of kms_internal_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_resource_tags_request,
-      list_resource_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_resource_tags_request, list_resource_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resource_tags_request ->
-    ( list_resource_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (list_resource_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_resource_tags_request ->
     ( list_resource_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_resource_tags_request,
-      list_resource_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_resource_tags_request, list_resource_tags_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_resource_tags_request ->
-    ( list_resource_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
-    Seq.t
+    (list_resource_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4854,77 +3876,40 @@ end
    }KMS eventual consistency}."]
 
 module ListRetirableGrants : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `InvalidMarkerException of invalid_marker_exception
     | `KMSInternalException of kms_internal_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_retirable_grants_request,
-      list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_retirable_grants_request, list_grants_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_retirable_grants_request ->
-    ( list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (list_grants_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_retirable_grants_request ->
-    ( list_grants_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_grants_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_retirable_grants_request,
-      list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_retirable_grants_request, list_grants_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_retirable_grants_request ->
-    ( list_grants_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidMarkerException of invalid_marker_exception
-      | `KMSInternalException of kms_internal_exception
-      | `NotFoundException of not_found_exception ] )
-    result
-    Seq.t
+    (list_grants_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4973,7 +3958,7 @@ end
    }KMS eventual consistency}."]
 
 module PutKeyPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
@@ -4982,53 +3967,25 @@ module PutKeyPolicy : sig
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_key_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (put_key_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_key_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_key_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5054,7 +4011,7 @@ end
    }KMS eventual consistency}."]
 
 module ReEncrypt : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -5066,63 +4023,23 @@ module ReEncrypt : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( re_encrypt_request,
-      re_encrypt_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `IncorrectKeyException of incorrect_key_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (re_encrypt_request, re_encrypt_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     re_encrypt_request ->
-    ( re_encrypt_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `IncorrectKeyException of incorrect_key_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (re_encrypt_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     re_encrypt_request ->
-    ( re_encrypt_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `IncorrectKeyException of incorrect_key_exception
-      | `InvalidCiphertextException of invalid_ciphertext_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (re_encrypt_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Decrypts ciphertext and then reencrypts it entirely within KMS. You can use this operation to \
@@ -5207,7 +4124,7 @@ end
    }KMS eventual consistency}."]
 
 module ReplicateKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `DisabledException of disabled_exception
@@ -5218,60 +4135,23 @@ module ReplicateKey : sig
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NotFoundException of not_found_exception
     | `TagException of tag_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( replicate_key_request,
-      replicate_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (replicate_key_request, replicate_key_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     replicate_key_request ->
-    ( replicate_key_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (replicate_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     replicate_key_request ->
-    ( replicate_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (replicate_key_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Replicates a multi-Region key into the specified Region. This operation creates a multi-Region \
@@ -5341,7 +4221,7 @@ end
    }KMS eventual consistency}."]
 
 module RetireGrant : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DryRunOperationException of dry_run_operation_exception
@@ -5350,53 +4230,25 @@ module RetireGrant : sig
     | `InvalidGrantTokenException of invalid_grant_token_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( retire_grant_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (retire_grant_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     retire_grant_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     retire_grant_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5430,7 +4282,7 @@ end
    }KMS eventual consistency}."]
 
 module RevokeGrant : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DryRunOperationException of dry_run_operation_exception
@@ -5438,50 +4290,25 @@ module RevokeGrant : sig
     | `InvalidGrantIdException of invalid_grant_id_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( revoke_grant_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (revoke_grant_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     revoke_grant_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     revoke_grant_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `InvalidGrantIdException of invalid_grant_id_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5516,7 +4343,7 @@ end
    }KMS eventual consistency}."]
 
 module RotateKeyOnDemand : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `DependencyTimeoutException of dependency_timeout_exception
@@ -5526,56 +4353,25 @@ module RotateKeyOnDemand : sig
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( rotate_key_on_demand_request,
-      rotate_key_on_demand_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    Smaws_Lib.Operation.t
+    (rotate_key_on_demand_request, rotate_key_on_demand_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     rotate_key_on_demand_request ->
-    ( rotate_key_on_demand_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (rotate_key_on_demand_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     rotate_key_on_demand_request ->
     ( rotate_key_on_demand_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5635,50 +4431,34 @@ end
    }KMS eventual consistency}."]
 
 module ScheduleKeyDeletion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( schedule_key_deletion_request,
       schedule_key_deletion_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     schedule_key_deletion_request ->
-    ( schedule_key_deletion_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (schedule_key_deletion_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     schedule_key_deletion_request ->
     ( schedule_key_deletion_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5736,7 +4516,7 @@ end
    }KMS eventual consistency}."]
 
 module Sign : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -5746,57 +4526,21 @@ module Sign : sig
     | `KeyUnavailableException of key_unavailable_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( sign_request,
-      sign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (sign_request, sign_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    sign_request ->
-    ( sign_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> sign_request -> (sign_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     sign_request ->
-    ( sign_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (sign_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a {{: https://en.wikipedia.org/wiki/Digital_signature }digital signature} for a message \
@@ -5847,54 +4591,32 @@ end
    }KMS eventual consistency}."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
-    | `TagException of tag_exception ] ->
-    string
+    | `TagException of tag_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_resource_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_resource_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5942,50 +4664,31 @@ end
    }KMS eventual consistency}."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `TagException of tag_exception ] ->
-    string
+    | `TagException of tag_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `TagException of tag_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6021,50 +4724,31 @@ end
    }KMS eventual consistency}."]
 
 module UpdateAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_alias_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_alias_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_alias_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_alias_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6110,7 +4794,7 @@ end
    }KMS eventual consistency}."]
 
 module UpdateCustomKeyStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CloudHsmClusterInvalidConfigurationException of
       cloud_hsm_cluster_invalid_configuration_exception
@@ -6132,92 +4816,28 @@ module UpdateCustomKeyStore : sig
     | `XksProxyVpcEndpointServiceInvalidConfigurationException of
       xks_proxy_vpc_endpoint_service_invalid_configuration_exception
     | `XksProxyVpcEndpointServiceNotFoundException of
-      xks_proxy_vpc_endpoint_service_not_found_exception ] ->
-    string
+      xks_proxy_vpc_endpoint_service_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_custom_key_store_request,
       update_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
-      | `CloudHsmClusterNotRelatedException of cloud_hsm_cluster_not_related_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception
-      | `XksProxyIncorrectAuthenticationCredentialException of
-        xks_proxy_incorrect_authentication_credential_exception
-      | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
-      | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
-      | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
-      | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
-      | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
-      | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
-      | `XksProxyVpcEndpointServiceInvalidConfigurationException of
-        xks_proxy_vpc_endpoint_service_invalid_configuration_exception
-      | `XksProxyVpcEndpointServiceNotFoundException of
-        xks_proxy_vpc_endpoint_service_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_custom_key_store_request ->
-    ( update_custom_key_store_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
-      | `CloudHsmClusterNotRelatedException of cloud_hsm_cluster_not_related_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception
-      | `XksProxyIncorrectAuthenticationCredentialException of
-        xks_proxy_incorrect_authentication_credential_exception
-      | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
-      | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
-      | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
-      | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
-      | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
-      | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
-      | `XksProxyVpcEndpointServiceInvalidConfigurationException of
-        xks_proxy_vpc_endpoint_service_invalid_configuration_exception
-      | `XksProxyVpcEndpointServiceNotFoundException of
-        xks_proxy_vpc_endpoint_service_not_found_exception ] )
-    result
+    (update_custom_key_store_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_custom_key_store_request ->
     ( update_custom_key_store_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CloudHsmClusterInvalidConfigurationException of
-        cloud_hsm_cluster_invalid_configuration_exception
-      | `CloudHsmClusterNotActiveException of cloud_hsm_cluster_not_active_exception
-      | `CloudHsmClusterNotFoundException of cloud_hsm_cluster_not_found_exception
-      | `CloudHsmClusterNotRelatedException of cloud_hsm_cluster_not_related_exception
-      | `CustomKeyStoreInvalidStateException of custom_key_store_invalid_state_exception
-      | `CustomKeyStoreNameInUseException of custom_key_store_name_in_use_exception
-      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
-      | `KMSInternalException of kms_internal_exception
-      | `XksProxyIncorrectAuthenticationCredentialException of
-        xks_proxy_incorrect_authentication_credential_exception
-      | `XksProxyInvalidConfigurationException of xks_proxy_invalid_configuration_exception
-      | `XksProxyInvalidResponseException of xks_proxy_invalid_response_exception
-      | `XksProxyUriEndpointInUseException of xks_proxy_uri_endpoint_in_use_exception
-      | `XksProxyUriInUseException of xks_proxy_uri_in_use_exception
-      | `XksProxyUriUnreachableException of xks_proxy_uri_unreachable_exception
-      | `XksProxyVpcEndpointServiceInUseException of xks_proxy_vpc_endpoint_service_in_use_exception
-      | `XksProxyVpcEndpointServiceInvalidConfigurationException of
-        xks_proxy_vpc_endpoint_service_invalid_configuration_exception
-      | `XksProxyVpcEndpointServiceNotFoundException of
-        xks_proxy_vpc_endpoint_service_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6295,50 +4915,34 @@ end
    }KMS eventual consistency}."]
 
 module UpdateKeyDescription : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_key_description_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_key_description_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_key_description_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6361,54 +4965,35 @@ end
    }KMS eventual consistency}."]
 
 module UpdatePrimaryRegion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DisabledException of disabled_exception
     | `InvalidArnException of invalid_arn_exception
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedOperationException of unsupported_operation_exception ] ->
-    string
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_primary_region_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_primary_region_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_primary_region_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `InvalidArnException of invalid_arn_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedOperationException of unsupported_operation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6475,7 +5060,7 @@ end
    }KMS eventual consistency}."]
 
 module Verify : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DependencyTimeoutException of dependency_timeout_exception
     | `DisabledException of disabled_exception
@@ -6486,60 +5071,21 @@ module Verify : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidSignatureException of kms_invalid_signature_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( verify_request,
-      verify_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidSignatureException of kms_invalid_signature_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (verify_request, verify_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    verify_request ->
-    ( verify_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidSignatureException of kms_invalid_signature_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> verify_request -> (verify_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     verify_request ->
-    ( verify_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DependencyTimeoutException of dependency_timeout_exception
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidSignatureException of kms_invalid_signature_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (verify_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Verifies a digital signature that was generated by the {!module-Sign} operation. \n\n\
@@ -6588,7 +5134,7 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module VerifyMac : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DisabledException of disabled_exception
     | `DryRunOperationException of dry_run_operation_exception
@@ -6598,57 +5144,23 @@ module VerifyMac : sig
     | `KMSInternalException of kms_internal_exception
     | `KMSInvalidMacException of kms_invalid_mac_exception
     | `KMSInvalidStateException of kms_invalid_state_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( verify_mac_request,
-      verify_mac_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidMacException of kms_invalid_mac_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (verify_mac_request, verify_mac_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     verify_mac_request ->
-    ( verify_mac_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidMacException of kms_invalid_mac_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (verify_mac_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     verify_mac_request ->
-    ( verify_mac_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DisabledException of disabled_exception
-      | `DryRunOperationException of dry_run_operation_exception
-      | `InvalidGrantTokenException of invalid_grant_token_exception
-      | `InvalidKeyUsageException of invalid_key_usage_exception
-      | `KeyUnavailableException of key_unavailable_exception
-      | `KMSInternalException of kms_internal_exception
-      | `KMSInvalidMacException of kms_invalid_mac_exception
-      | `KMSInvalidStateException of kms_invalid_state_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (verify_mac_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Verifies the hash-based message authentication code (HMAC) for a specified message, HMAC KMS \

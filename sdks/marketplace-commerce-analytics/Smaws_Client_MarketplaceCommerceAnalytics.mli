@@ -33,35 +33,39 @@ val make_generate_data_set_request :
   generate_data_set_request
 (** {1:operations Operations} *)
 
-module GenerateDataSet : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] ->
-    string
+    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module GenerateDataSet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( generate_data_set_request,
-      generate_data_set_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] )
-    Smaws_Lib.Operation.t
+    (generate_data_set_request, generate_data_set_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_data_set_request ->
-    ( generate_data_set_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] )
-    result
+    (generate_data_set_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_data_set_request ->
     ( generate_data_set_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -77,34 +81,30 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module StartSupportDataExport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] ->
-    string
+    | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_support_data_export_request,
       start_support_data_export_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_support_data_export_request ->
-    ( start_support_data_export_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ] )
-    result
+    (start_support_data_export_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_support_data_export_request ->
     ( start_support_data_export_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `MarketplaceCommerceAnalyticsException of marketplace_commerce_analytics_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

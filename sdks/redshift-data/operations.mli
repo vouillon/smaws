@@ -1,54 +1,54 @@
 open Types
 
-module BatchExecuteStatement : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActiveSessionsExceededException of active_sessions_exceeded_exception
     | `ActiveStatementsExceededException of active_statements_exceeded_exception
     | `BatchExecuteStatementException of batch_execute_statement_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception
+    | `DatabaseConnectionException of database_connection_exception
+    | `QueryTimeoutException of query_timeout_exception
+    | `ExecuteStatementException of execute_statement_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module BatchExecuteStatement : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActiveSessionsExceededException of active_sessions_exceeded_exception
+    | `ActiveStatementsExceededException of active_statements_exceeded_exception
+    | `BatchExecuteStatementException of batch_execute_statement_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_execute_statement_input,
       batch_execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
-      | `ActiveStatementsExceededException of active_statements_exceeded_exception
-      | `BatchExecuteStatementException of batch_execute_statement_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_execute_statement_input ->
-    ( batch_execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
-      | `ActiveStatementsExceededException of active_statements_exceeded_exception
-      | `BatchExecuteStatementException of batch_execute_statement_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (batch_execute_statement_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_execute_statement_input ->
     ( batch_execute_statement_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
-      | `ActiveStatementsExceededException of active_statements_exceeded_exception
-      | `BatchExecuteStatementException of batch_execute_statement_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -79,50 +79,31 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module CancelStatement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DatabaseConnectionException of database_connection_exception
     | `InternalServerException of internal_server_exception
     | `QueryTimeoutException of query_timeout_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( cancel_statement_request,
-      cancel_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (cancel_statement_request, cancel_statement_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_statement_request ->
-    ( cancel_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (cancel_statement_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_statement_request ->
     ( cancel_statement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -132,42 +113,29 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module DescribeStatement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_statement_request,
-      describe_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_statement_request, describe_statement_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_statement_request ->
-    ( describe_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_statement_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_statement_request ->
     ( describe_statement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -179,77 +147,40 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module DescribeTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DatabaseConnectionException of database_connection_exception
     | `InternalServerException of internal_server_exception
     | `QueryTimeoutException of query_timeout_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_table_request,
-      describe_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_table_request, describe_table_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_table_request ->
-    ( describe_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_table_request ->
-    ( describe_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_table_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( describe_table_request,
-      describe_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_table_request, describe_table_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_table_request ->
-    ( describe_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (describe_table_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -285,54 +216,32 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module ExecuteStatement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActiveSessionsExceededException of active_sessions_exceeded_exception
     | `ActiveStatementsExceededException of active_statements_exceeded_exception
     | `ExecuteStatementException of execute_statement_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( execute_statement_input,
-      execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
-      | `ActiveStatementsExceededException of active_statements_exceeded_exception
-      | `ExecuteStatementException of execute_statement_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (execute_statement_input, execute_statement_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_statement_input ->
-    ( execute_statement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
-      | `ActiveStatementsExceededException of active_statements_exceeded_exception
-      | `ExecuteStatementException of execute_statement_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (execute_statement_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     execute_statement_input ->
     ( execute_statement_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActiveSessionsExceededException of active_sessions_exceeded_exception
-      | `ActiveStatementsExceededException of active_statements_exceeded_exception
-      | `ExecuteStatementException of execute_statement_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -363,65 +272,40 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module GetStatementResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_statement_result_request,
-      get_statement_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (get_statement_result_request, get_statement_result_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_statement_result_request ->
-    ( get_statement_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_statement_result_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_statement_result_request ->
     ( get_statement_result_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_statement_result_request,
-      get_statement_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_statement_result_request, get_statement_result_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_statement_result_request ->
-    ( get_statement_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (get_statement_result_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -439,51 +323,38 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module GetStatementResultV2 : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_statement_result_v2_request,
       get_statement_result_v2_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_statement_result_v2_request ->
-    ( get_statement_result_v2_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_statement_result_v2_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_statement_result_v2_request ->
     ( get_statement_result_v2_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_statement_result_v2_request,
       get_statement_result_v2_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -491,13 +362,7 @@ module GetStatementResultV2 : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_statement_result_v2_request ->
-    ( get_statement_result_v2_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (get_statement_result_v2_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -515,77 +380,40 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module ListDatabases : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DatabaseConnectionException of database_connection_exception
     | `InternalServerException of internal_server_exception
     | `QueryTimeoutException of query_timeout_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_databases_request,
-      list_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_databases_request, list_databases_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_databases_request ->
-    ( list_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_databases_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_databases_request ->
-    ( list_databases_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_databases_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_databases_request,
-      list_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_databases_request, list_databases_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_databases_request ->
-    ( list_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_databases_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -621,77 +449,38 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module ListSchemas : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DatabaseConnectionException of database_connection_exception
     | `InternalServerException of internal_server_exception
     | `QueryTimeoutException of query_timeout_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_schemas_request,
-      list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_schemas_request, list_schemas_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_request ->
-    ( list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_schemas_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_request ->
-    ( list_schemas_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_schemas_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_schemas_request,
-      list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_schemas_request, list_schemas_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_request ->
-    ( list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_schemas_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -726,65 +515,40 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module ListStatements : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_statements_request,
-      list_statements_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (list_statements_request, list_statements_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_statements_request ->
-    ( list_statements_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_statements_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_statements_request ->
     ( list_statements_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_statements_request,
-      list_statements_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_statements_request, list_statements_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_statements_request ->
-    ( list_statements_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_statements_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -805,77 +569,38 @@ end
    API} in the {i Amazon Redshift Management Guide}."]
 
 module ListTables : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DatabaseConnectionException of database_connection_exception
     | `InternalServerException of internal_server_exception
     | `QueryTimeoutException of query_timeout_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_tables_request,
-      list_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_tables_request, list_tables_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tables_request ->
-    ( list_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_tables_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tables_request ->
-    ( list_tables_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_tables_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_tables_request,
-      list_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_tables_request, list_tables_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_tables_request ->
-    ( list_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DatabaseConnectionException of database_connection_exception
-      | `InternalServerException of internal_server_exception
-      | `QueryTimeoutException of query_timeout_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_tables_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]

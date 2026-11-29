@@ -1,7 +1,22 @@
 open Types
 open Service_metadata
 
-module AssociateAccounts = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NotManagementAccountException of not_management_account_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
     | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
@@ -19,6 +34,10 @@ module AssociateAccounts = struct
     | `ServiceUnavailableException _ ->
         "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
     | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
+    | `ResourceNotFoundException _ ->
+        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
+    | `ServiceQuotaExceededException _ ->
+        "com.amazonaws.computeoptimizerautomation#ServiceQuotaExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -49,10 +68,40 @@ module AssociateAccounts = struct
             (Json_deserializers.service_unavailable_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateAccounts = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NotManagementAccountException of not_management_account_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -71,62 +120,28 @@ module AssociateAccounts = struct
 end
 
 module CreateAutomationRule = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -145,57 +160,27 @@ module CreateAutomationRule = struct
 end
 
 module DeleteAutomationRule = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -214,57 +199,27 @@ module DeleteAutomationRule = struct
 end
 
 module DisassociateAccounts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `NotManagementAccountException _ ->
-        "com.amazonaws.computeoptimizerautomation#NotManagementAccountException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NotManagementAccountException of not_management_account_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NotManagementAccountException" ->
-          `NotManagementAccountException
-            (Json_deserializers.not_management_account_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -283,47 +238,25 @@ module DisassociateAccounts = struct
 end
 
 module GetAutomationEvent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -342,47 +275,25 @@ module GetAutomationEvent = struct
 end
 
 module GetAutomationRule = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -401,47 +312,25 @@ module GetAutomationRule = struct
 end
 
 module GetEnrollmentConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -460,47 +349,25 @@ module GetEnrollmentConfiguration = struct
 end
 
 module ListAccounts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `NotManagementAccountException _ ->
-        "com.amazonaws.computeoptimizerautomation#NotManagementAccountException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NotManagementAccountException of not_management_account_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NotManagementAccountException" ->
-          `NotManagementAccountException
-            (Json_deserializers.not_management_account_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -535,47 +402,25 @@ module ListAccounts = struct
 end
 
 module ListAutomationEventSteps = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -614,42 +459,24 @@ module ListAutomationEventSteps = struct
 end
 
 module ListAutomationEventSummaries = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -688,42 +515,24 @@ module ListAutomationEventSummaries = struct
 end
 
 module ListAutomationEvents = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -760,42 +569,24 @@ module ListAutomationEvents = struct
 end
 
 module ListAutomationRulePreview = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -834,42 +625,24 @@ module ListAutomationRulePreview = struct
 end
 
 module ListAutomationRulePreviewSummaries = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -909,42 +682,24 @@ module ListAutomationRulePreviewSummaries = struct
 end
 
 module ListAutomationRules = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -981,42 +736,24 @@ module ListAutomationRules = struct
 end
 
 module ListRecommendedActionSummaries = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1055,42 +792,24 @@ module ListRecommendedActionSummaries = struct
 end
 
 module ListRecommendedActions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1129,47 +848,25 @@ module ListRecommendedActions = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1188,57 +885,27 @@ module ListTagsForResource = struct
 end
 
 module RollbackAutomationEvent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1257,62 +924,28 @@ module RollbackAutomationEvent = struct
 end
 
 module StartAutomationEvent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceQuotaExceededException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1331,57 +964,27 @@ module StartAutomationEvent = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1399,57 +1002,27 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1467,57 +1040,27 @@ module UntagResource = struct
 end
 
 module UpdateAutomationRule = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1536,62 +1079,28 @@ module UpdateAutomationRule = struct
 end
 
 module UpdateEnrollmentConfiguration = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.computeoptimizerautomation#AccessDeniedException"
-    | `ForbiddenException _ -> "com.amazonaws.computeoptimizerautomation#ForbiddenException"
-    | `IdempotencyTokenInUseException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotencyTokenInUseException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.computeoptimizerautomation#IdempotentParameterMismatchException"
-    | `InternalServerException _ ->
-        "com.amazonaws.computeoptimizerautomation#InternalServerException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.computeoptimizerautomation#InvalidParameterValueException"
-    | `NotManagementAccountException _ ->
-        "com.amazonaws.computeoptimizerautomation#NotManagementAccountException"
-    | `OptInRequiredException _ -> "com.amazonaws.computeoptimizerautomation#OptInRequiredException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.computeoptimizerautomation#ResourceNotFoundException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.computeoptimizerautomation#ServiceUnavailableException"
-    | `ThrottlingException _ -> "com.amazonaws.computeoptimizerautomation#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ForbiddenException of forbidden_exception
+    | `IdempotencyTokenInUseException of idempotency_token_in_use_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `NotManagementAccountException of not_management_account_exception
+    | `OptInRequiredException of opt_in_required_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ForbiddenException" ->
-          `ForbiddenException (Json_deserializers.forbidden_exception_of_yojson tree path)
-      | _, "IdempotencyTokenInUseException" ->
-          `IdempotencyTokenInUseException
-            (Json_deserializers.idempotency_token_in_use_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "NotManagementAccountException" ->
-          `NotManagementAccountException
-            (Json_deserializers.not_management_account_exception_of_yojson tree path)
-      | _, "OptInRequiredException" ->
-          `OptInRequiredException (Json_deserializers.opt_in_required_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

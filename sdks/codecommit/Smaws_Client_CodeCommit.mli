@@ -1446,8 +1446,8 @@ val make_associate_approval_rule_template_with_repository_input :
   associate_approval_rule_template_with_repository_input
 (** {1:operations Operations} *)
 
-module AssociateApprovalRuleTemplateWithRepository : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
@@ -1461,71 +1461,249 @@ module AssociateApprovalRuleTemplateWithRepository : sig
     | `MaximumRuleTemplatesAssociatedWithRepositoryException of
       maximum_rule_templates_associated_with_repository_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception
+    | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
+    | `RepositoryNamesRequiredException of repository_names_required_exception
+    | `CommitDoesNotExistException of commit_does_not_exist_exception
+    | `CommitRequiredException of commit_required_exception
+    | `InvalidCommitException of invalid_commit_exception
+    | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
+    | `InvalidConflictResolutionStrategyException of invalid_conflict_resolution_strategy_exception
+    | `InvalidContinuationTokenException of invalid_continuation_token_exception
+    | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
+    | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
+    | `InvalidMergeOptionException of invalid_merge_option_exception
+    | `MaximumFileContentToLoadExceededException of maximum_file_content_to_load_exceeded_exception
+    | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
+    | `MergeOptionRequiredException of merge_option_required_exception
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception
+    | `CommitIdsLimitExceededException of commit_ids_limit_exceeded_exception
+    | `CommitIdsListRequiredException of commit_ids_list_required_exception
+    | `ApprovalRuleTemplateContentRequiredException of
+      approval_rule_template_content_required_exception
+    | `ApprovalRuleTemplateNameAlreadyExistsException of
+      approval_rule_template_name_already_exists_exception
+    | `InvalidApprovalRuleTemplateContentException of
+      invalid_approval_rule_template_content_exception
+    | `InvalidApprovalRuleTemplateDescriptionException of
+      invalid_approval_rule_template_description_exception
+    | `NumberOfRuleTemplatesExceededException of number_of_rule_templates_exceeded_exception
+    | `BranchNameExistsException of branch_name_exists_exception
+    | `BranchNameRequiredException of branch_name_required_exception
+    | `CommitIdRequiredException of commit_id_required_exception
+    | `InvalidBranchNameException of invalid_branch_name_exception
+    | `InvalidCommitIdException of invalid_commit_id_exception
+    | `BranchDoesNotExistException of branch_does_not_exist_exception
+    | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
+    | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
+    | `DirectoryNameConflictsWithFileNameException of
+      directory_name_conflicts_with_file_name_exception
+    | `FileContentAndSourceFileSpecifiedException of
+      file_content_and_source_file_specified_exception
+    | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
+    | `FileDoesNotExistException of file_does_not_exist_exception
+    | `FileEntryRequiredException of file_entry_required_exception
+    | `FileModeRequiredException of file_mode_required_exception
+    | `FileNameConflictsWithDirectoryNameException of
+      file_name_conflicts_with_directory_name_exception
+    | `FilePathConflictsWithSubmodulePathException of
+      file_path_conflicts_with_submodule_path_exception
+    | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
+    | `InvalidDeletionParameterException of invalid_deletion_parameter_exception
+    | `InvalidEmailException of invalid_email_exception
+    | `InvalidFileModeException of invalid_file_mode_exception
+    | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
+    | `InvalidPathException of invalid_path_exception
+    | `MaximumFileEntriesExceededException of maximum_file_entries_exceeded_exception
+    | `NameLengthExceededException of name_length_exceeded_exception
+    | `NoChangeException of no_change_exception
+    | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
+    | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
+    | `ParentCommitIdRequiredException of parent_commit_id_required_exception
+    | `PathRequiredException of path_required_exception
+    | `PutFileEntryConflictException of put_file_entry_conflict_exception
+    | `RestrictedSourceFileException of restricted_source_file_exception
+    | `SamePathRequestException of same_path_request_exception
+    | `SourceFileOrContentRequiredException of source_file_or_content_required_exception
+    | `ClientRequestTokenRequiredException of client_request_token_required_exception
+    | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
+    | `InvalidClientRequestTokenException of invalid_client_request_token_exception
+    | `InvalidDescriptionException of invalid_description_exception
+    | `InvalidReferenceNameException of invalid_reference_name_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `InvalidTargetsException of invalid_targets_exception
+    | `InvalidTitleException of invalid_title_exception
+    | `MaximumOpenPullRequestsExceededException of maximum_open_pull_requests_exceeded_exception
+    | `MultipleRepositoriesInPullRequestException of multiple_repositories_in_pull_request_exception
+    | `ReferenceDoesNotExistException of reference_does_not_exist_exception
+    | `ReferenceNameRequiredException of reference_name_required_exception
+    | `ReferenceTypeNotSupportedException of reference_type_not_supported_exception
+    | `SourceAndDestinationAreSameException of source_and_destination_are_same_exception
+    | `TargetRequiredException of target_required_exception
+    | `TargetsRequiredException of targets_required_exception
+    | `TitleRequiredException of title_required_exception
+    | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
+    | `ApprovalRuleNameAlreadyExistsException of approval_rule_name_already_exists_exception
+    | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
+    | `InvalidApprovalRuleContentException of invalid_approval_rule_content_exception
+    | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
+    | `InvalidPullRequestIdException of invalid_pull_request_id_exception
+    | `NumberOfRulesExceededException of number_of_rules_exceeded_exception
+    | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
+    | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
+    | `PullRequestIdRequiredException of pull_request_id_required_exception
+    | `EncryptionKeyInvalidIdException of encryption_key_invalid_id_exception
+    | `EncryptionKeyInvalidUsageException of encryption_key_invalid_usage_exception
+    | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
+    | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
+    | `InvalidTagsMapException of invalid_tags_map_exception
+    | `OperationNotAllowedException of operation_not_allowed_exception
+    | `RepositoryLimitExceededException of repository_limit_exceeded_exception
+    | `RepositoryNameExistsException of repository_name_exists_exception
+    | `TagPolicyException of tag_policy_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
+    | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
+    | `InvalidReplacementContentException of invalid_replacement_content_exception
+    | `InvalidReplacementTypeException of invalid_replacement_type_exception
+    | `ManualMergeRequiredException of manual_merge_required_exception
+    | `MaximumConflictResolutionEntriesExceededException of
+      maximum_conflict_resolution_entries_exceeded_exception
+    | `MultipleConflictResolutionEntriesException of multiple_conflict_resolution_entries_exception
+    | `ReplacementContentRequiredException of replacement_content_required_exception
+    | `ReplacementTypeRequiredException of replacement_type_required_exception
+    | `ApprovalRuleTemplateInUseException of approval_rule_template_in_use_exception
+    | `DefaultBranchCannotBeDeletedException of default_branch_cannot_be_deleted_exception
+    | `CommentDeletedException of comment_deleted_exception
+    | `CommentDoesNotExistException of comment_does_not_exist_exception
+    | `CommentIdRequiredException of comment_id_required_exception
+    | `InvalidCommentIdException of invalid_comment_id_exception
+    | `CannotDeleteApprovalRuleFromTemplateException of
+      cannot_delete_approval_rule_from_template_exception
+    | `ActorDoesNotExistException of actor_does_not_exist_exception
+    | `InvalidActorArnException of invalid_actor_arn_exception
+    | `InvalidMaxResultsException of invalid_max_results_exception
+    | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
+    | `InvalidRevisionIdException of invalid_revision_id_exception
+    | `RevisionIdRequiredException of revision_id_required_exception
+    | `RevisionNotCurrentException of revision_not_current_exception
+    | `BlobIdDoesNotExistException of blob_id_does_not_exist_exception
+    | `BlobIdRequiredException of blob_id_required_exception
+    | `FileTooLargeException of file_too_large_exception
+    | `InvalidBlobIdException of invalid_blob_id_exception
+    | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception
+    | `RepositoryNotAssociatedWithPullRequestException of
+      repository_not_associated_with_pull_request_exception
+    | `CommitIdDoesNotExistException of commit_id_does_not_exist_exception
+    | `PathDoesNotExistException of path_does_not_exist_exception
+    | `FolderDoesNotExistException of folder_does_not_exist_exception
+    | `InvalidDestinationCommitSpecifierException of invalid_destination_commit_specifier_exception
+    | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
+    | `AuthorDoesNotExistException of author_does_not_exist_exception
+    | `InvalidAuthorArnException of invalid_author_arn_exception
+    | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
+    | `InvalidOrderException of invalid_order_exception
+    | `InvalidSortByException of invalid_sort_by_exception
+    | `InvalidResourceArnException of invalid_resource_arn_exception
+    | `ResourceArnRequiredException of resource_arn_required_exception
+    | `InvalidTargetBranchException of invalid_target_branch_exception
+    | `PullRequestApprovalRulesNotSatisfiedException of
+      pull_request_approval_rules_not_satisfied_exception
+    | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
+    | `InvalidOverrideStatusException of invalid_override_status_exception
+    | `OverrideAlreadySetException of override_already_set_exception
+    | `OverrideStatusRequiredException of override_status_required_exception
+    | `BeforeCommitIdAndAfterCommitIdAreSameException of
+      before_commit_id_and_after_commit_id_are_same_exception
+    | `CommentContentRequiredException of comment_content_required_exception
+    | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
+    | `InvalidFileLocationException of invalid_file_location_exception
+    | `InvalidFilePositionException of invalid_file_position_exception
+    | `InvalidRelativeFileVersionEnumException of invalid_relative_file_version_enum_exception
+    | `InvalidReactionValueException of invalid_reaction_value_exception
+    | `ReactionLimitExceededException of reaction_limit_exceeded_exception
+    | `ReactionValueRequiredException of reaction_value_required_exception
+    | `FileContentRequiredException of file_content_required_exception
+    | `SameFileContentException of same_file_content_exception
+    | `InvalidRepositoryTriggerBranchNameException of
+      invalid_repository_trigger_branch_name_exception
+    | `InvalidRepositoryTriggerCustomDataException of
+      invalid_repository_trigger_custom_data_exception
+    | `InvalidRepositoryTriggerDestinationArnException of
+      invalid_repository_trigger_destination_arn_exception
+    | `InvalidRepositoryTriggerEventsException of invalid_repository_trigger_events_exception
+    | `InvalidRepositoryTriggerNameException of invalid_repository_trigger_name_exception
+    | `InvalidRepositoryTriggerRegionException of invalid_repository_trigger_region_exception
+    | `MaximumBranchesExceededException of maximum_branches_exceeded_exception
+    | `MaximumRepositoryTriggersExceededException of maximum_repository_triggers_exceeded_exception
+    | `RepositoryTriggerBranchNameListRequiredException of
+      repository_trigger_branch_name_list_required_exception
+    | `RepositoryTriggerDestinationArnRequiredException of
+      repository_trigger_destination_arn_required_exception
+    | `RepositoryTriggerEventsListRequiredException of
+      repository_trigger_events_list_required_exception
+    | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
+    | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception
+    | `TagsMapRequiredException of tags_map_required_exception
+    | `InvalidTagKeysListException of invalid_tag_keys_list_exception
+    | `TagKeysListRequiredException of tag_keys_list_required_exception
+    | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception
+    | `CommentNotCreatedByCallerException of comment_not_created_by_caller_exception
+    | `ApprovalRuleDoesNotExistException of approval_rule_does_not_exist_exception
+    | `CannotModifyApprovalRuleFromTemplateException of
+      cannot_modify_approval_rule_from_template_exception
+    | `ApprovalStateRequiredException of approval_state_required_exception
+    | `InvalidApprovalStateException of invalid_approval_state_exception
+    | `MaximumNumberOfApprovalsExceededException of maximum_number_of_approvals_exceeded_exception
+    | `PullRequestCannotBeApprovedByAuthorException of
+      pull_request_cannot_be_approved_by_author_exception
+    | `InvalidPullRequestStatusUpdateException of invalid_pull_request_status_update_exception
+    | `PullRequestStatusRequiredException of pull_request_status_required_exception
+    | `EncryptionKeyRequiredException of encryption_key_required_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AssociateApprovalRuleTemplateWithRepository : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
+    | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
+    | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+    | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+    | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+    | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+    | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
+    | `InvalidRepositoryNameException of invalid_repository_name_exception
+    | `MaximumRuleTemplatesAssociatedWithRepositoryException of
+      maximum_rule_templates_associated_with_repository_exception
+    | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_approval_rule_template_with_repository_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumRuleTemplatesAssociatedWithRepositoryException of
-        maximum_rule_templates_associated_with_repository_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_approval_rule_template_with_repository_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumRuleTemplatesAssociatedWithRepositoryException of
-        maximum_rule_templates_associated_with_repository_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_approval_rule_template_with_repository_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumRuleTemplatesAssociatedWithRepositoryException of
-        maximum_rule_templates_associated_with_repository_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1537,7 +1715,7 @@ end
    template contents is created for all pull requests in that repository."]
 
 module BatchAssociateApprovalRuleTemplateWithRepositories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
@@ -1548,69 +1726,35 @@ module BatchAssociateApprovalRuleTemplateWithRepositories : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
     | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-    | `RepositoryNamesRequiredException of repository_names_required_exception ] ->
-    string
+    | `RepositoryNamesRequiredException of repository_names_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_associate_approval_rule_template_with_repositories_input,
       batch_associate_approval_rule_template_with_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_approval_rule_template_with_repositories_input ->
-    ( batch_associate_approval_rule_template_with_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ] )
-    result
+    (batch_associate_approval_rule_template_with_repositories_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_approval_rule_template_with_repositories_input ->
     ( batch_associate_approval_rule_template_with_repositories_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Creates an association between an approval rule template and one or more specified repositories."]
 
 module BatchDescribeMergeConflicts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitRequiredException of commit_required_exception
@@ -1632,98 +1776,28 @@ module BatchDescribeMergeConflicts : sig
     | `MergeOptionRequiredException of merge_option_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_describe_merge_conflicts_input,
       batch_describe_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_describe_merge_conflicts_input ->
-    ( batch_describe_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (batch_describe_merge_conflicts_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_describe_merge_conflicts_input ->
     ( batch_describe_merge_conflicts_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1731,7 +1805,7 @@ end
    specifiers using the squash or three-way merge strategy."]
 
 module BatchDisassociateApprovalRuleTemplateFromRepositories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
@@ -1742,62 +1816,28 @@ module BatchDisassociateApprovalRuleTemplateFromRepositories : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
     | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-    | `RepositoryNamesRequiredException of repository_names_required_exception ] ->
-    string
+    | `RepositoryNamesRequiredException of repository_names_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_disassociate_approval_rule_template_from_repositories_input,
       batch_disassociate_approval_rule_template_from_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_disassociate_approval_rule_template_from_repositories_input ->
-    ( batch_disassociate_approval_rule_template_from_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ] )
-    result
+    (batch_disassociate_approval_rule_template_from_repositories_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_disassociate_approval_rule_template_from_repositories_input ->
     ( batch_disassociate_approval_rule_template_from_repositories_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1805,7 +1845,7 @@ end
    repositories."]
 
 module BatchGetCommits : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitIdsLimitExceededException of commit_ids_limit_exceeded_exception
     | `CommitIdsListRequiredException of commit_ids_list_required_exception
@@ -1816,65 +1856,31 @@ module BatchGetCommits : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_commits_input,
-      batch_get_commits_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitIdsLimitExceededException of commit_ids_limit_exceeded_exception
-      | `CommitIdsListRequiredException of commit_ids_list_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_commits_input, batch_get_commits_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_commits_input ->
-    ( batch_get_commits_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitIdsLimitExceededException of commit_ids_limit_exceeded_exception
-      | `CommitIdsListRequiredException of commit_ids_list_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (batch_get_commits_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_commits_input ->
     ( batch_get_commits_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitIdsLimitExceededException of commit_ids_limit_exceeded_exception
-      | `CommitIdsListRequiredException of commit_ids_list_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about the contents of one or more commits in a repository."]
 
 module BatchGetRepositories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -1883,53 +1889,25 @@ module BatchGetRepositories : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-    | `RepositoryNamesRequiredException of repository_names_required_exception ] ->
-    string
+    | `RepositoryNamesRequiredException of repository_names_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_repositories_input,
-      batch_get_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_repositories_input, batch_get_repositories_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_repositories_input ->
-    ( batch_get_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ] )
-    result
+    (batch_get_repositories_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_repositories_input ->
     ( batch_get_repositories_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumRepositoryNamesExceededException of maximum_repository_names_exceeded_exception
-      | `RepositoryNamesRequiredException of repository_names_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1940,7 +1918,7 @@ end
    field in any application that uses this API to display the repository description on a webpage."]
 
 module CreateApprovalRuleTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateContentRequiredException of
       approval_rule_template_content_required_exception
@@ -1952,62 +1930,28 @@ module CreateApprovalRuleTemplate : sig
     | `InvalidApprovalRuleTemplateDescriptionException of
       invalid_approval_rule_template_description_exception
     | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-    | `NumberOfRuleTemplatesExceededException of number_of_rule_templates_exceeded_exception ] ->
-    string
+    | `NumberOfRuleTemplatesExceededException of number_of_rule_templates_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_approval_rule_template_input,
       create_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateContentRequiredException of
-        approval_rule_template_content_required_exception
-      | `ApprovalRuleTemplateNameAlreadyExistsException of
-        approval_rule_template_name_already_exists_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateContentException of
-        invalid_approval_rule_template_content_exception
-      | `InvalidApprovalRuleTemplateDescriptionException of
-        invalid_approval_rule_template_description_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `NumberOfRuleTemplatesExceededException of number_of_rule_templates_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_approval_rule_template_input ->
-    ( create_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateContentRequiredException of
-        approval_rule_template_content_required_exception
-      | `ApprovalRuleTemplateNameAlreadyExistsException of
-        approval_rule_template_name_already_exists_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateContentException of
-        invalid_approval_rule_template_content_exception
-      | `InvalidApprovalRuleTemplateDescriptionException of
-        invalid_approval_rule_template_description_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `NumberOfRuleTemplatesExceededException of number_of_rule_templates_exceeded_exception ] )
-    result
+    (create_approval_rule_template_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_approval_rule_template_input ->
     ( create_approval_rule_template_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateContentRequiredException of
-        approval_rule_template_content_required_exception
-      | `ApprovalRuleTemplateNameAlreadyExistsException of
-        approval_rule_template_name_already_exists_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateContentException of
-        invalid_approval_rule_template_content_exception
-      | `InvalidApprovalRuleTemplateDescriptionException of
-        invalid_approval_rule_template_description_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `NumberOfRuleTemplatesExceededException of number_of_rule_templates_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2018,7 +1962,7 @@ end
    {!module-AssociateApprovalRuleTemplateWithRepository}."]
 
 module CreateBranch : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchNameExistsException of branch_name_exists_exception
     | `BranchNameRequiredException of branch_name_required_exception
@@ -2033,71 +1977,25 @@ module CreateBranch : sig
     | `InvalidCommitIdException of invalid_commit_id_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_branch_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchNameExistsException of branch_name_exists_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+    (create_branch_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_branch_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchNameExistsException of branch_name_exists_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_branch_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchNameExistsException of branch_name_exists_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2106,7 +2004,7 @@ end
    call the update default branch operation."]
 
 module CreateCommit : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
@@ -2149,161 +2047,28 @@ module CreateCommit : sig
     | `RepositoryNameRequiredException of repository_name_required_exception
     | `RestrictedSourceFileException of restricted_source_file_exception
     | `SamePathRequestException of same_path_request_exception
-    | `SourceFileOrContentRequiredException of source_file_or_content_required_exception ] ->
-    string
+    | `SourceFileOrContentRequiredException of source_file_or_content_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_commit_input,
-      create_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `DirectoryNameConflictsWithFileNameException of
-        directory_name_conflicts_with_file_name_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentAndSourceFileSpecifiedException of
-        file_content_and_source_file_specified_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `FileEntryRequiredException of file_entry_required_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FileNameConflictsWithDirectoryNameException of
-        file_name_conflicts_with_directory_name_exception
-      | `FilePathConflictsWithSubmodulePathException of
-        file_path_conflicts_with_submodule_path_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidDeletionParameterException of invalid_deletion_parameter_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileEntriesExceededException of maximum_file_entries_exceeded_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `NoChangeException of no_change_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `PutFileEntryConflictException of put_file_entry_conflict_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RestrictedSourceFileException of restricted_source_file_exception
-      | `SamePathRequestException of same_path_request_exception
-      | `SourceFileOrContentRequiredException of source_file_or_content_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_commit_input, create_commit_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_commit_input ->
-    ( create_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `DirectoryNameConflictsWithFileNameException of
-        directory_name_conflicts_with_file_name_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentAndSourceFileSpecifiedException of
-        file_content_and_source_file_specified_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `FileEntryRequiredException of file_entry_required_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FileNameConflictsWithDirectoryNameException of
-        file_name_conflicts_with_directory_name_exception
-      | `FilePathConflictsWithSubmodulePathException of
-        file_path_conflicts_with_submodule_path_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidDeletionParameterException of invalid_deletion_parameter_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileEntriesExceededException of maximum_file_entries_exceeded_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `NoChangeException of no_change_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `PutFileEntryConflictException of put_file_entry_conflict_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RestrictedSourceFileException of restricted_source_file_exception
-      | `SamePathRequestException of same_path_request_exception
-      | `SourceFileOrContentRequiredException of source_file_or_content_required_exception ] )
-    result
+    (create_commit_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_commit_input ->
-    ( create_commit_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `DirectoryNameConflictsWithFileNameException of
-        directory_name_conflicts_with_file_name_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentAndSourceFileSpecifiedException of
-        file_content_and_source_file_specified_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `FileEntryRequiredException of file_entry_required_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FileNameConflictsWithDirectoryNameException of
-        file_name_conflicts_with_directory_name_exception
-      | `FilePathConflictsWithSubmodulePathException of
-        file_path_conflicts_with_submodule_path_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidDeletionParameterException of invalid_deletion_parameter_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileEntriesExceededException of maximum_file_entries_exceeded_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `NoChangeException of no_change_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `PutFileEntryConflictException of put_file_entry_conflict_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RestrictedSourceFileException of restricted_source_file_exception
-      | `SamePathRequestException of same_path_request_exception
-      | `SourceFileOrContentRequiredException of source_file_or_content_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_commit_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates a commit for a repository on the tip of a specified branch."]
 
 module CreatePullRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientRequestTokenRequiredException of client_request_token_required_exception
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
@@ -2329,113 +2094,31 @@ module CreatePullRequest : sig
     | `SourceAndDestinationAreSameException of source_and_destination_are_same_exception
     | `TargetRequiredException of target_required_exception
     | `TargetsRequiredException of targets_required_exception
-    | `TitleRequiredException of title_required_exception ] ->
-    string
+    | `TitleRequiredException of title_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_pull_request_input,
-      create_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidDescriptionException of invalid_description_exception
-      | `InvalidReferenceNameException of invalid_reference_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `InvalidTargetsException of invalid_targets_exception
-      | `InvalidTitleException of invalid_title_exception
-      | `MaximumOpenPullRequestsExceededException of maximum_open_pull_requests_exceeded_exception
-      | `MultipleRepositoriesInPullRequestException of
-        multiple_repositories_in_pull_request_exception
-      | `ReferenceDoesNotExistException of reference_does_not_exist_exception
-      | `ReferenceNameRequiredException of reference_name_required_exception
-      | `ReferenceTypeNotSupportedException of reference_type_not_supported_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `SourceAndDestinationAreSameException of source_and_destination_are_same_exception
-      | `TargetRequiredException of target_required_exception
-      | `TargetsRequiredException of targets_required_exception
-      | `TitleRequiredException of title_required_exception ] )
-    Smaws_Lib.Operation.t
+    (create_pull_request_input, create_pull_request_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_pull_request_input ->
-    ( create_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidDescriptionException of invalid_description_exception
-      | `InvalidReferenceNameException of invalid_reference_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `InvalidTargetsException of invalid_targets_exception
-      | `InvalidTitleException of invalid_title_exception
-      | `MaximumOpenPullRequestsExceededException of maximum_open_pull_requests_exceeded_exception
-      | `MultipleRepositoriesInPullRequestException of
-        multiple_repositories_in_pull_request_exception
-      | `ReferenceDoesNotExistException of reference_does_not_exist_exception
-      | `ReferenceNameRequiredException of reference_name_required_exception
-      | `ReferenceTypeNotSupportedException of reference_type_not_supported_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `SourceAndDestinationAreSameException of source_and_destination_are_same_exception
-      | `TargetRequiredException of target_required_exception
-      | `TargetsRequiredException of targets_required_exception
-      | `TitleRequiredException of title_required_exception ] )
-    result
+    (create_pull_request_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_pull_request_input ->
     ( create_pull_request_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidDescriptionException of invalid_description_exception
-      | `InvalidReferenceNameException of invalid_reference_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `InvalidTargetsException of invalid_targets_exception
-      | `InvalidTitleException of invalid_title_exception
-      | `MaximumOpenPullRequestsExceededException of maximum_open_pull_requests_exceeded_exception
-      | `MultipleRepositoriesInPullRequestException of
-        multiple_repositories_in_pull_request_exception
-      | `ReferenceDoesNotExistException of reference_does_not_exist_exception
-      | `ReferenceNameRequiredException of reference_name_required_exception
-      | `ReferenceTypeNotSupportedException of reference_type_not_supported_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `SourceAndDestinationAreSameException of source_and_destination_are_same_exception
-      | `TargetRequiredException of target_required_exception
-      | `TargetsRequiredException of targets_required_exception
-      | `TitleRequiredException of title_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a pull request in the specified repository."]
 
 module CreatePullRequestApprovalRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
     | `ApprovalRuleNameAlreadyExistsException of approval_rule_name_already_exists_exception
@@ -2451,80 +2134,34 @@ module CreatePullRequestApprovalRule : sig
     | `NumberOfRulesExceededException of number_of_rules_exceeded_exception
     | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-    | `PullRequestIdRequiredException of pull_request_id_required_exception ] ->
-    string
+    | `PullRequestIdRequiredException of pull_request_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_pull_request_approval_rule_input,
       create_pull_request_approval_rule_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
-      | `ApprovalRuleNameAlreadyExistsException of approval_rule_name_already_exists_exception
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleContentException of invalid_approval_rule_content_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `NumberOfRulesExceededException of number_of_rules_exceeded_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_pull_request_approval_rule_input ->
-    ( create_pull_request_approval_rule_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
-      | `ApprovalRuleNameAlreadyExistsException of approval_rule_name_already_exists_exception
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleContentException of invalid_approval_rule_content_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `NumberOfRulesExceededException of number_of_rules_exceeded_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    result
+    (create_pull_request_approval_rule_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_pull_request_approval_rule_input ->
     ( create_pull_request_approval_rule_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
-      | `ApprovalRuleNameAlreadyExistsException of approval_rule_name_already_exists_exception
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleContentException of invalid_approval_rule_content_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `NumberOfRulesExceededException of number_of_rules_exceeded_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates an approval rule for a pull request."]
 
 module CreateRepository : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -2542,86 +2179,31 @@ module CreateRepository : sig
     | `RepositoryNameExistsException of repository_name_exists_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
     | `TagPolicyException of tag_policy_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_repository_input,
-      create_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyInvalidIdException of encryption_key_invalid_id_exception
-      | `EncryptionKeyInvalidUsageException of encryption_key_invalid_usage_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagsMapException of invalid_tags_map_exception
-      | `OperationNotAllowedException of operation_not_allowed_exception
-      | `RepositoryLimitExceededException of repository_limit_exceeded_exception
-      | `RepositoryNameExistsException of repository_name_exists_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_repository_input, create_repository_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_repository_input ->
-    ( create_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyInvalidIdException of encryption_key_invalid_id_exception
-      | `EncryptionKeyInvalidUsageException of encryption_key_invalid_usage_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagsMapException of invalid_tags_map_exception
-      | `OperationNotAllowedException of operation_not_allowed_exception
-      | `RepositoryLimitExceededException of repository_limit_exceeded_exception
-      | `RepositoryNameExistsException of repository_name_exists_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_repository_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_repository_input ->
     ( create_repository_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyInvalidIdException of encryption_key_invalid_id_exception
-      | `EncryptionKeyInvalidUsageException of encryption_key_invalid_usage_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagsMapException of invalid_tags_map_exception
-      | `OperationNotAllowedException of operation_not_allowed_exception
-      | `RepositoryLimitExceededException of repository_limit_exceeded_exception
-      | `RepositoryNameExistsException of repository_name_exists_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new, empty repository."]
 
 module CreateUnreferencedMergeCommit : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
@@ -2659,149 +2241,28 @@ module CreateUnreferencedMergeCommit : sig
     | `ReplacementTypeRequiredException of replacement_type_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_unreferenced_merge_commit_input,
       create_unreferenced_merge_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_unreferenced_merge_commit_input ->
-    ( create_unreferenced_merge_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (create_unreferenced_merge_commit_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_unreferenced_merge_commit_input ->
     ( create_unreferenced_merge_commit_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2814,45 +2275,32 @@ end
    otherwise reference it."]
 
 module DeleteApprovalRuleTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateInUseException of approval_rule_template_in_use_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ] ->
-    string
+    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_approval_rule_template_input,
       delete_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateInUseException of approval_rule_template_in_use_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_approval_rule_template_input ->
-    ( delete_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateInUseException of approval_rule_template_in_use_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
-    result
+    (delete_approval_rule_template_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_approval_rule_template_input ->
     ( delete_approval_rule_template_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateInUseException of approval_rule_template_in_use_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2860,7 +2308,7 @@ end
    on pull requests already created with the template."]
 
 module DeleteBranch : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchNameRequiredException of branch_name_required_exception
     | `DefaultBranchCannotBeDeletedException of default_branch_cannot_be_deleted_exception
@@ -2872,114 +2320,58 @@ module DeleteBranch : sig
     | `InvalidBranchNameException of invalid_branch_name_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_branch_input,
-      delete_branch_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `DefaultBranchCannotBeDeletedException of default_branch_cannot_be_deleted_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_branch_input, delete_branch_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_branch_input ->
-    ( delete_branch_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `DefaultBranchCannotBeDeletedException of default_branch_cannot_be_deleted_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (delete_branch_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_branch_input ->
-    ( delete_branch_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `DefaultBranchCannotBeDeletedException of default_branch_cannot_be_deleted_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_branch_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a branch from a repository, unless that branch is the default branch for the repository."]
 
 module DeleteCommentContent : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommentDeletedException of comment_deleted_exception
     | `CommentDoesNotExistException of comment_does_not_exist_exception
     | `CommentIdRequiredException of comment_id_required_exception
-    | `InvalidCommentIdException of invalid_comment_id_exception ] ->
-    string
+    | `InvalidCommentIdException of invalid_comment_id_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_comment_content_input,
-      delete_comment_content_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_comment_content_input, delete_comment_content_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_comment_content_input ->
-    ( delete_comment_content_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    result
+    (delete_comment_content_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_comment_content_input ->
     ( delete_comment_content_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the content of a comment made on a change, file, or commit in a repository."]
 
 module DeleteFile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
@@ -3002,96 +2394,21 @@ module DeleteFile : sig
     | `ParentCommitIdRequiredException of parent_commit_id_required_exception
     | `PathRequiredException of path_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_file_input,
-      delete_file_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_file_input, delete_file_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_file_input ->
-    ( delete_file_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> delete_file_input -> (delete_file_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_file_input ->
-    ( delete_file_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_file_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a specified file from a specified branch. A commit is created on the branch that \
@@ -3099,7 +2416,7 @@ end
    the deletion."]
 
 module DeletePullRequestApprovalRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
     | `CannotDeleteApprovalRuleFromTemplateException of
@@ -3113,68 +2430,28 @@ module DeletePullRequestApprovalRule : sig
     | `InvalidPullRequestIdException of invalid_pull_request_id_exception
     | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-    | `PullRequestIdRequiredException of pull_request_id_required_exception ] ->
-    string
+    | `PullRequestIdRequiredException of pull_request_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_pull_request_approval_rule_input,
       delete_pull_request_approval_rule_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `CannotDeleteApprovalRuleFromTemplateException of
-        cannot_delete_approval_rule_from_template_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_pull_request_approval_rule_input ->
-    ( delete_pull_request_approval_rule_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `CannotDeleteApprovalRuleFromTemplateException of
-        cannot_delete_approval_rule_from_template_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    result
+    (delete_pull_request_approval_rule_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_pull_request_approval_rule_input ->
     ( delete_pull_request_approval_rule_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `CannotDeleteApprovalRuleFromTemplateException of
-        cannot_delete_approval_rule_from_template_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3185,7 +2462,7 @@ end
    a merged or closed pull request."]
 
 module DeleteRepository : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -3193,50 +2470,25 @@ module DeleteRepository : sig
     | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_repository_input,
-      delete_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_repository_input, delete_repository_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_input ->
-    ( delete_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (delete_repository_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_repository_input ->
     ( delete_repository_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3246,7 +2498,7 @@ end
    deleted, all future push calls to the deleted repository fail."]
 
 module DescribeMergeConflicts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitRequiredException of commit_required_exception
@@ -3270,135 +2522,34 @@ module DescribeMergeConflicts : sig
     | `PathRequiredException of path_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_merge_conflicts_input,
       describe_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_merge_conflicts_input ->
-    ( describe_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (describe_merge_conflicts_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_merge_conflicts_input ->
     ( describe_merge_conflicts_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_merge_conflicts_input,
       describe_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3406,35 +2557,7 @@ module DescribeMergeConflicts : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_merge_conflicts_input ->
-    ( describe_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
-    Seq.t
+    (describe_merge_conflicts_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3445,7 +2568,7 @@ end
    merge is specified as FAST_FORWARD_MERGE, an exception is thrown."]
 
 module DescribePullRequestEvents : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActorDoesNotExistException of actor_does_not_exist_exception
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
@@ -3459,87 +2582,34 @@ module DescribePullRequestEvents : sig
     | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
     | `InvalidPullRequestIdException of invalid_pull_request_id_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-    | `PullRequestIdRequiredException of pull_request_id_required_exception ] ->
-    string
+    | `PullRequestIdRequiredException of pull_request_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_pull_request_events_input,
       describe_pull_request_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActorDoesNotExistException of actor_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidActorArnException of invalid_actor_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_pull_request_events_input ->
-    ( describe_pull_request_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActorDoesNotExistException of actor_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidActorArnException of invalid_actor_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    result
+    (describe_pull_request_events_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_pull_request_events_input ->
     ( describe_pull_request_events_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActorDoesNotExistException of actor_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidActorArnException of invalid_actor_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_pull_request_events_input,
       describe_pull_request_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActorDoesNotExistException of actor_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidActorArnException of invalid_actor_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3547,23 +2617,7 @@ module DescribePullRequestEvents : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_pull_request_events_input ->
-    ( describe_pull_request_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActorDoesNotExistException of actor_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidActorArnException of invalid_actor_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    result
-    Seq.t
+    (describe_pull_request_events_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3571,7 +2625,7 @@ end
 [@@ocaml.doc "Returns information about one or more pull request events."]
 
 module DisassociateApprovalRuleTemplateFromRepository : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
@@ -3583,65 +2637,28 @@ module DisassociateApprovalRuleTemplateFromRepository : sig
     | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_approval_rule_template_from_repository_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_approval_rule_template_from_repository_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_approval_rule_template_from_repository_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3651,7 +2668,7 @@ end
    through the template association."]
 
 module EvaluatePullRequestApprovalRules : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -3663,62 +2680,28 @@ module EvaluatePullRequestApprovalRules : sig
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
     | `PullRequestIdRequiredException of pull_request_id_required_exception
     | `RevisionIdRequiredException of revision_id_required_exception
-    | `RevisionNotCurrentException of revision_not_current_exception ] ->
-    string
+    | `RevisionNotCurrentException of revision_not_current_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( evaluate_pull_request_approval_rules_input,
       evaluate_pull_request_approval_rules_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     evaluate_pull_request_approval_rules_input ->
-    ( evaluate_pull_request_approval_rules_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ] )
-    result
+    (evaluate_pull_request_approval_rules_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     evaluate_pull_request_approval_rules_input ->
     ( evaluate_pull_request_approval_rules_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3726,54 +2709,38 @@ end
    approval rules."]
 
 module GetApprovalRuleTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ] ->
-    string
+    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_approval_rule_template_input,
       get_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_approval_rule_template_input ->
-    ( get_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
-    result
+    (get_approval_rule_template_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_approval_rule_template_input ->
     ( get_approval_rule_template_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about a specified approval rule template."]
 
 module GetBlob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BlobIdDoesNotExistException of blob_id_does_not_exist_exception
     | `BlobIdRequiredException of blob_id_required_exception
@@ -3786,71 +2753,26 @@ module GetBlob : sig
     | `InvalidBlobIdException of invalid_blob_id_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_blob_input,
-      get_blob_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BlobIdDoesNotExistException of blob_id_does_not_exist_exception
-      | `BlobIdRequiredException of blob_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileTooLargeException of file_too_large_exception
-      | `InvalidBlobIdException of invalid_blob_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_blob_input, get_blob_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_blob_input ->
-    ( get_blob_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BlobIdDoesNotExistException of blob_id_does_not_exist_exception
-      | `BlobIdRequiredException of blob_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileTooLargeException of file_too_large_exception
-      | `InvalidBlobIdException of invalid_blob_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_blob_input -> (get_blob_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_blob_input ->
-    ( get_blob_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BlobIdDoesNotExistException of blob_id_does_not_exist_exception
-      | `BlobIdRequiredException of blob_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileTooLargeException of file_too_large_exception
-      | `InvalidBlobIdException of invalid_blob_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_blob_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns the base-64 encoded content of an individual blob in a repository."]
 
 module GetBranch : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameRequiredException of branch_name_required_exception
@@ -3862,69 +2784,27 @@ module GetBranch : sig
     | `InvalidBranchNameException of invalid_branch_name_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_branch_input,
-      get_branch_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_branch_input, get_branch_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_branch_input ->
-    ( get_branch_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_branch_input -> (get_branch_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_branch_input ->
-    ( get_branch_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_branch_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about a repository branch, including its name and the last commit ID."]
 
 module GetComment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommentDeletedException of comment_deleted_exception
     | `CommentDoesNotExistException of comment_does_not_exist_exception
@@ -3934,57 +2814,21 @@ module GetComment : sig
     | `EncryptionKeyDisabledException of encryption_key_disabled_exception
     | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-    | `InvalidCommentIdException of invalid_comment_id_exception ] ->
-    string
+    | `InvalidCommentIdException of invalid_comment_id_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_comment_input,
-      get_comment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_comment_input, get_comment_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_comment_input ->
-    ( get_comment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_comment_input -> (get_comment_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_comment_input ->
-    ( get_comment_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_comment_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the content of a comment made on a change, file, or commit in a repository. \n\n\
@@ -3992,7 +2836,7 @@ end
    reaction was made. For a count of reactions from active identities, use GetCommentReactions."]
 
 module GetCommentReactions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommentDeletedException of comment_deleted_exception
     | `CommentDoesNotExistException of comment_does_not_exist_exception
@@ -4000,81 +2844,36 @@ module GetCommentReactions : sig
     | `InvalidCommentIdException of invalid_comment_id_exception
     | `InvalidContinuationTokenException of invalid_continuation_token_exception
     | `InvalidMaxResultsException of invalid_max_results_exception
-    | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ] ->
-    string
+    | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_comment_reactions_input,
-      get_comment_reactions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ] )
-    Smaws_Lib.Operation.t
+    (get_comment_reactions_input, get_comment_reactions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_comment_reactions_input ->
-    ( get_comment_reactions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ] )
-    result
+    (get_comment_reactions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_comment_reactions_input ->
     ( get_comment_reactions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_comment_reactions_input,
-      get_comment_reactions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_comment_reactions_input, get_comment_reactions_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_comment_reactions_input ->
-    ( get_comment_reactions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ] )
-    result
-    Seq.t
+    (get_comment_reactions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4084,7 +2883,7 @@ end
    been deleted will not be included in the count."]
 
 module GetCommentsForComparedCommit : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitIdRequiredException of commit_id_required_exception
@@ -4098,87 +2897,34 @@ module GetCommentsForComparedCommit : sig
     | `InvalidMaxResultsException of invalid_max_results_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_comments_for_compared_commit_input,
       get_comments_for_compared_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_comments_for_compared_commit_input ->
-    ( get_comments_for_compared_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (get_comments_for_compared_commit_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_comments_for_compared_commit_input ->
     ( get_comments_for_compared_commit_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_comments_for_compared_commit_input,
       get_comments_for_compared_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -4186,23 +2932,7 @@ module GetCommentsForComparedCommit : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_comments_for_compared_commit_input ->
-    ( get_comments_for_compared_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
-    Seq.t
+    (get_comments_for_compared_commit_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4213,7 +2943,7 @@ end
    reaction was made. For a count of reactions from active identities, use GetCommentReactions."]
 
 module GetCommentsForPullRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitIdRequiredException of commit_id_required_exception
@@ -4232,107 +2962,34 @@ module GetCommentsForPullRequest : sig
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
     | `RepositoryNotAssociatedWithPullRequestException of
-      repository_not_associated_with_pull_request_exception ] ->
-    string
+      repository_not_associated_with_pull_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_comments_for_pull_request_input,
       get_comments_for_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_comments_for_pull_request_input ->
-    ( get_comments_for_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ] )
-    result
+    (get_comments_for_pull_request_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_comments_for_pull_request_input ->
     ( get_comments_for_pull_request_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_comments_for_pull_request_input,
       get_comments_for_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -4340,28 +2997,7 @@ module GetCommentsForPullRequest : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_comments_for_pull_request_input ->
-    ( get_comments_for_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ] )
-    result
-    Seq.t
+    (get_comments_for_pull_request_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4372,7 +3008,7 @@ end
    reaction was made. For a count of reactions from active identities, use GetCommentReactions."]
 
 module GetCommit : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitIdDoesNotExistException of commit_id_does_not_exist_exception
     | `CommitIdRequiredException of commit_id_required_exception
@@ -4384,69 +3020,27 @@ module GetCommit : sig
     | `InvalidCommitIdException of invalid_commit_id_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_commit_input,
-      get_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitIdDoesNotExistException of commit_id_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_commit_input, get_commit_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_commit_input ->
-    ( get_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitIdDoesNotExistException of commit_id_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_commit_input -> (get_commit_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_commit_input ->
-    ( get_commit_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitIdDoesNotExistException of commit_id_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_commit_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about a commit, including commit message and committer information."]
 
 module GetDifferences : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitRequiredException of commit_required_exception
@@ -4463,126 +3057,32 @@ module GetDifferences : sig
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `PathDoesNotExistException of path_does_not_exist_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_differences_input,
-      get_differences_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_differences_input, get_differences_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_differences_input ->
-    ( get_differences_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (get_differences_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_differences_input ->
-    ( get_differences_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_differences_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_differences_input,
-      get_differences_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_differences_input, get_differences_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_differences_input ->
-    ( get_differences_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
-    Seq.t
+    (get_differences_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -4593,7 +3093,7 @@ end
    path."]
 
 module GetFile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
@@ -4608,77 +3108,26 @@ module GetFile : sig
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `PathRequiredException of path_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_file_input,
-      get_file_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `FileTooLargeException of file_too_large_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_file_input, get_file_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_file_input ->
-    ( get_file_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `FileTooLargeException of file_too_large_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_file_input -> (get_file_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_file_input ->
-    ( get_file_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileDoesNotExistException of file_does_not_exist_exception
-      | `FileTooLargeException of file_too_large_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_file_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns the base-64 encoded contents of a specified file and its metadata."]
 
 module GetFolder : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
@@ -4692,74 +3141,26 @@ module GetFolder : sig
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `PathRequiredException of path_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_folder_input,
-      get_folder_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FolderDoesNotExistException of folder_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_folder_input, get_folder_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_folder_input ->
-    ( get_folder_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FolderDoesNotExistException of folder_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_folder_input -> (get_folder_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_folder_input ->
-    ( get_folder_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FolderDoesNotExistException of folder_does_not_exist_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_folder_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns the contents of a specified folder in a repository."]
 
 module GetMergeCommit : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitRequiredException of commit_required_exception
@@ -4773,77 +3174,29 @@ module GetMergeCommit : sig
     | `InvalidConflictResolutionStrategyException of invalid_conflict_resolution_strategy_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_merge_commit_input,
-      get_merge_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+    (get_merge_commit_input, get_merge_commit_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_merge_commit_input ->
-    ( get_merge_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (get_merge_commit_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_merge_commit_input ->
-    ( get_merge_commit_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_merge_commit_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about a specified merge commit."]
 
 module GetMergeConflicts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitRequiredException of commit_required_exception
@@ -4866,171 +3219,36 @@ module GetMergeConflicts : sig
     | `MergeOptionRequiredException of merge_option_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_merge_conflicts_input,
-      get_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidDestinationCommitSpecifierException of
-        invalid_destination_commit_specifier_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (get_merge_conflicts_input, get_merge_conflicts_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_merge_conflicts_input ->
-    ( get_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidDestinationCommitSpecifierException of
-        invalid_destination_commit_specifier_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (get_merge_conflicts_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_merge_conflicts_input ->
     ( get_merge_conflicts_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidDestinationCommitSpecifierException of
-        invalid_destination_commit_specifier_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_merge_conflicts_input,
-      get_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidDestinationCommitSpecifierException of
-        invalid_destination_commit_specifier_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_merge_conflicts_input, get_merge_conflicts_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_merge_conflicts_input ->
-    ( get_merge_conflicts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidDestinationCommitSpecifierException of
-        invalid_destination_commit_specifier_exception
-      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
-      | `InvalidMergeOptionException of invalid_merge_option_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MergeOptionRequiredException of merge_option_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
-    Seq.t
+    (get_merge_conflicts_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5040,7 +3258,7 @@ end
    request in a repository."]
 
 module GetMergeOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitRequiredException of commit_required_exception
@@ -5057,83 +3275,25 @@ module GetMergeOptions : sig
     | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_merge_options_input,
-      get_merge_options_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (get_merge_options_input, get_merge_options_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_merge_options_input ->
-    ( get_merge_options_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (get_merge_options_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_merge_options_input ->
     ( get_merge_options_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5142,7 +3302,7 @@ end
    DescribeMergeConflicts."]
 
 module GetPullRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -5151,59 +3311,29 @@ module GetPullRequest : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidPullRequestIdException of invalid_pull_request_id_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-    | `PullRequestIdRequiredException of pull_request_id_required_exception ] ->
-    string
+    | `PullRequestIdRequiredException of pull_request_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_pull_request_input,
-      get_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    Smaws_Lib.Operation.t
+    (get_pull_request_input, get_pull_request_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_pull_request_input ->
-    ( get_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    result
+    (get_pull_request_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_pull_request_input ->
-    ( get_pull_request_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_pull_request_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Gets information about a pull request in a specified repository."]
 
 module GetPullRequestApprovalStates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -5214,59 +3344,28 @@ module GetPullRequestApprovalStates : sig
     | `InvalidRevisionIdException of invalid_revision_id_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
     | `PullRequestIdRequiredException of pull_request_id_required_exception
-    | `RevisionIdRequiredException of revision_id_required_exception ] ->
-    string
+    | `RevisionIdRequiredException of revision_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_pull_request_approval_states_input,
       get_pull_request_approval_states_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_pull_request_approval_states_input ->
-    ( get_pull_request_approval_states_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception ] )
-    result
+    (get_pull_request_approval_states_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_pull_request_approval_states_input ->
     ( get_pull_request_approval_states_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5274,7 +3373,7 @@ end
    apply to pull requests that have one or more approval rules applied to them."]
 
 module GetPullRequestOverrideState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -5285,59 +3384,28 @@ module GetPullRequestOverrideState : sig
     | `InvalidRevisionIdException of invalid_revision_id_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
     | `PullRequestIdRequiredException of pull_request_id_required_exception
-    | `RevisionIdRequiredException of revision_id_required_exception ] ->
-    string
+    | `RevisionIdRequiredException of revision_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_pull_request_override_state_input,
       get_pull_request_override_state_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_pull_request_override_state_input ->
-    ( get_pull_request_override_state_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception ] )
-    result
+    (get_pull_request_override_state_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_pull_request_override_state_input ->
     ( get_pull_request_override_state_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5346,7 +3414,7 @@ end
    rules and their requirements for the pull request."]
 
 module GetRepository : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -5355,54 +3423,23 @@ module GetRepository : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_repository_input,
-      get_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_repository_input, get_repository_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_repository_input ->
-    ( get_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (get_repository_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_repository_input ->
-    ( get_repository_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_repository_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about a repository.\n\n\
@@ -5412,7 +3449,7 @@ end
    field in any application that uses this API to display the repository description on a webpage."]
 
 module GetRepositoryTriggers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -5421,98 +3458,64 @@ module GetRepositoryTriggers : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_repository_triggers_input,
       get_repository_triggers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_repository_triggers_input ->
-    ( get_repository_triggers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (get_repository_triggers_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_repository_triggers_input ->
     ( get_repository_triggers_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about triggers configured for a repository."]
 
 module ListApprovalRuleTemplates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidContinuationTokenException of invalid_continuation_token_exception
-    | `InvalidMaxResultsException of invalid_max_results_exception ] ->
-    string
+    | `InvalidMaxResultsException of invalid_max_results_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_approval_rule_templates_input,
       list_approval_rule_templates_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_approval_rule_templates_input ->
-    ( list_approval_rule_templates_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
-    result
+    (list_approval_rule_templates_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_approval_rule_templates_input ->
     ( list_approval_rule_templates_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_approval_rule_templates_input,
       list_approval_rule_templates_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5520,12 +3523,7 @@ module ListApprovalRuleTemplates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_approval_rule_templates_input ->
-    ( list_approval_rule_templates_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
-    result
-    Seq.t
+    (list_approval_rule_templates_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5536,7 +3534,7 @@ end
    Services Region where you are signed in is used."]
 
 module ListAssociatedApprovalRuleTemplatesForRepository : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -5547,75 +3545,34 @@ module ListAssociatedApprovalRuleTemplatesForRepository : sig
     | `InvalidMaxResultsException of invalid_max_results_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_associated_approval_rule_templates_for_repository_input,
       list_associated_approval_rule_templates_for_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_associated_approval_rule_templates_for_repository_input ->
-    ( list_associated_approval_rule_templates_for_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (list_associated_approval_rule_templates_for_repository_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_associated_approval_rule_templates_for_repository_input ->
     ( list_associated_approval_rule_templates_for_repository_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_associated_approval_rule_templates_for_repository_input,
       list_associated_approval_rule_templates_for_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5623,20 +3580,7 @@ module ListAssociatedApprovalRuleTemplatesForRepository : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_associated_approval_rule_templates_for_repository_input ->
-    ( list_associated_approval_rule_templates_for_repository_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
-    Seq.t
+    (list_associated_approval_rule_templates_for_repository_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5644,7 +3588,7 @@ end
 [@@ocaml.doc "Lists all approval rule templates that are associated with a specified repository."]
 
 module ListBranches : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -5654,91 +3598,32 @@ module ListBranches : sig
     | `InvalidContinuationTokenException of invalid_continuation_token_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_branches_input,
-      list_branches_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_branches_input, list_branches_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_branches_input ->
-    ( list_branches_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (list_branches_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_branches_input ->
-    ( list_branches_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_branches_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_branches_input,
-      list_branches_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_branches_input, list_branches_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_branches_input ->
-    ( list_branches_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
-    Seq.t
+    (list_branches_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5749,7 +3634,7 @@ end
 [@@ocaml.doc "Gets information about one or more branches in a repository."]
 
 module ListFileCommitHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitDoesNotExistException of commit_does_not_exist_exception
     | `CommitRequiredException of commit_required_exception
@@ -5764,91 +3649,34 @@ module ListFileCommitHistory : sig
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_file_commit_history_request,
       list_file_commit_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_file_commit_history_request ->
-    ( list_file_commit_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (list_file_commit_history_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_file_commit_history_request ->
     ( list_file_commit_history_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_file_commit_history_request,
       list_file_commit_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5856,24 +3684,7 @@ module ListFileCommitHistory : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_file_commit_history_request ->
-    ( list_file_commit_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
-    Seq.t
+    (list_file_commit_history_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5881,7 +3692,7 @@ end
 [@@ocaml.doc "Retrieves a list of commits and changes to a specified file."]
 
 module ListPullRequests : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AuthorDoesNotExistException of author_does_not_exist_exception
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
@@ -5895,111 +3706,36 @@ module ListPullRequests : sig
     | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_pull_requests_input,
-      list_pull_requests_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthorDoesNotExistException of author_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidAuthorArnException of invalid_author_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Operation.t
+    (list_pull_requests_input, list_pull_requests_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_pull_requests_input ->
-    ( list_pull_requests_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthorDoesNotExistException of author_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidAuthorArnException of invalid_author_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (list_pull_requests_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_pull_requests_input ->
     ( list_pull_requests_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthorDoesNotExistException of author_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidAuthorArnException of invalid_author_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_pull_requests_input,
-      list_pull_requests_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthorDoesNotExistException of author_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidAuthorArnException of invalid_author_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_pull_requests_input, list_pull_requests_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_pull_requests_input ->
-    ( list_pull_requests_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AuthorDoesNotExistException of author_does_not_exist_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidAuthorArnException of invalid_author_arn_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
-    Seq.t
+    (list_pull_requests_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6009,65 +3745,40 @@ end
    pull request status or pull request author ARN."]
 
 module ListRepositories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidContinuationTokenException of invalid_continuation_token_exception
     | `InvalidOrderException of invalid_order_exception
-    | `InvalidSortByException of invalid_sort_by_exception ] ->
-    string
+    | `InvalidSortByException of invalid_sort_by_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_repositories_input,
-      list_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidOrderException of invalid_order_exception
-      | `InvalidSortByException of invalid_sort_by_exception ] )
-    Smaws_Lib.Operation.t
+    (list_repositories_input, list_repositories_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_repositories_input ->
-    ( list_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidOrderException of invalid_order_exception
-      | `InvalidSortByException of invalid_sort_by_exception ] )
-    result
+    (list_repositories_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_repositories_input ->
     ( list_repositories_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidOrderException of invalid_order_exception
-      | `InvalidSortByException of invalid_sort_by_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_repositories_input,
-      list_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidOrderException of invalid_order_exception
-      | `InvalidSortByException of invalid_sort_by_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_repositories_input, list_repositories_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_repositories_input ->
-    ( list_repositories_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidOrderException of invalid_order_exception
-      | `InvalidSortByException of invalid_sort_by_exception ] )
-    result
-    Seq.t
+    (list_repositories_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6078,7 +3789,7 @@ end
 [@@ocaml.doc "Gets information about one or more repositories."]
 
 module ListRepositoriesForApprovalRuleTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
@@ -6089,79 +3800,34 @@ module ListRepositoriesForApprovalRuleTemplate : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
     | `InvalidContinuationTokenException of invalid_continuation_token_exception
-    | `InvalidMaxResultsException of invalid_max_results_exception ] ->
-    string
+    | `InvalidMaxResultsException of invalid_max_results_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_repositories_for_approval_rule_template_input,
       list_repositories_for_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_repositories_for_approval_rule_template_input ->
-    ( list_repositories_for_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
-    result
+    (list_repositories_for_approval_rule_template_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_repositories_for_approval_rule_template_input ->
     ( list_repositories_for_approval_rule_template_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_repositories_for_approval_rule_template_input,
       list_repositories_for_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6169,21 +3835,7 @@ module ListRepositoriesForApprovalRuleTemplate : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_repositories_for_approval_rule_template_input ->
-    ( list_repositories_for_approval_rule_template_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidContinuationTokenException of invalid_continuation_token_exception
-      | `InvalidMaxResultsException of invalid_max_results_exception ] )
-    result
-    Seq.t
+    (list_repositories_for_approval_rule_template_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6191,46 +3843,30 @@ end
 [@@ocaml.doc "Lists all repositories associated with the specified approval rule template."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `InvalidResourceArnException of invalid_resource_arn_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `ResourceArnRequiredException of resource_arn_required_exception ] ->
-    string
+    | `ResourceArnRequiredException of resource_arn_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_tags_for_resource_input,
-      list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception ] )
-    Smaws_Lib.Operation.t
+    (list_tags_for_resource_input, list_tags_for_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
-    ( list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception ] )
-    result
+    (list_tags_for_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
     ( list_tags_for_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6240,7 +3876,7 @@ end
    }CodeCommit Resources and Operations} in the{i  CodeCommit User Guide}."]
 
 module MergeBranchesByFastForward : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
@@ -6260,92 +3896,34 @@ module MergeBranchesByFastForward : sig
     | `ManualMergeRequiredException of manual_merge_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( merge_branches_by_fast_forward_input,
       merge_branches_by_fast_forward_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     merge_branches_by_fast_forward_input ->
-    ( merge_branches_by_fast_forward_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (merge_branches_by_fast_forward_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     merge_branches_by_fast_forward_input ->
     ( merge_branches_by_fast_forward_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Merges two branches using the fast-forward merge strategy."]
 
 module MergeBranchesBySquash : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
@@ -6386,164 +3964,34 @@ module MergeBranchesBySquash : sig
     | `ReplacementTypeRequiredException of replacement_type_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( merge_branches_by_squash_input,
       merge_branches_by_squash_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     merge_branches_by_squash_input ->
-    ( merge_branches_by_squash_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (merge_branches_by_squash_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     merge_branches_by_squash_input ->
     ( merge_branches_by_squash_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Merges two branches using the squash merge strategy."]
 
 module MergeBranchesByThreeWay : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
@@ -6584,164 +4032,34 @@ module MergeBranchesByThreeWay : sig
     | `ReplacementTypeRequiredException of replacement_type_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( merge_branches_by_three_way_input,
       merge_branches_by_three_way_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     merge_branches_by_three_way_input ->
-    ( merge_branches_by_three_way_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (merge_branches_by_three_way_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     merge_branches_by_three_way_input ->
     ( merge_branches_by_three_way_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `CommitRequiredException of commit_required_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileModeRequiredException of file_mode_required_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidCommitException of invalid_commit_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidTargetBranchException of invalid_target_branch_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Merges two specified branches using the three-way merge strategy."]
 
 module MergePullRequestByFastForward : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
@@ -6764,95 +4082,28 @@ module MergePullRequestByFastForward : sig
     | `RepositoryNotAssociatedWithPullRequestException of
       repository_not_associated_with_pull_request_exception
     | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-    ] ->
-    string
+    ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( merge_pull_request_by_fast_forward_input,
       merge_pull_request_by_fast_forward_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReferenceDoesNotExistException of reference_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     merge_pull_request_by_fast_forward_input ->
-    ( merge_pull_request_by_fast_forward_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReferenceDoesNotExistException of reference_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      ] )
-    result
+    (merge_pull_request_by_fast_forward_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     merge_pull_request_by_fast_forward_input ->
     ( merge_pull_request_by_fast_forward_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReferenceDoesNotExistException of reference_does_not_exist_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6861,7 +4112,7 @@ end
    is successful, it closes the pull request."]
 
 module MergePullRequestBySquash : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
     | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
@@ -6903,161 +4154,28 @@ module MergePullRequestBySquash : sig
     | `RepositoryNotAssociatedWithPullRequestException of
       repository_not_associated_with_pull_request_exception
     | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( merge_pull_request_by_squash_input,
       merge_pull_request_by_squash_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     merge_pull_request_by_squash_input ->
-    ( merge_pull_request_by_squash_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (merge_pull_request_by_squash_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     merge_pull_request_by_squash_input ->
     ( merge_pull_request_by_squash_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7066,7 +4184,7 @@ end
    successful, it closes the pull request."]
 
 module MergePullRequestByThreeWay : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
     | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
@@ -7108,161 +4226,28 @@ module MergePullRequestByThreeWay : sig
     | `RepositoryNotAssociatedWithPullRequestException of
       repository_not_associated_with_pull_request_exception
     | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] ->
-    string
+    | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( merge_pull_request_by_three_way_input,
       merge_pull_request_by_three_way_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     merge_pull_request_by_three_way_input ->
-    ( merge_pull_request_by_three_way_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
-    result
+    (merge_pull_request_by_three_way_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     merge_pull_request_by_three_way_input ->
     ( merge_pull_request_by_three_way_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `ConcurrentReferenceUpdateException of concurrent_reference_update_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
-      | `InvalidConflictResolutionException of invalid_conflict_resolution_exception
-      | `InvalidConflictResolutionStrategyException of
-        invalid_conflict_resolution_strategy_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidReplacementContentException of invalid_replacement_content_exception
-      | `InvalidReplacementTypeException of invalid_replacement_type_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `ManualMergeRequiredException of manual_merge_required_exception
-      | `MaximumConflictResolutionEntriesExceededException of
-        maximum_conflict_resolution_entries_exceeded_exception
-      | `MaximumFileContentToLoadExceededException of
-        maximum_file_content_to_load_exceeded_exception
-      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
-      | `MultipleConflictResolutionEntriesException of
-        multiple_conflict_resolution_entries_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestApprovalRulesNotSatisfiedException of
-        pull_request_approval_rules_not_satisfied_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `ReplacementContentRequiredException of replacement_content_required_exception
-      | `ReplacementTypeRequiredException of replacement_type_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception
-      | `TipOfSourceReferenceIsDifferentException of tip_of_source_reference_is_different_exception
-      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7271,7 +4256,7 @@ end
    successful, it closes the pull request."]
 
 module OverridePullRequestApprovalRules : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -7287,80 +4272,34 @@ module OverridePullRequestApprovalRules : sig
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
     | `PullRequestIdRequiredException of pull_request_id_required_exception
     | `RevisionIdRequiredException of revision_id_required_exception
-    | `RevisionNotCurrentException of revision_not_current_exception ] ->
-    string
+    | `RevisionNotCurrentException of revision_not_current_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( override_pull_request_approval_rules_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidOverrideStatusException of invalid_override_status_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `OverrideAlreadySetException of override_already_set_exception
-      | `OverrideStatusRequiredException of override_status_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     override_pull_request_approval_rules_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidOverrideStatusException of invalid_override_status_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `OverrideAlreadySetException of override_already_set_exception
-      | `OverrideStatusRequiredException of override_status_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     override_pull_request_approval_rules_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidOverrideStatusException of invalid_override_status_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `OverrideAlreadySetException of override_already_set_exception
-      | `OverrideStatusRequiredException of override_status_required_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Sets aside (overrides) all approval rule requirements for a specified pull request."]
 
 module PostCommentForComparedCommit : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BeforeCommitIdAndAfterCommitIdAreSameException of
       before_commit_id_and_after_commit_id_are_same_exception
@@ -7385,107 +4324,34 @@ module PostCommentForComparedCommit : sig
     | `PathDoesNotExistException of path_does_not_exist_exception
     | `PathRequiredException of path_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( post_comment_for_compared_commit_input,
       post_comment_for_compared_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BeforeCommitIdAndAfterCommitIdAreSameException of
-        before_commit_id_and_after_commit_id_are_same_exception
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidFileLocationException of invalid_file_location_exception
-      | `InvalidFilePositionException of invalid_file_position_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRelativeFileVersionEnumException of invalid_relative_file_version_enum_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     post_comment_for_compared_commit_input ->
-    ( post_comment_for_compared_commit_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BeforeCommitIdAndAfterCommitIdAreSameException of
-        before_commit_id_and_after_commit_id_are_same_exception
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidFileLocationException of invalid_file_location_exception
-      | `InvalidFilePositionException of invalid_file_position_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRelativeFileVersionEnumException of invalid_relative_file_version_enum_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (post_comment_for_compared_commit_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     post_comment_for_compared_commit_input ->
     ( post_comment_for_compared_commit_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BeforeCommitIdAndAfterCommitIdAreSameException of
-        before_commit_id_and_after_commit_id_are_same_exception
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidFileLocationException of invalid_file_location_exception
-      | `InvalidFilePositionException of invalid_file_position_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRelativeFileVersionEnumException of invalid_relative_file_version_enum_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Posts a comment on the comparison between two commits."]
 
 module PostCommentForPullRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BeforeCommitIdAndAfterCommitIdAreSameException of
       before_commit_id_and_after_commit_id_are_same_exception
@@ -7515,122 +4381,34 @@ module PostCommentForPullRequest : sig
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
     | `RepositoryNotAssociatedWithPullRequestException of
-      repository_not_associated_with_pull_request_exception ] ->
-    string
+      repository_not_associated_with_pull_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( post_comment_for_pull_request_input,
       post_comment_for_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BeforeCommitIdAndAfterCommitIdAreSameException of
-        before_commit_id_and_after_commit_id_are_same_exception
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidFileLocationException of invalid_file_location_exception
-      | `InvalidFilePositionException of invalid_file_position_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRelativeFileVersionEnumException of invalid_relative_file_version_enum_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     post_comment_for_pull_request_input ->
-    ( post_comment_for_pull_request_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BeforeCommitIdAndAfterCommitIdAreSameException of
-        before_commit_id_and_after_commit_id_are_same_exception
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidFileLocationException of invalid_file_location_exception
-      | `InvalidFilePositionException of invalid_file_position_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRelativeFileVersionEnumException of invalid_relative_file_version_enum_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ] )
-    result
+    (post_comment_for_pull_request_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     post_comment_for_pull_request_input ->
     ( post_comment_for_pull_request_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BeforeCommitIdAndAfterCommitIdAreSameException of
-        before_commit_id_and_after_commit_id_are_same_exception
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommitDoesNotExistException of commit_does_not_exist_exception
-      | `CommitIdRequiredException of commit_id_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommitIdException of invalid_commit_id_exception
-      | `InvalidFileLocationException of invalid_file_location_exception
-      | `InvalidFilePositionException of invalid_file_position_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRelativeFileVersionEnumException of invalid_relative_file_version_enum_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `PathDoesNotExistException of path_does_not_exist_exception
-      | `PathRequiredException of path_required_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryNotAssociatedWithPullRequestException of
-        repository_not_associated_with_pull_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Posts a comment on a pull request."]
 
 module PostCommentReply : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ClientRequestTokenRequiredException of client_request_token_required_exception
     | `CommentContentRequiredException of comment_content_required_exception
@@ -7639,53 +4417,25 @@ module PostCommentReply : sig
     | `CommentIdRequiredException of comment_id_required_exception
     | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
     | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-    | `InvalidCommentIdException of invalid_comment_id_exception ] ->
-    string
+    | `InvalidCommentIdException of invalid_comment_id_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( post_comment_reply_input,
-      post_comment_reply_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    Smaws_Lib.Operation.t
+    (post_comment_reply_input, post_comment_reply_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     post_comment_reply_input ->
-    ( post_comment_reply_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    result
+    (post_comment_reply_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     post_comment_reply_input ->
     ( post_comment_reply_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ClientRequestTokenRequiredException of client_request_token_required_exception
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `IdempotencyParameterMismatchException of idempotency_parameter_mismatch_exception
-      | `InvalidClientRequestTokenException of invalid_client_request_token_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7693,7 +4443,7 @@ end
    request."]
 
 module PutCommentReaction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommentDeletedException of comment_deleted_exception
     | `CommentDoesNotExistException of comment_does_not_exist_exception
@@ -7701,50 +4451,28 @@ module PutCommentReaction : sig
     | `InvalidCommentIdException of invalid_comment_id_exception
     | `InvalidReactionValueException of invalid_reaction_value_exception
     | `ReactionLimitExceededException of reaction_limit_exceeded_exception
-    | `ReactionValueRequiredException of reaction_value_required_exception ] ->
-    string
+    | `ReactionValueRequiredException of reaction_value_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_comment_reaction_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidReactionValueException of invalid_reaction_value_exception
-      | `ReactionLimitExceededException of reaction_limit_exceeded_exception
-      | `ReactionValueRequiredException of reaction_value_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_comment_reaction_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidReactionValueException of invalid_reaction_value_exception
-      | `ReactionLimitExceededException of reaction_limit_exceeded_exception
-      | `ReactionValueRequiredException of reaction_value_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_comment_reaction_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception
-      | `InvalidReactionValueException of invalid_reaction_value_exception
-      | `ReactionLimitExceededException of reaction_limit_exceeded_exception
-      | `ReactionValueRequiredException of reaction_value_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7753,7 +4481,7 @@ end
    delete a reaction for another user."]
 
 module PutFile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
@@ -7787,136 +4515,28 @@ module PutFile : sig
     | `PathRequiredException of path_required_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameRequiredException of repository_name_required_exception
-    | `SameFileContentException of same_file_content_exception ] ->
-    string
+    | `SameFileContentException of same_file_content_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_file_input,
-      put_file_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `DirectoryNameConflictsWithFileNameException of
-        directory_name_conflicts_with_file_name_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentRequiredException of file_content_required_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileNameConflictsWithDirectoryNameException of
-        file_name_conflicts_with_directory_name_exception
-      | `FilePathConflictsWithSubmodulePathException of
-        file_path_conflicts_with_submodule_path_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidDeletionParameterException of invalid_deletion_parameter_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `SameFileContentException of same_file_content_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_file_input, put_file_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    put_file_input ->
-    ( put_file_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `DirectoryNameConflictsWithFileNameException of
-        directory_name_conflicts_with_file_name_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentRequiredException of file_content_required_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileNameConflictsWithDirectoryNameException of
-        file_name_conflicts_with_directory_name_exception
-      | `FilePathConflictsWithSubmodulePathException of
-        file_path_conflicts_with_submodule_path_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidDeletionParameterException of invalid_deletion_parameter_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `SameFileContentException of same_file_content_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> put_file_input -> (put_file_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_file_input ->
-    ( put_file_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameIsTagNameException of branch_name_is_tag_name_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `CommitMessageLengthExceededException of commit_message_length_exceeded_exception
-      | `DirectoryNameConflictsWithFileNameException of
-        directory_name_conflicts_with_file_name_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `FileContentRequiredException of file_content_required_exception
-      | `FileContentSizeLimitExceededException of file_content_size_limit_exceeded_exception
-      | `FileNameConflictsWithDirectoryNameException of
-        file_name_conflicts_with_directory_name_exception
-      | `FilePathConflictsWithSubmodulePathException of
-        file_path_conflicts_with_submodule_path_exception
-      | `FolderContentSizeLimitExceededException of folder_content_size_limit_exceeded_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidDeletionParameterException of invalid_deletion_parameter_exception
-      | `InvalidEmailException of invalid_email_exception
-      | `InvalidFileModeException of invalid_file_mode_exception
-      | `InvalidParentCommitIdException of invalid_parent_commit_id_exception
-      | `InvalidPathException of invalid_path_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `NameLengthExceededException of name_length_exceeded_exception
-      | `ParentCommitDoesNotExistException of parent_commit_does_not_exist_exception
-      | `ParentCommitIdOutdatedException of parent_commit_id_outdated_exception
-      | `ParentCommitIdRequiredException of parent_commit_id_required_exception
-      | `PathRequiredException of path_required_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `SameFileContentException of same_file_content_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_file_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds or updates a file in a branch in an CodeCommit repository, and generates a commit for the \
    addition in the specified branch."]
 
 module PutRepositoryTriggers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -7944,121 +4564,34 @@ module PutRepositoryTriggers : sig
     | `RepositoryTriggerEventsListRequiredException of
       repository_trigger_events_list_required_exception
     | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-    | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ] ->
-    string
+    | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_repository_triggers_input,
       put_repository_triggers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidRepositoryTriggerBranchNameException of
-        invalid_repository_trigger_branch_name_exception
-      | `InvalidRepositoryTriggerCustomDataException of
-        invalid_repository_trigger_custom_data_exception
-      | `InvalidRepositoryTriggerDestinationArnException of
-        invalid_repository_trigger_destination_arn_exception
-      | `InvalidRepositoryTriggerEventsException of invalid_repository_trigger_events_exception
-      | `InvalidRepositoryTriggerNameException of invalid_repository_trigger_name_exception
-      | `InvalidRepositoryTriggerRegionException of invalid_repository_trigger_region_exception
-      | `MaximumBranchesExceededException of maximum_branches_exceeded_exception
-      | `MaximumRepositoryTriggersExceededException of
-        maximum_repository_triggers_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryTriggerBranchNameListRequiredException of
-        repository_trigger_branch_name_list_required_exception
-      | `RepositoryTriggerDestinationArnRequiredException of
-        repository_trigger_destination_arn_required_exception
-      | `RepositoryTriggerEventsListRequiredException of
-        repository_trigger_events_list_required_exception
-      | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-      | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_repository_triggers_input ->
-    ( put_repository_triggers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidRepositoryTriggerBranchNameException of
-        invalid_repository_trigger_branch_name_exception
-      | `InvalidRepositoryTriggerCustomDataException of
-        invalid_repository_trigger_custom_data_exception
-      | `InvalidRepositoryTriggerDestinationArnException of
-        invalid_repository_trigger_destination_arn_exception
-      | `InvalidRepositoryTriggerEventsException of invalid_repository_trigger_events_exception
-      | `InvalidRepositoryTriggerNameException of invalid_repository_trigger_name_exception
-      | `InvalidRepositoryTriggerRegionException of invalid_repository_trigger_region_exception
-      | `MaximumBranchesExceededException of maximum_branches_exceeded_exception
-      | `MaximumRepositoryTriggersExceededException of
-        maximum_repository_triggers_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryTriggerBranchNameListRequiredException of
-        repository_trigger_branch_name_list_required_exception
-      | `RepositoryTriggerDestinationArnRequiredException of
-        repository_trigger_destination_arn_required_exception
-      | `RepositoryTriggerEventsListRequiredException of
-        repository_trigger_events_list_required_exception
-      | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-      | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
-    )
-    result
+    (put_repository_triggers_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_repository_triggers_input ->
     ( put_repository_triggers_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidRepositoryTriggerBranchNameException of
-        invalid_repository_trigger_branch_name_exception
-      | `InvalidRepositoryTriggerCustomDataException of
-        invalid_repository_trigger_custom_data_exception
-      | `InvalidRepositoryTriggerDestinationArnException of
-        invalid_repository_trigger_destination_arn_exception
-      | `InvalidRepositoryTriggerEventsException of invalid_repository_trigger_events_exception
-      | `InvalidRepositoryTriggerNameException of invalid_repository_trigger_name_exception
-      | `InvalidRepositoryTriggerRegionException of invalid_repository_trigger_region_exception
-      | `MaximumBranchesExceededException of maximum_branches_exceeded_exception
-      | `MaximumRepositoryTriggersExceededException of
-        maximum_repository_triggers_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryTriggerBranchNameListRequiredException of
-        repository_trigger_branch_name_list_required_exception
-      | `RepositoryTriggerDestinationArnRequiredException of
-        repository_trigger_destination_arn_required_exception
-      | `RepositoryTriggerEventsListRequiredException of
-        repository_trigger_events_list_required_exception
-      | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-      | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Replaces all triggers for a repository. Used to create or delete triggers."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `InvalidResourceArnException of invalid_resource_arn_exception
@@ -8068,56 +4601,25 @@ module TagResource : sig
     | `ResourceArnRequiredException of resource_arn_required_exception
     | `TagPolicyException of tag_policy_exception
     | `TagsMapRequiredException of tags_map_required_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_resource_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagsMapException of invalid_tags_map_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TagsMapRequiredException of tags_map_required_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_resource_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagsMapException of invalid_tags_map_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TagsMapRequiredException of tags_map_required_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagsMapException of invalid_tags_map_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TagsMapRequiredException of tags_map_required_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8127,7 +4629,7 @@ end
    }CodeCommit Resources and Operations} in the {i CodeCommit User Guide}."]
 
 module TestRepositoryTriggers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -8155,115 +4657,28 @@ module TestRepositoryTriggers : sig
     | `RepositoryTriggerEventsListRequiredException of
       repository_trigger_events_list_required_exception
     | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-    | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ] ->
-    string
+    | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( test_repository_triggers_input,
       test_repository_triggers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidRepositoryTriggerBranchNameException of
-        invalid_repository_trigger_branch_name_exception
-      | `InvalidRepositoryTriggerCustomDataException of
-        invalid_repository_trigger_custom_data_exception
-      | `InvalidRepositoryTriggerDestinationArnException of
-        invalid_repository_trigger_destination_arn_exception
-      | `InvalidRepositoryTriggerEventsException of invalid_repository_trigger_events_exception
-      | `InvalidRepositoryTriggerNameException of invalid_repository_trigger_name_exception
-      | `InvalidRepositoryTriggerRegionException of invalid_repository_trigger_region_exception
-      | `MaximumBranchesExceededException of maximum_branches_exceeded_exception
-      | `MaximumRepositoryTriggersExceededException of
-        maximum_repository_triggers_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryTriggerBranchNameListRequiredException of
-        repository_trigger_branch_name_list_required_exception
-      | `RepositoryTriggerDestinationArnRequiredException of
-        repository_trigger_destination_arn_required_exception
-      | `RepositoryTriggerEventsListRequiredException of
-        repository_trigger_events_list_required_exception
-      | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-      | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     test_repository_triggers_input ->
-    ( test_repository_triggers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidRepositoryTriggerBranchNameException of
-        invalid_repository_trigger_branch_name_exception
-      | `InvalidRepositoryTriggerCustomDataException of
-        invalid_repository_trigger_custom_data_exception
-      | `InvalidRepositoryTriggerDestinationArnException of
-        invalid_repository_trigger_destination_arn_exception
-      | `InvalidRepositoryTriggerEventsException of invalid_repository_trigger_events_exception
-      | `InvalidRepositoryTriggerNameException of invalid_repository_trigger_name_exception
-      | `InvalidRepositoryTriggerRegionException of invalid_repository_trigger_region_exception
-      | `MaximumBranchesExceededException of maximum_branches_exceeded_exception
-      | `MaximumRepositoryTriggersExceededException of
-        maximum_repository_triggers_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryTriggerBranchNameListRequiredException of
-        repository_trigger_branch_name_list_required_exception
-      | `RepositoryTriggerDestinationArnRequiredException of
-        repository_trigger_destination_arn_required_exception
-      | `RepositoryTriggerEventsListRequiredException of
-        repository_trigger_events_list_required_exception
-      | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-      | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
-    )
-    result
+    (test_repository_triggers_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     test_repository_triggers_input ->
     ( test_repository_triggers_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidRepositoryTriggerBranchNameException of
-        invalid_repository_trigger_branch_name_exception
-      | `InvalidRepositoryTriggerCustomDataException of
-        invalid_repository_trigger_custom_data_exception
-      | `InvalidRepositoryTriggerDestinationArnException of
-        invalid_repository_trigger_destination_arn_exception
-      | `InvalidRepositoryTriggerEventsException of invalid_repository_trigger_events_exception
-      | `InvalidRepositoryTriggerNameException of invalid_repository_trigger_name_exception
-      | `InvalidRepositoryTriggerRegionException of invalid_repository_trigger_region_exception
-      | `MaximumBranchesExceededException of maximum_branches_exceeded_exception
-      | `MaximumRepositoryTriggersExceededException of
-        maximum_repository_triggers_exceeded_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception
-      | `RepositoryTriggerBranchNameListRequiredException of
-        repository_trigger_branch_name_list_required_exception
-      | `RepositoryTriggerDestinationArnRequiredException of
-        repository_trigger_destination_arn_required_exception
-      | `RepositoryTriggerEventsListRequiredException of
-        repository_trigger_events_list_required_exception
-      | `RepositoryTriggerNameRequiredException of repository_trigger_name_required_exception
-      | `RepositoryTriggersListRequiredException of repository_triggers_list_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8272,7 +4687,7 @@ end
    is available, sample data is generated."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `InvalidResourceArnException of invalid_resource_arn_exception
@@ -8282,56 +4697,25 @@ module UntagResource : sig
     | `ResourceArnRequiredException of resource_arn_required_exception
     | `TagKeysListRequiredException of tag_keys_list_required_exception
     | `TagPolicyException of tag_policy_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagKeysListException of invalid_tag_keys_list_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagKeysListRequiredException of tag_keys_list_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagKeysListException of invalid_tag_keys_list_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagKeysListRequiredException of tag_keys_list_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `InvalidResourceArnException of invalid_resource_arn_exception
-      | `InvalidSystemTagUsageException of invalid_system_tag_usage_exception
-      | `InvalidTagKeysListException of invalid_tag_keys_list_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `ResourceArnRequiredException of resource_arn_required_exception
-      | `TagKeysListRequiredException of tag_keys_list_required_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8340,7 +4724,7 @@ end
    }CodeCommit Resources and Operations} in the {i CodeCommit User Guide}."]
 
 module UpdateApprovalRuleTemplateContent : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateContentRequiredException of
       approval_rule_template_content_required_exception
@@ -8349,56 +4733,28 @@ module UpdateApprovalRuleTemplateContent : sig
     | `InvalidApprovalRuleTemplateContentException of
       invalid_approval_rule_template_content_exception
     | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-    | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception ] ->
-    string
+    | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_approval_rule_template_content_input,
       update_approval_rule_template_content_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateContentRequiredException of
-        approval_rule_template_content_required_exception
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateContentException of
-        invalid_approval_rule_template_content_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_approval_rule_template_content_input ->
-    ( update_approval_rule_template_content_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateContentRequiredException of
-        approval_rule_template_content_required_exception
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateContentException of
-        invalid_approval_rule_template_content_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception ] )
-    result
+    (update_approval_rule_template_content_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_approval_rule_template_content_input ->
     ( update_approval_rule_template_content_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateContentRequiredException of
-        approval_rule_template_content_required_exception
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateContentException of
-        invalid_approval_rule_template_content_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8406,117 +4762,73 @@ end
    approvals, the membership of the approval rule, and whether an approval pool is defined."]
 
 module UpdateApprovalRuleTemplateDescription : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
     | `InvalidApprovalRuleTemplateDescriptionException of
       invalid_approval_rule_template_description_exception
-    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ] ->
-    string
+    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_approval_rule_template_description_input,
       update_approval_rule_template_description_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateDescriptionException of
-        invalid_approval_rule_template_description_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_approval_rule_template_description_input ->
-    ( update_approval_rule_template_description_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateDescriptionException of
-        invalid_approval_rule_template_description_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
-    result
+    (update_approval_rule_template_description_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_approval_rule_template_description_input ->
     ( update_approval_rule_template_description_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateDescriptionException of
-        invalid_approval_rule_template_description_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the description for a specified approval rule template."]
 
 module UpdateApprovalRuleTemplateName : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleTemplateDoesNotExistException of approval_rule_template_does_not_exist_exception
     | `ApprovalRuleTemplateNameAlreadyExistsException of
       approval_rule_template_name_already_exists_exception
     | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ] ->
-    string
+    | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_approval_rule_template_name_input,
       update_approval_rule_template_name_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameAlreadyExistsException of
-        approval_rule_template_name_already_exists_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_approval_rule_template_name_input ->
-    ( update_approval_rule_template_name_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameAlreadyExistsException of
-        approval_rule_template_name_already_exists_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ] )
-    result
+    (update_approval_rule_template_name_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_approval_rule_template_name_input ->
     ( update_approval_rule_template_name_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleTemplateDoesNotExistException of
-        approval_rule_template_does_not_exist_exception
-      | `ApprovalRuleTemplateNameAlreadyExistsException of
-        approval_rule_template_name_already_exists_exception
-      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
-      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
-      ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the name of a specified approval rule template."]
 
 module UpdateComment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CommentContentRequiredException of comment_content_required_exception
     | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
@@ -8524,56 +4836,28 @@ module UpdateComment : sig
     | `CommentDoesNotExistException of comment_does_not_exist_exception
     | `CommentIdRequiredException of comment_id_required_exception
     | `CommentNotCreatedByCallerException of comment_not_created_by_caller_exception
-    | `InvalidCommentIdException of invalid_comment_id_exception ] ->
-    string
+    | `InvalidCommentIdException of invalid_comment_id_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_comment_input,
-      update_comment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `CommentNotCreatedByCallerException of comment_not_created_by_caller_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_comment_input, update_comment_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_comment_input ->
-    ( update_comment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `CommentNotCreatedByCallerException of comment_not_created_by_caller_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ] )
-    result
+    (update_comment_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_comment_input ->
-    ( update_comment_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CommentContentRequiredException of comment_content_required_exception
-      | `CommentContentSizeLimitExceededException of comment_content_size_limit_exceeded_exception
-      | `CommentDeletedException of comment_deleted_exception
-      | `CommentDoesNotExistException of comment_does_not_exist_exception
-      | `CommentIdRequiredException of comment_id_required_exception
-      | `CommentNotCreatedByCallerException of comment_not_created_by_caller_exception
-      | `InvalidCommentIdException of invalid_comment_id_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_comment_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Replaces the contents of a comment."]
 
 module UpdateDefaultBranch : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BranchDoesNotExistException of branch_does_not_exist_exception
     | `BranchNameRequiredException of branch_name_required_exception
@@ -8585,62 +4869,28 @@ module UpdateDefaultBranch : sig
     | `InvalidBranchNameException of invalid_branch_name_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_default_branch_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_default_branch_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_default_branch_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BranchDoesNotExistException of branch_does_not_exist_exception
-      | `BranchNameRequiredException of branch_name_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidBranchNameException of invalid_branch_name_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8649,7 +4899,7 @@ end
    name, a success message is returned even though the default branch did not change."]
 
 module UpdatePullRequestApprovalRuleContent : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
     | `ApprovalRuleDoesNotExistException of approval_rule_does_not_exist_exception
@@ -8667,80 +4917,28 @@ module UpdatePullRequestApprovalRuleContent : sig
     | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception
     | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-    | `PullRequestIdRequiredException of pull_request_id_required_exception ] ->
-    string
+    | `PullRequestIdRequiredException of pull_request_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_pull_request_approval_rule_content_input,
       update_pull_request_approval_rule_content_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
-      | `ApprovalRuleDoesNotExistException of approval_rule_does_not_exist_exception
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `CannotModifyApprovalRuleFromTemplateException of
-        cannot_modify_approval_rule_from_template_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleContentException of invalid_approval_rule_content_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_approval_rule_content_input ->
-    ( update_pull_request_approval_rule_content_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
-      | `ApprovalRuleDoesNotExistException of approval_rule_does_not_exist_exception
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `CannotModifyApprovalRuleFromTemplateException of
-        cannot_modify_approval_rule_from_template_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleContentException of invalid_approval_rule_content_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    result
+    (update_pull_request_approval_rule_content_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_approval_rule_content_input ->
     ( update_pull_request_approval_rule_content_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalRuleContentRequiredException of approval_rule_content_required_exception
-      | `ApprovalRuleDoesNotExistException of approval_rule_does_not_exist_exception
-      | `ApprovalRuleNameRequiredException of approval_rule_name_required_exception
-      | `CannotModifyApprovalRuleFromTemplateException of
-        cannot_modify_approval_rule_from_template_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalRuleContentException of invalid_approval_rule_content_exception
-      | `InvalidApprovalRuleNameException of invalid_approval_rule_name_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRuleContentSha256Exception of invalid_rule_content_sha256_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8748,7 +4946,7 @@ end
    you can change the number of required approvers and the approval pool for approvers."]
 
 module UpdatePullRequestApprovalState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ApprovalStateRequiredException of approval_state_required_exception
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
@@ -8766,80 +4964,28 @@ module UpdatePullRequestApprovalState : sig
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
     | `PullRequestIdRequiredException of pull_request_id_required_exception
     | `RevisionIdRequiredException of revision_id_required_exception
-    | `RevisionNotCurrentException of revision_not_current_exception ] ->
-    string
+    | `RevisionNotCurrentException of revision_not_current_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_pull_request_approval_state_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalStateRequiredException of approval_state_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalStateException of invalid_approval_state_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `MaximumNumberOfApprovalsExceededException of maximum_number_of_approvals_exceeded_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestCannotBeApprovedByAuthorException of
-        pull_request_cannot_be_approved_by_author_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_approval_state_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalStateRequiredException of approval_state_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalStateException of invalid_approval_state_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `MaximumNumberOfApprovalsExceededException of maximum_number_of_approvals_exceeded_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestCannotBeApprovedByAuthorException of
-        pull_request_cannot_be_approved_by_author_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_approval_state_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ApprovalStateRequiredException of approval_state_required_exception
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidApprovalStateException of invalid_approval_state_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidRevisionIdException of invalid_revision_id_exception
-      | `MaximumNumberOfApprovalsExceededException of maximum_number_of_approvals_exceeded_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestCannotBeApprovedByAuthorException of
-        pull_request_cannot_be_approved_by_author_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `RevisionIdRequiredException of revision_id_required_exception
-      | `RevisionNotCurrentException of revision_not_current_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8847,56 +4993,40 @@ end
    signed-in account when the request is made."]
 
 module UpdatePullRequestDescription : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidDescriptionException of invalid_description_exception
     | `InvalidPullRequestIdException of invalid_pull_request_id_exception
     | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-    | `PullRequestIdRequiredException of pull_request_id_required_exception ] ->
-    string
+    | `PullRequestIdRequiredException of pull_request_id_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_pull_request_description_input,
       update_pull_request_description_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidDescriptionException of invalid_description_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_description_input ->
-    ( update_pull_request_description_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidDescriptionException of invalid_description_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
-    result
+    (update_pull_request_description_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_description_input ->
     ( update_pull_request_description_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidDescriptionException of invalid_description_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Replaces the contents of the description of a pull request."]
 
 module UpdatePullRequestStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -8908,121 +5038,68 @@ module UpdatePullRequestStatus : sig
     | `InvalidPullRequestStatusUpdateException of invalid_pull_request_status_update_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
     | `PullRequestIdRequiredException of pull_request_id_required_exception
-    | `PullRequestStatusRequiredException of pull_request_status_required_exception ] ->
-    string
+    | `PullRequestStatusRequiredException of pull_request_status_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_pull_request_status_input,
       update_pull_request_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidPullRequestStatusUpdateException of invalid_pull_request_status_update_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `PullRequestStatusRequiredException of pull_request_status_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_status_input ->
-    ( update_pull_request_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidPullRequestStatusUpdateException of invalid_pull_request_status_update_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `PullRequestStatusRequiredException of pull_request_status_required_exception ] )
-    result
+    (update_pull_request_status_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_status_input ->
     ( update_pull_request_status_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
-      | `InvalidPullRequestStatusUpdateException of invalid_pull_request_status_update_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `PullRequestStatusRequiredException of pull_request_status_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the status of a pull request."]
 
 module UpdatePullRequestTitle : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidPullRequestIdException of invalid_pull_request_id_exception
     | `InvalidTitleException of invalid_title_exception
     | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
     | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
     | `PullRequestIdRequiredException of pull_request_id_required_exception
-    | `TitleRequiredException of title_required_exception ] ->
-    string
+    | `TitleRequiredException of title_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_pull_request_title_input,
       update_pull_request_title_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidTitleException of invalid_title_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `TitleRequiredException of title_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_title_input ->
-    ( update_pull_request_title_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidTitleException of invalid_title_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `TitleRequiredException of title_required_exception ] )
-    result
+    (update_pull_request_title_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_pull_request_title_input ->
     ( update_pull_request_title_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
-      | `InvalidTitleException of invalid_title_exception
-      | `PullRequestAlreadyClosedException of pull_request_already_closed_exception
-      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
-      | `PullRequestIdRequiredException of pull_request_id_required_exception
-      | `TitleRequiredException of title_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Replaces the title of a pull request."]
 
 module UpdateRepositoryDescription : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -9032,56 +5109,28 @@ module UpdateRepositoryDescription : sig
     | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_repository_description_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_repository_description_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_repository_description_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryDescriptionException of invalid_repository_description_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9092,7 +5141,7 @@ end
    field in any application that uses this API to display the repository description on a webpage."]
 
 module UpdateRepositoryEncryptionKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
     | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
@@ -9104,62 +5153,28 @@ module UpdateRepositoryEncryptionKey : sig
     | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_repository_encryption_key_input,
       update_repository_encryption_key_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyInvalidIdException of encryption_key_invalid_id_exception
-      | `EncryptionKeyInvalidUsageException of encryption_key_invalid_usage_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyRequiredException of encryption_key_required_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_repository_encryption_key_input ->
-    ( update_repository_encryption_key_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyInvalidIdException of encryption_key_invalid_id_exception
-      | `EncryptionKeyInvalidUsageException of encryption_key_invalid_usage_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyRequiredException of encryption_key_required_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (update_repository_encryption_key_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_repository_encryption_key_input ->
     ( update_repository_encryption_key_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
-      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
-      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
-      | `EncryptionKeyInvalidIdException of encryption_key_invalid_id_exception
-      | `EncryptionKeyInvalidUsageException of encryption_key_invalid_usage_exception
-      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
-      | `EncryptionKeyRequiredException of encryption_key_required_exception
-      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9168,46 +5183,33 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UpdateRepositoryName : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidRepositoryNameException of invalid_repository_name_exception
     | `RepositoryDoesNotExistException of repository_does_not_exist_exception
     | `RepositoryNameExistsException of repository_name_exists_exception
-    | `RepositoryNameRequiredException of repository_name_required_exception ] ->
-    string
+    | `RepositoryNameRequiredException of repository_name_required_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_repository_name_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameExistsException of repository_name_exists_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_repository_name_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameExistsException of repository_name_exists_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_repository_name_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidRepositoryNameException of invalid_repository_name_exception
-      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
-      | `RepositoryNameExistsException of repository_name_exists_exception
-      | `RepositoryNameRequiredException of repository_name_required_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

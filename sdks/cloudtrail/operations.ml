@@ -1,7 +1,99 @@
 open Types
 open Service_metadata
 
-module AddTags = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelARNInvalidException of channel_arn_invalid_exception
+    | `ChannelNotFoundException of channel_not_found_exception
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `TagsLimitExceededException of tags_limit_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `InactiveQueryException of inactive_query_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `QueryIdNotFoundException of query_id_not_found_exception
+    | `ChannelAlreadyExistsException of channel_already_exists_exception
+    | `ChannelMaxLimitExceededException of channel_max_limit_exceeded_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidSourceException of invalid_source_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InvalidQueryStatementException of invalid_query_statement_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `EventDataStoreAlreadyExistsException of event_data_store_already_exists_exception
+    | `EventDataStoreMaxLimitExceededException of event_data_store_max_limit_exceeded_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidEventSelectorsException of invalid_event_selectors_exception
+    | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+    | `KmsException of kms_exception
+    | `KmsKeyNotFoundException of kms_key_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `ThrottlingException of throttling_exception
+    | `CloudTrailInvalidClientTokenIdException of cloud_trail_invalid_client_token_id_exception
+    | `CloudWatchLogsDeliveryUnavailableException of cloud_watch_logs_delivery_unavailable_exception
+    | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+    | `InsufficientSnsTopicPolicyException of insufficient_sns_topic_policy_exception
+    | `InvalidCloudWatchLogsLogGroupArnException of invalid_cloud_watch_logs_log_group_arn_exception
+    | `InvalidCloudWatchLogsRoleArnException of invalid_cloud_watch_logs_role_arn_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidS3BucketNameException of invalid_s3_bucket_name_exception
+    | `InvalidS3PrefixException of invalid_s3_prefix_exception
+    | `InvalidSnsTopicNameException of invalid_sns_topic_name_exception
+    | `KmsKeyDisabledException of kms_key_disabled_exception
+    | `MaximumNumberOfTrailsExceededException of maximum_number_of_trails_exceeded_exception
+    | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+    | `TrailAlreadyExistsException of trail_already_exists_exception
+    | `TrailNotProvidedException of trail_not_provided_exception
+    | `ChannelExistsForEDSException of channel_exists_for_eds_exception
+    | `EventDataStoreFederationEnabledException of event_data_store_federation_enabled_exception
+    | `EventDataStoreHasOngoingImportException of event_data_store_has_ongoing_import_exception
+    | `EventDataStoreTerminationProtectedException of
+      event_data_store_termination_protected_exception
+    | `ResourceARNNotValidException of resource_arn_not_valid_exception
+    | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `AccountNotFoundException of account_not_found_exception
+    | `AccountNotRegisteredException of account_not_registered_exception
+    | `NotOrganizationManagementAccountException of not_organization_management_account_exception
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `GenerateResponseException of generate_response_exception
+    | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+    | `ImportNotFoundException of import_not_found_exception
+    | `InsightNotEnabledException of insight_not_enabled_exception
+    | `InvalidMaxResultsException of invalid_max_results_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception
+    | `InvalidTokenException of invalid_token_exception
+    | `InvalidDateRangeException of invalid_date_range_exception
+    | `InvalidQueryStatusException of invalid_query_status_exception
+    | `InvalidEventCategoryException of invalid_event_category_exception
+    | `InvalidLookupAttributesException of invalid_lookup_attributes_exception
+    | `InsufficientIAMAccessPermissionException of insufficient_iam_access_permission_exception
+    | `InvalidInsightSelectorsException of invalid_insight_selectors_exception
+    | `ResourcePolicyNotValidException of resource_policy_not_valid_exception
+    | `AccountRegisteredException of account_registered_exception
+    | `CannotDelegateManagementAccountException of cannot_delegate_management_account_exception
+    | `DelegatedAdminAccountLimitExceededException of
+      delegated_admin_account_limit_exceeded_exception
+    | `AccountHasOngoingImportException of account_has_ongoing_import_exception
+    | `InvalidImportSourceException of invalid_import_source_exception
+    | `MaxConcurrentQueriesException of max_concurrent_queries_exception ]
+
   let error_to_string = function
     | `ChannelARNInvalidException _ -> "com.amazonaws.cloudtrail#ChannelARNInvalidException"
     | `ChannelNotFoundException _ -> "com.amazonaws.cloudtrail#ChannelNotFoundException"
@@ -25,6 +117,106 @@ module AddTags = struct
         "com.amazonaws.cloudtrail#ResourceTypeNotSupportedException"
     | `TagsLimitExceededException _ -> "com.amazonaws.cloudtrail#TagsLimitExceededException"
     | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
+    | `InactiveQueryException _ -> "com.amazonaws.cloudtrail#InactiveQueryException"
+    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
+    | `QueryIdNotFoundException _ -> "com.amazonaws.cloudtrail#QueryIdNotFoundException"
+    | `ChannelAlreadyExistsException _ -> "com.amazonaws.cloudtrail#ChannelAlreadyExistsException"
+    | `ChannelMaxLimitExceededException _ ->
+        "com.amazonaws.cloudtrail#ChannelMaxLimitExceededException"
+    | `InvalidEventDataStoreCategoryException _ ->
+        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
+    | `InvalidSourceException _ -> "com.amazonaws.cloudtrail#InvalidSourceException"
+    | `InsufficientEncryptionPolicyException _ ->
+        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
+    | `InvalidQueryStatementException _ -> "com.amazonaws.cloudtrail#InvalidQueryStatementException"
+    | `ServiceQuotaExceededException _ -> "com.amazonaws.cloudtrail#ServiceQuotaExceededException"
+    | `CloudTrailAccessNotEnabledException _ ->
+        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
+    | `EventDataStoreAlreadyExistsException _ ->
+        "com.amazonaws.cloudtrail#EventDataStoreAlreadyExistsException"
+    | `EventDataStoreMaxLimitExceededException _ ->
+        "com.amazonaws.cloudtrail#EventDataStoreMaxLimitExceededException"
+    | `InsufficientDependencyServiceAccessPermissionException _ ->
+        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
+    | `InvalidEventSelectorsException _ -> "com.amazonaws.cloudtrail#InvalidEventSelectorsException"
+    | `InvalidKmsKeyIdException _ -> "com.amazonaws.cloudtrail#InvalidKmsKeyIdException"
+    | `KmsException _ -> "com.amazonaws.cloudtrail#KmsException"
+    | `KmsKeyNotFoundException _ -> "com.amazonaws.cloudtrail#KmsKeyNotFoundException"
+    | `OrganizationNotInAllFeaturesModeException _ ->
+        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
+    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
+    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
+    | `CloudTrailInvalidClientTokenIdException _ ->
+        "com.amazonaws.cloudtrail#CloudTrailInvalidClientTokenIdException"
+    | `CloudWatchLogsDeliveryUnavailableException _ ->
+        "com.amazonaws.cloudtrail#CloudWatchLogsDeliveryUnavailableException"
+    | `InsufficientS3BucketPolicyException _ ->
+        "com.amazonaws.cloudtrail#InsufficientS3BucketPolicyException"
+    | `InsufficientSnsTopicPolicyException _ ->
+        "com.amazonaws.cloudtrail#InsufficientSnsTopicPolicyException"
+    | `InvalidCloudWatchLogsLogGroupArnException _ ->
+        "com.amazonaws.cloudtrail#InvalidCloudWatchLogsLogGroupArnException"
+    | `InvalidCloudWatchLogsRoleArnException _ ->
+        "com.amazonaws.cloudtrail#InvalidCloudWatchLogsRoleArnException"
+    | `InvalidParameterCombinationException _ ->
+        "com.amazonaws.cloudtrail#InvalidParameterCombinationException"
+    | `InvalidS3BucketNameException _ -> "com.amazonaws.cloudtrail#InvalidS3BucketNameException"
+    | `InvalidS3PrefixException _ -> "com.amazonaws.cloudtrail#InvalidS3PrefixException"
+    | `InvalidSnsTopicNameException _ -> "com.amazonaws.cloudtrail#InvalidSnsTopicNameException"
+    | `KmsKeyDisabledException _ -> "com.amazonaws.cloudtrail#KmsKeyDisabledException"
+    | `MaximumNumberOfTrailsExceededException _ ->
+        "com.amazonaws.cloudtrail#MaximumNumberOfTrailsExceededException"
+    | `S3BucketDoesNotExistException _ -> "com.amazonaws.cloudtrail#S3BucketDoesNotExistException"
+    | `TrailAlreadyExistsException _ -> "com.amazonaws.cloudtrail#TrailAlreadyExistsException"
+    | `TrailNotProvidedException _ -> "com.amazonaws.cloudtrail#TrailNotProvidedException"
+    | `ChannelExistsForEDSException _ -> "com.amazonaws.cloudtrail#ChannelExistsForEDSException"
+    | `EventDataStoreFederationEnabledException _ ->
+        "com.amazonaws.cloudtrail#EventDataStoreFederationEnabledException"
+    | `EventDataStoreHasOngoingImportException _ ->
+        "com.amazonaws.cloudtrail#EventDataStoreHasOngoingImportException"
+    | `EventDataStoreTerminationProtectedException _ ->
+        "com.amazonaws.cloudtrail#EventDataStoreTerminationProtectedException"
+    | `ResourceARNNotValidException _ -> "com.amazonaws.cloudtrail#ResourceARNNotValidException"
+    | `ResourcePolicyNotFoundException _ ->
+        "com.amazonaws.cloudtrail#ResourcePolicyNotFoundException"
+    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
+    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
+    | `AccountNotFoundException _ -> "com.amazonaws.cloudtrail#AccountNotFoundException"
+    | `AccountNotRegisteredException _ -> "com.amazonaws.cloudtrail#AccountNotRegisteredException"
+    | `NotOrganizationManagementAccountException _ ->
+        "com.amazonaws.cloudtrail#NotOrganizationManagementAccountException"
+    | `AccessDeniedException _ -> "com.amazonaws.cloudtrail#AccessDeniedException"
+    | `ConcurrentModificationException _ ->
+        "com.amazonaws.cloudtrail#ConcurrentModificationException"
+    | `GenerateResponseException _ -> "com.amazonaws.cloudtrail#GenerateResponseException"
+    | `InvalidEventDataStoreStatusException _ ->
+        "com.amazonaws.cloudtrail#InvalidEventDataStoreStatusException"
+    | `ImportNotFoundException _ -> "com.amazonaws.cloudtrail#ImportNotFoundException"
+    | `InsightNotEnabledException _ -> "com.amazonaws.cloudtrail#InsightNotEnabledException"
+    | `InvalidMaxResultsException _ -> "com.amazonaws.cloudtrail#InvalidMaxResultsException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
+    | `InvalidTimeRangeException _ -> "com.amazonaws.cloudtrail#InvalidTimeRangeException"
+    | `InvalidTokenException _ -> "com.amazonaws.cloudtrail#InvalidTokenException"
+    | `InvalidDateRangeException _ -> "com.amazonaws.cloudtrail#InvalidDateRangeException"
+    | `InvalidQueryStatusException _ -> "com.amazonaws.cloudtrail#InvalidQueryStatusException"
+    | `InvalidEventCategoryException _ -> "com.amazonaws.cloudtrail#InvalidEventCategoryException"
+    | `InvalidLookupAttributesException _ ->
+        "com.amazonaws.cloudtrail#InvalidLookupAttributesException"
+    | `InsufficientIAMAccessPermissionException _ ->
+        "com.amazonaws.cloudtrail#InsufficientIAMAccessPermissionException"
+    | `InvalidInsightSelectorsException _ ->
+        "com.amazonaws.cloudtrail#InvalidInsightSelectorsException"
+    | `ResourcePolicyNotValidException _ ->
+        "com.amazonaws.cloudtrail#ResourcePolicyNotValidException"
+    | `AccountRegisteredException _ -> "com.amazonaws.cloudtrail#AccountRegisteredException"
+    | `CannotDelegateManagementAccountException _ ->
+        "com.amazonaws.cloudtrail#CannotDelegateManagementAccountException"
+    | `DelegatedAdminAccountLimitExceededException _ ->
+        "com.amazonaws.cloudtrail#DelegatedAdminAccountLimitExceededException"
+    | `AccountHasOngoingImportException _ ->
+        "com.amazonaws.cloudtrail#AccountHasOngoingImportException"
+    | `InvalidImportSourceException _ -> "com.amazonaws.cloudtrail#InvalidImportSourceException"
+    | `MaxConcurrentQueriesException _ -> "com.amazonaws.cloudtrail#MaxConcurrentQueriesException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -76,10 +268,243 @@ module AddTags = struct
       | _, "UnsupportedOperationException" ->
           `UnsupportedOperationException
             (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
+      | _, "InactiveQueryException" ->
+          `InactiveQueryException (Json_deserializers.inactive_query_exception_of_yojson tree path)
+      | _, "InvalidParameterException" ->
+          `InvalidParameterException
+            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
+      | _, "QueryIdNotFoundException" ->
+          `QueryIdNotFoundException
+            (Json_deserializers.query_id_not_found_exception_of_yojson tree path)
+      | _, "ChannelAlreadyExistsException" ->
+          `ChannelAlreadyExistsException
+            (Json_deserializers.channel_already_exists_exception_of_yojson tree path)
+      | _, "ChannelMaxLimitExceededException" ->
+          `ChannelMaxLimitExceededException
+            (Json_deserializers.channel_max_limit_exceeded_exception_of_yojson tree path)
+      | _, "InvalidEventDataStoreCategoryException" ->
+          `InvalidEventDataStoreCategoryException
+            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
+      | _, "InvalidSourceException" ->
+          `InvalidSourceException (Json_deserializers.invalid_source_exception_of_yojson tree path)
+      | _, "InsufficientEncryptionPolicyException" ->
+          `InsufficientEncryptionPolicyException
+            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
+      | _, "InvalidQueryStatementException" ->
+          `InvalidQueryStatementException
+            (Json_deserializers.invalid_query_statement_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "CloudTrailAccessNotEnabledException" ->
+          `CloudTrailAccessNotEnabledException
+            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
+      | _, "EventDataStoreAlreadyExistsException" ->
+          `EventDataStoreAlreadyExistsException
+            (Json_deserializers.event_data_store_already_exists_exception_of_yojson tree path)
+      | _, "EventDataStoreMaxLimitExceededException" ->
+          `EventDataStoreMaxLimitExceededException
+            (Json_deserializers.event_data_store_max_limit_exceeded_exception_of_yojson tree path)
+      | _, "InsufficientDependencyServiceAccessPermissionException" ->
+          `InsufficientDependencyServiceAccessPermissionException
+            (Json_deserializers
+             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
+      | _, "InvalidEventSelectorsException" ->
+          `InvalidEventSelectorsException
+            (Json_deserializers.invalid_event_selectors_exception_of_yojson tree path)
+      | _, "InvalidKmsKeyIdException" ->
+          `InvalidKmsKeyIdException
+            (Json_deserializers.invalid_kms_key_id_exception_of_yojson tree path)
+      | _, "KmsException" -> `KmsException (Json_deserializers.kms_exception_of_yojson tree path)
+      | _, "KmsKeyNotFoundException" ->
+          `KmsKeyNotFoundException
+            (Json_deserializers.kms_key_not_found_exception_of_yojson tree path)
+      | _, "OrganizationNotInAllFeaturesModeException" ->
+          `OrganizationNotInAllFeaturesModeException
+            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
+      | _, "OrganizationsNotInUseException" ->
+          `OrganizationsNotInUseException
+            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
+      | _, "ThrottlingException" ->
+          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "CloudTrailInvalidClientTokenIdException" ->
+          `CloudTrailInvalidClientTokenIdException
+            (Json_deserializers.cloud_trail_invalid_client_token_id_exception_of_yojson tree path)
+      | _, "CloudWatchLogsDeliveryUnavailableException" ->
+          `CloudWatchLogsDeliveryUnavailableException
+            (Json_deserializers.cloud_watch_logs_delivery_unavailable_exception_of_yojson tree path)
+      | _, "InsufficientS3BucketPolicyException" ->
+          `InsufficientS3BucketPolicyException
+            (Json_deserializers.insufficient_s3_bucket_policy_exception_of_yojson tree path)
+      | _, "InsufficientSnsTopicPolicyException" ->
+          `InsufficientSnsTopicPolicyException
+            (Json_deserializers.insufficient_sns_topic_policy_exception_of_yojson tree path)
+      | _, "InvalidCloudWatchLogsLogGroupArnException" ->
+          `InvalidCloudWatchLogsLogGroupArnException
+            (Json_deserializers.invalid_cloud_watch_logs_log_group_arn_exception_of_yojson tree path)
+      | _, "InvalidCloudWatchLogsRoleArnException" ->
+          `InvalidCloudWatchLogsRoleArnException
+            (Json_deserializers.invalid_cloud_watch_logs_role_arn_exception_of_yojson tree path)
+      | _, "InvalidParameterCombinationException" ->
+          `InvalidParameterCombinationException
+            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
+      | _, "InvalidS3BucketNameException" ->
+          `InvalidS3BucketNameException
+            (Json_deserializers.invalid_s3_bucket_name_exception_of_yojson tree path)
+      | _, "InvalidS3PrefixException" ->
+          `InvalidS3PrefixException
+            (Json_deserializers.invalid_s3_prefix_exception_of_yojson tree path)
+      | _, "InvalidSnsTopicNameException" ->
+          `InvalidSnsTopicNameException
+            (Json_deserializers.invalid_sns_topic_name_exception_of_yojson tree path)
+      | _, "KmsKeyDisabledException" ->
+          `KmsKeyDisabledException
+            (Json_deserializers.kms_key_disabled_exception_of_yojson tree path)
+      | _, "MaximumNumberOfTrailsExceededException" ->
+          `MaximumNumberOfTrailsExceededException
+            (Json_deserializers.maximum_number_of_trails_exceeded_exception_of_yojson tree path)
+      | _, "S3BucketDoesNotExistException" ->
+          `S3BucketDoesNotExistException
+            (Json_deserializers.s3_bucket_does_not_exist_exception_of_yojson tree path)
+      | _, "TrailAlreadyExistsException" ->
+          `TrailAlreadyExistsException
+            (Json_deserializers.trail_already_exists_exception_of_yojson tree path)
+      | _, "TrailNotProvidedException" ->
+          `TrailNotProvidedException
+            (Json_deserializers.trail_not_provided_exception_of_yojson tree path)
+      | _, "ChannelExistsForEDSException" ->
+          `ChannelExistsForEDSException
+            (Json_deserializers.channel_exists_for_eds_exception_of_yojson tree path)
+      | _, "EventDataStoreFederationEnabledException" ->
+          `EventDataStoreFederationEnabledException
+            (Json_deserializers.event_data_store_federation_enabled_exception_of_yojson tree path)
+      | _, "EventDataStoreHasOngoingImportException" ->
+          `EventDataStoreHasOngoingImportException
+            (Json_deserializers.event_data_store_has_ongoing_import_exception_of_yojson tree path)
+      | _, "EventDataStoreTerminationProtectedException" ->
+          `EventDataStoreTerminationProtectedException
+            (Json_deserializers.event_data_store_termination_protected_exception_of_yojson tree path)
+      | _, "ResourceARNNotValidException" ->
+          `ResourceARNNotValidException
+            (Json_deserializers.resource_arn_not_valid_exception_of_yojson tree path)
+      | _, "ResourcePolicyNotFoundException" ->
+          `ResourcePolicyNotFoundException
+            (Json_deserializers.resource_policy_not_found_exception_of_yojson tree path)
+      | _, "InvalidHomeRegionException" ->
+          `InvalidHomeRegionException
+            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
+      | _, "TrailNotFoundException" ->
+          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
+      | _, "AccountNotFoundException" ->
+          `AccountNotFoundException
+            (Json_deserializers.account_not_found_exception_of_yojson tree path)
+      | _, "AccountNotRegisteredException" ->
+          `AccountNotRegisteredException
+            (Json_deserializers.account_not_registered_exception_of_yojson tree path)
+      | _, "NotOrganizationManagementAccountException" ->
+          `NotOrganizationManagementAccountException
+            (Json_deserializers.not_organization_management_account_exception_of_yojson tree path)
+      | _, "AccessDeniedException" ->
+          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
+      | _, "ConcurrentModificationException" ->
+          `ConcurrentModificationException
+            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
+      | _, "GenerateResponseException" ->
+          `GenerateResponseException
+            (Json_deserializers.generate_response_exception_of_yojson tree path)
+      | _, "InvalidEventDataStoreStatusException" ->
+          `InvalidEventDataStoreStatusException
+            (Json_deserializers.invalid_event_data_store_status_exception_of_yojson tree path)
+      | _, "ImportNotFoundException" ->
+          `ImportNotFoundException
+            (Json_deserializers.import_not_found_exception_of_yojson tree path)
+      | _, "InsightNotEnabledException" ->
+          `InsightNotEnabledException
+            (Json_deserializers.insight_not_enabled_exception_of_yojson tree path)
+      | _, "InvalidMaxResultsException" ->
+          `InvalidMaxResultsException
+            (Json_deserializers.invalid_max_results_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "InvalidTimeRangeException" ->
+          `InvalidTimeRangeException
+            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
+      | _, "InvalidTokenException" ->
+          `InvalidTokenException (Json_deserializers.invalid_token_exception_of_yojson tree path)
+      | _, "InvalidDateRangeException" ->
+          `InvalidDateRangeException
+            (Json_deserializers.invalid_date_range_exception_of_yojson tree path)
+      | _, "InvalidQueryStatusException" ->
+          `InvalidQueryStatusException
+            (Json_deserializers.invalid_query_status_exception_of_yojson tree path)
+      | _, "InvalidEventCategoryException" ->
+          `InvalidEventCategoryException
+            (Json_deserializers.invalid_event_category_exception_of_yojson tree path)
+      | _, "InvalidLookupAttributesException" ->
+          `InvalidLookupAttributesException
+            (Json_deserializers.invalid_lookup_attributes_exception_of_yojson tree path)
+      | _, "InsufficientIAMAccessPermissionException" ->
+          `InsufficientIAMAccessPermissionException
+            (Json_deserializers.insufficient_iam_access_permission_exception_of_yojson tree path)
+      | _, "InvalidInsightSelectorsException" ->
+          `InvalidInsightSelectorsException
+            (Json_deserializers.invalid_insight_selectors_exception_of_yojson tree path)
+      | _, "ResourcePolicyNotValidException" ->
+          `ResourcePolicyNotValidException
+            (Json_deserializers.resource_policy_not_valid_exception_of_yojson tree path)
+      | _, "AccountRegisteredException" ->
+          `AccountRegisteredException
+            (Json_deserializers.account_registered_exception_of_yojson tree path)
+      | _, "CannotDelegateManagementAccountException" ->
+          `CannotDelegateManagementAccountException
+            (Json_deserializers.cannot_delegate_management_account_exception_of_yojson tree path)
+      | _, "DelegatedAdminAccountLimitExceededException" ->
+          `DelegatedAdminAccountLimitExceededException
+            (Json_deserializers.delegated_admin_account_limit_exceeded_exception_of_yojson tree path)
+      | _, "AccountHasOngoingImportException" ->
+          `AccountHasOngoingImportException
+            (Json_deserializers.account_has_ongoing_import_exception_of_yojson tree path)
+      | _, "InvalidImportSourceException" ->
+          `InvalidImportSourceException
+            (Json_deserializers.invalid_import_source_exception_of_yojson tree path)
+      | _, "MaxConcurrentQueriesException" ->
+          `MaxConcurrentQueriesException
+            (Json_deserializers.max_concurrent_queries_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddTags = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelARNInvalidException of channel_arn_invalid_exception
+    | `ChannelNotFoundException of channel_not_found_exception
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `TagsLimitExceededException of tags_limit_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -97,57 +522,27 @@ module AddTags = struct
 end
 
 module CancelQuery = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InactiveQueryException _ -> "com.amazonaws.cloudtrail#InactiveQueryException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `QueryIdNotFoundException _ -> "com.amazonaws.cloudtrail#QueryIdNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InactiveQueryException of inactive_query_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `QueryIdNotFoundException of query_id_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InactiveQueryException" ->
-          `InactiveQueryException (Json_deserializers.inactive_query_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "QueryIdNotFoundException" ->
-          `QueryIdNotFoundException
-            (Json_deserializers.query_id_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -165,67 +560,29 @@ module CancelQuery = struct
 end
 
 module CreateChannel = struct
-  let error_to_string = function
-    | `ChannelAlreadyExistsException _ -> "com.amazonaws.cloudtrail#ChannelAlreadyExistsException"
-    | `ChannelMaxLimitExceededException _ ->
-        "com.amazonaws.cloudtrail#ChannelMaxLimitExceededException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InvalidEventDataStoreCategoryException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidSourceException _ -> "com.amazonaws.cloudtrail#InvalidSourceException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.cloudtrail#InvalidTagParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `TagsLimitExceededException _ -> "com.amazonaws.cloudtrail#TagsLimitExceededException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelAlreadyExistsException of channel_already_exists_exception
+    | `ChannelMaxLimitExceededException of channel_max_limit_exceeded_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSourceException of invalid_source_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `TagsLimitExceededException of tags_limit_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ChannelAlreadyExistsException" ->
-          `ChannelAlreadyExistsException
-            (Json_deserializers.channel_already_exists_exception_of_yojson tree path)
-      | _, "ChannelMaxLimitExceededException" ->
-          `ChannelMaxLimitExceededException
-            (Json_deserializers.channel_max_limit_exceeded_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreCategoryException" ->
-          `InvalidEventDataStoreCategoryException
-            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidSourceException" ->
-          `InvalidSourceException (Json_deserializers.invalid_source_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "TagsLimitExceededException" ->
-          `TagsLimitExceededException
-            (Json_deserializers.tags_limit_exceeded_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -243,49 +600,25 @@ module CreateChannel = struct
 end
 
 module CreateDashboard = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InvalidQueryStatementException _ -> "com.amazonaws.cloudtrail#InvalidQueryStatementException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.cloudtrail#InvalidTagParameterException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.cloudtrail#ServiceQuotaExceededException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InvalidQueryStatementException of invalid_query_statement_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InvalidQueryStatementException" ->
-          `InvalidQueryStatementException
-            (Json_deserializers.invalid_query_statement_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -304,96 +637,37 @@ module CreateDashboard = struct
 end
 
 module CreateEventDataStore = struct
-  let error_to_string = function
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreAlreadyExistsException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreAlreadyExistsException"
-    | `EventDataStoreMaxLimitExceededException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreMaxLimitExceededException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InvalidEventSelectorsException _ -> "com.amazonaws.cloudtrail#InvalidEventSelectorsException"
-    | `InvalidKmsKeyIdException _ -> "com.amazonaws.cloudtrail#InvalidKmsKeyIdException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.cloudtrail#InvalidTagParameterException"
-    | `KmsException _ -> "com.amazonaws.cloudtrail#KmsException"
-    | `KmsKeyNotFoundException _ -> "com.amazonaws.cloudtrail#KmsKeyNotFoundException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `ConflictException of conflict_exception
+    | `EventDataStoreAlreadyExistsException of event_data_store_already_exists_exception
+    | `EventDataStoreMaxLimitExceededException of event_data_store_max_limit_exceeded_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InvalidEventSelectorsException of invalid_event_selectors_exception
+    | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `KmsException of kms_exception
+    | `KmsKeyNotFoundException of kms_key_not_found_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreAlreadyExistsException" ->
-          `EventDataStoreAlreadyExistsException
-            (Json_deserializers.event_data_store_already_exists_exception_of_yojson tree path)
-      | _, "EventDataStoreMaxLimitExceededException" ->
-          `EventDataStoreMaxLimitExceededException
-            (Json_deserializers.event_data_store_max_limit_exceeded_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InvalidEventSelectorsException" ->
-          `InvalidEventSelectorsException
-            (Json_deserializers.invalid_event_selectors_exception_of_yojson tree path)
-      | _, "InvalidKmsKeyIdException" ->
-          `InvalidKmsKeyIdException
-            (Json_deserializers.invalid_kms_key_id_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "KmsException" -> `KmsException (Json_deserializers.kms_exception_of_yojson tree path)
-      | _, "KmsKeyNotFoundException" ->
-          `KmsKeyNotFoundException
-            (Json_deserializers.kms_key_not_found_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -412,158 +686,51 @@ module CreateEventDataStore = struct
 end
 
 module CreateTrail = struct
-  let error_to_string = function
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `CloudTrailInvalidClientTokenIdException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailInvalidClientTokenIdException"
-    | `CloudWatchLogsDeliveryUnavailableException _ ->
-        "com.amazonaws.cloudtrail#CloudWatchLogsDeliveryUnavailableException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InsufficientS3BucketPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientS3BucketPolicyException"
-    | `InsufficientSnsTopicPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientSnsTopicPolicyException"
-    | `InvalidCloudWatchLogsLogGroupArnException _ ->
-        "com.amazonaws.cloudtrail#InvalidCloudWatchLogsLogGroupArnException"
-    | `InvalidCloudWatchLogsRoleArnException _ ->
-        "com.amazonaws.cloudtrail#InvalidCloudWatchLogsRoleArnException"
-    | `InvalidKmsKeyIdException _ -> "com.amazonaws.cloudtrail#InvalidKmsKeyIdException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudtrail#InvalidParameterCombinationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidS3BucketNameException _ -> "com.amazonaws.cloudtrail#InvalidS3BucketNameException"
-    | `InvalidS3PrefixException _ -> "com.amazonaws.cloudtrail#InvalidS3PrefixException"
-    | `InvalidSnsTopicNameException _ -> "com.amazonaws.cloudtrail#InvalidSnsTopicNameException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.cloudtrail#InvalidTagParameterException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `KmsException _ -> "com.amazonaws.cloudtrail#KmsException"
-    | `KmsKeyDisabledException _ -> "com.amazonaws.cloudtrail#KmsKeyDisabledException"
-    | `KmsKeyNotFoundException _ -> "com.amazonaws.cloudtrail#KmsKeyNotFoundException"
-    | `MaximumNumberOfTrailsExceededException _ ->
-        "com.amazonaws.cloudtrail#MaximumNumberOfTrailsExceededException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `S3BucketDoesNotExistException _ -> "com.amazonaws.cloudtrail#S3BucketDoesNotExistException"
-    | `TagsLimitExceededException _ -> "com.amazonaws.cloudtrail#TagsLimitExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailAlreadyExistsException _ -> "com.amazonaws.cloudtrail#TrailAlreadyExistsException"
-    | `TrailNotProvidedException _ -> "com.amazonaws.cloudtrail#TrailNotProvidedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `CloudTrailInvalidClientTokenIdException of cloud_trail_invalid_client_token_id_exception
+    | `CloudWatchLogsDeliveryUnavailableException of cloud_watch_logs_delivery_unavailable_exception
+    | `ConflictException of conflict_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+    | `InsufficientSnsTopicPolicyException of insufficient_sns_topic_policy_exception
+    | `InvalidCloudWatchLogsLogGroupArnException of invalid_cloud_watch_logs_log_group_arn_exception
+    | `InvalidCloudWatchLogsRoleArnException of invalid_cloud_watch_logs_role_arn_exception
+    | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3BucketNameException of invalid_s3_bucket_name_exception
+    | `InvalidS3PrefixException of invalid_s3_prefix_exception
+    | `InvalidSnsTopicNameException of invalid_sns_topic_name_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `KmsException of kms_exception
+    | `KmsKeyDisabledException of kms_key_disabled_exception
+    | `KmsKeyNotFoundException of kms_key_not_found_exception
+    | `MaximumNumberOfTrailsExceededException of maximum_number_of_trails_exceeded_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+    | `TagsLimitExceededException of tags_limit_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailAlreadyExistsException of trail_already_exists_exception
+    | `TrailNotProvidedException of trail_not_provided_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "CloudTrailInvalidClientTokenIdException" ->
-          `CloudTrailInvalidClientTokenIdException
-            (Json_deserializers.cloud_trail_invalid_client_token_id_exception_of_yojson tree path)
-      | _, "CloudWatchLogsDeliveryUnavailableException" ->
-          `CloudWatchLogsDeliveryUnavailableException
-            (Json_deserializers.cloud_watch_logs_delivery_unavailable_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InsufficientS3BucketPolicyException" ->
-          `InsufficientS3BucketPolicyException
-            (Json_deserializers.insufficient_s3_bucket_policy_exception_of_yojson tree path)
-      | _, "InsufficientSnsTopicPolicyException" ->
-          `InsufficientSnsTopicPolicyException
-            (Json_deserializers.insufficient_sns_topic_policy_exception_of_yojson tree path)
-      | _, "InvalidCloudWatchLogsLogGroupArnException" ->
-          `InvalidCloudWatchLogsLogGroupArnException
-            (Json_deserializers.invalid_cloud_watch_logs_log_group_arn_exception_of_yojson tree path)
-      | _, "InvalidCloudWatchLogsRoleArnException" ->
-          `InvalidCloudWatchLogsRoleArnException
-            (Json_deserializers.invalid_cloud_watch_logs_role_arn_exception_of_yojson tree path)
-      | _, "InvalidKmsKeyIdException" ->
-          `InvalidKmsKeyIdException
-            (Json_deserializers.invalid_kms_key_id_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3BucketNameException" ->
-          `InvalidS3BucketNameException
-            (Json_deserializers.invalid_s3_bucket_name_exception_of_yojson tree path)
-      | _, "InvalidS3PrefixException" ->
-          `InvalidS3PrefixException
-            (Json_deserializers.invalid_s3_prefix_exception_of_yojson tree path)
-      | _, "InvalidSnsTopicNameException" ->
-          `InvalidSnsTopicNameException
-            (Json_deserializers.invalid_sns_topic_name_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "KmsException" -> `KmsException (Json_deserializers.kms_exception_of_yojson tree path)
-      | _, "KmsKeyDisabledException" ->
-          `KmsKeyDisabledException
-            (Json_deserializers.kms_key_disabled_exception_of_yojson tree path)
-      | _, "KmsKeyNotFoundException" ->
-          `KmsKeyNotFoundException
-            (Json_deserializers.kms_key_not_found_exception_of_yojson tree path)
-      | _, "MaximumNumberOfTrailsExceededException" ->
-          `MaximumNumberOfTrailsExceededException
-            (Json_deserializers.maximum_number_of_trails_exceeded_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "S3BucketDoesNotExistException" ->
-          `S3BucketDoesNotExistException
-            (Json_deserializers.s3_bucket_does_not_exist_exception_of_yojson tree path)
-      | _, "TagsLimitExceededException" ->
-          `TagsLimitExceededException
-            (Json_deserializers.tags_limit_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailAlreadyExistsException" ->
-          `TrailAlreadyExistsException
-            (Json_deserializers.trail_already_exists_exception_of_yojson tree path)
-      | _, "TrailNotProvidedException" ->
-          `TrailNotProvidedException
-            (Json_deserializers.trail_not_provided_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -581,31 +748,21 @@ module CreateTrail = struct
 end
 
 module DeleteChannel = struct
-  let error_to_string = function
-    | `ChannelARNInvalidException _ -> "com.amazonaws.cloudtrail#ChannelARNInvalidException"
-    | `ChannelNotFoundException _ -> "com.amazonaws.cloudtrail#ChannelNotFoundException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelARNInvalidException of channel_arn_invalid_exception
+    | `ChannelNotFoundException of channel_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ChannelARNInvalidException" ->
-          `ChannelARNInvalidException
-            (Json_deserializers.channel_arn_invalid_exception_of_yojson tree path)
-      | _, "ChannelNotFoundException" ->
-          `ChannelNotFoundException
-            (Json_deserializers.channel_not_found_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -623,26 +780,20 @@ module DeleteChannel = struct
 end
 
 module DeleteDashboard = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -661,80 +812,33 @@ module DeleteDashboard = struct
 end
 
 module DeleteEventDataStore = struct
-  let error_to_string = function
-    | `ChannelExistsForEDSException _ -> "com.amazonaws.cloudtrail#ChannelExistsForEDSException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreFederationEnabledException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreFederationEnabledException"
-    | `EventDataStoreHasOngoingImportException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreHasOngoingImportException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `EventDataStoreTerminationProtectedException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreTerminationProtectedException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelExistsForEDSException of channel_exists_for_eds_exception
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreFederationEnabledException of event_data_store_federation_enabled_exception
+    | `EventDataStoreHasOngoingImportException of event_data_store_has_ongoing_import_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `EventDataStoreTerminationProtectedException of
+      event_data_store_termination_protected_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ChannelExistsForEDSException" ->
-          `ChannelExistsForEDSException
-            (Json_deserializers.channel_exists_for_eds_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreFederationEnabledException" ->
-          `EventDataStoreFederationEnabledException
-            (Json_deserializers.event_data_store_federation_enabled_exception_of_yojson tree path)
-      | _, "EventDataStoreHasOngoingImportException" ->
-          `EventDataStoreHasOngoingImportException
-            (Json_deserializers.event_data_store_has_ongoing_import_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "EventDataStoreTerminationProtectedException" ->
-          `EventDataStoreTerminationProtectedException
-            (Json_deserializers.event_data_store_termination_protected_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -753,44 +857,24 @@ module DeleteEventDataStore = struct
 end
 
 module DeleteResourcePolicy = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ResourceARNNotValidException _ -> "com.amazonaws.cloudtrail#ResourceARNNotValidException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `ResourcePolicyNotFoundException _ ->
-        "com.amazonaws.cloudtrail#ResourcePolicyNotFoundException"
-    | `ResourceTypeNotSupportedException _ ->
-        "com.amazonaws.cloudtrail#ResourceTypeNotSupportedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceARNNotValidException of resource_arn_not_valid_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceARNNotValidException" ->
-          `ResourceARNNotValidException
-            (Json_deserializers.resource_arn_not_valid_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourcePolicyNotFoundException" ->
-          `ResourcePolicyNotFoundException
-            (Json_deserializers.resource_policy_not_found_exception_of_yojson tree path)
-      | _, "ResourceTypeNotSupportedException" ->
-          `ResourceTypeNotSupportedException
-            (Json_deserializers.resource_type_not_supported_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -809,60 +893,29 @@ module DeleteResourcePolicy = struct
 end
 
 module DeleteTrail = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidHomeRegionException" ->
-          `InvalidHomeRegionException
-            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -880,63 +933,29 @@ module DeleteTrail = struct
 end
 
 module DeregisterOrganizationDelegatedAdmin = struct
-  let error_to_string = function
-    | `AccountNotFoundException _ -> "com.amazonaws.cloudtrail#AccountNotFoundException"
-    | `AccountNotRegisteredException _ -> "com.amazonaws.cloudtrail#AccountNotRegisteredException"
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NotOrganizationManagementAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationManagementAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccountNotFoundException of account_not_found_exception
+    | `AccountNotRegisteredException of account_not_registered_exception
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `ConflictException of conflict_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotOrganizationManagementAccountException of not_organization_management_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AccountNotRegisteredException" ->
-          `AccountNotRegisteredException
-            (Json_deserializers.account_not_registered_exception_of_yojson tree path)
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotOrganizationManagementAccountException" ->
-          `NotOrganizationManagementAccountException
-            (Json_deserializers.not_organization_management_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -956,51 +975,25 @@ module DeregisterOrganizationDelegatedAdmin = struct
 end
 
 module DescribeQuery = struct
-  let error_to_string = function
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `QueryIdNotFoundException _ -> "com.amazonaws.cloudtrail#QueryIdNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `QueryIdNotFoundException of query_id_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "QueryIdNotFoundException" ->
-          `QueryIdNotFoundException
-            (Json_deserializers.query_id_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1018,36 +1011,22 @@ module DescribeQuery = struct
 end
 
 module DescribeTrails = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1065,80 +1044,32 @@ module DescribeTrails = struct
 end
 
 module DisableFederation = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudtrail#AccessDeniedException"
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudtrail#ConcurrentModificationException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1157,85 +1088,33 @@ module DisableFederation = struct
 end
 
 module EnableFederation = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.cloudtrail#AccessDeniedException"
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.cloudtrail#ConcurrentModificationException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreFederationEnabledException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreFederationEnabledException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreFederationEnabledException of event_data_store_federation_enabled_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreFederationEnabledException" ->
-          `EventDataStoreFederationEnabledException
-            (Json_deserializers.event_data_store_federation_enabled_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1254,51 +1133,25 @@ module EnableFederation = struct
 end
 
 module GenerateQuery = struct
-  let error_to_string = function
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `GenerateResponseException _ -> "com.amazonaws.cloudtrail#GenerateResponseException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `GenerateResponseException of generate_response_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "GenerateResponseException" ->
-          `GenerateResponseException
-            (Json_deserializers.generate_response_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1316,31 +1169,21 @@ module GenerateQuery = struct
 end
 
 module GetChannel = struct
-  let error_to_string = function
-    | `ChannelARNInvalidException _ -> "com.amazonaws.cloudtrail#ChannelARNInvalidException"
-    | `ChannelNotFoundException _ -> "com.amazonaws.cloudtrail#ChannelNotFoundException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelARNInvalidException of channel_arn_invalid_exception
+    | `ChannelNotFoundException of channel_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ChannelARNInvalidException" ->
-          `ChannelARNInvalidException
-            (Json_deserializers.channel_arn_invalid_exception_of_yojson tree path)
-      | _, "ChannelNotFoundException" ->
-          `ChannelNotFoundException
-            (Json_deserializers.channel_not_found_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1358,23 +1201,19 @@ module GetChannel = struct
 end
 
 module GetDashboard = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1392,68 +1231,29 @@ module GetDashboard = struct
 end
 
 module GetEventConfiguration = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InvalidEventDataStoreCategoryException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
-    | `InvalidEventDataStoreStatusException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudtrail#InvalidParameterCombinationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreCategoryException" ->
-          `InvalidEventDataStoreCategoryException
-            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreStatusException" ->
-          `InvalidEventDataStoreStatusException
-            (Json_deserializers.invalid_event_data_store_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1472,42 +1272,23 @@ module GetEventConfiguration = struct
 end
 
 module GetEventDataStore = struct
-  let error_to_string = function
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1526,39 +1307,23 @@ module GetEventDataStore = struct
 end
 
 module GetEventSelectors = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1577,31 +1342,21 @@ module GetEventSelectors = struct
 end
 
 module GetImport = struct
-  let error_to_string = function
-    | `ImportNotFoundException _ -> "com.amazonaws.cloudtrail#ImportNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ImportNotFoundException of import_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ImportNotFoundException" ->
-          `ImportNotFoundException
-            (Json_deserializers.import_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1619,55 +1374,27 @@ module GetImport = struct
 end
 
 module GetInsightSelectors = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `InsightNotEnabledException _ -> "com.amazonaws.cloudtrail#InsightNotEnabledException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudtrail#InvalidParameterCombinationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `InsightNotEnabledException of insight_not_enabled_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "InsightNotEnabledException" ->
-          `InsightNotEnabledException
-            (Json_deserializers.insight_not_enabled_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1686,64 +1413,28 @@ module GetInsightSelectors = struct
 end
 
 module GetQueryResults = struct
-  let error_to_string = function
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InvalidMaxResultsException _ -> "com.amazonaws.cloudtrail#InvalidMaxResultsException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `QueryIdNotFoundException _ -> "com.amazonaws.cloudtrail#QueryIdNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InvalidMaxResultsException of invalid_max_results_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `QueryIdNotFoundException of query_id_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InvalidMaxResultsException" ->
-          `InvalidMaxResultsException
-            (Json_deserializers.invalid_max_results_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "QueryIdNotFoundException" ->
-          `QueryIdNotFoundException
-            (Json_deserializers.query_id_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1777,41 +1468,23 @@ module GetQueryResults = struct
 end
 
 module GetResourcePolicy = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ResourceARNNotValidException _ -> "com.amazonaws.cloudtrail#ResourceARNNotValidException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `ResourcePolicyNotFoundException _ ->
-        "com.amazonaws.cloudtrail#ResourcePolicyNotFoundException"
-    | `ResourceTypeNotSupportedException _ ->
-        "com.amazonaws.cloudtrail#ResourceTypeNotSupportedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceARNNotValidException of resource_arn_not_valid_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourcePolicyNotFoundException of resource_policy_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceARNNotValidException" ->
-          `ResourceARNNotValidException
-            (Json_deserializers.resource_arn_not_valid_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourcePolicyNotFoundException" ->
-          `ResourcePolicyNotFoundException
-            (Json_deserializers.resource_policy_not_found_exception_of_yojson tree path)
-      | _, "ResourceTypeNotSupportedException" ->
-          `ResourceTypeNotSupportedException
-            (Json_deserializers.resource_type_not_supported_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1830,34 +1503,22 @@ module GetResourcePolicy = struct
 end
 
 module GetTrail = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1875,34 +1536,22 @@ module GetTrail = struct
 end
 
 module GetTrailStatus = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1921,27 +1570,20 @@ module GetTrailStatus = struct
 end
 
 module ListChannels = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1973,19 +1615,18 @@ module ListChannels = struct
 end
 
 module ListDashboards = struct
-  let error_to_string = function
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2003,36 +1644,22 @@ module ListDashboards = struct
 end
 
 module ListEventDataStores = struct
-  let error_to_string = function
-    | `InvalidMaxResultsException _ -> "com.amazonaws.cloudtrail#InvalidMaxResultsException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidMaxResultsException of invalid_max_results_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidMaxResultsException" ->
-          `InvalidMaxResultsException
-            (Json_deserializers.invalid_max_results_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2066,31 +1693,21 @@ module ListEventDataStores = struct
 end
 
 module ListImportFailures = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2127,36 +1744,22 @@ module ListImportFailures = struct
 end
 
 module ListImports = struct
-  let error_to_string = function
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2191,27 +1794,20 @@ module ListImports = struct
 end
 
 module ListInsightsData = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2248,31 +1844,21 @@ module ListInsightsData = struct
 end
 
 module ListInsightsMetricData = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2308,30 +1894,21 @@ module ListInsightsMetricData = struct
 end
 
 module ListPublicKeys = struct
-  let error_to_string = function
-    | `InvalidTimeRangeException _ -> "com.amazonaws.cloudtrail#InvalidTimeRangeException"
-    | `InvalidTokenException _ -> "com.amazonaws.cloudtrail#InvalidTokenException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidTimeRangeException of invalid_time_range_exception
+    | `InvalidTokenException of invalid_token_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidTimeRangeException" ->
-          `InvalidTimeRangeException
-            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
-      | _, "InvalidTokenException" ->
-          `InvalidTokenException (Json_deserializers.invalid_token_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2368,63 +1945,28 @@ module ListPublicKeys = struct
 end
 
 module ListQueries = struct
-  let error_to_string = function
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InvalidDateRangeException _ -> "com.amazonaws.cloudtrail#InvalidDateRangeException"
-    | `InvalidMaxResultsException _ -> "com.amazonaws.cloudtrail#InvalidMaxResultsException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidQueryStatusException _ -> "com.amazonaws.cloudtrail#InvalidQueryStatusException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidDateRangeException of invalid_date_range_exception
+    | `InvalidMaxResultsException of invalid_max_results_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidQueryStatusException of invalid_query_status_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InvalidDateRangeException" ->
-          `InvalidDateRangeException
-            (Json_deserializers.invalid_date_range_exception_of_yojson tree path)
-      | _, "InvalidMaxResultsException" ->
-          `InvalidMaxResultsException
-            (Json_deserializers.invalid_max_results_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidQueryStatusException" ->
-          `InvalidQueryStatusException
-            (Json_deserializers.invalid_query_status_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2456,67 +1998,29 @@ module ListQueries = struct
 end
 
 module ListTags = struct
-  let error_to_string = function
-    | `ChannelARNInvalidException _ -> "com.amazonaws.cloudtrail#ChannelARNInvalidException"
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InvalidTokenException _ -> "com.amazonaws.cloudtrail#InvalidTokenException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `ResourceTypeNotSupportedException _ ->
-        "com.amazonaws.cloudtrail#ResourceTypeNotSupportedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelARNInvalidException of channel_arn_invalid_exception
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidTokenException of invalid_token_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ChannelARNInvalidException" ->
-          `ChannelARNInvalidException
-            (Json_deserializers.channel_arn_invalid_exception_of_yojson tree path)
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InvalidTokenException" ->
-          `InvalidTokenException (Json_deserializers.invalid_token_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourceTypeNotSupportedException" ->
-          `ResourceTypeNotSupportedException
-            (Json_deserializers.resource_type_not_supported_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2551,23 +2055,19 @@ module ListTags = struct
 end
 
 module ListTrails = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2602,44 +2102,24 @@ module ListTrails = struct
 end
 
 module LookupEvents = struct
-  let error_to_string = function
-    | `InvalidEventCategoryException _ -> "com.amazonaws.cloudtrail#InvalidEventCategoryException"
-    | `InvalidLookupAttributesException _ ->
-        "com.amazonaws.cloudtrail#InvalidLookupAttributesException"
-    | `InvalidMaxResultsException _ -> "com.amazonaws.cloudtrail#InvalidMaxResultsException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.cloudtrail#InvalidNextTokenException"
-    | `InvalidTimeRangeException _ -> "com.amazonaws.cloudtrail#InvalidTimeRangeException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidEventCategoryException of invalid_event_category_exception
+    | `InvalidLookupAttributesException of invalid_lookup_attributes_exception
+    | `InvalidMaxResultsException of invalid_max_results_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidTimeRangeException of invalid_time_range_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidEventCategoryException" ->
-          `InvalidEventCategoryException
-            (Json_deserializers.invalid_event_category_exception_of_yojson tree path)
-      | _, "InvalidLookupAttributesException" ->
-          `InvalidLookupAttributesException
-            (Json_deserializers.invalid_lookup_attributes_exception_of_yojson tree path)
-      | _, "InvalidMaxResultsException" ->
-          `InvalidMaxResultsException
-            (Json_deserializers.invalid_max_results_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidTimeRangeException" ->
-          `InvalidTimeRangeException
-            (Json_deserializers.invalid_time_range_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2674,99 +2154,37 @@ module LookupEvents = struct
 end
 
 module PutEventConfiguration = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InsufficientIAMAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientIAMAccessPermissionException"
-    | `InvalidEventDataStoreCategoryException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
-    | `InvalidEventDataStoreStatusException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreStatusException"
-    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudtrail#InvalidParameterCombinationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InsufficientIAMAccessPermissionException of insufficient_iam_access_permission_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InsufficientIAMAccessPermissionException" ->
-          `InsufficientIAMAccessPermissionException
-            (Json_deserializers.insufficient_iam_access_permission_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreCategoryException" ->
-          `InvalidEventDataStoreCategoryException
-            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreStatusException" ->
-          `InvalidEventDataStoreStatusException
-            (Json_deserializers.invalid_event_data_store_status_exception_of_yojson tree path)
-      | _, "InvalidHomeRegionException" ->
-          `InvalidHomeRegionException
-            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2785,64 +2203,30 @@ module PutEventConfiguration = struct
 end
 
 module PutEventSelectors = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidEventSelectorsException _ -> "com.amazonaws.cloudtrail#InvalidEventSelectorsException"
-    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidEventSelectorsException of invalid_event_selectors_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidEventSelectorsException" ->
-          `InvalidEventSelectorsException
-            (Json_deserializers.invalid_event_selectors_exception_of_yojson tree path)
-      | _, "InvalidHomeRegionException" ->
-          `InvalidHomeRegionException
-            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2861,81 +2245,33 @@ module PutEventSelectors = struct
 end
 
 module PutInsightSelectors = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InsufficientS3BucketPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientS3BucketPolicyException"
-    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
-    | `InvalidInsightSelectorsException _ ->
-        "com.amazonaws.cloudtrail#InvalidInsightSelectorsException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudtrail#InvalidParameterCombinationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `KmsException _ -> "com.amazonaws.cloudtrail#KmsException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `S3BucketDoesNotExistException _ -> "com.amazonaws.cloudtrail#S3BucketDoesNotExistException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `InvalidInsightSelectorsException of invalid_insight_selectors_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `KmsException of kms_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InsufficientS3BucketPolicyException" ->
-          `InsufficientS3BucketPolicyException
-            (Json_deserializers.insufficient_s3_bucket_policy_exception_of_yojson tree path)
-      | _, "InvalidHomeRegionException" ->
-          `InvalidHomeRegionException
-            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
-      | _, "InvalidInsightSelectorsException" ->
-          `InvalidInsightSelectorsException
-            (Json_deserializers.invalid_insight_selectors_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "KmsException" -> `KmsException (Json_deserializers.kms_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "S3BucketDoesNotExistException" ->
-          `S3BucketDoesNotExistException
-            (Json_deserializers.s3_bucket_does_not_exist_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2954,44 +2290,24 @@ module PutInsightSelectors = struct
 end
 
 module PutResourcePolicy = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ResourceARNNotValidException _ -> "com.amazonaws.cloudtrail#ResourceARNNotValidException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `ResourcePolicyNotValidException _ ->
-        "com.amazonaws.cloudtrail#ResourcePolicyNotValidException"
-    | `ResourceTypeNotSupportedException _ ->
-        "com.amazonaws.cloudtrail#ResourceTypeNotSupportedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceARNNotValidException of resource_arn_not_valid_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourcePolicyNotValidException of resource_policy_not_valid_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceARNNotValidException" ->
-          `ResourceARNNotValidException
-            (Json_deserializers.resource_arn_not_valid_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourcePolicyNotValidException" ->
-          `ResourcePolicyNotValidException
-            (Json_deserializers.resource_policy_not_valid_exception_of_yojson tree path)
-      | _, "ResourceTypeNotSupportedException" ->
-          `ResourceTypeNotSupportedException
-            (Json_deserializers.resource_type_not_supported_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3010,78 +2326,33 @@ module PutResourcePolicy = struct
 end
 
 module RegisterOrganizationDelegatedAdmin = struct
-  let error_to_string = function
-    | `AccountNotFoundException _ -> "com.amazonaws.cloudtrail#AccountNotFoundException"
-    | `AccountRegisteredException _ -> "com.amazonaws.cloudtrail#AccountRegisteredException"
-    | `CannotDelegateManagementAccountException _ ->
-        "com.amazonaws.cloudtrail#CannotDelegateManagementAccountException"
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `DelegatedAdminAccountLimitExceededException _ ->
-        "com.amazonaws.cloudtrail#DelegatedAdminAccountLimitExceededException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InsufficientIAMAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientIAMAccessPermissionException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NotOrganizationManagementAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationManagementAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccountNotFoundException of account_not_found_exception
+    | `AccountRegisteredException of account_registered_exception
+    | `CannotDelegateManagementAccountException of cannot_delegate_management_account_exception
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `ConflictException of conflict_exception
+    | `DelegatedAdminAccountLimitExceededException of
+      delegated_admin_account_limit_exceeded_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InsufficientIAMAccessPermissionException of insufficient_iam_access_permission_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotOrganizationManagementAccountException of not_organization_management_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccountNotFoundException" ->
-          `AccountNotFoundException
-            (Json_deserializers.account_not_found_exception_of_yojson tree path)
-      | _, "AccountRegisteredException" ->
-          `AccountRegisteredException
-            (Json_deserializers.account_registered_exception_of_yojson tree path)
-      | _, "CannotDelegateManagementAccountException" ->
-          `CannotDelegateManagementAccountException
-            (Json_deserializers.cannot_delegate_management_account_exception_of_yojson tree path)
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "DelegatedAdminAccountLimitExceededException" ->
-          `DelegatedAdminAccountLimitExceededException
-            (Json_deserializers.delegated_admin_account_limit_exceeded_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InsufficientIAMAccessPermissionException" ->
-          `InsufficientIAMAccessPermissionException
-            (Json_deserializers.insufficient_iam_access_permission_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotOrganizationManagementAccountException" ->
-          `NotOrganizationManagementAccountException
-            (Json_deserializers.not_organization_management_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3101,80 +2372,32 @@ module RegisterOrganizationDelegatedAdmin = struct
 end
 
 module RemoveTags = struct
-  let error_to_string = function
-    | `ChannelARNInvalidException _ -> "com.amazonaws.cloudtrail#ChannelARNInvalidException"
-    | `ChannelNotFoundException _ -> "com.amazonaws.cloudtrail#ChannelNotFoundException"
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InvalidTagParameterException _ -> "com.amazonaws.cloudtrail#InvalidTagParameterException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `ResourceTypeNotSupportedException _ ->
-        "com.amazonaws.cloudtrail#ResourceTypeNotSupportedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelARNInvalidException of channel_arn_invalid_exception
+    | `ChannelNotFoundException of channel_not_found_exception
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidTagParameterException of invalid_tag_parameter_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ChannelARNInvalidException" ->
-          `ChannelARNInvalidException
-            (Json_deserializers.channel_arn_invalid_exception_of_yojson tree path)
-      | _, "ChannelNotFoundException" ->
-          `ChannelNotFoundException
-            (Json_deserializers.channel_not_found_exception_of_yojson tree path)
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InvalidTagParameterException" ->
-          `InvalidTagParameterException
-            (Json_deserializers.invalid_tag_parameter_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ResourceTypeNotSupportedException" ->
-          `ResourceTypeNotSupportedException
-            (Json_deserializers.resource_type_not_supported_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3192,77 +2415,31 @@ module RemoveTags = struct
 end
 
 module RestoreEventDataStore = struct
-  let error_to_string = function
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreMaxLimitExceededException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreMaxLimitExceededException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidEventDataStoreStatusException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreStatusException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreMaxLimitExceededException of event_data_store_max_limit_exceeded_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreMaxLimitExceededException" ->
-          `EventDataStoreMaxLimitExceededException
-            (Json_deserializers.event_data_store_max_limit_exceeded_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreStatusException" ->
-          `InvalidEventDataStoreStatusException
-            (Json_deserializers.invalid_event_data_store_status_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3281,27 +2458,20 @@ module RestoreEventDataStore = struct
 end
 
 module SearchSampleQueries = struct
-  let error_to_string = function
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3320,37 +2490,22 @@ module SearchSampleQueries = struct
 end
 
 module StartDashboardRefresh = struct
-  let error_to_string = function
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.cloudtrail#ServiceQuotaExceededException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3369,66 +2524,29 @@ module StartDashboardRefresh = struct
 end
 
 module StartEventDataStoreIngestion = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidEventDataStoreCategoryException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
-    | `InvalidEventDataStoreStatusException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreStatusException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreCategoryException" ->
-          `InvalidEventDataStoreCategoryException
-            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreStatusException" ->
-          `InvalidEventDataStoreStatusException
-            (Json_deserializers.invalid_event_data_store_status_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3447,70 +2565,29 @@ module StartEventDataStoreIngestion = struct
 end
 
 module StartImport = struct
-  let error_to_string = function
-    | `AccountHasOngoingImportException _ ->
-        "com.amazonaws.cloudtrail#AccountHasOngoingImportException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `ImportNotFoundException _ -> "com.amazonaws.cloudtrail#ImportNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InvalidEventDataStoreCategoryException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
-    | `InvalidEventDataStoreStatusException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreStatusException"
-    | `InvalidImportSourceException _ -> "com.amazonaws.cloudtrail#InvalidImportSourceException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccountHasOngoingImportException of account_has_ongoing_import_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `ImportNotFoundException of import_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+    | `InvalidImportSourceException of invalid_import_source_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccountHasOngoingImportException" ->
-          `AccountHasOngoingImportException
-            (Json_deserializers.account_has_ongoing_import_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "ImportNotFoundException" ->
-          `ImportNotFoundException
-            (Json_deserializers.import_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreCategoryException" ->
-          `InvalidEventDataStoreCategoryException
-            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreStatusException" ->
-          `InvalidEventDataStoreStatusException
-            (Json_deserializers.invalid_event_data_store_status_exception_of_yojson tree path)
-      | _, "InvalidImportSourceException" ->
-          `InvalidImportSourceException
-            (Json_deserializers.invalid_import_source_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3528,60 +2605,29 @@ module StartImport = struct
 end
 
 module StartLogging = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidHomeRegionException" ->
-          `InvalidHomeRegionException
-            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3599,77 +2645,31 @@ module StartLogging = struct
 end
 
 module StartQuery = struct
-  let error_to_string = function
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InsufficientS3BucketPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientS3BucketPolicyException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidQueryStatementException _ -> "com.amazonaws.cloudtrail#InvalidQueryStatementException"
-    | `InvalidS3BucketNameException _ -> "com.amazonaws.cloudtrail#InvalidS3BucketNameException"
-    | `InvalidS3PrefixException _ -> "com.amazonaws.cloudtrail#InvalidS3PrefixException"
-    | `MaxConcurrentQueriesException _ -> "com.amazonaws.cloudtrail#MaxConcurrentQueriesException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `S3BucketDoesNotExistException _ -> "com.amazonaws.cloudtrail#S3BucketDoesNotExistException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidQueryStatementException of invalid_query_statement_exception
+    | `InvalidS3BucketNameException of invalid_s3_bucket_name_exception
+    | `InvalidS3PrefixException of invalid_s3_prefix_exception
+    | `MaxConcurrentQueriesException of max_concurrent_queries_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InsufficientS3BucketPolicyException" ->
-          `InsufficientS3BucketPolicyException
-            (Json_deserializers.insufficient_s3_bucket_policy_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidQueryStatementException" ->
-          `InvalidQueryStatementException
-            (Json_deserializers.invalid_query_statement_exception_of_yojson tree path)
-      | _, "InvalidS3BucketNameException" ->
-          `InvalidS3BucketNameException
-            (Json_deserializers.invalid_s3_bucket_name_exception_of_yojson tree path)
-      | _, "InvalidS3PrefixException" ->
-          `InvalidS3PrefixException
-            (Json_deserializers.invalid_s3_prefix_exception_of_yojson tree path)
-      | _, "MaxConcurrentQueriesException" ->
-          `MaxConcurrentQueriesException
-            (Json_deserializers.max_concurrent_queries_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "S3BucketDoesNotExistException" ->
-          `S3BucketDoesNotExistException
-            (Json_deserializers.s3_bucket_does_not_exist_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3687,66 +2687,29 @@ module StartQuery = struct
 end
 
 module StopEventDataStoreIngestion = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidEventDataStoreCategoryException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
-    | `InvalidEventDataStoreStatusException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreStatusException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidEventDataStoreStatusException of invalid_event_data_store_status_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreCategoryException" ->
-          `InvalidEventDataStoreCategoryException
-            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreStatusException" ->
-          `InvalidEventDataStoreStatusException
-            (Json_deserializers.invalid_event_data_store_status_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3765,31 +2728,21 @@ module StopEventDataStoreIngestion = struct
 end
 
 module StopImport = struct
-  let error_to_string = function
-    | `ImportNotFoundException _ -> "com.amazonaws.cloudtrail#ImportNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ImportNotFoundException of import_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ImportNotFoundException" ->
-          `ImportNotFoundException
-            (Json_deserializers.import_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3807,60 +2760,29 @@ module StopImport = struct
 end
 
 module StopLogging = struct
-  let error_to_string = function
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `ConflictException of conflict_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InvalidHomeRegionException" ->
-          `InvalidHomeRegionException
-            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3878,59 +2800,27 @@ module StopLogging = struct
 end
 
 module UpdateChannel = struct
-  let error_to_string = function
-    | `ChannelAlreadyExistsException _ -> "com.amazonaws.cloudtrail#ChannelAlreadyExistsException"
-    | `ChannelARNInvalidException _ -> "com.amazonaws.cloudtrail#ChannelARNInvalidException"
-    | `ChannelNotFoundException _ -> "com.amazonaws.cloudtrail#ChannelNotFoundException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InvalidEventDataStoreCategoryException _ ->
-        "com.amazonaws.cloudtrail#InvalidEventDataStoreCategoryException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ChannelAlreadyExistsException of channel_already_exists_exception
+    | `ChannelARNInvalidException of channel_arn_invalid_exception
+    | `ChannelNotFoundException of channel_not_found_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InvalidEventDataStoreCategoryException of invalid_event_data_store_category_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ChannelAlreadyExistsException" ->
-          `ChannelAlreadyExistsException
-            (Json_deserializers.channel_already_exists_exception_of_yojson tree path)
-      | _, "ChannelARNInvalidException" ->
-          `ChannelARNInvalidException
-            (Json_deserializers.channel_arn_invalid_exception_of_yojson tree path)
-      | _, "ChannelNotFoundException" ->
-          `ChannelNotFoundException
-            (Json_deserializers.channel_not_found_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InvalidEventDataStoreCategoryException" ->
-          `InvalidEventDataStoreCategoryException
-            (Json_deserializers.invalid_event_data_store_category_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3948,49 +2838,25 @@ module UpdateChannel = struct
 end
 
 module UpdateDashboard = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InvalidQueryStatementException _ -> "com.amazonaws.cloudtrail#InvalidQueryStatementException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudtrail#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.cloudtrail#ServiceQuotaExceededException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InvalidQueryStatementException of invalid_query_statement_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InvalidQueryStatementException" ->
-          `InvalidQueryStatementException
-            (Json_deserializers.invalid_query_statement_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4009,112 +2875,40 @@ module UpdateDashboard = struct
 end
 
 module UpdateEventDataStore = struct
-  let error_to_string = function
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `EventDataStoreAlreadyExistsException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreAlreadyExistsException"
-    | `EventDataStoreARNInvalidException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreARNInvalidException"
-    | `EventDataStoreHasOngoingImportException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreHasOngoingImportException"
-    | `EventDataStoreNotFoundException _ ->
-        "com.amazonaws.cloudtrail#EventDataStoreNotFoundException"
-    | `InactiveEventDataStoreException _ ->
-        "com.amazonaws.cloudtrail#InactiveEventDataStoreException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InvalidEventSelectorsException _ -> "com.amazonaws.cloudtrail#InvalidEventSelectorsException"
-    | `InvalidInsightSelectorsException _ ->
-        "com.amazonaws.cloudtrail#InvalidInsightSelectorsException"
-    | `InvalidKmsKeyIdException _ -> "com.amazonaws.cloudtrail#InvalidKmsKeyIdException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `KmsException _ -> "com.amazonaws.cloudtrail#KmsException"
-    | `KmsKeyNotFoundException _ -> "com.amazonaws.cloudtrail#KmsKeyNotFoundException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `ConflictException of conflict_exception
+    | `EventDataStoreAlreadyExistsException of event_data_store_already_exists_exception
+    | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+    | `EventDataStoreHasOngoingImportException of event_data_store_has_ongoing_import_exception
+    | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+    | `InactiveEventDataStoreException of inactive_event_data_store_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InvalidEventSelectorsException of invalid_event_selectors_exception
+    | `InvalidInsightSelectorsException of invalid_insight_selectors_exception
+    | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `KmsException of kms_exception
+    | `KmsKeyNotFoundException of kms_key_not_found_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `ThrottlingException of throttling_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EventDataStoreAlreadyExistsException" ->
-          `EventDataStoreAlreadyExistsException
-            (Json_deserializers.event_data_store_already_exists_exception_of_yojson tree path)
-      | _, "EventDataStoreARNInvalidException" ->
-          `EventDataStoreARNInvalidException
-            (Json_deserializers.event_data_store_arn_invalid_exception_of_yojson tree path)
-      | _, "EventDataStoreHasOngoingImportException" ->
-          `EventDataStoreHasOngoingImportException
-            (Json_deserializers.event_data_store_has_ongoing_import_exception_of_yojson tree path)
-      | _, "EventDataStoreNotFoundException" ->
-          `EventDataStoreNotFoundException
-            (Json_deserializers.event_data_store_not_found_exception_of_yojson tree path)
-      | _, "InactiveEventDataStoreException" ->
-          `InactiveEventDataStoreException
-            (Json_deserializers.inactive_event_data_store_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InvalidEventSelectorsException" ->
-          `InvalidEventSelectorsException
-            (Json_deserializers.invalid_event_selectors_exception_of_yojson tree path)
-      | _, "InvalidInsightSelectorsException" ->
-          `InvalidInsightSelectorsException
-            (Json_deserializers.invalid_insight_selectors_exception_of_yojson tree path)
-      | _, "InvalidKmsKeyIdException" ->
-          `InvalidKmsKeyIdException
-            (Json_deserializers.invalid_kms_key_id_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "KmsException" -> `KmsException (Json_deserializers.kms_exception_of_yojson tree path)
-      | _, "KmsKeyNotFoundException" ->
-          `KmsKeyNotFoundException
-            (Json_deserializers.kms_key_not_found_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4133,156 +2927,51 @@ module UpdateEventDataStore = struct
 end
 
 module UpdateTrail = struct
-  let error_to_string = function
-    | `CloudTrailAccessNotEnabledException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailAccessNotEnabledException"
-    | `CloudTrailARNInvalidException _ -> "com.amazonaws.cloudtrail#CloudTrailARNInvalidException"
-    | `CloudTrailInvalidClientTokenIdException _ ->
-        "com.amazonaws.cloudtrail#CloudTrailInvalidClientTokenIdException"
-    | `CloudWatchLogsDeliveryUnavailableException _ ->
-        "com.amazonaws.cloudtrail#CloudWatchLogsDeliveryUnavailableException"
-    | `ConflictException _ -> "com.amazonaws.cloudtrail#ConflictException"
-    | `InsufficientDependencyServiceAccessPermissionException _ ->
-        "com.amazonaws.cloudtrail#InsufficientDependencyServiceAccessPermissionException"
-    | `InsufficientEncryptionPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientEncryptionPolicyException"
-    | `InsufficientS3BucketPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientS3BucketPolicyException"
-    | `InsufficientSnsTopicPolicyException _ ->
-        "com.amazonaws.cloudtrail#InsufficientSnsTopicPolicyException"
-    | `InvalidCloudWatchLogsLogGroupArnException _ ->
-        "com.amazonaws.cloudtrail#InvalidCloudWatchLogsLogGroupArnException"
-    | `InvalidCloudWatchLogsRoleArnException _ ->
-        "com.amazonaws.cloudtrail#InvalidCloudWatchLogsRoleArnException"
-    | `InvalidEventSelectorsException _ -> "com.amazonaws.cloudtrail#InvalidEventSelectorsException"
-    | `InvalidHomeRegionException _ -> "com.amazonaws.cloudtrail#InvalidHomeRegionException"
-    | `InvalidKmsKeyIdException _ -> "com.amazonaws.cloudtrail#InvalidKmsKeyIdException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.cloudtrail#InvalidParameterCombinationException"
-    | `InvalidParameterException _ -> "com.amazonaws.cloudtrail#InvalidParameterException"
-    | `InvalidS3BucketNameException _ -> "com.amazonaws.cloudtrail#InvalidS3BucketNameException"
-    | `InvalidS3PrefixException _ -> "com.amazonaws.cloudtrail#InvalidS3PrefixException"
-    | `InvalidSnsTopicNameException _ -> "com.amazonaws.cloudtrail#InvalidSnsTopicNameException"
-    | `InvalidTrailNameException _ -> "com.amazonaws.cloudtrail#InvalidTrailNameException"
-    | `KmsException _ -> "com.amazonaws.cloudtrail#KmsException"
-    | `KmsKeyDisabledException _ -> "com.amazonaws.cloudtrail#KmsKeyDisabledException"
-    | `KmsKeyNotFoundException _ -> "com.amazonaws.cloudtrail#KmsKeyNotFoundException"
-    | `NoManagementAccountSLRExistsException _ ->
-        "com.amazonaws.cloudtrail#NoManagementAccountSLRExistsException"
-    | `NotOrganizationMasterAccountException _ ->
-        "com.amazonaws.cloudtrail#NotOrganizationMasterAccountException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.cloudtrail#OperationNotPermittedException"
-    | `OrganizationNotInAllFeaturesModeException _ ->
-        "com.amazonaws.cloudtrail#OrganizationNotInAllFeaturesModeException"
-    | `OrganizationsNotInUseException _ -> "com.amazonaws.cloudtrail#OrganizationsNotInUseException"
-    | `S3BucketDoesNotExistException _ -> "com.amazonaws.cloudtrail#S3BucketDoesNotExistException"
-    | `ThrottlingException _ -> "com.amazonaws.cloudtrail#ThrottlingException"
-    | `TrailNotFoundException _ -> "com.amazonaws.cloudtrail#TrailNotFoundException"
-    | `TrailNotProvidedException _ -> "com.amazonaws.cloudtrail#TrailNotProvidedException"
-    | `UnsupportedOperationException _ -> "com.amazonaws.cloudtrail#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudTrailAccessNotEnabledException of cloud_trail_access_not_enabled_exception
+    | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+    | `CloudTrailInvalidClientTokenIdException of cloud_trail_invalid_client_token_id_exception
+    | `CloudWatchLogsDeliveryUnavailableException of cloud_watch_logs_delivery_unavailable_exception
+    | `ConflictException of conflict_exception
+    | `InsufficientDependencyServiceAccessPermissionException of
+      insufficient_dependency_service_access_permission_exception
+    | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+    | `InsufficientS3BucketPolicyException of insufficient_s3_bucket_policy_exception
+    | `InsufficientSnsTopicPolicyException of insufficient_sns_topic_policy_exception
+    | `InvalidCloudWatchLogsLogGroupArnException of invalid_cloud_watch_logs_log_group_arn_exception
+    | `InvalidCloudWatchLogsRoleArnException of invalid_cloud_watch_logs_role_arn_exception
+    | `InvalidEventSelectorsException of invalid_event_selectors_exception
+    | `InvalidHomeRegionException of invalid_home_region_exception
+    | `InvalidKmsKeyIdException of invalid_kms_key_id_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidS3BucketNameException of invalid_s3_bucket_name_exception
+    | `InvalidS3PrefixException of invalid_s3_prefix_exception
+    | `InvalidSnsTopicNameException of invalid_sns_topic_name_exception
+    | `InvalidTrailNameException of invalid_trail_name_exception
+    | `KmsException of kms_exception
+    | `KmsKeyDisabledException of kms_key_disabled_exception
+    | `KmsKeyNotFoundException of kms_key_not_found_exception
+    | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+    | `NotOrganizationMasterAccountException of not_organization_master_account_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `OrganizationsNotInUseException of organizations_not_in_use_exception
+    | `S3BucketDoesNotExistException of s3_bucket_does_not_exist_exception
+    | `ThrottlingException of throttling_exception
+    | `TrailNotFoundException of trail_not_found_exception
+    | `TrailNotProvidedException of trail_not_provided_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudTrailAccessNotEnabledException" ->
-          `CloudTrailAccessNotEnabledException
-            (Json_deserializers.cloud_trail_access_not_enabled_exception_of_yojson tree path)
-      | _, "CloudTrailARNInvalidException" ->
-          `CloudTrailARNInvalidException
-            (Json_deserializers.cloud_trail_arn_invalid_exception_of_yojson tree path)
-      | _, "CloudTrailInvalidClientTokenIdException" ->
-          `CloudTrailInvalidClientTokenIdException
-            (Json_deserializers.cloud_trail_invalid_client_token_id_exception_of_yojson tree path)
-      | _, "CloudWatchLogsDeliveryUnavailableException" ->
-          `CloudWatchLogsDeliveryUnavailableException
-            (Json_deserializers.cloud_watch_logs_delivery_unavailable_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InsufficientDependencyServiceAccessPermissionException" ->
-          `InsufficientDependencyServiceAccessPermissionException
-            (Json_deserializers
-             .insufficient_dependency_service_access_permission_exception_of_yojson tree path)
-      | _, "InsufficientEncryptionPolicyException" ->
-          `InsufficientEncryptionPolicyException
-            (Json_deserializers.insufficient_encryption_policy_exception_of_yojson tree path)
-      | _, "InsufficientS3BucketPolicyException" ->
-          `InsufficientS3BucketPolicyException
-            (Json_deserializers.insufficient_s3_bucket_policy_exception_of_yojson tree path)
-      | _, "InsufficientSnsTopicPolicyException" ->
-          `InsufficientSnsTopicPolicyException
-            (Json_deserializers.insufficient_sns_topic_policy_exception_of_yojson tree path)
-      | _, "InvalidCloudWatchLogsLogGroupArnException" ->
-          `InvalidCloudWatchLogsLogGroupArnException
-            (Json_deserializers.invalid_cloud_watch_logs_log_group_arn_exception_of_yojson tree path)
-      | _, "InvalidCloudWatchLogsRoleArnException" ->
-          `InvalidCloudWatchLogsRoleArnException
-            (Json_deserializers.invalid_cloud_watch_logs_role_arn_exception_of_yojson tree path)
-      | _, "InvalidEventSelectorsException" ->
-          `InvalidEventSelectorsException
-            (Json_deserializers.invalid_event_selectors_exception_of_yojson tree path)
-      | _, "InvalidHomeRegionException" ->
-          `InvalidHomeRegionException
-            (Json_deserializers.invalid_home_region_exception_of_yojson tree path)
-      | _, "InvalidKmsKeyIdException" ->
-          `InvalidKmsKeyIdException
-            (Json_deserializers.invalid_kms_key_id_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidS3BucketNameException" ->
-          `InvalidS3BucketNameException
-            (Json_deserializers.invalid_s3_bucket_name_exception_of_yojson tree path)
-      | _, "InvalidS3PrefixException" ->
-          `InvalidS3PrefixException
-            (Json_deserializers.invalid_s3_prefix_exception_of_yojson tree path)
-      | _, "InvalidSnsTopicNameException" ->
-          `InvalidSnsTopicNameException
-            (Json_deserializers.invalid_sns_topic_name_exception_of_yojson tree path)
-      | _, "InvalidTrailNameException" ->
-          `InvalidTrailNameException
-            (Json_deserializers.invalid_trail_name_exception_of_yojson tree path)
-      | _, "KmsException" -> `KmsException (Json_deserializers.kms_exception_of_yojson tree path)
-      | _, "KmsKeyDisabledException" ->
-          `KmsKeyDisabledException
-            (Json_deserializers.kms_key_disabled_exception_of_yojson tree path)
-      | _, "KmsKeyNotFoundException" ->
-          `KmsKeyNotFoundException
-            (Json_deserializers.kms_key_not_found_exception_of_yojson tree path)
-      | _, "NoManagementAccountSLRExistsException" ->
-          `NoManagementAccountSLRExistsException
-            (Json_deserializers.no_management_account_slr_exists_exception_of_yojson tree path)
-      | _, "NotOrganizationMasterAccountException" ->
-          `NotOrganizationMasterAccountException
-            (Json_deserializers.not_organization_master_account_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "OrganizationNotInAllFeaturesModeException" ->
-          `OrganizationNotInAllFeaturesModeException
-            (Json_deserializers.organization_not_in_all_features_mode_exception_of_yojson tree path)
-      | _, "OrganizationsNotInUseException" ->
-          `OrganizationsNotInUseException
-            (Json_deserializers.organizations_not_in_use_exception_of_yojson tree path)
-      | _, "S3BucketDoesNotExistException" ->
-          `S3BucketDoesNotExistException
-            (Json_deserializers.s3_bucket_does_not_exist_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "TrailNotFoundException" ->
-          `TrailNotFoundException (Json_deserializers.trail_not_found_exception_of_yojson tree path)
-      | _, "TrailNotProvidedException" ->
-          `TrailNotProvidedException
-            (Json_deserializers.trail_not_provided_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

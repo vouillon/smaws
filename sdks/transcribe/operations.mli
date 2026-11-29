@@ -1,46 +1,48 @@
 open Types
 
-module CreateCallAnalyticsCategory : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateCallAnalyticsCategory : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BadRequestException of bad_request_exception
+    | `ConflictException of conflict_exception
+    | `InternalFailureException of internal_failure_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_call_analytics_category_request,
       create_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_call_analytics_category_request ->
-    ( create_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_call_analytics_category_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_call_analytics_category_request ->
     ( create_call_analytics_category_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -65,46 +67,33 @@ end
    categories for real-time transcriptions}."]
 
 module CreateLanguageModel : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_language_model_request,
       create_language_model_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_language_model_request ->
-    ( create_language_model_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_language_model_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_language_model_request ->
     ( create_language_model_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -116,46 +105,33 @@ end
    be an Amazon S3 URI)} {- The language of your model} {- A unique name for your model}}"]
 
 module CreateMedicalVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_medical_vocabulary_request,
       create_medical_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_medical_vocabulary_request ->
-    ( create_medical_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_medical_vocabulary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_medical_vocabulary_request ->
     ( create_medical_vocabulary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -173,46 +149,30 @@ end
    https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html }Custom vocabularies}."]
 
 module CreateVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_vocabulary_request,
-      create_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_vocabulary_request, create_vocabulary_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_vocabulary_request ->
-    ( create_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_vocabulary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_vocabulary_request ->
     ( create_vocabulary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -229,46 +189,33 @@ end
    https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html }Custom vocabularies}."]
 
 module CreateVocabularyFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_vocabulary_filter_request,
       create_vocabulary_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_vocabulary_filter_request ->
-    ( create_vocabulary_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_vocabulary_filter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_vocabulary_filter_request ->
     ( create_vocabulary_filter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -284,46 +231,33 @@ end
    filtering}."]
 
 module DeleteCallAnalyticsCategory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_call_analytics_category_request,
       delete_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_call_analytics_category_request ->
-    ( delete_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (delete_call_analytics_category_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_call_analytics_category_request ->
     ( delete_call_analytics_category_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -332,42 +266,32 @@ end
    Category names are case sensitive."]
 
 module DeleteCallAnalyticsJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_call_analytics_job_request,
       delete_call_analytics_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_call_analytics_job_request ->
-    ( delete_call_analytics_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (delete_call_analytics_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_call_analytics_job_request ->
     ( delete_call_analytics_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -376,42 +300,32 @@ end
    are case sensitive."]
 
 module DeleteLanguageModel : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_language_model_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_language_model_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_language_model_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -420,42 +334,32 @@ end
    language model names are case sensitive."]
 
 module DeleteMedicalScribeJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_medical_scribe_job_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_medical_scribe_job_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_medical_scribe_job_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -464,42 +368,32 @@ end
    are case sensitive."]
 
 module DeleteMedicalTranscriptionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_medical_transcription_job_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_medical_transcription_job_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_medical_transcription_job_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -509,46 +403,33 @@ end
    names are case sensitive."]
 
 module DeleteMedicalVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_medical_vocabulary_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_medical_vocabulary_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_medical_vocabulary_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -558,42 +439,32 @@ end
    case sensitive."]
 
 module DeleteTranscriptionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_transcription_job_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_transcription_job_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_transcription_job_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -602,46 +473,30 @@ end
    are case sensitive."]
 
 module DeleteVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_vocabulary_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_vocabulary_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_vocabulary_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_vocabulary_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -650,46 +505,33 @@ end
    vocabulary names are case sensitive."]
 
 module DeleteVocabularyFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_vocabulary_filter_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_vocabulary_filter_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_vocabulary_filter_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -699,46 +541,33 @@ end
    names are case sensitive."]
 
 module DescribeLanguageModel : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_language_model_request,
       describe_language_model_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_language_model_request ->
-    ( describe_language_model_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (describe_language_model_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_language_model_request ->
     ( describe_language_model_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -750,46 +579,33 @@ end
    use {!module-DescribeLanguageModel} to help identify the reason for this failure."]
 
 module GetCallAnalyticsCategory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_call_analytics_category_request,
       get_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_call_analytics_category_request ->
-    ( get_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_call_analytics_category_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_call_analytics_category_request ->
     ( get_call_analytics_category_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -797,46 +613,33 @@ end
   \ To get a list of your Call Analytics categories, use the operation."]
 
 module GetCallAnalyticsJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_call_analytics_job_request,
       get_call_analytics_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_call_analytics_job_request ->
-    ( get_call_analytics_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_call_analytics_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_call_analytics_job_request ->
     ( get_call_analytics_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -852,46 +655,33 @@ end
   \ To get a list of your Call Analytics jobs, use the operation."]
 
 module GetMedicalScribeJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_medical_scribe_job_request,
       get_medical_scribe_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_medical_scribe_job_request ->
-    ( get_medical_scribe_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_medical_scribe_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_medical_scribe_job_request ->
     ( get_medical_scribe_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -904,46 +694,33 @@ end
   \ To get a list of your Medical Scribe jobs, use the operation."]
 
 module GetMedicalTranscriptionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_medical_transcription_job_request,
       get_medical_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_medical_transcription_job_request ->
-    ( get_medical_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_medical_transcription_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_medical_transcription_job_request ->
     ( get_medical_transcription_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -956,46 +733,33 @@ end
   \ To get a list of your medical transcription jobs, use the operation."]
 
 module GetMedicalVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_medical_vocabulary_request,
       get_medical_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_medical_vocabulary_request ->
-    ( get_medical_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_medical_vocabulary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_medical_vocabulary_request ->
     ( get_medical_vocabulary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1008,46 +772,33 @@ end
   \ To get a list of your custom medical vocabularies, use the operation."]
 
 module GetTranscriptionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_transcription_job_request,
       get_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_transcription_job_request ->
-    ( get_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_transcription_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_transcription_job_request ->
     ( get_transcription_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1062,47 +813,29 @@ end
   \ To get a list of your transcription jobs, use the operation."]
 
 module GetVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_vocabulary_request,
-      get_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_vocabulary_request, get_vocabulary_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_vocabulary_request ->
-    ( get_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_vocabulary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_vocabulary_request ->
-    ( get_vocabulary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_vocabulary_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Provides information about the specified custom vocabulary.\n\n\
@@ -1114,46 +847,33 @@ end
   \ To get a list of your custom vocabularies, use the operation."]
 
 module GetVocabularyFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_vocabulary_filter_request,
       get_vocabulary_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_vocabulary_filter_request ->
-    ( get_vocabulary_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (get_vocabulary_filter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_vocabulary_filter_request ->
     ( get_vocabulary_filter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1161,51 +881,38 @@ end
   \ To get a list of your custom vocabulary filters, use the operation."]
 
 module ListCallAnalyticsCategories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_call_analytics_categories_request,
       list_call_analytics_categories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_call_analytics_categories_request ->
-    ( list_call_analytics_categories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_call_analytics_categories_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_call_analytics_categories_request ->
     ( list_call_analytics_categories_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_call_analytics_categories_request,
       list_call_analytics_categories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1213,13 +920,7 @@ module ListCallAnalyticsCategories : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_call_analytics_categories_request ->
-    ( list_call_analytics_categories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_call_analytics_categories_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1229,51 +930,38 @@ end
   \ To get detailed information about a specific Call Analytics category, use the operation."]
 
 module ListCallAnalyticsJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_call_analytics_jobs_request,
       list_call_analytics_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_call_analytics_jobs_request ->
-    ( list_call_analytics_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_call_analytics_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_call_analytics_jobs_request ->
     ( list_call_analytics_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_call_analytics_jobs_request,
       list_call_analytics_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1281,13 +969,7 @@ module ListCallAnalyticsJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_call_analytics_jobs_request ->
-    ( list_call_analytics_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_call_analytics_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1298,65 +980,40 @@ end
   \ To get detailed information about a specific Call Analytics job, use the operation."]
 
 module ListLanguageModels : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_language_models_request,
-      list_language_models_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (list_language_models_request, list_language_models_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_language_models_request ->
-    ( list_language_models_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_language_models_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_language_models_request ->
     ( list_language_models_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_language_models_request,
-      list_language_models_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_language_models_request, list_language_models_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_language_models_request ->
-    ( list_language_models_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_language_models_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1367,51 +1024,38 @@ end
   \ To get detailed information about a specific custom language model, use the operation."]
 
 module ListMedicalScribeJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_medical_scribe_jobs_request,
       list_medical_scribe_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_medical_scribe_jobs_request ->
-    ( list_medical_scribe_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_medical_scribe_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_medical_scribe_jobs_request ->
     ( list_medical_scribe_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_medical_scribe_jobs_request,
       list_medical_scribe_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1419,13 +1063,7 @@ module ListMedicalScribeJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_medical_scribe_jobs_request ->
-    ( list_medical_scribe_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_medical_scribe_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1436,51 +1074,38 @@ end
   \ To get detailed information about a specific Medical Scribe job, use the operation."]
 
 module ListMedicalTranscriptionJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_medical_transcription_jobs_request,
       list_medical_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_medical_transcription_jobs_request ->
-    ( list_medical_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_medical_transcription_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_medical_transcription_jobs_request ->
     ( list_medical_transcription_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_medical_transcription_jobs_request,
       list_medical_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1488,13 +1113,7 @@ module ListMedicalTranscriptionJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_medical_transcription_jobs_request ->
-    ( list_medical_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_medical_transcription_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1505,51 +1124,38 @@ end
   \ To get detailed information about a specific medical transcription job, use the operation."]
 
 module ListMedicalVocabularies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_medical_vocabularies_request,
       list_medical_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_medical_vocabularies_request ->
-    ( list_medical_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_medical_vocabularies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_medical_vocabularies_request ->
     ( list_medical_vocabularies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_medical_vocabularies_request,
       list_medical_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1557,13 +1163,7 @@ module ListMedicalVocabularies : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_medical_vocabularies_request ->
-    ( list_medical_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_medical_vocabularies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1574,46 +1174,33 @@ end
   \ To get detailed information about a specific custom medical vocabulary, use the operation."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1622,51 +1209,38 @@ end
    https://docs.aws.amazon.com/transcribe/latest/dg/tagging.html }Tagging resources}."]
 
 module ListTranscriptionJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_transcription_jobs_request,
       list_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_transcription_jobs_request ->
-    ( list_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_transcription_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_transcription_jobs_request ->
     ( list_transcription_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_transcription_jobs_request,
       list_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1674,13 +1248,7 @@ module ListTranscriptionJobs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_transcription_jobs_request ->
-    ( list_transcription_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_transcription_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1691,65 +1259,40 @@ end
   \ To get detailed information about a specific transcription job, use the operation."]
 
 module ListVocabularies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_vocabularies_request,
-      list_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (list_vocabularies_request, list_vocabularies_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_vocabularies_request ->
-    ( list_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_vocabularies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_vocabularies_request ->
     ( list_vocabularies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_vocabularies_request,
-      list_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_vocabularies_request, list_vocabularies_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_vocabularies_request ->
-    ( list_vocabularies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_vocabularies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1760,51 +1303,38 @@ end
   \ To get detailed information about a specific custom vocabulary, use the operation."]
 
 module ListVocabularyFilters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_vocabulary_filters_request,
       list_vocabulary_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_vocabulary_filters_request ->
-    ( list_vocabulary_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (list_vocabulary_filters_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_vocabulary_filters_request ->
     ( list_vocabulary_filters_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_vocabulary_filters_request,
       list_vocabulary_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1812,13 +1342,7 @@ module ListVocabularyFilters : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_vocabulary_filters_request ->
-    ( list_vocabulary_filters_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
-    Seq.t
+    (list_vocabulary_filters_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1829,46 +1353,33 @@ end
   \ To get detailed information about a specific custom vocabulary filter, use the operation."]
 
 module StartCallAnalyticsJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_call_analytics_job_request,
       start_call_analytics_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_call_analytics_job_request ->
-    ( start_call_analytics_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (start_call_analytics_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_call_analytics_job_request ->
     ( start_call_analytics_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1909,46 +1420,33 @@ end
    in the [RedactedMediaFileUri] field of your response."]
 
 module StartMedicalScribeJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_medical_scribe_job_request,
       start_medical_scribe_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_medical_scribe_job_request ->
-    ( start_medical_scribe_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (start_medical_scribe_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_medical_scribe_job_request ->
     ( start_medical_scribe_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1986,46 +1484,33 @@ end
    to true.}}"]
 
 module StartMedicalTranscriptionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_medical_transcription_job_request,
       start_medical_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_medical_transcription_job_request ->
-    ( start_medical_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (start_medical_transcription_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_medical_transcription_job_request ->
     ( start_medical_transcription_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2060,46 +1545,33 @@ end
    conversation or a dictation.}}"]
 
 module StartTranscriptionJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_transcription_job_request,
       start_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_transcription_job_request ->
-    ( start_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (start_transcription_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_transcription_job_request ->
     ( start_transcription_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2130,51 +1602,29 @@ end
    Transcribe identify the languages for you.}}"]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds one or more custom tags, each in the form of a key:value pair, to the specified resource.\n\n\
@@ -2182,51 +1632,30 @@ end
    https://docs.aws.amazon.com/transcribe/latest/dg/tagging.html }Tagging resources}."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes the specified tags from the specified Amazon Transcribe resource.\n\n\
@@ -2235,50 +1664,34 @@ end
    {!Types.type-untag_resource_request.tag_keys}."]
 
 module UpdateCallAnalyticsCategory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_call_analytics_category_request,
       update_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_call_analytics_category_request ->
-    ( update_call_analytics_category_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (update_call_analytics_category_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_call_analytics_category_request ->
     ( update_call_analytics_category_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2288,50 +1701,34 @@ end
   \ To create a new category, see ."]
 
 module UpdateMedicalVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_medical_vocabulary_request,
       update_medical_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_medical_vocabulary_request ->
-    ( update_medical_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (update_medical_vocabulary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_medical_vocabulary_request ->
     ( update_medical_vocabulary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2340,50 +1737,31 @@ end
    vocabulary."]
 
 module UpdateVocabulary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `ConflictException of conflict_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_vocabulary_request,
-      update_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_vocabulary_request, update_vocabulary_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_vocabulary_request ->
-    ( update_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (update_vocabulary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_vocabulary_request ->
     ( update_vocabulary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `ConflictException of conflict_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2392,46 +1770,33 @@ end
    vocabulary."]
 
 module UpdateVocabularyFilter : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BadRequestException of bad_request_exception
     | `InternalFailureException of internal_failure_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `NotFoundException of not_found_exception ] ->
-    string
+    | `NotFoundException of not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_vocabulary_filter_request,
       update_vocabulary_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_vocabulary_filter_request ->
-    ( update_vocabulary_filter_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    result
+    (update_vocabulary_filter_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_vocabulary_filter_request ->
     ( update_vocabulary_filter_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2443,11 +1808,7 @@ module Waiters : sig
   val language_model_completed :
     ( describe_language_model_request,
       describe_language_model_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> DescribeLanguageModel.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_language_model_completed :
@@ -2455,14 +1816,7 @@ module Waiters : sig
     max_wait:float ->
     describe_language_model_request ->
     ( ( describe_language_model_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `BadRequestException of bad_request_exception
-         | `InternalFailureException of internal_failure_exception
-         | `LimitExceededException of limit_exceeded_exception
-         | `NotFoundException of not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeLanguageModel.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_language_model_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2473,11 +1827,7 @@ module Waiters : sig
   val call_analytics_job_completed :
     ( get_call_analytics_job_request,
       get_call_analytics_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> GetCallAnalyticsJob.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_call_analytics_job_completed :
@@ -2485,14 +1835,7 @@ module Waiters : sig
     max_wait:float ->
     get_call_analytics_job_request ->
     ( ( get_call_analytics_job_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `BadRequestException of bad_request_exception
-         | `InternalFailureException of internal_failure_exception
-         | `LimitExceededException of limit_exceeded_exception
-         | `NotFoundException of not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetCallAnalyticsJob.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_call_analytics_job_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2503,11 +1846,7 @@ module Waiters : sig
   val medical_scribe_job_completed :
     ( get_medical_scribe_job_request,
       get_medical_scribe_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> GetMedicalScribeJob.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_medical_scribe_job_completed :
@@ -2515,14 +1854,7 @@ module Waiters : sig
     max_wait:float ->
     get_medical_scribe_job_request ->
     ( ( get_medical_scribe_job_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `BadRequestException of bad_request_exception
-         | `InternalFailureException of internal_failure_exception
-         | `LimitExceededException of limit_exceeded_exception
-         | `NotFoundException of not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetMedicalScribeJob.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_medical_scribe_job_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2533,11 +1865,7 @@ module Waiters : sig
   val medical_transcription_job_completed :
     ( get_medical_transcription_job_request,
       get_medical_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> GetMedicalTranscriptionJob.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_medical_transcription_job_completed :
@@ -2545,14 +1873,7 @@ module Waiters : sig
     max_wait:float ->
     get_medical_transcription_job_request ->
     ( ( get_medical_transcription_job_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `BadRequestException of bad_request_exception
-         | `InternalFailureException of internal_failure_exception
-         | `LimitExceededException of limit_exceeded_exception
-         | `NotFoundException of not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetMedicalTranscriptionJob.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_medical_transcription_job_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2563,11 +1884,7 @@ module Waiters : sig
   val medical_vocabulary_ready :
     ( get_medical_vocabulary_request,
       get_medical_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> GetMedicalVocabulary.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_medical_vocabulary_ready :
@@ -2575,14 +1892,7 @@ module Waiters : sig
     max_wait:float ->
     get_medical_vocabulary_request ->
     ( ( get_medical_vocabulary_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `BadRequestException of bad_request_exception
-         | `InternalFailureException of internal_failure_exception
-         | `LimitExceededException of limit_exceeded_exception
-         | `NotFoundException of not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetMedicalVocabulary.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_medical_vocabulary_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2593,11 +1903,7 @@ module Waiters : sig
   val transcription_job_completed :
     ( get_transcription_job_request,
       get_transcription_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
+      [> GetTranscriptionJob.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_transcription_job_completed :
@@ -2605,14 +1911,7 @@ module Waiters : sig
     max_wait:float ->
     get_transcription_job_request ->
     ( ( get_transcription_job_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `BadRequestException of bad_request_exception
-         | `InternalFailureException of internal_failure_exception
-         | `LimitExceededException of limit_exceeded_exception
-         | `NotFoundException of not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetTranscriptionJob.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_transcription_job_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2621,28 +1920,14 @@ module Waiters : sig
      10 s and 120 s in between."]
 
   val vocabulary_ready :
-    ( get_vocabulary_request,
-      get_vocabulary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BadRequestException of bad_request_exception
-      | `InternalFailureException of internal_failure_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception ] )
-    Smaws_Lib.Waiter.t
+    (get_vocabulary_request, get_vocabulary_response, [> GetVocabulary.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_vocabulary_ready :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     get_vocabulary_request ->
     ( ( get_vocabulary_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsJson.error
-         | `BadRequestException of bad_request_exception
-         | `InternalFailureException of internal_failure_exception
-         | `LimitExceededException of limit_exceeded_exception
-         | `NotFoundException of not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetVocabulary.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_vocabulary_response, 'error) Smaws_Lib.Waiter.failure )
     result

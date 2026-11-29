@@ -1,42 +1,101 @@
 open Types
 
-module AddListenerCertificates : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CertificateNotFoundException of certificate_not_found_exception
     | `ListenerNotFoundException of listener_not_found_exception
-    | `TooManyCertificatesException of too_many_certificates_exception ] ->
-    string
+    | `TooManyCertificatesException of too_many_certificates_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+    | `RuleNotFoundException of rule_not_found_exception
+    | `TargetGroupNotFoundException of target_group_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `TrustStoreNotFoundException of trust_store_not_found_exception
+    | `InvalidRevocationContentException of invalid_revocation_content_exception
+    | `RevocationContentNotFoundException of revocation_content_not_found_exception
+    | `TooManyTrustStoreRevocationEntriesException of
+      too_many_trust_store_revocation_entries_exception
+    | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
+    | `DuplicateListenerException of duplicate_listener_exception
+    | `IncompatibleProtocolsException of incompatible_protocols_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
+    | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
+    | `TargetGroupAssociationLimitException of target_group_association_limit_exception
+    | `TooManyActionsException of too_many_actions_exception
+    | `TooManyListenersException of too_many_listeners_exception
+    | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
+    | `TooManyTargetsException of too_many_targets_exception
+    | `TooManyUniqueTargetGroupsPerLoadBalancerException of
+      too_many_unique_target_groups_per_load_balancer_exception
+    | `TrustStoreNotReadyException of trust_store_not_ready_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception
+    | `AllocationIdNotFoundException of allocation_id_not_found_exception
+    | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
+    | `DuplicateLoadBalancerNameException of duplicate_load_balancer_name_exception
+    | `InvalidSchemeException of invalid_scheme_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `SubnetNotFoundException of subnet_not_found_exception
+    | `TooManyLoadBalancersException of too_many_load_balancers_exception
+    | `PriorityInUseException of priority_in_use_exception
+    | `TooManyRulesException of too_many_rules_exception
+    | `TooManyTargetGroupsException of too_many_target_groups_exception
+    | `DuplicateTargetGroupNameException of duplicate_target_group_name_exception
+    | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
+    | `DuplicateTrustStoreNameException of duplicate_trust_store_name_exception
+    | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
+    | `TooManyTrustStoresException of too_many_trust_stores_exception
+    | `DeleteAssociationSameAccountException of delete_association_same_account_exception
+    | `TrustStoreAssociationNotFoundException of trust_store_association_not_found_exception
+    | `TrustStoreInUseException of trust_store_in_use_exception
+    | `InvalidTargetException of invalid_target_exception
+    | `HealthUnavailableException of health_unavailable_exception
+    | `RevocationIdNotFoundException of revocation_id_not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `CapacityDecreaseRequestsLimitExceededException of
+      capacity_decrease_requests_limit_exceeded_exception
+    | `CapacityReservationPendingException of capacity_reservation_pending_exception
+    | `CapacityUnitsLimitExceededException of capacity_units_limit_exceeded_exception
+    | `InsufficientCapacityException of insufficient_capacity_exception
+    | `PriorRequestNotCompleteException of prior_request_not_complete_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AddListenerCertificates : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `TooManyCertificatesException of too_many_certificates_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_listener_certificates_input,
       add_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `TooManyCertificatesException of too_many_certificates_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_listener_certificates_input ->
-    ( add_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `TooManyCertificatesException of too_many_certificates_exception ] )
-    result
+    (add_listener_certificates_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_listener_certificates_input ->
     ( add_listener_certificates_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `TooManyCertificatesException of too_many_certificates_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -51,7 +110,7 @@ end
    }Server certificates} in the {i Network Load Balancers Guide}."]
 
 module AddTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `ListenerNotFoundException of listener_not_found_exception
@@ -59,51 +118,21 @@ module AddTags : sig
     | `RuleNotFoundException of rule_not_found_exception
     | `TargetGroupNotFoundException of target_group_not_found_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( add_tags_input,
-      add_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (add_tags_input, add_tags_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    add_tags_input ->
-    ( add_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> add_tags_input -> (add_tags_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_tags_input ->
-    ( add_tags_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (add_tags_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds the specified tags to the specified Elastic Load Balancing resource. You can tag your \
@@ -113,56 +142,40 @@ end
    same key, {!module-AddTags} updates its value."]
 
 module AddTrustStoreRevocations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidRevocationContentException of invalid_revocation_content_exception
     | `RevocationContentNotFoundException of revocation_content_not_found_exception
     | `TooManyTrustStoreRevocationEntriesException of
       too_many_trust_store_revocation_entries_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_trust_store_revocations_input,
       add_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidRevocationContentException of invalid_revocation_content_exception
-      | `RevocationContentNotFoundException of revocation_content_not_found_exception
-      | `TooManyTrustStoreRevocationEntriesException of
-        too_many_trust_store_revocation_entries_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_trust_store_revocations_input ->
-    ( add_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidRevocationContentException of invalid_revocation_content_exception
-      | `RevocationContentNotFoundException of revocation_content_not_found_exception
-      | `TooManyTrustStoreRevocationEntriesException of
-        too_many_trust_store_revocation_entries_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (add_trust_store_revocations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_trust_store_revocations_input ->
     ( add_trust_store_revocations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidRevocationContentException of invalid_revocation_content_exception
-      | `RevocationContentNotFoundException of revocation_content_not_found_exception
-      | `TooManyTrustStoreRevocationEntriesException of
-        too_many_trust_store_revocation_entries_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Adds the specified revocation file to the specified trust store."]
 
 module CreateListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
     | `CertificateNotFoundException of certificate_not_found_exception
@@ -184,93 +197,23 @@ module CreateListener : sig
       too_many_unique_target_groups_per_load_balancer_exception
     | `TrustStoreNotFoundException of trust_store_not_found_exception
     | `TrustStoreNotReadyException of trust_store_not_ready_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_listener_input,
-      create_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyCertificatesException of too_many_certificates_exception
-      | `TooManyListenersException of too_many_listeners_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception
-      | `TrustStoreNotReadyException of trust_store_not_ready_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_listener_input, create_listener_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_listener_input ->
-    ( create_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyCertificatesException of too_many_certificates_exception
-      | `TooManyListenersException of too_many_listeners_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception
-      | `TrustStoreNotReadyException of trust_store_not_ready_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    (create_listener_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_listener_input ->
-    ( create_listener_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyCertificatesException of too_many_certificates_exception
-      | `TooManyListenersException of too_many_listeners_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception
-      | `TrustStoreNotReadyException of trust_store_not_ready_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_listener_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a listener for the specified Application Load Balancer, Network Load Balancer, or \
@@ -288,7 +231,7 @@ end
    to create multiple listeners with the same settings, each call succeeds."]
 
 module CreateLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AllocationIdNotFoundException of allocation_id_not_found_exception
     | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
@@ -302,68 +245,25 @@ module CreateLoadBalancer : sig
     | `ResourceInUseException of resource_in_use_exception
     | `SubnetNotFoundException of subnet_not_found_exception
     | `TooManyLoadBalancersException of too_many_load_balancers_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_load_balancer_input,
-      create_load_balancer_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AllocationIdNotFoundException of allocation_id_not_found_exception
-      | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
-      | `DuplicateLoadBalancerNameException of duplicate_load_balancer_name_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSchemeException of invalid_scheme_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `SubnetNotFoundException of subnet_not_found_exception
-      | `TooManyLoadBalancersException of too_many_load_balancers_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+    (create_load_balancer_input, create_load_balancer_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_input ->
-    ( create_load_balancer_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AllocationIdNotFoundException of allocation_id_not_found_exception
-      | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
-      | `DuplicateLoadBalancerNameException of duplicate_load_balancer_name_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSchemeException of invalid_scheme_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `SubnetNotFoundException of subnet_not_found_exception
-      | `TooManyLoadBalancersException of too_many_load_balancers_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (create_load_balancer_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_input ->
     ( create_load_balancer_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AllocationIdNotFoundException of allocation_id_not_found_exception
-      | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
-      | `DuplicateLoadBalancerNameException of duplicate_load_balancer_name_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSchemeException of invalid_scheme_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `SubnetNotFoundException of subnet_not_found_exception
-      | `TooManyLoadBalancersException of too_many_load_balancers_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -381,7 +281,7 @@ end
    to create multiple load balancers with the same settings, each call succeeds."]
 
 module CreateRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `IncompatibleProtocolsException of incompatible_protocols_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
@@ -398,78 +298,21 @@ module CreateRule : sig
     | `TooManyTargetsException of too_many_targets_exception
     | `TooManyUniqueTargetGroupsPerLoadBalancerException of
       too_many_unique_target_groups_per_load_balancer_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_rule_input,
-      create_rule_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `PriorityInUseException of priority_in_use_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyRulesException of too_many_rules_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetGroupsException of too_many_target_groups_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_rule_input, create_rule_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_rule_input ->
-    ( create_rule_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `PriorityInUseException of priority_in_use_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyRulesException of too_many_rules_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetGroupsException of too_many_target_groups_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> create_rule_input -> (create_rule_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_rule_input ->
-    ( create_rule_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `PriorityInUseException of priority_in_use_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyRulesException of too_many_rules_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetGroupsException of too_many_target_groups_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_rule_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a rule for the specified listener. The listener must be associated with an Application \
@@ -483,46 +326,30 @@ end
    }Listener rules} in the {i Application Load Balancers Guide}."]
 
 module CreateTargetGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DuplicateTargetGroupNameException of duplicate_target_group_name_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `TooManyTargetGroupsException of too_many_target_groups_exception ] ->
-    string
+    | `TooManyTargetGroupsException of too_many_target_groups_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_target_group_input,
-      create_target_group_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateTargetGroupNameException of duplicate_target_group_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetGroupsException of too_many_target_groups_exception ] )
-    Smaws_Lib.Operation.t
+    (create_target_group_input, create_target_group_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_target_group_input ->
-    ( create_target_group_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateTargetGroupNameException of duplicate_target_group_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetGroupsException of too_many_target_groups_exception ] )
-    result
+    (create_target_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_target_group_input ->
     ( create_target_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateTargetGroupNameException of duplicate_target_group_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTargetGroupsException of too_many_target_groups_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -540,54 +367,32 @@ end
    to create multiple target groups with the same settings, each call succeeds."]
 
 module CreateTrustStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
     | `DuplicateTrustStoreNameException of duplicate_trust_store_name_exception
     | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `TooManyTrustStoresException of too_many_trust_stores_exception ] ->
-    string
+    | `TooManyTrustStoresException of too_many_trust_stores_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_trust_store_input,
-      create_trust_store_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `DuplicateTrustStoreNameException of duplicate_trust_store_name_exception
-      | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTrustStoresException of too_many_trust_stores_exception ] )
-    Smaws_Lib.Operation.t
+    (create_trust_store_input, create_trust_store_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_trust_store_input ->
-    ( create_trust_store_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `DuplicateTrustStoreNameException of duplicate_trust_store_name_exception
-      | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTrustStoresException of too_many_trust_stores_exception ] )
-    result
+    (create_trust_store_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_trust_store_input ->
     ( create_trust_store_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `DuplicateTrustStoreNameException of duplicate_trust_store_name_exception
-      | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TooManyTrustStoresException of too_many_trust_stores_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -597,39 +402,26 @@ end
    }Mutual TLS for Application Load Balancers}."]
 
 module DeleteListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ListenerNotFoundException of listener_not_found_exception
-    | `ResourceInUseException of resource_in_use_exception ] ->
-    string
+    | `ResourceInUseException of resource_in_use_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_listener_input,
-      delete_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_listener_input, delete_listener_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_listener_input ->
-    ( delete_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    result
+    (delete_listener_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_listener_input ->
-    ( delete_listener_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `ResourceInUseException of resource_in_use_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_listener_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified listener.\n\n\
@@ -637,42 +429,29 @@ end
    attached."]
 
 module DeleteLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LoadBalancerNotFoundException of load_balancer_not_found_exception
     | `OperationNotPermittedException of operation_not_permitted_exception
-    | `ResourceInUseException of resource_in_use_exception ] ->
-    string
+    | `ResourceInUseException of resource_in_use_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_load_balancer_input,
-      delete_load_balancer_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_load_balancer_input, delete_load_balancer_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_input ->
-    ( delete_load_balancer_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `ResourceInUseException of resource_in_use_exception ] )
-    result
+    (delete_load_balancer_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_input ->
     ( delete_load_balancer_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `ResourceInUseException of resource_in_use_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -685,110 +464,79 @@ end
    need these EC2 instances, you can stop or terminate them."]
 
 module DeleteRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `OperationNotPermittedException of operation_not_permitted_exception
-    | `RuleNotFoundException of rule_not_found_exception ] ->
-    string
+    | `RuleNotFoundException of rule_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_rule_input,
-      delete_rule_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `RuleNotFoundException of rule_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_rule_input, delete_rule_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_rule_input ->
-    ( delete_rule_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `RuleNotFoundException of rule_not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> delete_rule_input -> (delete_rule_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_rule_input ->
-    ( delete_rule_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `RuleNotFoundException of rule_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_rule_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes the specified rule.\n\n You can't delete the default rule."]
 
 module DeleteSharedTrustStoreAssociation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DeleteAssociationSameAccountException of delete_association_same_account_exception
     | `TrustStoreAssociationNotFoundException of trust_store_association_not_found_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_shared_trust_store_association_input,
       delete_shared_trust_store_association_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteAssociationSameAccountException of delete_association_same_account_exception
-      | `TrustStoreAssociationNotFoundException of trust_store_association_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_shared_trust_store_association_input ->
-    ( delete_shared_trust_store_association_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteAssociationSameAccountException of delete_association_same_account_exception
-      | `TrustStoreAssociationNotFoundException of trust_store_association_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (delete_shared_trust_store_association_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_shared_trust_store_association_input ->
     ( delete_shared_trust_store_association_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteAssociationSameAccountException of delete_association_same_account_exception
-      | `TrustStoreAssociationNotFoundException of trust_store_association_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a shared trust store association."]
 
 module DeleteTargetGroup : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceInUseException of resource_in_use_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ResourceInUseException of resource_in_use_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_target_group_input,
-      delete_target_group_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceInUseException of resource_in_use_exception ]
-    )
-    Smaws_Lib.Operation.t
+    (delete_target_group_input, delete_target_group_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_target_group_input ->
-    ( delete_target_group_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceInUseException of resource_in_use_exception ]
-    )
-    result
+    (delete_target_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_target_group_input ->
     ( delete_target_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceInUseException of resource_in_use_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -799,75 +547,55 @@ end
    them."]
 
 module DeleteTrustStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `TrustStoreInUseException of trust_store_in_use_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_trust_store_input,
-      delete_trust_store_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreInUseException of trust_store_in_use_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_trust_store_input, delete_trust_store_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_trust_store_input ->
-    ( delete_trust_store_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreInUseException of trust_store_in_use_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (delete_trust_store_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_trust_store_input ->
     ( delete_trust_store_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreInUseException of trust_store_in_use_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a trust store."]
 
 module DeregisterTargets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidTargetException of invalid_target_exception
-    | `TargetGroupNotFoundException of target_group_not_found_exception ] ->
-    string
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( deregister_targets_input,
-      deregister_targets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (deregister_targets_input, deregister_targets_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_targets_input ->
-    ( deregister_targets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    result
+    (deregister_targets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_targets_input ->
     ( deregister_targets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -888,31 +616,34 @@ end
   \ Note: If the specified target does not exist, the action returns successfully."]
 
 module DescribeAccountLimits : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_account_limits_input,
       describe_account_limits_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_account_limits_input ->
-    (describe_account_limits_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (describe_account_limits_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_account_limits_input ->
     ( describe_account_limits_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_account_limits_input,
       describe_account_limits_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -920,7 +651,7 @@ module DescribeAccountLimits : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_account_limits_input ->
-    (describe_account_limits_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+    (describe_account_limits_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -942,107 +673,94 @@ end
    your Gateway Load Balancers}}}"]
 
 module DescribeCapacityReservation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] ->
-    string
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_capacity_reservation_input,
       describe_capacity_reservation_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_capacity_reservation_input ->
-    ( describe_capacity_reservation_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
+    (describe_capacity_reservation_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_capacity_reservation_input ->
     ( describe_capacity_reservation_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the capacity reservation status for the specified load balancer."]
 
 module DescribeListenerAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_listener_attributes_input,
       describe_listener_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_listener_attributes_input ->
-    ( describe_listener_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (describe_listener_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_listener_attributes_input ->
     ( describe_listener_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the attributes for the specified listener."]
 
 module DescribeListenerCertificates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_listener_certificates_input,
       describe_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_listener_certificates_input ->
-    ( describe_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (describe_listener_certificates_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_listener_certificates_input ->
     ( describe_listener_certificates_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_listener_certificates_input,
       describe_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1050,11 +768,7 @@ module DescribeListenerCertificates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_listener_certificates_input ->
-    ( describe_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
-    Seq.t
+    (describe_listener_certificates_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1075,65 +789,40 @@ end
    }Server certificates} in the {i Network Load Balancers Guide}."]
 
 module DescribeListeners : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ListenerNotFoundException of listener_not_found_exception
     | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_listeners_input,
-      describe_listeners_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_listeners_input, describe_listeners_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_listeners_input ->
-    ( describe_listeners_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    (describe_listeners_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_listeners_input ->
     ( describe_listeners_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_listeners_input,
-      describe_listeners_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_listeners_input, describe_listeners_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_listeners_input ->
-    ( describe_listeners_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
-    Seq.t
+    (describe_listeners_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1147,34 +836,30 @@ end
    or more listeners."]
 
 module DescribeLoadBalancerAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] ->
-    string
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_load_balancer_attributes_input,
       describe_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_attributes_input ->
-    ( describe_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
+    (describe_load_balancer_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_attributes_input ->
     ( describe_load_balancer_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1191,41 +876,36 @@ end
    }Load balancer attributes} in the {i Gateway Load Balancers Guide}}}"]
 
 module DescribeLoadBalancers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] ->
-    string
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_load_balancers_input,
       describe_load_balancers_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancers_input ->
-    ( describe_load_balancers_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
+    (describe_load_balancers_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancers_input ->
     ( describe_load_balancers_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_load_balancers_input,
       describe_load_balancers_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1233,11 +913,7 @@ module DescribeLoadBalancers : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancers_input ->
-    ( describe_load_balancers_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
-    Seq.t
+    (describe_load_balancers_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1248,65 +924,36 @@ end
 [@@ocaml.doc "Describes the specified load balancers or all of your load balancers."]
 
 module DescribeRules : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ListenerNotFoundException of listener_not_found_exception
     | `RuleNotFoundException of rule_not_found_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_rules_input,
-      describe_rules_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_rules_input, describe_rules_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_rules_input ->
-    ( describe_rules_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    (describe_rules_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_rules_input ->
-    ( describe_rules_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_rules_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( describe_rules_input,
-      describe_rules_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (describe_rules_input, describe_rules_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_rules_input ->
-    ( describe_rules_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
-    Seq.t
+    (describe_rules_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1319,34 +966,27 @@ end
    a listener or rules."]
 
 module DescribeSSLPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `SSLPolicyNotFoundException of ssl_policy_not_found_exception ] ->
-    string
+    | `SSLPolicyNotFoundException of ssl_policy_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_ssl_policies_input,
-      describe_ssl_policies_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_ssl_policies_input, describe_ssl_policies_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_ssl_policies_input ->
-    ( describe_ssl_policies_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception ] )
-    result
+    (describe_ssl_policies_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_ssl_policies_input ->
     ( describe_ssl_policies_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1358,51 +998,29 @@ end
    }Security policies} in the {i Network Load Balancers Guide}."]
 
 module DescribeTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ListenerNotFoundException of listener_not_found_exception
     | `LoadBalancerNotFoundException of load_balancer_not_found_exception
     | `RuleNotFoundException of rule_not_found_exception
     | `TargetGroupNotFoundException of target_group_not_found_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_tags_input,
-      describe_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_tags_input, describe_tags_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_input ->
-    ( describe_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (describe_tags_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_input ->
-    ( describe_tags_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_tags_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Describes the tags for the specified Elastic Load Balancing resources. You can describe the \
@@ -1410,34 +1028,30 @@ end
    Balancers, target groups, listeners, or rules."]
 
 module DescribeTargetGroupAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `TargetGroupNotFoundException of target_group_not_found_exception ] ->
-    string
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_target_group_attributes_input,
       describe_target_group_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_target_group_attributes_input ->
-    ( describe_target_group_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    result
+    (describe_target_group_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_target_group_attributes_input ->
     ( describe_target_group_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TargetGroupNotFoundException of target_group_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1453,59 +1067,39 @@ end
    }Target group attributes} in the {i Gateway Load Balancers Guide}}}"]
 
 module DescribeTargetGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-    | `TargetGroupNotFoundException of target_group_not_found_exception ] ->
-    string
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_target_groups_input,
-      describe_target_groups_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_target_groups_input, describe_target_groups_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_target_groups_input ->
-    ( describe_target_groups_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    result
+    (describe_target_groups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_target_groups_input ->
     ( describe_target_groups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_target_groups_input,
-      describe_target_groups_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_target_groups_input, describe_target_groups_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_target_groups_input ->
-    ( describe_target_groups_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    result
-    Seq.t
+    (describe_target_groups_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1520,82 +1114,64 @@ end
    one or more target groups."]
 
 module DescribeTargetHealth : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `HealthUnavailableException of health_unavailable_exception
     | `InvalidTargetException of invalid_target_exception
-    | `TargetGroupNotFoundException of target_group_not_found_exception ] ->
-    string
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_target_health_input,
-      describe_target_health_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `HealthUnavailableException of health_unavailable_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_target_health_input, describe_target_health_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_target_health_input ->
-    ( describe_target_health_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `HealthUnavailableException of health_unavailable_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    result
+    (describe_target_health_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_target_health_input ->
     ( describe_target_health_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `HealthUnavailableException of health_unavailable_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the health of the specified targets or all of your targets."]
 
 module DescribeTrustStoreAssociations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_trust_store_associations_input,
       describe_trust_store_associations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_store_associations_input ->
-    ( describe_trust_store_associations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (describe_trust_store_associations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_store_associations_input ->
     ( describe_trust_store_associations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_trust_store_associations_input,
       describe_trust_store_associations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1603,11 +1179,7 @@ module DescribeTrustStoreAssociations : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_store_associations_input ->
-    ( describe_trust_store_associations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
-    Seq.t
+    (describe_trust_store_associations_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1618,46 +1190,37 @@ end
 [@@ocaml.doc "Describes all resources associated with the specified trust store."]
 
 module DescribeTrustStoreRevocations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `RevocationIdNotFoundException of revocation_id_not_found_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_trust_store_revocations_input,
       describe_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_store_revocations_input ->
-    ( describe_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (describe_trust_store_revocations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_store_revocations_input ->
     ( describe_trust_store_revocations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_trust_store_revocations_input,
       describe_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1665,12 +1228,7 @@ module DescribeTrustStoreRevocations : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_store_revocations_input ->
-    ( describe_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
-    Seq.t
+    (describe_trust_store_revocations_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1682,53 +1240,38 @@ end
   "Describes the revocation files in use by the specified trust store or revocation files."]
 
 module DescribeTrustStores : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_trust_stores_input,
-      describe_trust_stores_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_trust_stores_input, describe_trust_stores_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_stores_input ->
-    ( describe_trust_stores_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (describe_trust_stores_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_stores_input ->
     ( describe_trust_stores_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_trust_stores_input,
-      describe_trust_stores_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_trust_stores_input, describe_trust_stores_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_trust_stores_input ->
-    ( describe_trust_stores_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
-    Seq.t
+    (describe_trust_stores_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1739,67 +1282,56 @@ end
 [@@ocaml.doc "Describes all trust stores for the specified account."]
 
 module GetResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_resource_policy_input,
-      get_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (get_resource_policy_input, get_resource_policy_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_input ->
-    ( get_resource_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_resource_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_input ->
     ( get_resource_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the resource policy for a specified resource."]
 
 module GetTrustStoreCaCertificatesBundle : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_trust_store_ca_certificates_bundle_input,
       get_trust_store_ca_certificates_bundle_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_trust_store_ca_certificates_bundle_input ->
-    ( get_trust_store_ca_certificates_bundle_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (get_trust_store_ca_certificates_bundle_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_trust_store_ca_certificates_bundle_input ->
     ( get_trust_store_ca_certificates_bundle_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1807,38 +1339,31 @@ end
   \ This action returns a pre-signed S3 URI which is active for ten minutes."]
 
 module GetTrustStoreRevocationContent : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `RevocationIdNotFoundException of revocation_id_not_found_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_trust_store_revocation_content_input,
       get_trust_store_revocation_content_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_trust_store_revocation_content_input ->
-    ( get_trust_store_revocation_content_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (get_trust_store_revocation_content_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_trust_store_revocation_content_input ->
     ( get_trust_store_revocation_content_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1846,7 +1371,7 @@ end
   \ This action returns a pre-signed S3 URI which is active for ten minutes."]
 
 module ModifyCapacityReservation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CapacityDecreaseRequestsLimitExceededException of
       capacity_decrease_requests_limit_exceeded_exception
@@ -1856,56 +1381,28 @@ module ModifyCapacityReservation : sig
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `LoadBalancerNotFoundException of load_balancer_not_found_exception
     | `OperationNotPermittedException of operation_not_permitted_exception
-    | `PriorRequestNotCompleteException of prior_request_not_complete_exception ] ->
-    string
+    | `PriorRequestNotCompleteException of prior_request_not_complete_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( modify_capacity_reservation_input,
       modify_capacity_reservation_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CapacityDecreaseRequestsLimitExceededException of
-        capacity_decrease_requests_limit_exceeded_exception
-      | `CapacityReservationPendingException of capacity_reservation_pending_exception
-      | `CapacityUnitsLimitExceededException of capacity_units_limit_exceeded_exception
-      | `InsufficientCapacityException of insufficient_capacity_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `PriorRequestNotCompleteException of prior_request_not_complete_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_capacity_reservation_input ->
-    ( modify_capacity_reservation_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CapacityDecreaseRequestsLimitExceededException of
-        capacity_decrease_requests_limit_exceeded_exception
-      | `CapacityReservationPendingException of capacity_reservation_pending_exception
-      | `CapacityUnitsLimitExceededException of capacity_units_limit_exceeded_exception
-      | `InsufficientCapacityException of insufficient_capacity_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `PriorRequestNotCompleteException of prior_request_not_complete_exception ] )
-    result
+    (modify_capacity_reservation_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_capacity_reservation_input ->
     ( modify_capacity_reservation_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CapacityDecreaseRequestsLimitExceededException of
-        capacity_decrease_requests_limit_exceeded_exception
-      | `CapacityReservationPendingException of capacity_reservation_pending_exception
-      | `CapacityUnitsLimitExceededException of capacity_units_limit_exceeded_exception
-      | `InsufficientCapacityException of insufficient_capacity_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `PriorRequestNotCompleteException of prior_request_not_complete_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1915,40 +1412,30 @@ end
    {!Types.type-modify_capacity_reservation_input.reset_capacity_reservation}."]
 
 module ModifyIpPools : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] ->
-    string
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( modify_ip_pools_input,
-      modify_ip_pools_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (modify_ip_pools_input, modify_ip_pools_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_ip_pools_input ->
-    ( modify_ip_pools_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
+    (modify_ip_pools_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_ip_pools_input ->
-    ( modify_ip_pools_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (modify_ip_pools_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "\\[Application Load Balancers\\] Modify the IP pool associated to a load balancer."]
 
 module ModifyListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
     | `CertificateNotFoundException of certificate_not_found_exception
@@ -1969,90 +1456,23 @@ module ModifyListener : sig
       too_many_unique_target_groups_per_load_balancer_exception
     | `TrustStoreNotFoundException of trust_store_not_found_exception
     | `TrustStoreNotReadyException of trust_store_not_ready_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( modify_listener_input,
-      modify_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyCertificatesException of too_many_certificates_exception
-      | `TooManyListenersException of too_many_listeners_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception
-      | `TrustStoreNotReadyException of trust_store_not_ready_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (modify_listener_input, modify_listener_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_listener_input ->
-    ( modify_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyCertificatesException of too_many_certificates_exception
-      | `TooManyListenersException of too_many_listeners_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception
-      | `TrustStoreNotReadyException of trust_store_not_ready_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    (modify_listener_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_listener_input ->
-    ( modify_listener_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ALPNPolicyNotSupportedException of alpn_policy_not_supported_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `SSLPolicyNotFoundException of ssl_policy_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyCertificatesException of too_many_certificates_exception
-      | `TooManyListenersException of too_many_listeners_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception
-      | `TrustStoreNotReadyException of trust_store_not_ready_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (modify_listener_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Replaces the specified properties of the specified listener. Any properties that you do not \
@@ -2065,75 +1485,61 @@ end
    plus the new action."]
 
 module ModifyListenerAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `ListenerNotFoundException of listener_not_found_exception ] ->
-    string
+    | `ListenerNotFoundException of listener_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( modify_listener_attributes_input,
       modify_listener_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_listener_attributes_input ->
-    ( modify_listener_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception ] )
-    result
+    (modify_listener_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_listener_attributes_input ->
     ( modify_listener_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Modifies the specified attributes of the specified listener."]
 
 module ModifyLoadBalancerAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] ->
-    string
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( modify_load_balancer_attributes_input,
       modify_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_load_balancer_attributes_input ->
-    ( modify_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
+    (modify_load_balancer_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_load_balancer_attributes_input ->
     ( modify_load_balancer_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2143,7 +1549,7 @@ end
    existing attributes that you do not modify retain their current values."]
 
 module ModifyRule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `IncompatibleProtocolsException of incompatible_protocols_exception
     | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
@@ -2156,66 +1562,21 @@ module ModifyRule : sig
     | `TooManyTargetsException of too_many_targets_exception
     | `TooManyUniqueTargetGroupsPerLoadBalancerException of
       too_many_unique_target_groups_per_load_balancer_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( modify_rule_input,
-      modify_rule_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (modify_rule_input, modify_rule_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    modify_rule_input ->
-    ( modify_rule_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> modify_rule_input -> (modify_rule_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_rule_input ->
-    ( modify_rule_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `IncompatibleProtocolsException of incompatible_protocols_exception
-      | `InvalidLoadBalancerActionException of invalid_load_balancer_action_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupAssociationLimitException of target_group_association_limit_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyActionsException of too_many_actions_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception
-      | `TooManyUniqueTargetGroupsPerLoadBalancerException of
-        too_many_unique_target_groups_per_load_balancer_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (modify_rule_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Replaces the specified properties of the specified rule. Any properties that you do not specify \
@@ -2225,38 +1586,28 @@ end
    plus the new action."]
 
 module ModifyTargetGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `TargetGroupNotFoundException of target_group_not_found_exception ] ->
-    string
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( modify_target_group_input,
-      modify_target_group_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (modify_target_group_input, modify_target_group_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_target_group_input ->
-    ( modify_target_group_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    result
+    (modify_target_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_target_group_input ->
     ( modify_target_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2264,125 +1615,87 @@ end
    specified target group."]
 
 module ModifyTargetGroupAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `TargetGroupNotFoundException of target_group_not_found_exception ] ->
-    string
+    | `TargetGroupNotFoundException of target_group_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( modify_target_group_attributes_input,
       modify_target_group_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_target_group_attributes_input ->
-    ( modify_target_group_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
-    result
+    (modify_target_group_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_target_group_attributes_input ->
     ( modify_target_group_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Modifies the specified attributes of the specified target group."]
 
 module ModifyTrustStore : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
     | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( modify_trust_store_input,
-      modify_trust_store_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
-      | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (modify_trust_store_input, modify_trust_store_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_trust_store_input ->
-    ( modify_trust_store_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
-      | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (modify_trust_store_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_trust_store_input ->
     ( modify_trust_store_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CaCertificatesBundleNotFoundException of ca_certificates_bundle_not_found_exception
-      | `InvalidCaCertificatesBundleException of invalid_ca_certificates_bundle_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update the ca certificate bundle for the specified trust store."]
 
 module RegisterTargets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidTargetException of invalid_target_exception
     | `TargetGroupNotFoundException of target_group_not_found_exception
     | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-    | `TooManyTargetsException of too_many_targets_exception ] ->
-    string
+    | `TooManyTargetsException of too_many_targets_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( register_targets_input,
-      register_targets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception ] )
-    Smaws_Lib.Operation.t
+    (register_targets_input, register_targets_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_targets_input ->
-    ( register_targets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception ] )
-    result
+    (register_targets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_targets_input ->
-    ( register_targets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyRegistrationsForTargetIdException of too_many_registrations_for_target_id_exception
-      | `TooManyTargetsException of too_many_targets_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (register_targets_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Registers the specified targets with the specified target group.\n\n\
@@ -2402,38 +1715,31 @@ end
    }Register targets for your Gateway Load Balancer}}}"]
 
 module RemoveListenerCertificates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ListenerNotFoundException of listener_not_found_exception
-    | `OperationNotPermittedException of operation_not_permitted_exception ] ->
-    string
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_listener_certificates_input,
       remove_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_listener_certificates_input ->
-    ( remove_listener_certificates_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception ] )
-    result
+    (remove_listener_certificates_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_listener_certificates_input ->
     ( remove_listener_certificates_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2441,55 +1747,28 @@ end
    listener."]
 
 module RemoveTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ListenerNotFoundException of listener_not_found_exception
     | `LoadBalancerNotFoundException of load_balancer_not_found_exception
     | `RuleNotFoundException of rule_not_found_exception
     | `TargetGroupNotFoundException of target_group_not_found_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( remove_tags_input,
-      remove_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (remove_tags_input, remove_tags_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    remove_tags_input ->
-    ( remove_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> remove_tags_input -> (remove_tags_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_input ->
-    ( remove_tags_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `RuleNotFoundException of rule_not_found_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (remove_tags_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes the specified tags from the specified Elastic Load Balancing resources. You can remove \
@@ -2497,120 +1776,87 @@ end
    Balancers, target groups, listeners, or rules."]
 
 module RemoveTrustStoreRevocations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `RevocationIdNotFoundException of revocation_id_not_found_exception
-    | `TrustStoreNotFoundException of trust_store_not_found_exception ] ->
-    string
+    | `TrustStoreNotFoundException of trust_store_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_trust_store_revocations_input,
       remove_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_trust_store_revocations_input ->
-    ( remove_trust_store_revocations_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
-    result
+    (remove_trust_store_revocations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_trust_store_revocations_input ->
     ( remove_trust_store_revocations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `RevocationIdNotFoundException of revocation_id_not_found_exception
-      | `TrustStoreNotFoundException of trust_store_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes the specified revocation file from the specified trust store."]
 
 module SetIpAddressType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `InvalidSubnetException of invalid_subnet_exception
-    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] ->
-    string
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( set_ip_address_type_input,
-      set_ip_address_type_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (set_ip_address_type_input, set_ip_address_type_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_ip_address_type_input ->
-    ( set_ip_address_type_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
+    (set_ip_address_type_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_ip_address_type_input ->
     ( set_ip_address_type_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Sets the type of IP addresses used by the subnets of the specified load balancer."]
 
 module SetRulePriorities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `OperationNotPermittedException of operation_not_permitted_exception
     | `PriorityInUseException of priority_in_use_exception
-    | `RuleNotFoundException of rule_not_found_exception ] ->
-    string
+    | `RuleNotFoundException of rule_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( set_rule_priorities_input,
-      set_rule_priorities_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `PriorityInUseException of priority_in_use_exception
-      | `RuleNotFoundException of rule_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (set_rule_priorities_input, set_rule_priorities_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_rule_priorities_input ->
-    ( set_rule_priorities_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `PriorityInUseException of priority_in_use_exception
-      | `RuleNotFoundException of rule_not_found_exception ] )
-    result
+    (set_rule_priorities_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_rule_priorities_input ->
     ( set_rule_priorities_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `PriorityInUseException of priority_in_use_exception
-      | `RuleNotFoundException of rule_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2619,42 +1865,29 @@ end
    existing rules that you do not specify retain their current priority."]
 
 module SetSecurityGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `InvalidSecurityGroupException of invalid_security_group_exception
-    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] ->
-    string
+    | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( set_security_groups_input,
-      set_security_groups_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (set_security_groups_input, set_security_groups_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_security_groups_input ->
-    ( set_security_groups_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
-    result
+    (set_security_groups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_security_groups_input ->
     ( set_security_groups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2666,7 +1899,7 @@ end
   \ You can't associate a security group with a Gateway Load Balancer."]
 
 module SetSubnets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AllocationIdNotFoundException of allocation_id_not_found_exception
     | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
@@ -2674,51 +1907,21 @@ module SetSubnets : sig
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `InvalidSubnetException of invalid_subnet_exception
     | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-    | `SubnetNotFoundException of subnet_not_found_exception ] ->
-    string
+    | `SubnetNotFoundException of subnet_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( set_subnets_input,
-      set_subnets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AllocationIdNotFoundException of allocation_id_not_found_exception
-      | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
-      | `CapacityReservationPendingException of capacity_reservation_pending_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `SubnetNotFoundException of subnet_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (set_subnets_input, set_subnets_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    set_subnets_input ->
-    ( set_subnets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AllocationIdNotFoundException of allocation_id_not_found_exception
-      | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
-      | `CapacityReservationPendingException of capacity_reservation_pending_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `SubnetNotFoundException of subnet_not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> set_subnets_input -> (set_subnets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_subnets_input ->
-    ( set_subnets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AllocationIdNotFoundException of allocation_id_not_found_exception
-      | `AvailabilityZoneNotSupportedException of availability_zone_not_supported_exception
-      | `CapacityReservationPendingException of capacity_reservation_pending_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
-      | `SubnetNotFoundException of subnet_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (set_subnets_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Enables the Availability Zones for the specified public subnets for the specified Application \
@@ -2729,8 +1932,7 @@ module Waiters : sig
   val load_balancer_available :
     ( describe_load_balancers_input,
       describe_load_balancers_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> DescribeLoadBalancers.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_load_balancer_available :
@@ -2738,11 +1940,7 @@ module Waiters : sig
     max_wait:float ->
     describe_load_balancers_input ->
     ( ( describe_load_balancers_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeLoadBalancers.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_load_balancers_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2753,8 +1951,7 @@ module Waiters : sig
   val load_balancer_exists :
     ( describe_load_balancers_input,
       describe_load_balancers_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> DescribeLoadBalancers.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_load_balancer_exists :
@@ -2762,11 +1959,7 @@ module Waiters : sig
     max_wait:float ->
     describe_load_balancers_input ->
     ( ( describe_load_balancers_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeLoadBalancers.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_load_balancers_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2777,8 +1970,7 @@ module Waiters : sig
   val load_balancers_deleted :
     ( describe_load_balancers_input,
       describe_load_balancers_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+      [> DescribeLoadBalancers.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_load_balancers_deleted :
@@ -2786,11 +1978,7 @@ module Waiters : sig
     max_wait:float ->
     describe_load_balancers_input ->
     ( ( describe_load_balancers_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeLoadBalancers.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_load_balancers_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2801,10 +1989,7 @@ module Waiters : sig
   val target_deregistered :
     ( describe_target_health_input,
       describe_target_health_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `HealthUnavailableException of health_unavailable_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+      [> DescribeTargetHealth.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_target_deregistered :
@@ -2812,13 +1997,7 @@ module Waiters : sig
     max_wait:float ->
     describe_target_health_input ->
     ( ( describe_target_health_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `HealthUnavailableException of health_unavailable_exception
-         | `InvalidTargetException of invalid_target_exception
-         | `TargetGroupNotFoundException of target_group_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeTargetHealth.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_target_health_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -2829,10 +2008,7 @@ module Waiters : sig
   val target_in_service :
     ( describe_target_health_input,
       describe_target_health_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `HealthUnavailableException of health_unavailable_exception
-      | `InvalidTargetException of invalid_target_exception
-      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+      [> DescribeTargetHealth.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_target_in_service :
@@ -2840,13 +2016,7 @@ module Waiters : sig
     max_wait:float ->
     describe_target_health_input ->
     ( ( describe_target_health_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `HealthUnavailableException of health_unavailable_exception
-         | `InvalidTargetException of invalid_target_exception
-         | `TargetGroupNotFoundException of target_group_not_found_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeTargetHealth.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_target_health_output, 'error) Smaws_Lib.Waiter.failure )
     result

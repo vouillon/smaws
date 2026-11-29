@@ -1938,43 +1938,79 @@ val make_accept_delegation_request_request :
   delegation_request_id:delegation_request_id_type -> unit -> accept_delegation_request_request
 (** {1:operations Operations} *)
 
-module AcceptDelegationRequest : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception
+    | `InvalidInputException of invalid_input_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `EntityAlreadyExistsException of entity_already_exists_exception
+    | `UnmodifiableEntityException of unmodifiable_entity_exception
+    | `PolicyNotAttachableException of policy_not_attachable_exception
+    | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
+    | `InvalidUserTypeException of invalid_user_type_exception
+    | `PasswordPolicyViolationException of password_policy_violation_exception
+    | `OpenIdIdpCommunicationErrorException of open_id_idp_communication_error_exception
+    | `MalformedPolicyDocumentException of malformed_policy_document_exception
+    | `ServiceNotSupportedException of service_not_supported_exception
+    | `DeleteConflictException of delete_conflict_exception
+    | `AccountNotManagementOrDelegatedAdministratorException of
+      account_not_management_or_delegated_administrator_exception
+    | `OrganizationNotFoundException of organization_not_found_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception
+    | `FeatureDisabledException of feature_disabled_exception
+    | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
+    | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
+    | `FeatureEnabledException of feature_enabled_exception
+    | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception
+    | `CredentialReportExpiredException of credential_report_expired_exception
+    | `CredentialReportNotPresentException of credential_report_not_present_exception
+    | `CredentialReportNotReadyException of credential_report_not_ready_exception
+    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception
+    | `PolicyEvaluationException of policy_evaluation_exception
+    | `DuplicateSSHPublicKeyException of duplicate_ssh_public_key_exception
+    | `InvalidPublicKeyException of invalid_public_key_exception
+    | `KeyPairMismatchException of key_pair_mismatch_exception
+    | `MalformedCertificateException of malformed_certificate_exception
+    | `DuplicateCertificateException of duplicate_certificate_exception
+    | `InvalidCertificateException of invalid_certificate_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AcceptDelegationRequest : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `NoSuchEntityException of no_such_entity_exception
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( accept_delegation_request_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_delegation_request_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     accept_delegation_request_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1988,50 +2024,34 @@ end
   \ An accepted request may be rejected before the exchange token is sent to the partner."]
 
 module AddClientIDToOpenIDConnectProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_client_id_to_open_id_connect_provider_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_client_id_to_open_id_connect_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_client_id_to_open_id_connect_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2041,50 +2061,34 @@ end
    client ID to the provider."]
 
 module AddRoleToInstanceProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_role_to_instance_profile_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_role_to_instance_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_role_to_instance_profile_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2115,87 +2119,61 @@ end
    }Using instance profiles} in the {i IAM User Guide}."]
 
 module AddUserToGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( add_user_to_group_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (add_user_to_group_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_user_to_group_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_user_to_group_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Adds the specified user to the specified group."]
 
 module AssociateDelegationRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_delegation_request_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_delegation_request_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_delegation_request_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2215,50 +2193,34 @@ end
    } Managing Permissions for Delegation Requests}."]
 
 module AttachGroupPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PolicyNotAttachableException of policy_not_attachable_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_group_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_group_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_group_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2274,54 +2236,35 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module AttachRolePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PolicyNotAttachableException of policy_not_attachable_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_role_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_role_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_role_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2343,50 +2286,34 @@ end
    }Validating IAM policies} in the {i IAM User Guide}."]
 
 module AttachUserPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PolicyNotAttachableException of policy_not_attachable_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_user_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_user_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_user_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2402,54 +2329,32 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module ChangePassword : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
     | `InvalidUserTypeException of invalid_user_type_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PasswordPolicyViolationException of password_policy_violation_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( change_password_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `InvalidUserTypeException of invalid_user_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (change_password_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     change_password_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `InvalidUserTypeException of invalid_user_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     change_password_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `InvalidUserTypeException of invalid_user_type_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2464,42 +2369,29 @@ end
    }Managing passwords} in the {i IAM User Guide}."]
 
 module CreateAccessKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_access_key_request,
-      create_access_key_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (create_access_key_request, create_access_key_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_access_key_request ->
-    ( create_access_key_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_access_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_access_key_request ->
     ( create_access_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2519,46 +2411,33 @@ end
    access keys for the associated user and then create new keys."]
 
 module CreateAccountAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_account_alias_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_account_alias_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_account_alias_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2569,50 +2448,34 @@ end
    Sign-In User Guide}."]
 
 module CreateDelegationRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_delegation_request_request,
       create_delegation_request_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_delegation_request_request ->
-    ( create_delegation_request_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_delegation_request_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_delegation_request_request ->
     ( create_delegation_request_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2623,47 +2486,28 @@ end
    }partner onboarding documentation}."]
 
 module CreateGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_group_request,
-      create_group_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_group_request, create_group_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_group_request ->
-    ( create_group_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_group_request ->
-    ( create_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_group_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new group.\n\n\
@@ -2672,50 +2516,34 @@ end
    in the {i IAM User Guide}."]
 
 module CreateInstanceProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_instance_profile_request,
       create_instance_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_instance_profile_request ->
-    ( create_instance_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_instance_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_instance_profile_request ->
     ( create_instance_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2729,50 +2557,31 @@ end
    in the {i IAM User Guide}."]
 
 module CreateLoginProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PasswordPolicyViolationException of password_policy_violation_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_login_profile_request,
-      create_login_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (create_login_profile_request, create_login_profile_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_login_profile_request ->
-    ( create_login_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_login_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_login_profile_request ->
     ( create_login_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2788,54 +2597,35 @@ end
    in the {i IAM User Guide}."]
 
 module CreateOpenIDConnectProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `OpenIdIdpCommunicationErrorException of open_id_idp_communication_error_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_open_id_connect_provider_request,
       create_open_id_connect_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `OpenIdIdpCommunicationErrorException of open_id_idp_communication_error_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_open_id_connect_provider_request ->
-    ( create_open_id_connect_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `OpenIdIdpCommunicationErrorException of open_id_idp_communication_error_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_open_id_connect_provider_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_open_id_connect_provider_request ->
     ( create_open_id_connect_provider_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `OpenIdIdpCommunicationErrorException of open_id_idp_communication_error_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2869,55 +2659,30 @@ end
    }CreateOpenIDConnectProvider} operation to highly privileged users."]
 
 module CreatePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_policy_request,
-      create_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_policy_request, create_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_policy_request ->
-    ( create_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_policy_request ->
-    ( create_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_policy_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new managed policy for your Amazon Web Services account.\n\n\
@@ -2933,50 +2698,34 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module CreatePolicyVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_policy_version_request,
       create_policy_version_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_policy_version_request ->
-    ( create_policy_version_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_policy_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_policy_version_request ->
     ( create_policy_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2993,55 +2742,30 @@ end
    managed policies} in the {i IAM User Guide}."]
 
 module CreateRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_role_request,
-      create_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_role_request, create_role_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_role_request ->
-    ( create_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_role_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_role_request ->
-    ( create_role_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_role_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new role for your Amazon Web Services account.\n\n\
@@ -3052,50 +2776,31 @@ end
    quotas} in the {i IAM User Guide}."]
 
 module CreateSAMLProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_saml_provider_request,
-      create_saml_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (create_saml_provider_request, create_saml_provider_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_saml_provider_request ->
-    ( create_saml_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_saml_provider_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_saml_provider_request ->
     ( create_saml_provider_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3119,46 +2824,33 @@ end
    2.0-based federation} in the {i IAM User Guide}."]
 
 module CreateServiceLinkedRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_service_linked_role_request,
       create_service_linked_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_service_linked_role_request ->
-    ( create_service_linked_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_service_linked_role_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_service_linked_role_request ->
     ( create_service_linked_role_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3174,42 +2866,32 @@ end
    Services service that depends on this role."]
 
 module CreateServiceSpecificCredential : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceNotSupportedException of service_not_supported_exception ] ->
-    string
+    | `ServiceNotSupportedException of service_not_supported_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_service_specific_credential_request,
       create_service_specific_credential_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceNotSupportedException of service_not_supported_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_service_specific_credential_request ->
-    ( create_service_specific_credential_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceNotSupportedException of service_not_supported_exception ] )
-    result
+    (create_service_specific_credential_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_service_specific_credential_request ->
     ( create_service_specific_credential_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceNotSupportedException of service_not_supported_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3235,55 +2917,30 @@ end
    }API keys for Amazon Web Services services} in the {i IAM User Guide}.}}"]
 
 module CreateUser : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_user_request,
-      create_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_user_request, create_user_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_request ->
-    ( create_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_user_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_user_request ->
-    ( create_user_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new IAM user for your Amazon Web Services account.\n\n\
@@ -3292,50 +2949,34 @@ end
    in the {i IAM User Guide}."]
 
 module CreateVirtualMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_virtual_mfa_device_request,
       create_virtual_mfa_device_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_virtual_mfa_device_request ->
-    ( create_virtual_mfa_device_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (create_virtual_mfa_device_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_virtual_mfa_device_request ->
     ( create_virtual_mfa_device_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3355,50 +2996,34 @@ end
    device, you should ensure that the information is destroyed following secure procedures."]
 
 module DeactivateMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deactivate_mfa_device_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deactivate_mfa_device_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deactivate_mfa_device_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3409,42 +3034,29 @@ end
    multi-factor authentication (MFA) device} in the {i IAM User Guide}."]
 
 module DeleteAccessKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_access_key_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_access_key_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_access_key_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_access_key_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3456,46 +3068,33 @@ end
    associated users."]
 
 module DeleteAccountAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_account_alias_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_account_alias_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_account_alias_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3506,88 +3105,62 @@ end
    Sign-In User Guide}."]
 
 module DeleteAccountPasswordPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes the password policy for the Amazon Web Services account. There are no parameters."]
 
 module DeleteGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DeleteConflictException of delete_conflict_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_group_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_group_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_group_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_group_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3595,42 +3168,32 @@ end
    policies."]
 
 module DeleteGroupPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_group_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_group_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_group_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3642,46 +3205,33 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module DeleteInstanceProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DeleteConflictException of delete_conflict_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_instance_profile_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_profile_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3694,46 +3244,33 @@ end
    }Using instance profiles} in the {i IAM User Guide}."]
 
 module DeleteLoginProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_login_profile_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_login_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_login_profile_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3754,42 +3291,32 @@ end
    }DeleteAccessKey}."]
 
 module DeleteOpenIDConnectProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_open_id_connect_provider_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_open_id_connect_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_open_id_connect_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3801,50 +3328,31 @@ end
    for a provider that does not exist."]
 
 module DeletePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DeleteConflictException of delete_conflict_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3875,50 +3383,34 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module DeletePolicyVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DeleteConflictException of delete_conflict_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_policy_version_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_version_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_policy_version_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3934,54 +3426,32 @@ end
    managed policies} in the {i IAM User Guide}."]
 
 module DeleteRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `DeleteConflictException of delete_conflict_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_role_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_role_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_role_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_role_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4007,42 +3477,32 @@ end
    break any applications running on the instance."]
 
 module DeleteRolePermissionsBoundary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_role_permissions_boundary_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_role_permissions_boundary_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_role_permissions_boundary_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4053,46 +3513,33 @@ end
    policies."]
 
 module DeleteRolePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_role_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_role_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_role_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4104,46 +3551,33 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module DeleteSAMLProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_saml_provider_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_saml_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_saml_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4155,32 +3589,29 @@ end
    https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html }Signature Version 4}."]
 
 module DeleteSSHPublicKey : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_ssh_public_key_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_ssh_public_key_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_ssh_public_key_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4192,46 +3623,33 @@ end
    CodeCommit for SSH connections} in the {i CodeCommit User Guide}."]
 
 module DeleteServerCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DeleteConflictException of delete_conflict_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_server_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_server_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_server_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4250,42 +3668,32 @@ end
    }DeleteLoadBalancerListeners} in the {i Elastic Load Balancing API Reference}."]
 
 module DeleteServiceLinkedRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_service_linked_role_request,
       delete_service_linked_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_service_linked_role_request ->
-    ( delete_service_linked_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (delete_service_linked_role_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_service_linked_role_request ->
     ( delete_service_linked_role_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4310,77 +3718,61 @@ end
    }Roles terms and concepts: Amazon Web Services service-linked role} in the {i IAM User Guide}."]
 
 module DeleteServiceSpecificCredential : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_service_specific_credential_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_service_specific_credential_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_service_specific_credential_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified service-specific credential."]
 
 module DeleteSigningCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_signing_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_signing_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_signing_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4392,50 +3784,31 @@ end
    associated IAM users."]
 
 module DeleteUser : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `DeleteConflictException of delete_conflict_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_user_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_user_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_user_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4468,38 +3841,31 @@ end
    }RemoveUserFromGroup})}}"]
 
 module DeleteUserPermissionsBoundary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_user_permissions_boundary_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_permissions_boundary_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_user_permissions_boundary_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4508,42 +3874,32 @@ end
    user to perform all the actions granted in its permissions policies."]
 
 module DeleteUserPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_user_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_user_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4555,50 +3911,34 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module DeleteVirtualMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `DeleteConflictException of delete_conflict_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_virtual_mfa_device_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_virtual_mfa_device_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_virtual_mfa_device_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DeleteConflictException of delete_conflict_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4609,46 +3949,33 @@ end
    }DeactivateMFADevice}."]
 
 module DetachGroupPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_group_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_group_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_group_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4660,50 +3987,34 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module DetachRolePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_role_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_role_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_role_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4715,46 +4026,33 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module DetachUserPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_user_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_user_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_user_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4766,53 +4064,34 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module DisableOrganizationsRootCredentialsManagement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountNotManagementOrDelegatedAdministratorException of
       account_not_management_or_delegated_administrator_exception
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
-    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] ->
-    string
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_organizations_root_credentials_management_request,
       disable_organizations_root_credentials_management_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_organizations_root_credentials_management_request ->
-    ( disable_organizations_root_credentials_management_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
-    result
+    (disable_organizations_root_credentials_management_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_organizations_root_credentials_management_request ->
     ( disable_organizations_root_credentials_management_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4822,53 +4101,34 @@ end
    organization."]
 
 module DisableOrganizationsRootSessions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountNotManagementOrDelegatedAdministratorException of
       account_not_management_or_delegated_administrator_exception
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
-    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] ->
-    string
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_organizations_root_sessions_request,
       disable_organizations_root_sessions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_organizations_root_sessions_request ->
-    ( disable_organizations_root_sessions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
-    result
+    (disable_organizations_root_sessions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_organizations_root_sessions_request ->
     ( disable_organizations_root_sessions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4877,33 +4137,29 @@ end
    can no longer perform privileged tasks on member accounts in your organization."]
 
 module DisableOutboundWebIdentityFederation : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureDisabledException of feature_disabled_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureDisabledException of feature_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `FeatureDisabledException of feature_disabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `FeatureDisabledException of feature_disabled_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `FeatureDisabledException of feature_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4913,7 +4169,7 @@ end
    tokens that were issued before the feature was disabled."]
 
 module EnableMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
@@ -4921,50 +4177,25 @@ module EnableMFADevice : sig
     | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( enable_mfa_device_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (enable_mfa_device_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_mfa_device_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_mfa_device_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4973,57 +4204,35 @@ end
    device."]
 
 module EnableOrganizationsRootCredentialsManagement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountNotManagementOrDelegatedAdministratorException of
       account_not_management_or_delegated_administrator_exception
     | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
-    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] ->
-    string
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_organizations_root_credentials_management_request,
       enable_organizations_root_credentials_management_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_organizations_root_credentials_management_request ->
-    ( enable_organizations_root_credentials_management_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
-    result
+    (enable_organizations_root_credentials_management_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_organizations_root_credentials_management_request ->
     ( enable_organizations_root_credentials_management_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5043,57 +4252,35 @@ end
    }IAM and Organizations} in the {i Organizations User Guide}.}}"]
 
 module EnableOrganizationsRootSessions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountNotManagementOrDelegatedAdministratorException of
       account_not_management_or_delegated_administrator_exception
     | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
-    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] ->
-    string
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_organizations_root_sessions_request,
       enable_organizations_root_sessions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_organizations_root_sessions_request ->
-    ( enable_organizations_root_sessions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
-    result
+    (enable_organizations_root_sessions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_organizations_root_sessions_request ->
     ( enable_organizations_root_sessions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `CallerIsNotManagementAccountException of caller_is_not_management_account_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5113,32 +4300,29 @@ end
    }IAM and Organizations} in the {i Organizations User Guide}.}}"]
 
 module EnableOutboundWebIdentityFederation : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureEnabledException of feature_enabled_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureEnabledException of feature_enabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       enable_outbound_web_identity_federation_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `FeatureEnabledException of feature_enabled_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( enable_outbound_web_identity_federation_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `FeatureEnabledException of feature_enabled_exception ]
-    )
-    result
+    (enable_outbound_web_identity_federation_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( enable_outbound_web_identity_federation_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `FeatureEnabledException of feature_enabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5148,38 +4332,31 @@ end
    generates a unique issuer URL for your Amazon Web Services account."]
 
 module GenerateCredentialReport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       generate_credential_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( generate_credential_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (generate_credential_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( generate_credential_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5189,34 +4366,30 @@ end
    reports} in the {i IAM User Guide}."]
 
 module GenerateOrganizationsAccessReport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception ] ->
-    string
+    | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( generate_organizations_access_report_request,
       generate_organizations_access_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_organizations_access_report_request ->
-    ( generate_organizations_access_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception ] )
-    result
+    (generate_organizations_access_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_organizations_access_report_request ->
     ( generate_organizations_access_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ReportGenerationLimitExceededException of report_generation_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5310,38 +4483,31 @@ end
    policy scope by viewing user activity} in the {i IAM User Guide}."]
 
 module GenerateServiceLastAccessedDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
-    | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+    | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( generate_service_last_accessed_details_request,
       generate_service_last_accessed_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     generate_service_last_accessed_details_request ->
-    ( generate_service_last_accessed_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
-    result
+    (generate_service_last_accessed_details_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     generate_service_last_accessed_details_request ->
     ( generate_service_last_accessed_details_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5400,25 +4566,28 @@ end
    permissions using service last accessed data} in the {i IAM User Guide}."]
 
 module GetAccessKeyLastUsed : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_access_key_last_used_request,
       get_access_key_last_used_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_access_key_last_used_request ->
-    (get_access_key_last_used_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (get_access_key_last_used_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_access_key_last_used_request ->
     ( get_access_key_last_used_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5427,39 +4596,35 @@ end
    that were specified in the last request made with that key."]
 
 module GetAccountAuthorizationDetails : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_account_authorization_details_request,
       get_account_authorization_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_account_authorization_details_request ->
-    ( get_account_authorization_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (get_account_authorization_details_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_account_authorization_details_request ->
     ( get_account_authorization_details_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_account_authorization_details_request,
       get_account_authorization_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5467,11 +4632,7 @@ module GetAccountAuthorizationDetails : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_account_authorization_details_request ->
-    ( get_account_authorization_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (get_account_authorization_details_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5492,38 +4653,31 @@ end
    {!Types.type-get_account_authorization_details_request.marker} parameters."]
 
 module GetAccountPasswordPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       get_account_password_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( get_account_password_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_account_password_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( get_account_password_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5534,32 +4688,29 @@ end
    an IAM password policy}."]
 
 module GetAccountSummary : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       get_account_summary_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( get_account_summary_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (get_account_summary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( get_account_summary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5569,32 +4720,29 @@ end
    in the {i IAM User Guide}."]
 
 module GetContextKeysForCustomPolicy : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidInputException of invalid_input_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_context_keys_for_custom_policy_request,
       get_context_keys_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidInputException of invalid_input_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_context_keys_for_custom_policy_request ->
-    ( get_context_keys_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidInputException of invalid_input_exception ]
-    )
-    result
+    (get_context_keys_for_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_context_keys_for_custom_policy_request ->
     ( get_context_keys_for_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5612,38 +4760,31 @@ end
    but must be URL encoded to be included as a part of a real HTML request."]
 
 module GetContextKeysForPrincipalPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
-    | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+    | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_context_keys_for_principal_policy_request,
       get_context_keys_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_context_keys_for_principal_policy_request ->
-    ( get_context_keys_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
-    result
+    (get_context_keys_for_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_context_keys_for_principal_policy_request ->
     ( get_context_keys_for_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5669,46 +4810,33 @@ end
    }SimulatePrincipalPolicy}."]
 
 module GetCredentialReport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CredentialReportExpiredException of credential_report_expired_exception
     | `CredentialReportNotPresentException of credential_report_not_present_exception
     | `CredentialReportNotReadyException of credential_report_not_ready_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       get_credential_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CredentialReportExpiredException of credential_report_expired_exception
-      | `CredentialReportNotPresentException of credential_report_not_present_exception
-      | `CredentialReportNotReadyException of credential_report_not_ready_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( get_credential_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CredentialReportExpiredException of credential_report_expired_exception
-      | `CredentialReportNotPresentException of credential_report_not_present_exception
-      | `CredentialReportNotReadyException of credential_report_not_ready_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_credential_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( get_credential_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CredentialReportExpiredException of credential_report_expired_exception
-      | `CredentialReportNotPresentException of credential_report_not_present_exception
-      | `CredentialReportNotReadyException of credential_report_not_ready_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5718,38 +4846,31 @@ end
    reports} in the {i IAM User Guide}."]
 
 module GetDelegationRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_delegation_request_request,
       get_delegation_request_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_delegation_request_request ->
-    ( get_delegation_request_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_delegation_request_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_delegation_request_request ->
     ( get_delegation_request_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5764,59 +4885,33 @@ end
    } Managing Permissions for Delegation Requests}."]
 
 module GetGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_group_request,
-      get_group_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_group_request, get_group_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_group_request ->
-    ( get_group_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_group_request -> (get_group_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_group_request ->
-    ( get_group_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_group_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_group_request,
-      get_group_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_group_request, get_group_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_group_request ->
-    ( get_group_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (get_group_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5830,38 +4925,28 @@ end
    parameters."]
 
 module GetGroupPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_group_policy_request,
-      get_group_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_group_policy_request, get_group_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_group_policy_request ->
-    ( get_group_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_group_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_group_policy_request ->
     ( get_group_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5882,42 +4967,32 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module GetHumanReadableSummary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_human_readable_summary_request,
       get_human_readable_summary_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_human_readable_summary_request ->
-    ( get_human_readable_summary_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_human_readable_summary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_human_readable_summary_request ->
     ( get_human_readable_summary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5938,38 +5013,28 @@ end
    readable summary for that request."]
 
 module GetInstanceProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_instance_profile_request,
-      get_instance_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_instance_profile_request, get_instance_profile_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_profile_request ->
-    ( get_instance_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_instance_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_profile_request ->
     ( get_instance_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5979,38 +5044,28 @@ end
    }Using instance profiles} in the {i IAM User Guide}."]
 
 module GetLoginProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_login_profile_request,
-      get_login_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_login_profile_request, get_login_profile_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_login_profile_request ->
-    ( get_login_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_login_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_login_profile_request ->
     ( get_login_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6025,111 +5080,86 @@ end
    you create a password for the user to access the Amazon Web Services Management Console."]
 
 module GetMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_mfa_device_request,
-      get_mfa_device_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_mfa_device_request, get_mfa_device_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_mfa_device_request ->
-    ( get_mfa_device_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_mfa_device_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_mfa_device_request ->
-    ( get_mfa_device_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_mfa_device_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves information about an MFA device for a specified user."]
 
 module GetOpenIDConnectProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_open_id_connect_provider_request,
       get_open_id_connect_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_open_id_connect_provider_request ->
-    ( get_open_id_connect_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_open_id_connect_provider_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_open_id_connect_provider_request ->
     ( get_open_id_connect_provider_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Returns information about the specified OpenID Connect (OIDC) provider resource object in IAM."]
 
 module GetOrganizationsAccessReport : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_organizations_access_report_request,
       get_organizations_access_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_organizations_access_report_request ->
-    ( get_organizations_access_report_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    result
+    (get_organizations_access_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_organizations_access_report_request ->
     ( get_organizations_access_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6152,33 +5182,29 @@ end
   \ By default, the list is sorted by service namespace."]
 
 module GetOutboundWebIdentityFederationInfo : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureDisabledException of feature_disabled_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `FeatureDisabledException of feature_disabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       get_outbound_web_identity_federation_info_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `FeatureDisabledException of feature_disabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( get_outbound_web_identity_federation_info_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `FeatureDisabledException of feature_disabled_exception ] )
-    result
+    (get_outbound_web_identity_federation_info_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( get_outbound_web_identity_federation_info_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `FeatureDisabledException of feature_disabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6188,43 +5214,27 @@ end
    obtain the issuer URL that you need to configure trust relationships with external services."]
 
 module GetPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_policy_request,
-      get_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_policy_request, get_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_policy_request ->
-    ( get_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_policy_request ->
-    ( get_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_policy_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves information about the specified managed policy, including the policy's default \
@@ -6246,42 +5256,29 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module GetPolicyVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_policy_version_request,
-      get_policy_version_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_policy_version_request, get_policy_version_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_policy_version_request ->
-    ( get_policy_version_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_policy_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_policy_version_request ->
     ( get_policy_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6309,39 +5306,24 @@ end
    managed policies} in the {i IAM User Guide}."]
 
 module GetRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_role_request,
-      get_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_role_request, get_role_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_role_request ->
-    ( get_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_role_request -> (get_role_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_role_request ->
-    ( get_role_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_role_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves information about the specified role, including the role's path, GUID, ARN, and the \
@@ -6355,38 +5337,28 @@ end
    provide similar functionality, and some SDKs do this decoding automatically."]
 
 module GetRolePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_role_policy_request,
-      get_role_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_role_policy_request, get_role_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_role_policy_request ->
-    ( get_role_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_role_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_role_policy_request ->
     ( get_role_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6410,42 +5382,29 @@ end
    Guide}."]
 
 module GetSAMLProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_saml_provider_request,
-      get_saml_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_saml_provider_request, get_saml_provider_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_saml_provider_request ->
-    ( get_saml_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_saml_provider_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_saml_provider_request ->
     ( get_saml_provider_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6455,38 +5414,28 @@ end
    https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html }Signature Version 4}."]
 
 module GetSSHPublicKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ] ->
-    string
+    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_ssh_public_key_request,
-      get_ssh_public_key_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ] )
-    Smaws_Lib.Operation.t
+    (get_ssh_public_key_request, get_ssh_public_key_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_ssh_public_key_request ->
-    ( get_ssh_public_key_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ] )
-    result
+    (get_ssh_public_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_ssh_public_key_request ->
     ( get_ssh_public_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6498,38 +5447,31 @@ end
    CodeCommit for SSH connections} in the {i CodeCommit User Guide}."]
 
 module GetServerCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_server_certificate_request,
       get_server_certificate_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_server_certificate_request ->
-    ( get_server_certificate_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_server_certificate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_server_certificate_request ->
     ( get_server_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6540,38 +5482,31 @@ end
    Services services that can use the server certificates that you manage with IAM."]
 
 module GetServiceLastAccessedDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
-    | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+    | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_service_last_accessed_details_request,
       get_service_last_accessed_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_service_last_accessed_details_request ->
-    ( get_service_last_accessed_details_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
-    result
+    (get_service_last_accessed_details_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_service_last_accessed_details_request ->
     ( get_service_last_accessed_details_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6612,38 +5547,31 @@ end
    permissions using service last accessed data} in the {i IAM User Guide}."]
 
 module GetServiceLastAccessedDetailsWithEntities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
-    | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+    | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_service_last_accessed_details_with_entities_request,
       get_service_last_accessed_details_with_entities_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_service_last_accessed_details_with_entities_request ->
-    ( get_service_last_accessed_details_with_entities_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
-    result
+    (get_service_last_accessed_details_with_entities_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_service_last_accessed_details_with_entities_request ->
     ( get_service_last_accessed_details_with_entities_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6666,42 +5594,32 @@ end
    listed first."]
 
 module GetServiceLinkedRoleDeletionStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_service_linked_role_deletion_status_request,
       get_service_linked_role_deletion_status_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_service_linked_role_deletion_status_request ->
-    ( get_service_linked_role_deletion_status_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_service_linked_role_deletion_status_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_service_linked_role_deletion_status_request ->
     ( get_service_linked_role_deletion_status_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6714,39 +5632,24 @@ end
    returned by the service."]
 
 module GetUser : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_user_request,
-      get_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_user_request, get_user_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_user_request ->
-    ( get_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_user_request -> (get_user_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_user_request ->
-    ( get_user_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves information about the specified IAM user, including the user's creation date, path, \
@@ -6755,38 +5658,28 @@ end
    Web Services access key ID used to sign the request to this operation."]
 
 module GetUserPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_user_policy_request,
-      get_user_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (get_user_policy_request, get_user_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_user_policy_request ->
-    ( get_user_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (get_user_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_user_policy_request ->
     ( get_user_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6807,59 +5700,39 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module ListAccessKeys : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_access_keys_request,
-      list_access_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_access_keys_request, list_access_keys_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_access_keys_request ->
-    ( list_access_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_access_keys_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_access_keys_request ->
     ( list_access_keys_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_access_keys_request,
-      list_access_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_access_keys_request, list_access_keys_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_access_keys_request ->
-    ( list_access_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_access_keys_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6885,51 +5758,37 @@ end
    accessible only during key and user creation."]
 
 module ListAccountAliases : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_account_aliases_request,
-      list_account_aliases_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Operation.t
+    (list_account_aliases_request, list_account_aliases_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_account_aliases_request ->
-    ( list_account_aliases_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_account_aliases_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_account_aliases_request ->
     ( list_account_aliases_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_account_aliases_request,
-      list_account_aliases_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Paginator.t
+    (list_account_aliases_request, list_account_aliases_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_account_aliases_request ->
-    ( list_account_aliases_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (list_account_aliases_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6945,51 +5804,38 @@ end
    Guide}."]
 
 module ListAttachedGroupPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_attached_group_policies_request,
       list_attached_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_attached_group_policies_request ->
-    ( list_attached_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_attached_group_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_attached_group_policies_request ->
     ( list_attached_group_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_attached_group_policies_request,
       list_attached_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6997,13 +5843,7 @@ module ListAttachedGroupPolicies : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_attached_group_policies_request ->
-    ( list_attached_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_attached_group_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7027,51 +5867,38 @@ end
    empty list."]
 
 module ListAttachedRolePolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_attached_role_policies_request,
       list_attached_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_attached_role_policies_request ->
-    ( list_attached_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_attached_role_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_attached_role_policies_request ->
     ( list_attached_role_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_attached_role_policies_request,
       list_attached_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7079,13 +5906,7 @@ module ListAttachedRolePolicies : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_attached_role_policies_request ->
-    ( list_attached_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_attached_role_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7109,51 +5930,38 @@ end
    empty list."]
 
 module ListAttachedUserPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_attached_user_policies_request,
       list_attached_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_attached_user_policies_request ->
-    ( list_attached_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_attached_user_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_attached_user_policies_request ->
     ( list_attached_user_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_attached_user_policies_request,
       list_attached_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7161,13 +5969,7 @@ module ListAttachedUserPolicies : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_attached_user_policies_request ->
-    ( list_attached_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_attached_user_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7191,42 +5993,32 @@ end
    empty list."]
 
 module ListDelegationRequests : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_delegation_requests_request,
       list_delegation_requests_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_delegation_requests_request ->
-    ( list_delegation_requests_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_delegation_requests_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_delegation_requests_request ->
     ( list_delegation_requests_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7238,51 +6030,38 @@ end
    } Managing Permissions for Delegation Requests}."]
 
 module ListEntitiesForPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_entities_for_policy_request,
       list_entities_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_entities_for_policy_request ->
-    ( list_entities_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_entities_for_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_entities_for_policy_request ->
     ( list_entities_for_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_entities_for_policy_request,
       list_entities_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7290,13 +6069,7 @@ module ListEntitiesForPolicy : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_entities_for_policy_request ->
-    ( list_entities_for_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_entities_for_policy_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7312,59 +6085,39 @@ end
    {!Types.type-list_entities_for_policy_request.marker} parameters."]
 
 module ListGroupPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_group_policies_request,
-      list_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_group_policies_request, list_group_policies_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_group_policies_request ->
-    ( list_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_group_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_group_policies_request ->
     ( list_group_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_group_policies_request,
-      list_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_group_policies_request, list_group_policies_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_group_policies_request ->
-    ( list_group_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_group_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7385,51 +6138,33 @@ end
    embedded with the specified group, the operation returns an empty list."]
 
 module ListGroups : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_groups_request,
-      list_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_groups_request, list_groups_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_groups_request ->
-    ( list_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_groups_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_groups_request ->
-    ( list_groups_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_groups_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_groups_request,
-      list_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_groups_request, list_groups_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_groups_request ->
-    ( list_groups_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (list_groups_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7443,59 +6178,39 @@ end
    {!Types.type-list_groups_request.marker} parameters."]
 
 module ListGroupsForUser : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_groups_for_user_request,
-      list_groups_for_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_groups_for_user_request, list_groups_for_user_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_groups_for_user_request ->
-    ( list_groups_for_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_groups_for_user_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_groups_for_user_request ->
     ( list_groups_for_user_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_groups_for_user_request,
-      list_groups_for_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_groups_for_user_request, list_groups_for_user_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_groups_for_user_request ->
-    ( list_groups_for_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_groups_for_user_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7509,46 +6224,37 @@ end
    and {!Types.type-list_groups_for_user_request.marker} parameters."]
 
 module ListInstanceProfileTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_instance_profile_tags_request,
       list_instance_profile_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profile_tags_request ->
-    ( list_instance_profile_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_instance_profile_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profile_tags_request ->
     ( list_instance_profile_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_instance_profile_tags_request,
       list_instance_profile_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7556,12 +6262,7 @@ module ListInstanceProfileTags : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profile_tags_request ->
-    ( list_instance_profile_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_instance_profile_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7576,39 +6277,35 @@ end
    IAM User Guide}."]
 
 module ListInstanceProfiles : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_instance_profiles_request,
       list_instance_profiles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profiles_request ->
-    ( list_instance_profiles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_instance_profiles_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profiles_request ->
     ( list_instance_profiles_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_instance_profiles_request,
       list_instance_profiles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7616,11 +6313,7 @@ module ListInstanceProfiles : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profiles_request ->
-    ( list_instance_profiles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (list_instance_profiles_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7642,46 +6335,37 @@ end
    and {!Types.type-list_instance_profiles_request.marker} parameters."]
 
 module ListInstanceProfilesForRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_instance_profiles_for_role_request,
       list_instance_profiles_for_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profiles_for_role_request ->
-    ( list_instance_profiles_for_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_instance_profiles_for_role_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profiles_for_role_request ->
     ( list_instance_profiles_for_role_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_instance_profiles_for_role_request,
       list_instance_profiles_for_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7689,12 +6373,7 @@ module ListInstanceProfilesForRole : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_instance_profiles_for_role_request ->
-    ( list_instance_profiles_for_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_instance_profiles_for_role_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7712,65 +6391,40 @@ end
    {!Types.type-list_instance_profiles_for_role_request.marker} parameters."]
 
 module ListMFADeviceTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_mfa_device_tags_request,
-      list_mfa_device_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_mfa_device_tags_request, list_mfa_device_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_mfa_device_tags_request ->
-    ( list_mfa_device_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_mfa_device_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_mfa_device_tags_request ->
     ( list_mfa_device_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_mfa_device_tags_request,
-      list_mfa_device_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_mfa_device_tags_request, list_mfa_device_tags_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_mfa_device_tags_request ->
-    ( list_mfa_device_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_mfa_device_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7785,59 +6439,39 @@ end
    the {i IAM User Guide}."]
 
 module ListMFADevices : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_mfa_devices_request,
-      list_mfa_devices_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_mfa_devices_request, list_mfa_devices_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_mfa_devices_request ->
-    ( list_mfa_devices_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_mfa_devices_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_mfa_devices_request ->
     ( list_mfa_devices_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_mfa_devices_request,
-      list_mfa_devices_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_mfa_devices_request, list_mfa_devices_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_mfa_devices_request ->
-    ( list_mfa_devices_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_mfa_devices_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7854,51 +6488,38 @@ end
    {!Types.type-list_mfa_devices_request.marker} parameters."]
 
 module ListOpenIDConnectProviderTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_open_id_connect_provider_tags_request,
       list_open_id_connect_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_open_id_connect_provider_tags_request ->
-    ( list_open_id_connect_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_open_id_connect_provider_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_open_id_connect_provider_tags_request ->
     ( list_open_id_connect_provider_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_open_id_connect_provider_tags_request,
       list_open_id_connect_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7906,13 +6527,7 @@ module ListOpenIDConnectProviderTags : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_open_id_connect_provider_tags_request ->
-    ( list_open_id_connect_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_open_id_connect_provider_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7930,32 +6545,29 @@ end
    IAM User Guide}."]
 
 module ListOpenIDConnectProviders : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_open_id_connect_providers_request,
       list_open_id_connect_providers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_open_id_connect_providers_request ->
-    ( list_open_id_connect_providers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_open_id_connect_providers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_open_id_connect_providers_request ->
     ( list_open_id_connect_providers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7968,53 +6580,34 @@ end
    }GetOpenIDConnectProvider}."]
 
 module ListOrganizationsFeatures : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccountNotManagementOrDelegatedAdministratorException of
       account_not_management_or_delegated_administrator_exception
     | `OrganizationNotFoundException of organization_not_found_exception
     | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
-    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] ->
-    string
+    | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_organizations_features_request,
       list_organizations_features_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_organizations_features_request ->
-    ( list_organizations_features_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ] )
-    result
+    (list_organizations_features_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_organizations_features_request ->
     ( list_organizations_features_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccountNotManagementOrDelegatedAdministratorException of
-        account_not_management_or_delegated_administrator_exception
-      | `OrganizationNotFoundException of organization_not_found_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceAccessNotEnabledException of service_access_not_enabled_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8024,51 +6617,33 @@ end
    }Centrally manage root access for member accounts}."]
 
 module ListPolicies : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_policies_request,
-      list_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_policies_request, list_policies_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_policies_request ->
-    ( list_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_policies_request ->
-    ( list_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_policies_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_policies_request,
-      list_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_policies_request, list_policies_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_policies_request ->
-    ( list_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (list_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8097,38 +6672,31 @@ end
    https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html }GetPolicy}."]
 
 module ListPoliciesGrantingServiceAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
-    | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+    | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_policies_granting_service_access_request,
       list_policies_granting_service_access_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_policies_granting_service_access_request ->
-    ( list_policies_granting_service_access_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
-    result
+    (list_policies_granting_service_access_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_policies_granting_service_access_request ->
     ( list_policies_granting_service_access_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8161,65 +6729,40 @@ end
    {{: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetRole.html }GetRole} operations."]
 
 module ListPolicyTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_policy_tags_request,
-      list_policy_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_policy_tags_request, list_policy_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_policy_tags_request ->
-    ( list_policy_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_policy_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_policy_tags_request ->
     ( list_policy_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_policy_tags_request,
-      list_policy_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_policy_tags_request, list_policy_tags_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_policy_tags_request ->
-    ( list_policy_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_policy_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8234,65 +6777,40 @@ end
    IAM User Guide}."]
 
 module ListPolicyVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_policy_versions_request,
-      list_policy_versions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_policy_versions_request, list_policy_versions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_policy_versions_request ->
-    ( list_policy_versions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_policy_versions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_policy_versions_request ->
     ( list_policy_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_policy_versions_request,
-      list_policy_versions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_policy_versions_request, list_policy_versions_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_policy_versions_request ->
-    ( list_policy_versions_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_policy_versions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8308,59 +6826,39 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module ListRolePolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_role_policies_request,
-      list_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_role_policies_request, list_role_policies_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_role_policies_request ->
-    ( list_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_role_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_role_policies_request ->
     ( list_role_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_role_policies_request,
-      list_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_role_policies_request, list_role_policies_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_role_policies_request ->
-    ( list_role_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_role_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8381,59 +6879,37 @@ end
    embedded with the specified role, the operation returns an empty list."]
 
 module ListRoleTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_role_tags_request,
-      list_role_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_role_tags_request, list_role_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_role_tags_request ->
-    ( list_role_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_role_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_role_tags_request ->
-    ( list_role_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_role_tags_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_role_tags_request,
-      list_role_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_role_tags_request, list_role_tags_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_role_tags_request ->
-    ( list_role_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_role_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8448,51 +6924,33 @@ end
    IAM User Guide}."]
 
 module ListRoles : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_roles_request,
-      list_roles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_roles_request, list_roles_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_roles_request ->
-    ( list_roles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_roles_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_roles_request ->
-    ( list_roles_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_roles_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_roles_request,
-      list_roles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_roles_request, list_roles_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_roles_request ->
-    ( list_roles_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (list_roles_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8516,51 +6974,38 @@ end
    {!Types.type-list_roles_request.marker} parameters."]
 
 module ListSAMLProviderTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_saml_provider_tags_request,
       list_saml_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_saml_provider_tags_request ->
-    ( list_saml_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_saml_provider_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_saml_provider_tags_request ->
     ( list_saml_provider_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_saml_provider_tags_request,
       list_saml_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -8568,13 +7013,7 @@ module ListSAMLProviderTags : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_saml_provider_tags_request ->
-    ( list_saml_provider_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_saml_provider_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8592,32 +7031,26 @@ end
    IAM User Guide}."]
 
 module ListSAMLProviders : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_saml_providers_request,
-      list_saml_providers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Operation.t
+    (list_saml_providers_request, list_saml_providers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_saml_providers_request ->
-    ( list_saml_providers_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_saml_providers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_saml_providers_request ->
     ( list_saml_providers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8631,51 +7064,37 @@ end
    https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html }Signature Version 4}."]
 
 module ListSSHPublicKeys : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_ssh_public_keys_request,
-      list_ssh_public_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    Smaws_Lib.Operation.t
+    (list_ssh_public_keys_request, list_ssh_public_keys_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ssh_public_keys_request ->
-    ( list_ssh_public_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    result
+    (list_ssh_public_keys_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_ssh_public_keys_request ->
     ( list_ssh_public_keys_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_ssh_public_keys_request,
-      list_ssh_public_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    Smaws_Lib.Paginator.t
+    (list_ssh_public_keys_request, list_ssh_public_keys_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_ssh_public_keys_request ->
-    ( list_ssh_public_keys_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    result
-    Seq.t
+    (list_ssh_public_keys_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8696,46 +7115,37 @@ end
    {!Types.type-list_ssh_public_keys_request.marker} parameters."]
 
 module ListServerCertificateTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_server_certificate_tags_request,
       list_server_certificate_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_server_certificate_tags_request ->
-    ( list_server_certificate_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_server_certificate_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_server_certificate_tags_request ->
     ( list_server_certificate_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_server_certificate_tags_request,
       list_server_certificate_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -8743,12 +7153,7 @@ module ListServerCertificateTags : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_server_certificate_tags_request ->
-    ( list_server_certificate_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_server_certificate_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8768,39 +7173,35 @@ end
    server certificates} in the {i IAM User Guide}."]
 
 module ListServerCertificates : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_server_certificates_request,
       list_server_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_server_certificates_request ->
-    ( list_server_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_server_certificates_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_server_certificates_request ->
     ( list_server_certificates_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_server_certificates_request,
       list_server_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -8808,11 +7209,7 @@ module ListServerCertificates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_server_certificates_request ->
-    ( list_server_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (list_server_certificates_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8837,38 +7234,31 @@ end
    }GetServerCertificate}."]
 
 module ListServiceSpecificCredentials : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceNotSupportedException of service_not_supported_exception ] ->
-    string
+    | `ServiceNotSupportedException of service_not_supported_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_service_specific_credentials_request,
       list_service_specific_credentials_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceNotSupportedException of service_not_supported_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_service_specific_credentials_request ->
-    ( list_service_specific_credentials_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceNotSupportedException of service_not_supported_exception ] )
-    result
+    (list_service_specific_credentials_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_service_specific_credentials_request ->
     ( list_service_specific_credentials_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceNotSupportedException of service_not_supported_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8889,46 +7279,37 @@ end
    }API keys for Amazon Web Services services} in the {i IAM User Guide}.}}"]
 
 module ListSigningCertificates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_signing_certificates_request,
       list_signing_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_signing_certificates_request ->
-    ( list_signing_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_signing_certificates_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_signing_certificates_request ->
     ( list_signing_certificates_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_signing_certificates_request,
       list_signing_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -8936,12 +7317,7 @@ module ListSigningCertificates : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_signing_certificates_request ->
-    ( list_signing_certificates_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_signing_certificates_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8962,59 +7338,39 @@ end
    account root user credentials even if the Amazon Web Services account has no associated users."]
 
 module ListUserPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_user_policies_request,
-      list_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_user_policies_request, list_user_policies_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_user_policies_request ->
-    ( list_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_user_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_user_policies_request ->
     ( list_user_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_user_policies_request,
-      list_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_user_policies_request, list_user_policies_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_user_policies_request ->
-    ( list_user_policies_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_user_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -9035,59 +7391,37 @@ end
    embedded with the specified user, the operation returns an empty list."]
 
 module ListUserTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_user_tags_request,
-      list_user_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (list_user_tags_request, list_user_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_user_tags_request ->
-    ( list_user_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (list_user_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_user_tags_request ->
-    ( list_user_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_user_tags_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_user_tags_request,
-      list_user_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_user_tags_request, list_user_tags_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_user_tags_request ->
-    ( list_user_tags_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
-    Seq.t
+    (list_user_tags_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -9102,51 +7436,33 @@ end
    IAM User Guide}."]
 
 module ListUsers : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_users_request,
-      list_users_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_users_request, list_users_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_users_request ->
-    ( list_users_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (list_users_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_users_request ->
-    ( list_users_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_users_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_users_request,
-      list_users_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_users_request, list_users_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_users_request ->
-    ( list_users_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
-    Seq.t
+    (list_users_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -9169,31 +7485,34 @@ end
    {!Types.type-list_users_request.marker} parameters."]
 
 module ListVirtualMFADevices : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_virtual_mfa_devices_request,
       list_virtual_mfa_devices_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_virtual_mfa_devices_request ->
-    (list_virtual_mfa_devices_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_virtual_mfa_devices_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_virtual_mfa_devices_request ->
     ( list_virtual_mfa_devices_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_virtual_mfa_devices_request,
       list_virtual_mfa_devices_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -9201,7 +7520,7 @@ module ListVirtualMFADevices : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_virtual_mfa_devices_request ->
-    (list_virtual_mfa_devices_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+    (list_virtual_mfa_devices_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -9223,46 +7542,30 @@ end
    {!Types.type-list_virtual_mfa_devices_request.marker} parameters."]
 
 module PutGroupPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_group_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (put_group_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_group_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_group_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9283,50 +7586,34 @@ end
    in the {i IAM User Guide}."]
 
 module PutRolePermissionsBoundary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PolicyNotAttachableException of policy_not_attachable_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_role_permissions_boundary_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_role_permissions_boundary_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_role_permissions_boundary_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9342,50 +7629,31 @@ end
    JSON policy evaluation logic} in the IAM User Guide."]
 
 module PutRolePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_role_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    Smaws_Lib.Operation.t
+    (put_role_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_role_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_role_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9414,46 +7682,33 @@ end
    in the {i IAM User Guide}."]
 
 module PutUserPermissionsBoundary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PolicyNotAttachableException of policy_not_attachable_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_user_permissions_boundary_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_user_permissions_boundary_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_user_permissions_boundary_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyNotAttachableException of policy_not_attachable_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9468,46 +7723,30 @@ end
    JSON policy evaluation logic} in the IAM User Guide."]
 
 module PutUserPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_user_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (put_user_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_user_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_user_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9528,46 +7767,33 @@ end
    in the {i IAM User Guide}."]
 
 module RejectDelegationRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( reject_delegation_request_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_delegation_request_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reject_delegation_request_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9581,46 +7807,33 @@ end
    } Managing Permissions for Delegation Requests}."]
 
 module RemoveClientIDFromOpenIDConnectProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_client_id_from_open_id_connect_provider_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_client_id_from_open_id_connect_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_client_id_from_open_id_connect_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9630,46 +7843,33 @@ end
    client ID that does not exist."]
 
 module RemoveRoleFromInstanceProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_role_from_instance_profile_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_role_from_instance_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_role_from_instance_profile_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9684,73 +7884,60 @@ end
    }Using instance profiles} in the {i IAM User Guide}."]
 
 module RemoveUserFromGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_user_from_group_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_user_from_group_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_user_from_group_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes the specified user from the specified group."]
 
 module ResetServiceSpecificCredential : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( reset_service_specific_credential_request,
       reset_service_specific_credential_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reset_service_specific_credential_request ->
-    ( reset_service_specific_credential_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    result
+    (reset_service_specific_credential_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reset_service_specific_credential_request ->
     ( reset_service_specific_credential_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9759,50 +7946,31 @@ end
    password immediately invalidates the previous password associated with this user."]
 
 module ResyncMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( resync_mfa_device_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (resync_mfa_device_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     resync_mfa_device_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     resync_mfa_device_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidAuthenticationCodeException of invalid_authentication_code_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9813,46 +7981,33 @@ end
    device} in the {i IAM User Guide}."]
 
 module SendDelegationToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( send_delegation_token_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_delegation_token_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_delegation_token_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9868,46 +8023,33 @@ end
    } Managing Permissions for Delegation Requests}."]
 
 module SetDefaultPolicyVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_default_policy_version_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_default_policy_version_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_default_policy_version_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9921,32 +8063,29 @@ end
    policies and inline policies} in the {i IAM User Guide}."]
 
 module SetSecurityTokenServicePreferences : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_security_token_service_preferences_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_security_token_service_preferences_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_security_token_service_preferences_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9973,59 +8112,39 @@ end
    }GetAccountSummary} operation."]
 
 module SimulateCustomPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
-    | `PolicyEvaluationException of policy_evaluation_exception ] ->
-    string
+    | `PolicyEvaluationException of policy_evaluation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( simulate_custom_policy_request,
-      simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    Smaws_Lib.Operation.t
+    (simulate_custom_policy_request, simulate_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     simulate_custom_policy_request ->
-    ( simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    result
+    (simulate_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     simulate_custom_policy_request ->
     ( simulate_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( simulate_custom_policy_request,
-      simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    Smaws_Lib.Paginator.t
+    (simulate_custom_policy_request, simulate_policy_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     simulate_custom_policy_request ->
-    ( simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    result
-    Seq.t
+    (simulate_policy_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -10060,65 +8179,40 @@ end
    IAM policies with the IAM policy simulator }in the {i IAM User Guide}."]
 
 module SimulatePrincipalPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `PolicyEvaluationException of policy_evaluation_exception ] ->
-    string
+    | `PolicyEvaluationException of policy_evaluation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( simulate_principal_policy_request,
-      simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    Smaws_Lib.Operation.t
+    (simulate_principal_policy_request, simulate_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     simulate_principal_policy_request ->
-    ( simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    result
+    (simulate_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     simulate_principal_policy_request ->
     ( simulate_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( simulate_principal_policy_request,
-      simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    Smaws_Lib.Paginator.t
+    (simulate_principal_policy_request, simulate_policy_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     simulate_principal_policy_request ->
-    ( simulate_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PolicyEvaluationException of policy_evaluation_exception ] )
-    result
-    Seq.t
+    (simulate_policy_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -10162,50 +8256,34 @@ end
    IAM policies with the IAM policy simulator }in the {i IAM User Guide}."]
 
 module TagInstanceProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( tag_instance_profile_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_instance_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_instance_profile_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10231,50 +8309,31 @@ end
    string. However, you must interpret the value in your code.}}"]
 
 module TagMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_mfa_device_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_mfa_device_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_mfa_device_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_mfa_device_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10300,50 +8359,34 @@ end
    string. However, you must interpret the value in your code.}}"]
 
 module TagOpenIDConnectProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( tag_open_id_connect_provider_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_open_id_connect_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_open_id_connect_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10372,50 +8415,31 @@ end
    string. However, you must interpret the value in your code.}}"]
 
 module TagPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10442,50 +8466,31 @@ end
    string. However, you must interpret the value in your code.}}"]
 
 module TagRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_role_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_role_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_role_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_role_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10517,50 +8522,31 @@ end
    {i IAM User Guide}."]
 
 module TagSAMLProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_saml_provider_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_saml_provider_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_saml_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_saml_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10589,50 +8575,34 @@ end
    string. However, you must interpret the value in your code.}}"]
 
 module TagServerCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( tag_server_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_server_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_server_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10664,50 +8634,31 @@ end
    string. However, you must interpret the value in your code.}}"]
 
 module TagUser : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_user_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (tag_user_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_user_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_user_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10738,46 +8689,33 @@ end
    {i IAM User Guide}."]
 
 module UntagInstanceProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( untag_instance_profile_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_instance_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_instance_profile_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10786,46 +8724,30 @@ end
    in the {i IAM User Guide}."]
 
 module UntagMFADevice : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_mfa_device_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_mfa_device_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_mfa_device_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_mfa_device_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10835,46 +8757,33 @@ end
    IAM User Guide}."]
 
 module UntagOpenIDConnectProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( untag_open_id_connect_provider_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_open_id_connect_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_open_id_connect_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10886,46 +8795,30 @@ end
    IAM User Guide}."]
 
 module UntagPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_policy_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_policy_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10934,42 +8827,29 @@ end
    resources} in the {i IAM User Guide}."]
 
 module UntagRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_role_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_role_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_role_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_role_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10978,46 +8858,33 @@ end
    IAM User Guide}."]
 
 module UntagSAMLProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( untag_saml_provider_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_saml_provider_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_saml_provider_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11029,46 +8896,33 @@ end
    IAM User Guide}."]
 
 module UntagServerCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( untag_server_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_server_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_server_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11082,42 +8936,29 @@ end
    server certificates} in the {i IAM User Guide}."]
 
 module UntagUser : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_user_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_user_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_user_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_user_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11126,46 +8967,30 @@ end
    IAM User Guide}."]
 
 module UpdateAccessKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_access_key_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (update_access_key_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_access_key_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_access_key_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11184,46 +9009,33 @@ end
    certificates} in the {i IAM User Guide}."]
 
 module UpdateAccountPasswordPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_account_password_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_account_password_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_account_password_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11238,50 +9050,34 @@ end
    an IAM password policy} in the {i IAM User Guide}."]
 
 module UpdateAssumeRolePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedPolicyDocumentException of malformed_policy_document_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_assume_role_policy_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_assume_role_policy_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_assume_role_policy_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedPolicyDocumentException of malformed_policy_document_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11291,46 +9087,33 @@ end
    permissions and federate identities}."]
 
 module UpdateDelegationRequest : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_delegation_request_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_delegation_request_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_delegation_request_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11342,46 +9125,30 @@ end
    } Managing Permissions for Delegation Requests}."]
 
 module UpdateGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_group_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (update_group_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_group_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_group_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11398,50 +9165,34 @@ end
    https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html }Access management}."]
 
 module UpdateLoginProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
     | `PasswordPolicyViolationException of password_policy_violation_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_login_profile_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_login_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_login_profile_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `PasswordPolicyViolationException of password_policy_violation_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11455,46 +9206,33 @@ end
    in the {i IAM User Guide}."]
 
 module UpdateOpenIDConnectProviderThumbprint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_open_id_connect_provider_thumbprint_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_open_id_connect_provider_thumbprint_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_open_id_connect_provider_thumbprint_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11516,83 +9254,57 @@ end
    {!module-UpdateOpenIDConnectProviderThumbprint} operation to highly privileged users."]
 
 module UpdateRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_role_request,
-      update_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_role_request, update_role_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_role_request ->
-    ( update_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (update_role_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_role_request ->
-    ( update_role_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_role_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Updates the description or maximum session duration setting of a role."]
 
 module UpdateRoleDescription : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `NoSuchEntityException of no_such_entity_exception
     | `ServiceFailureException of service_failure_exception
-    | `UnmodifiableEntityException of unmodifiable_entity_exception ] ->
-    string
+    | `UnmodifiableEntityException of unmodifiable_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_role_description_request,
       update_role_description_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_role_description_request ->
-    ( update_role_description_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ] )
-    result
+    (update_role_description_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_role_description_request ->
     ( update_role_description_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception
-      | `UnmodifiableEntityException of unmodifiable_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11603,50 +9315,31 @@ end
    operation."]
 
 module UpdateSAMLProvider : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_saml_provider_request,
-      update_saml_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (update_saml_provider_request, update_saml_provider_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_saml_provider_request ->
-    ( update_saml_provider_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (update_saml_provider_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_saml_provider_request ->
     ( update_saml_provider_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11655,38 +9348,31 @@ end
    separate request."]
 
 module UpdateSSHPublicKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
-    | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+    | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_ssh_public_key_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_ssh_public_key_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_ssh_public_key_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11700,46 +9386,33 @@ end
    CodeCommit for SSH connections} in the {i CodeCommit User Guide}."]
 
 module UpdateServerCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_server_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_server_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_server_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11761,32 +9434,29 @@ end
    {i IAM User Guide}."]
 
 module UpdateServiceSpecificCredential : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_service_specific_credential_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_service_specific_credential_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-    )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_service_specific_credential_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11796,46 +9466,33 @@ end
    work flow."]
 
 module UpdateSigningCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InvalidInputException of invalid_input_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_signing_certificate_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_signing_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_signing_certificate_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11849,54 +9506,32 @@ end
    credentials even if the Amazon Web Services account has no associated users."]
 
 module UpdateUser : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
     | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_user_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Operation.t
+    (update_user_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_user_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_user_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `EntityTemporarilyUnmodifiableException of entity_temporarily_unmodifiable_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11915,50 +9550,34 @@ end
    policies}."]
 
 module UploadSSHPublicKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `DuplicateSSHPublicKeyException of duplicate_ssh_public_key_exception
     | `InvalidPublicKeyException of invalid_public_key_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ] ->
-    string
+    | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( upload_ssh_public_key_request,
       upload_ssh_public_key_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateSSHPublicKeyException of duplicate_ssh_public_key_exception
-      | `InvalidPublicKeyException of invalid_public_key_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     upload_ssh_public_key_request ->
-    ( upload_ssh_public_key_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateSSHPublicKeyException of duplicate_ssh_public_key_exception
-      | `InvalidPublicKeyException of invalid_public_key_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ] )
-    result
+    (upload_ssh_public_key_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     upload_ssh_public_key_request ->
     ( upload_ssh_public_key_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `DuplicateSSHPublicKeyException of duplicate_ssh_public_key_exception
-      | `InvalidPublicKeyException of invalid_public_key_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `UnrecognizedPublicKeyEncodingException of unrecognized_public_key_encoding_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11970,7 +9589,7 @@ end
    CodeCommit for SSH connections} in the {i CodeCommit User Guide}."]
 
 module UploadServerCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityAlreadyExistsException of entity_already_exists_exception
@@ -11978,50 +9597,28 @@ module UploadServerCertificate : sig
     | `KeyPairMismatchException of key_pair_mismatch_exception
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedCertificateException of malformed_certificate_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( upload_server_certificate_request,
       upload_server_certificate_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `KeyPairMismatchException of key_pair_mismatch_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     upload_server_certificate_request ->
-    ( upload_server_certificate_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `KeyPairMismatchException of key_pair_mismatch_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (upload_server_certificate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     upload_server_certificate_request ->
     ( upload_server_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `KeyPairMismatchException of key_pair_mismatch_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -12050,7 +9647,7 @@ end
    HTTP query requests} in the {i IAM User Guide}."]
 
 module UploadSigningCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `DuplicateCertificateException of duplicate_certificate_exception
@@ -12059,53 +9656,28 @@ module UploadSigningCertificate : sig
     | `LimitExceededException of limit_exceeded_exception
     | `MalformedCertificateException of malformed_certificate_exception
     | `NoSuchEntityException of no_such_entity_exception
-    | `ServiceFailureException of service_failure_exception ] ->
-    string
+    | `ServiceFailureException of service_failure_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( upload_signing_certificate_request,
       upload_signing_certificate_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DuplicateCertificateException of duplicate_certificate_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidCertificateException of invalid_certificate_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     upload_signing_certificate_request ->
-    ( upload_signing_certificate_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DuplicateCertificateException of duplicate_certificate_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidCertificateException of invalid_certificate_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    result
+    (upload_signing_certificate_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     upload_signing_certificate_request ->
     ( upload_signing_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `DuplicateCertificateException of duplicate_certificate_exception
-      | `EntityAlreadyExistsException of entity_already_exists_exception
-      | `InvalidCertificateException of invalid_certificate_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `MalformedCertificateException of malformed_certificate_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -12134,9 +9706,7 @@ module Waiters : sig
   val instance_profile_exists :
     ( get_instance_profile_request,
       get_instance_profile_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
+      [> GetInstanceProfile.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_instance_profile_exists :
@@ -12144,12 +9714,7 @@ module Waiters : sig
     max_wait:float ->
     get_instance_profile_request ->
     ( ( get_instance_profile_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `NoSuchEntityException of no_such_entity_exception
-         | `ServiceFailureException of service_failure_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetInstanceProfile.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_instance_profile_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -12158,26 +9723,14 @@ module Waiters : sig
      and 120 s in between."]
 
   val policy_exists :
-    ( get_policy_request,
-      get_policy_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InvalidInputException of invalid_input_exception
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Waiter.t
+    (get_policy_request, get_policy_response, [> GetPolicy.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_policy_exists :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     get_policy_request ->
     ( ( get_policy_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `InvalidInputException of invalid_input_exception
-         | `NoSuchEntityException of no_such_entity_exception
-         | `ServiceFailureException of service_failure_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetPolicy.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_policy_response, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -12185,50 +9738,28 @@ module Waiters : sig
     "The [PolicyExists] waiter: polls {!module-GetPolicy}, waiting between 1 s and 120 s in \
      between."]
 
-  val role_exists :
-    ( get_role_request,
-      get_role_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Waiter.t
+  val role_exists : (get_role_request, get_role_response, [> GetRole.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_role_exists :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     get_role_request ->
     ( ( get_role_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `NoSuchEntityException of no_such_entity_exception
-         | `ServiceFailureException of service_failure_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetRole.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_role_response, 'error) Smaws_Lib.Waiter.failure )
     result
   [@@ocaml.doc
     "The [RoleExists] waiter: polls {!module-GetRole}, waiting between 1 s and 120 s in between."]
 
-  val user_exists :
-    ( get_user_request,
-      get_user_response,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `NoSuchEntityException of no_such_entity_exception
-      | `ServiceFailureException of service_failure_exception ] )
-    Smaws_Lib.Waiter.t
+  val user_exists : (get_user_request, get_user_response, [> GetUser.errors ]) Smaws_Lib.Waiter.t
 
   val wait_until_user_exists :
     'http_type Smaws_Lib.Context.t ->
     max_wait:float ->
     get_user_request ->
     ( ( get_user_response Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `NoSuchEntityException of no_such_entity_exception
-         | `ServiceFailureException of service_failure_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> GetUser.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (get_user_response, 'error) Smaws_Lib.Waiter.failure )
     result

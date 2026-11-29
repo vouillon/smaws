@@ -3,12 +3,28 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module BuildSuggesters = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `DisabledOperationException of disabled_operation_exception ]
+
   let error_to_string = function
     | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
     | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
     | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
     | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
+    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
+    | `ResourceAlreadyExistsException _ ->
+        "com.amazonaws.cloudsearch#ResourceAlreadyExistsException"
+    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
+    | `DisabledOperationException _ -> "com.amazonaws.cloudsearch#DisabledOperationException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -41,6 +57,50 @@ module BuildSuggesters = struct
         with
         | Ok s -> `ValidationException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "LimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `LimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceAlreadyExists" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_already_exists_exception_of_xml
+        with
+        | Ok s -> `ResourceAlreadyExistsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidType" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_type_exception_of_xml
+        with
+        | Ok s -> `InvalidTypeException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DisabledAction" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:disabled_operation_exception_of_xml
+        with
+        | Ok s -> `DisabledOperationException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module BuildSuggesters = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -59,52 +119,19 @@ module BuildSuggesters = struct
 end
 
 module CreateDomain = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceAlreadyExistsException _ ->
-        "com.amazonaws.cloudsearch#ResourceAlreadyExistsException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceAlreadyExists" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_already_exists_exception_of_xml
-        with
-        | Ok s -> `ResourceAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -123,59 +150,20 @@ module CreateDomain = struct
 end
 
 module DefineAnalysisScheme = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -195,59 +183,20 @@ module DefineAnalysisScheme = struct
 end
 
 module DefineExpression = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -266,59 +215,20 @@ module DefineExpression = struct
 end
 
 module DefineIndexField = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -337,59 +247,20 @@ module DefineIndexField = struct
 end
 
 module DefineSuggester = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -408,51 +279,19 @@ module DefineSuggester = struct
 end
 
 module DeleteAnalysisScheme = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -472,27 +311,16 @@ module DeleteAnalysisScheme = struct
 end
 
 module DeleteDomain = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -511,51 +339,19 @@ module DeleteDomain = struct
 end
 
 module DeleteExpression = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -574,51 +370,19 @@ module DeleteExpression = struct
 end
 
 module DeleteIndexField = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -637,51 +401,19 @@ module DeleteIndexField = struct
 end
 
 module DeleteSuggester = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -700,35 +432,17 @@ module DeleteSuggester = struct
 end
 
 module DescribeAnalysisSchemes = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -748,59 +462,20 @@ module DescribeAnalysisSchemes = struct
 end
 
 module DescribeAvailabilityOptions = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `DisabledOperationException _ -> "com.amazonaws.cloudsearch#DisabledOperationException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `DisabledOperationException of disabled_operation_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DisabledAction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:disabled_operation_exception_of_xml
-        with
-        | Ok s -> `DisabledOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -820,51 +495,19 @@ module DescribeAvailabilityOptions = struct
 end
 
 module DescribeDomainEndpointOptions = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `DisabledOperationException _ -> "com.amazonaws.cloudsearch#DisabledOperationException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `DisabledOperationException of disabled_operation_exception
+    | `InternalException of internal_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DisabledAction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:disabled_operation_exception_of_xml
-        with
-        | Ok s -> `DisabledOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -884,27 +527,16 @@ module DescribeDomainEndpointOptions = struct
 end
 
 module DescribeDomains = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -923,35 +555,17 @@ module DescribeDomains = struct
 end
 
 module DescribeExpressions = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -970,35 +584,17 @@ module DescribeExpressions = struct
 end
 
 module DescribeIndexFields = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1017,35 +613,17 @@ module DescribeIndexFields = struct
 end
 
 module DescribeScalingParameters = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1065,35 +643,17 @@ module DescribeScalingParameters = struct
 end
 
 module DescribeServiceAccessPolicies = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1113,35 +673,17 @@ module DescribeServiceAccessPolicies = struct
 end
 
 module DescribeSuggesters = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1160,43 +702,18 @@ module DescribeSuggesters = struct
 end
 
 module IndexDocuments = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1215,19 +732,13 @@ module IndexDocuments = struct
 end
 
 module ListDomainNames = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsQuery.error | `BaseException of base_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1246,67 +757,21 @@ module ListDomainNames = struct
 end
 
 module UpdateAvailabilityOptions = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `DisabledOperationException _ -> "com.amazonaws.cloudsearch#DisabledOperationException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `DisabledOperationException of disabled_operation_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DisabledAction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:disabled_operation_exception_of_xml
-        with
-        | Ok s -> `DisabledOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1326,67 +791,21 @@ module UpdateAvailabilityOptions = struct
 end
 
 module UpdateDomainEndpointOptions = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `DisabledOperationException _ -> "com.amazonaws.cloudsearch#DisabledOperationException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `DisabledOperationException of disabled_operation_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DisabledAction" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:disabled_operation_exception_of_xml
-        with
-        | Ok s -> `DisabledOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1406,59 +825,20 @@ module UpdateDomainEndpointOptions = struct
 end
 
 module UpdateScalingParameters = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1478,59 +858,20 @@ module UpdateScalingParameters = struct
 end
 
 module UpdateServiceAccessPolicies = struct
-  let error_to_string = function
-    | `BaseException _ -> "com.amazonaws.cloudsearch#BaseException"
-    | `InternalException _ -> "com.amazonaws.cloudsearch#InternalException"
-    | `InvalidTypeException _ -> "com.amazonaws.cloudsearch#InvalidTypeException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudsearch#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.cloudsearch#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.cloudsearch#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `BaseException of base_exception
+    | `InternalException of internal_exception
+    | `InvalidTypeException of invalid_type_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "BaseException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:base_exception_of_xml
-        with
-        | Ok s -> `BaseException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_exception_of_xml
-        with
-        | Ok s -> `InternalException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidType" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_type_exception_of_xml
-        with
-        | Ok s -> `InvalidTypeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

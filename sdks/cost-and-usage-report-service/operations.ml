@@ -1,10 +1,24 @@
 open Types
 open Service_metadata
 
-module DeleteReportDefinition = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `ValidationException of validation_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `DuplicateReportNameException of duplicate_report_name_exception
+    | `ReportLimitReachedException of report_limit_reached_exception ]
+
   let error_to_string = function
     | `InternalErrorException _ -> "com.amazonaws.costandusagereportservice#InternalErrorException"
     | `ValidationException _ -> "com.amazonaws.costandusagereportservice#ValidationException"
+    | `ResourceNotFoundException _ ->
+        "com.amazonaws.costandusagereportservice#ResourceNotFoundException"
+    | `DuplicateReportNameException _ ->
+        "com.amazonaws.costandusagereportservice#DuplicateReportNameException"
+    | `ReportLimitReachedException _ ->
+        "com.amazonaws.costandusagereportservice#ReportLimitReachedException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -13,10 +27,35 @@ module DeleteReportDefinition = struct
           `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "DuplicateReportNameException" ->
+          `DuplicateReportNameException
+            (Json_deserializers.duplicate_report_name_exception_of_yojson tree path)
+      | _, "ReportLimitReachedException" ->
+          `ReportLimitReachedException
+            (Json_deserializers.report_limit_reached_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DeleteReportDefinition = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -35,18 +74,17 @@ module DeleteReportDefinition = struct
 end
 
 module DescribeReportDefinitions = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.costandusagereportservice#InternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InternalErrorException of internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -82,26 +120,20 @@ module DescribeReportDefinitions = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.costandusagereportservice#InternalErrorException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.costandusagereportservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.costandusagereportservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -120,21 +152,19 @@ module ListTagsForResource = struct
 end
 
 module ModifyReportDefinition = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.costandusagereportservice#InternalErrorException"
-    | `ValidationException _ -> "com.amazonaws.costandusagereportservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -153,36 +183,16 @@ module ModifyReportDefinition = struct
 end
 
 module PutReportDefinition = struct
-  let error_to_string = function
-    | `DuplicateReportNameException _ ->
-        "com.amazonaws.costandusagereportservice#DuplicateReportNameException"
-    | `InternalErrorException _ -> "com.amazonaws.costandusagereportservice#InternalErrorException"
-    | `ReportLimitReachedException _ ->
-        "com.amazonaws.costandusagereportservice#ReportLimitReachedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.costandusagereportservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.costandusagereportservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateReportNameException of duplicate_report_name_exception
+    | `InternalErrorException of internal_error_exception
+    | `ReportLimitReachedException of report_limit_reached_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateReportNameException" ->
-          `DuplicateReportNameException
-            (Json_deserializers.duplicate_report_name_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "ReportLimitReachedException" ->
-          `ReportLimitReachedException
-            (Json_deserializers.report_limit_reached_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -201,26 +211,20 @@ module PutReportDefinition = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.costandusagereportservice#InternalErrorException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.costandusagereportservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.costandusagereportservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -238,26 +242,20 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InternalErrorException _ -> "com.amazonaws.costandusagereportservice#InternalErrorException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.costandusagereportservice#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.costandusagereportservice#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalErrorException of internal_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

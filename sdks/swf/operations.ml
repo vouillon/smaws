@@ -1,10 +1,34 @@
 open Types
 open Service_metadata
 
-module CountClosedWorkflowExecutions = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault
+    | `TypeNotDeprecatedFault of type_not_deprecated_fault
+    | `TypeDeprecatedFault of type_deprecated_fault
+    | `DomainDeprecatedFault of domain_deprecated_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `TypeAlreadyExistsFault of type_already_exists_fault
+    | `DomainAlreadyExistsFault of domain_already_exists_fault
+    | `TooManyTagsFault of too_many_tags_fault
+    | `DefaultUndefinedFault of default_undefined_fault
+    | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ]
+
   let error_to_string = function
     | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
     | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
+    | `TypeNotDeprecatedFault _ -> "com.amazonaws.swf#TypeNotDeprecatedFault"
+    | `TypeDeprecatedFault _ -> "com.amazonaws.swf#TypeDeprecatedFault"
+    | `DomainDeprecatedFault _ -> "com.amazonaws.swf#DomainDeprecatedFault"
+    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
+    | `TypeAlreadyExistsFault _ -> "com.amazonaws.swf#TypeAlreadyExistsFault"
+    | `DomainAlreadyExistsFault _ -> "com.amazonaws.swf#DomainAlreadyExistsFault"
+    | `TooManyTagsFault _ -> "com.amazonaws.swf#TooManyTagsFault"
+    | `DefaultUndefinedFault _ -> "com.amazonaws.swf#DefaultUndefinedFault"
+    | `WorkflowExecutionAlreadyStartedFault _ ->
+        "com.amazonaws.swf#WorkflowExecutionAlreadyStartedFault"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -14,10 +38,46 @@ module CountClosedWorkflowExecutions = struct
             (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
       | _, "UnknownResourceFault" ->
           `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
+      | _, "TypeNotDeprecatedFault" ->
+          `TypeNotDeprecatedFault (Json_deserializers.type_not_deprecated_fault_of_yojson tree path)
+      | _, "TypeDeprecatedFault" ->
+          `TypeDeprecatedFault (Json_deserializers.type_deprecated_fault_of_yojson tree path)
+      | _, "DomainDeprecatedFault" ->
+          `DomainDeprecatedFault (Json_deserializers.domain_deprecated_fault_of_yojson tree path)
+      | _, "LimitExceededFault" ->
+          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
+      | _, "TypeAlreadyExistsFault" ->
+          `TypeAlreadyExistsFault (Json_deserializers.type_already_exists_fault_of_yojson tree path)
+      | _, "DomainAlreadyExistsFault" ->
+          `DomainAlreadyExistsFault
+            (Json_deserializers.domain_already_exists_fault_of_yojson tree path)
+      | _, "TooManyTagsFault" ->
+          `TooManyTagsFault (Json_deserializers.too_many_tags_fault_of_yojson tree path)
+      | _, "DefaultUndefinedFault" ->
+          `DefaultUndefinedFault (Json_deserializers.default_undefined_fault_of_yojson tree path)
+      | _, "WorkflowExecutionAlreadyStartedFault" ->
+          `WorkflowExecutionAlreadyStartedFault
+            (Json_deserializers.workflow_execution_already_started_fault_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CountClosedWorkflowExecutions = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -35,22 +95,19 @@ module CountClosedWorkflowExecutions = struct
 end
 
 module CountOpenWorkflowExecutions = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -68,22 +125,19 @@ module CountOpenWorkflowExecutions = struct
 end
 
 module CountPendingActivityTasks = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -101,22 +155,19 @@ module CountPendingActivityTasks = struct
 end
 
 module CountPendingDecisionTasks = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -134,25 +185,20 @@ module CountPendingDecisionTasks = struct
 end
 
 module DeleteActivityType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeNotDeprecatedFault _ -> "com.amazonaws.swf#TypeNotDeprecatedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeNotDeprecatedFault of type_not_deprecated_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeNotDeprecatedFault" ->
-          `TypeNotDeprecatedFault (Json_deserializers.type_not_deprecated_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -171,25 +217,20 @@ module DeleteActivityType = struct
 end
 
 module DeleteWorkflowType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeNotDeprecatedFault _ -> "com.amazonaws.swf#TypeNotDeprecatedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeNotDeprecatedFault of type_not_deprecated_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeNotDeprecatedFault" ->
-          `TypeNotDeprecatedFault (Json_deserializers.type_not_deprecated_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -208,25 +249,20 @@ module DeleteWorkflowType = struct
 end
 
 module DeprecateActivityType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeDeprecatedFault _ -> "com.amazonaws.swf#TypeDeprecatedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeDeprecatedFault of type_deprecated_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeDeprecatedFault" ->
-          `TypeDeprecatedFault (Json_deserializers.type_deprecated_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -245,25 +281,20 @@ module DeprecateActivityType = struct
 end
 
 module DeprecateDomain = struct
-  let error_to_string = function
-    | `DomainDeprecatedFault _ -> "com.amazonaws.swf#DomainDeprecatedFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DomainDeprecatedFault of domain_deprecated_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DomainDeprecatedFault" ->
-          `DomainDeprecatedFault (Json_deserializers.domain_deprecated_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -282,25 +313,20 @@ module DeprecateDomain = struct
 end
 
 module DeprecateWorkflowType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeDeprecatedFault _ -> "com.amazonaws.swf#TypeDeprecatedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeDeprecatedFault of type_deprecated_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeDeprecatedFault" ->
-          `TypeDeprecatedFault (Json_deserializers.type_deprecated_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -319,22 +345,19 @@ module DeprecateWorkflowType = struct
 end
 
 module DescribeActivityType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -352,22 +375,19 @@ module DescribeActivityType = struct
 end
 
 module DescribeDomain = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -385,22 +405,19 @@ module DescribeDomain = struct
 end
 
 module DescribeWorkflowExecution = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -419,22 +436,19 @@ module DescribeWorkflowExecution = struct
 end
 
 module DescribeWorkflowType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -452,22 +466,19 @@ module DescribeWorkflowType = struct
 end
 
 module GetWorkflowExecutionHistory = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -502,22 +513,19 @@ module GetWorkflowExecutionHistory = struct
 end
 
 module ListActivityTypes = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -553,22 +561,19 @@ module ListActivityTypes = struct
 end
 
 module ListClosedWorkflowExecutions = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -604,19 +609,18 @@ module ListClosedWorkflowExecutions = struct
 end
 
 module ListDomains = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -651,22 +655,19 @@ module ListDomains = struct
 end
 
 module ListOpenWorkflowExecutions = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -702,25 +703,20 @@ module ListOpenWorkflowExecutions = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -739,22 +735,19 @@ module ListTagsForResource = struct
 end
 
 module ListWorkflowTypes = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -790,25 +783,20 @@ module ListWorkflowTypes = struct
 end
 
 module PollForActivityTask = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -826,25 +814,20 @@ module PollForActivityTask = struct
 end
 
 module PollForDecisionTask = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -880,22 +863,19 @@ module PollForDecisionTask = struct
 end
 
 module RecordActivityTaskHeartbeat = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -913,28 +893,21 @@ module RecordActivityTaskHeartbeat = struct
 end
 
 module RegisterActivityType = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeAlreadyExistsFault _ -> "com.amazonaws.swf#TypeAlreadyExistsFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeAlreadyExistsFault of type_already_exists_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeAlreadyExistsFault" ->
-          `TypeAlreadyExistsFault (Json_deserializers.type_already_exists_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -953,29 +926,21 @@ module RegisterActivityType = struct
 end
 
 module RegisterDomain = struct
-  let error_to_string = function
-    | `DomainAlreadyExistsFault _ -> "com.amazonaws.swf#DomainAlreadyExistsFault"
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TooManyTagsFault _ -> "com.amazonaws.swf#TooManyTagsFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DomainAlreadyExistsFault of domain_already_exists_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TooManyTagsFault of too_many_tags_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DomainAlreadyExistsFault" ->
-          `DomainAlreadyExistsFault
-            (Json_deserializers.domain_already_exists_fault_of_yojson tree path)
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TooManyTagsFault" ->
-          `TooManyTagsFault (Json_deserializers.too_many_tags_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -994,28 +959,21 @@ module RegisterDomain = struct
 end
 
 module RegisterWorkflowType = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeAlreadyExistsFault _ -> "com.amazonaws.swf#TypeAlreadyExistsFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeAlreadyExistsFault of type_already_exists_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeAlreadyExistsFault" ->
-          `TypeAlreadyExistsFault (Json_deserializers.type_already_exists_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1034,22 +992,19 @@ module RegisterWorkflowType = struct
 end
 
 module RequestCancelWorkflowExecution = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1068,22 +1023,19 @@ module RequestCancelWorkflowExecution = struct
 end
 
 module RespondActivityTaskCanceled = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1102,22 +1054,19 @@ module RespondActivityTaskCanceled = struct
 end
 
 module RespondActivityTaskCompleted = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1136,22 +1085,19 @@ module RespondActivityTaskCompleted = struct
 end
 
 module RespondActivityTaskFailed = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1170,22 +1116,19 @@ module RespondActivityTaskFailed = struct
 end
 
 module RespondDecisionTaskCompleted = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1204,22 +1147,19 @@ module RespondDecisionTaskCompleted = struct
 end
 
 module SignalWorkflowExecution = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1238,36 +1178,23 @@ module SignalWorkflowExecution = struct
 end
 
 module StartWorkflowExecution = struct
-  let error_to_string = function
-    | `DefaultUndefinedFault _ -> "com.amazonaws.swf#DefaultUndefinedFault"
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeDeprecatedFault _ -> "com.amazonaws.swf#TypeDeprecatedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | `WorkflowExecutionAlreadyStartedFault _ ->
-        "com.amazonaws.swf#WorkflowExecutionAlreadyStartedFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DefaultUndefinedFault of default_undefined_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeDeprecatedFault of type_deprecated_fault
+    | `UnknownResourceFault of unknown_resource_fault
+    | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DefaultUndefinedFault" ->
-          `DefaultUndefinedFault (Json_deserializers.default_undefined_fault_of_yojson tree path)
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeDeprecatedFault" ->
-          `TypeDeprecatedFault (Json_deserializers.type_deprecated_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _, "WorkflowExecutionAlreadyStartedFault" ->
-          `WorkflowExecutionAlreadyStartedFault
-            (Json_deserializers.workflow_execution_already_started_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1285,28 +1212,21 @@ module StartWorkflowExecution = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TooManyTagsFault _ -> "com.amazonaws.swf#TooManyTagsFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TooManyTagsFault of too_many_tags_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TooManyTagsFault" ->
-          `TooManyTagsFault (Json_deserializers.too_many_tags_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1325,22 +1245,19 @@ module TagResource = struct
 end
 
 module TerminateWorkflowExecution = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1359,25 +1276,20 @@ module TerminateWorkflowExecution = struct
 end
 
 module UndeprecateActivityType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeAlreadyExistsFault _ -> "com.amazonaws.swf#TypeAlreadyExistsFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeAlreadyExistsFault of type_already_exists_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeAlreadyExistsFault" ->
-          `TypeAlreadyExistsFault (Json_deserializers.type_already_exists_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1396,26 +1308,20 @@ module UndeprecateActivityType = struct
 end
 
 module UndeprecateDomain = struct
-  let error_to_string = function
-    | `DomainAlreadyExistsFault _ -> "com.amazonaws.swf#DomainAlreadyExistsFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DomainAlreadyExistsFault of domain_already_exists_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DomainAlreadyExistsFault" ->
-          `DomainAlreadyExistsFault
-            (Json_deserializers.domain_already_exists_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1434,25 +1340,20 @@ module UndeprecateDomain = struct
 end
 
 module UndeprecateWorkflowType = struct
-  let error_to_string = function
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `TypeAlreadyExistsFault _ -> "com.amazonaws.swf#TypeAlreadyExistsFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `TypeAlreadyExistsFault of type_already_exists_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "TypeAlreadyExistsFault" ->
-          `TypeAlreadyExistsFault (Json_deserializers.type_already_exists_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1471,25 +1372,20 @@ module UndeprecateWorkflowType = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `LimitExceededFault _ -> "com.amazonaws.swf#LimitExceededFault"
-    | `OperationNotPermittedFault _ -> "com.amazonaws.swf#OperationNotPermittedFault"
-    | `UnknownResourceFault _ -> "com.amazonaws.swf#UnknownResourceFault"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededFault of limit_exceeded_fault
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededFault" ->
-          `LimitExceededFault (Json_deserializers.limit_exceeded_fault_of_yojson tree path)
-      | _, "OperationNotPermittedFault" ->
-          `OperationNotPermittedFault
-            (Json_deserializers.operation_not_permitted_fault_of_yojson tree path)
-      | _, "UnknownResourceFault" ->
-          `UnknownResourceFault (Json_deserializers.unknown_resource_fault_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

@@ -1,7 +1,17 @@
 open Types
 open Service_metadata
 
-module CopyBackupToRegion = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception
+    | `CloudHsmResourceLimitExceededException of cloud_hsm_resource_limit_exceeded_exception ]
+
   let error_to_string = function
     | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
     | `CloudHsmInternalFailureException _ ->
@@ -12,6 +22,8 @@ module CopyBackupToRegion = struct
         "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
     | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
     | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
+    | `CloudHsmResourceLimitExceededException _ ->
+        "com.amazonaws.cloudhsmv2#CloudHsmResourceLimitExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -33,10 +45,33 @@ module CopyBackupToRegion = struct
             (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
       | _, "CloudHsmTagException" ->
           `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
+      | _, "CloudHsmResourceLimitExceededException" ->
+          `CloudHsmResourceLimitExceededException
+            (Json_deserializers.cloud_hsm_resource_limit_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CopyBackupToRegion = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -55,41 +90,23 @@ module CopyBackupToRegion = struct
 end
 
 module CreateCluster = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "CloudHsmTagException" ->
-          `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -107,38 +124,22 @@ module CreateCluster = struct
 end
 
 module CreateHsm = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -156,38 +157,22 @@ module CreateHsm = struct
 end
 
 module DeleteBackup = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -205,41 +190,23 @@ module DeleteBackup = struct
 end
 
 module DeleteCluster = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "CloudHsmTagException" ->
-          `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -257,38 +224,22 @@ module DeleteCluster = struct
 end
 
 module DeleteHsm = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -306,38 +257,22 @@ module DeleteHsm = struct
 end
 
 module DeleteResourcePolicy = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -356,41 +291,23 @@ module DeleteResourcePolicy = struct
 end
 
 module DescribeBackups = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "CloudHsmTagException" ->
-          `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -424,36 +341,22 @@ module DescribeBackups = struct
 end
 
 module DescribeClusters = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "CloudHsmTagException" ->
-          `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -487,38 +390,22 @@ module DescribeClusters = struct
 end
 
 module GetResourcePolicy = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -537,38 +424,22 @@ module GetResourcePolicy = struct
 end
 
 module InitializeCluster = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -587,41 +458,23 @@ module InitializeCluster = struct
 end
 
 module ListTags = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "CloudHsmTagException" ->
-          `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -653,38 +506,22 @@ module ListTags = struct
 end
 
 module ModifyBackupAttributes = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -703,38 +540,22 @@ module ModifyBackupAttributes = struct
 end
 
 module ModifyCluster = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -752,38 +573,22 @@ module ModifyCluster = struct
 end
 
 module PutResourcePolicy = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -802,38 +607,22 @@ module PutResourcePolicy = struct
 end
 
 module RestoreBackup = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -851,46 +640,18 @@ module RestoreBackup = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceLimitExceededException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceLimitExceededException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceLimitExceededException of cloud_hsm_resource_limit_exceeded_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceLimitExceededException" ->
-          `CloudHsmResourceLimitExceededException
-            (Json_deserializers.cloud_hsm_resource_limit_exceeded_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "CloudHsmTagException" ->
-          `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -908,41 +669,23 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `CloudHsmAccessDeniedException _ -> "com.amazonaws.cloudhsmv2#CloudHsmAccessDeniedException"
-    | `CloudHsmInternalFailureException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInternalFailureException"
-    | `CloudHsmInvalidRequestException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmInvalidRequestException"
-    | `CloudHsmResourceNotFoundException _ ->
-        "com.amazonaws.cloudhsmv2#CloudHsmResourceNotFoundException"
-    | `CloudHsmServiceException _ -> "com.amazonaws.cloudhsmv2#CloudHsmServiceException"
-    | `CloudHsmTagException _ -> "com.amazonaws.cloudhsmv2#CloudHsmTagException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+    | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+    | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+    | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+    | `CloudHsmServiceException of cloud_hsm_service_exception
+    | `CloudHsmTagException of cloud_hsm_tag_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CloudHsmAccessDeniedException" ->
-          `CloudHsmAccessDeniedException
-            (Json_deserializers.cloud_hsm_access_denied_exception_of_yojson tree path)
-      | _, "CloudHsmInternalFailureException" ->
-          `CloudHsmInternalFailureException
-            (Json_deserializers.cloud_hsm_internal_failure_exception_of_yojson tree path)
-      | _, "CloudHsmInvalidRequestException" ->
-          `CloudHsmInvalidRequestException
-            (Json_deserializers.cloud_hsm_invalid_request_exception_of_yojson tree path)
-      | _, "CloudHsmResourceNotFoundException" ->
-          `CloudHsmResourceNotFoundException
-            (Json_deserializers.cloud_hsm_resource_not_found_exception_of_yojson tree path)
-      | _, "CloudHsmServiceException" ->
-          `CloudHsmServiceException
-            (Json_deserializers.cloud_hsm_service_exception_of_yojson tree path)
-      | _, "CloudHsmTagException" ->
-          `CloudHsmTagException (Json_deserializers.cloud_hsm_tag_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

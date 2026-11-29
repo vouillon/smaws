@@ -1,7 +1,12 @@
 open Types
 open Service_metadata
 
-module QueryCompatibleOperation = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CustomCodeError of custom_code_error
+    | `NoCustomCodeError of no_custom_code_error ]
+
   let error_to_string = function
     | `CustomCodeError _ -> "aws.protocoltests.json10#CustomCodeError"
     | `NoCustomCodeError _ -> "aws.protocoltests.json10#NoCustomCodeError"
@@ -17,6 +22,16 @@ module QueryCompatibleOperation = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module QueryCompatibleOperation = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CustomCodeError of custom_code_error
+    | `NoCustomCodeError of no_custom_code_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

@@ -1,12 +1,29 @@
 open Types
 open Service_metadata
 
-module DescribeEntitiesDetectionV2Job = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `InvalidEncodingException of invalid_encoding_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `ValidationException of validation_exception ]
+
   let error_to_string = function
     | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
     | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
     | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
     | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
+    | `InvalidEncodingException _ -> "com.amazonaws.comprehendmedical#InvalidEncodingException"
+    | `ServiceUnavailableException _ ->
+        "com.amazonaws.comprehendmedical#ServiceUnavailableException"
+    | `TextSizeLimitExceededException _ ->
+        "com.amazonaws.comprehendmedical#TextSizeLimitExceededException"
+    | `ValidationException _ -> "com.amazonaws.comprehendmedical#ValidationException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -23,10 +40,39 @@ module DescribeEntitiesDetectionV2Job = struct
       | _, "TooManyRequestsException" ->
           `TooManyRequestsException
             (Json_deserializers.too_many_requests_exception_of_yojson tree path)
+      | _, "InvalidEncodingException" ->
+          `InvalidEncodingException
+            (Json_deserializers.invalid_encoding_exception_of_yojson tree path)
+      | _, "ServiceUnavailableException" ->
+          `ServiceUnavailableException
+            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
+      | _, "TextSizeLimitExceededException" ->
+          `TextSizeLimitExceededException
+            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DescribeEntitiesDetectionV2Job = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -45,31 +91,21 @@ module DescribeEntitiesDetectionV2Job = struct
 end
 
 module DescribeICD10CMInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -88,31 +124,21 @@ module DescribeICD10CMInferenceJob = struct
 end
 
 module DescribePHIDetectionJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -131,31 +157,21 @@ module DescribePHIDetectionJob = struct
 end
 
 module DescribeRxNormInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -174,31 +190,21 @@ module DescribeRxNormInferenceJob = struct
 end
 
 module DescribeSNOMEDCTInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -217,41 +223,23 @@ module DescribeSNOMEDCTInferenceJob = struct
 end
 
 module DetectEntities = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidEncodingException _ -> "com.amazonaws.comprehendmedical#InvalidEncodingException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.comprehendmedical#ServiceUnavailableException"
-    | `TextSizeLimitExceededException _ ->
-        "com.amazonaws.comprehendmedical#TextSizeLimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidEncodingException of invalid_encoding_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidEncodingException" ->
-          `InvalidEncodingException
-            (Json_deserializers.invalid_encoding_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TextSizeLimitExceededException" ->
-          `TextSizeLimitExceededException
-            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -269,41 +257,23 @@ module DetectEntities = struct
 end
 
 module DetectEntitiesV2 = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidEncodingException _ -> "com.amazonaws.comprehendmedical#InvalidEncodingException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.comprehendmedical#ServiceUnavailableException"
-    | `TextSizeLimitExceededException _ ->
-        "com.amazonaws.comprehendmedical#TextSizeLimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidEncodingException of invalid_encoding_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidEncodingException" ->
-          `InvalidEncodingException
-            (Json_deserializers.invalid_encoding_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TextSizeLimitExceededException" ->
-          `TextSizeLimitExceededException
-            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -322,41 +292,23 @@ module DetectEntitiesV2 = struct
 end
 
 module DetectPHI = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidEncodingException _ -> "com.amazonaws.comprehendmedical#InvalidEncodingException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.comprehendmedical#ServiceUnavailableException"
-    | `TextSizeLimitExceededException _ ->
-        "com.amazonaws.comprehendmedical#TextSizeLimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidEncodingException of invalid_encoding_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidEncodingException" ->
-          `InvalidEncodingException
-            (Json_deserializers.invalid_encoding_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TextSizeLimitExceededException" ->
-          `TextSizeLimitExceededException
-            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -374,41 +326,23 @@ module DetectPHI = struct
 end
 
 module InferICD10CM = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidEncodingException _ -> "com.amazonaws.comprehendmedical#InvalidEncodingException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.comprehendmedical#ServiceUnavailableException"
-    | `TextSizeLimitExceededException _ ->
-        "com.amazonaws.comprehendmedical#TextSizeLimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidEncodingException of invalid_encoding_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidEncodingException" ->
-          `InvalidEncodingException
-            (Json_deserializers.invalid_encoding_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TextSizeLimitExceededException" ->
-          `TextSizeLimitExceededException
-            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -426,41 +360,23 @@ module InferICD10CM = struct
 end
 
 module InferRxNorm = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidEncodingException _ -> "com.amazonaws.comprehendmedical#InvalidEncodingException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.comprehendmedical#ServiceUnavailableException"
-    | `TextSizeLimitExceededException _ ->
-        "com.amazonaws.comprehendmedical#TextSizeLimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidEncodingException of invalid_encoding_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidEncodingException" ->
-          `InvalidEncodingException
-            (Json_deserializers.invalid_encoding_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TextSizeLimitExceededException" ->
-          `TextSizeLimitExceededException
-            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -478,41 +394,23 @@ module InferRxNorm = struct
 end
 
 module InferSNOMEDCT = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidEncodingException _ -> "com.amazonaws.comprehendmedical#InvalidEncodingException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.comprehendmedical#ServiceUnavailableException"
-    | `TextSizeLimitExceededException _ ->
-        "com.amazonaws.comprehendmedical#TextSizeLimitExceededException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidEncodingException of invalid_encoding_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `TextSizeLimitExceededException of text_size_limit_exceeded_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidEncodingException" ->
-          `InvalidEncodingException
-            (Json_deserializers.invalid_encoding_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "TextSizeLimitExceededException" ->
-          `TextSizeLimitExceededException
-            (Json_deserializers.text_size_limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -530,30 +428,21 @@ module InferSNOMEDCT = struct
 end
 
 module ListEntitiesDetectionV2Jobs = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | `ValidationException _ -> "com.amazonaws.comprehendmedical#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -572,30 +461,21 @@ module ListEntitiesDetectionV2Jobs = struct
 end
 
 module ListICD10CMInferenceJobs = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | `ValidationException _ -> "com.amazonaws.comprehendmedical#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -614,30 +494,21 @@ module ListICD10CMInferenceJobs = struct
 end
 
 module ListPHIDetectionJobs = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | `ValidationException _ -> "com.amazonaws.comprehendmedical#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -656,30 +527,21 @@ module ListPHIDetectionJobs = struct
 end
 
 module ListRxNormInferenceJobs = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | `ValidationException _ -> "com.amazonaws.comprehendmedical#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -698,30 +560,21 @@ module ListRxNormInferenceJobs = struct
 end
 
 module ListSNOMEDCTInferenceJobs = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | `ValidationException _ -> "com.amazonaws.comprehendmedical#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TooManyRequestsException of too_many_requests_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -740,31 +593,21 @@ module ListSNOMEDCTInferenceJobs = struct
 end
 
 module StartEntitiesDetectionV2Job = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -783,31 +626,21 @@ module StartEntitiesDetectionV2Job = struct
 end
 
 module StartICD10CMInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -826,31 +659,21 @@ module StartICD10CMInferenceJob = struct
 end
 
 module StartPHIDetectionJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -869,31 +692,21 @@ module StartPHIDetectionJob = struct
 end
 
 module StartRxNormInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -912,31 +725,21 @@ module StartRxNormInferenceJob = struct
 end
 
 module StartSNOMEDCTInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -955,27 +758,20 @@ module StartSNOMEDCTInferenceJob = struct
 end
 
 module StopEntitiesDetectionV2Job = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -994,27 +790,20 @@ module StopEntitiesDetectionV2Job = struct
 end
 
 module StopICD10CMInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1033,27 +822,20 @@ module StopICD10CMInferenceJob = struct
 end
 
 module StopPHIDetectionJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1072,27 +854,20 @@ module StopPHIDetectionJob = struct
 end
 
 module StopRxNormInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1111,31 +886,21 @@ module StopRxNormInferenceJob = struct
 end
 
 module StopSNOMEDCTInferenceJob = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.comprehendmedical#InternalServerException"
-    | `InvalidRequestException _ -> "com.amazonaws.comprehendmedical#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.comprehendmedical#ResourceNotFoundException"
-    | `TooManyRequestsException _ -> "com.amazonaws.comprehendmedical#TooManyRequestsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyRequestsException" ->
-          `TooManyRequestsException
-            (Json_deserializers.too_many_requests_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

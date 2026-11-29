@@ -1,10 +1,21 @@
 open Types
 open Service_metadata
 
-module AcceptDirectConnectGatewayAssociationProposal = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
   let error_to_string = function
     | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
     | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
+    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
+    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
+    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -15,10 +26,33 @@ module AcceptDirectConnectGatewayAssociationProposal = struct
       | _, "DirectConnectServerException" ->
           `DirectConnectServerException
             (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
+      | _, "DuplicateTagKeysException" ->
+          `DuplicateTagKeysException
+            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcceptDirectConnectGatewayAssociationProposal = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -41,23 +75,19 @@ module AcceptDirectConnectGatewayAssociationProposal = struct
 end
 
 module AllocateConnectionOnInterconnect = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -75,30 +105,21 @@ module AllocateConnectionOnInterconnect = struct
 end
 
 module AllocateHostedConnection = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -116,33 +137,16 @@ module AllocateHostedConnection = struct
 end
 
 module AllocatePrivateVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -160,33 +164,16 @@ module AllocatePrivateVirtualInterface = struct
 end
 
 module AllocatePublicVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -204,33 +191,16 @@ module AllocatePublicVirtualInterface = struct
 end
 
 module AllocateTransitVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -249,26 +219,20 @@ module AllocateTransitVirtualInterface = struct
 end
 
 module AssociateConnectionWithLag = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -286,23 +250,19 @@ module AssociateConnectionWithLag = struct
 end
 
 module AssociateHostedConnection = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -320,23 +280,19 @@ module AssociateHostedConnection = struct
 end
 
 module AssociateMacSecKey = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -355,23 +311,19 @@ module AssociateMacSecKey = struct
 end
 
 module AssociateVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -389,23 +341,19 @@ module AssociateVirtualInterface = struct
 end
 
 module ConfirmConnection = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -424,23 +372,19 @@ module ConfirmConnection = struct
 end
 
 module ConfirmCustomerAgreement = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -459,23 +403,19 @@ module ConfirmCustomerAgreement = struct
 end
 
 module ConfirmPrivateVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -494,23 +434,19 @@ module ConfirmPrivateVirtualInterface = struct
 end
 
 module ConfirmPublicVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -529,23 +465,19 @@ module ConfirmPublicVirtualInterface = struct
 end
 
 module ConfirmTransitVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -564,23 +496,19 @@ module ConfirmTransitVirtualInterface = struct
 end
 
 module CreateBGPPeer = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -598,30 +526,21 @@ module CreateBGPPeer = struct
 end
 
 module CreateConnection = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -639,23 +558,19 @@ module CreateConnection = struct
 end
 
 module CreateDirectConnectGateway = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -674,23 +589,19 @@ module CreateDirectConnectGateway = struct
 end
 
 module CreateDirectConnectGatewayAssociation = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -710,23 +621,19 @@ module CreateDirectConnectGatewayAssociation = struct
 end
 
 module CreateDirectConnectGatewayAssociationProposal = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -749,30 +656,21 @@ module CreateDirectConnectGatewayAssociationProposal = struct
 end
 
 module CreateInterconnect = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -790,30 +688,21 @@ module CreateInterconnect = struct
 end
 
 module CreateLag = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -831,33 +720,16 @@ module CreateLag = struct
 end
 
 module CreatePrivateVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -875,33 +747,16 @@ module CreatePrivateVirtualInterface = struct
 end
 
 module CreatePublicVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -919,33 +774,16 @@ module CreatePublicVirtualInterface = struct
 end
 
 module CreateTransitVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `LimitExceededException _ -> "com.amazonaws.directconnect#LimitExceededException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -964,23 +802,19 @@ module CreateTransitVirtualInterface = struct
 end
 
 module DeleteBGPPeer = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -998,23 +832,19 @@ module DeleteBGPPeer = struct
 end
 
 module DeleteConnection = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1032,23 +862,19 @@ module DeleteConnection = struct
 end
 
 module DeleteDirectConnectGateway = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1067,23 +893,19 @@ module DeleteDirectConnectGateway = struct
 end
 
 module DeleteDirectConnectGatewayAssociation = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1103,23 +925,19 @@ module DeleteDirectConnectGatewayAssociation = struct
 end
 
 module DeleteDirectConnectGatewayAssociationProposal = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1142,23 +960,19 @@ module DeleteDirectConnectGatewayAssociationProposal = struct
 end
 
 module DeleteInterconnect = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1177,23 +991,19 @@ module DeleteInterconnect = struct
 end
 
 module DeleteLag = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1211,23 +1021,19 @@ module DeleteLag = struct
 end
 
 module DeleteVirtualInterface = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1246,23 +1052,19 @@ module DeleteVirtualInterface = struct
 end
 
 module DescribeConnectionLoa = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1281,23 +1083,19 @@ module DescribeConnectionLoa = struct
 end
 
 module DescribeConnections = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1315,23 +1113,19 @@ module DescribeConnections = struct
 end
 
 module DescribeConnectionsOnInterconnect = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1349,23 +1143,19 @@ module DescribeConnectionsOnInterconnect = struct
 end
 
 module DescribeCustomerMetadata = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1384,23 +1174,19 @@ module DescribeCustomerMetadata = struct
 end
 
 module DescribeDirectConnectGatewayAssociationProposals = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1424,23 +1210,19 @@ module DescribeDirectConnectGatewayAssociationProposals = struct
 end
 
 module DescribeDirectConnectGatewayAssociations = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1461,23 +1243,19 @@ module DescribeDirectConnectGatewayAssociations = struct
 end
 
 module DescribeDirectConnectGatewayAttachments = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1498,23 +1276,19 @@ module DescribeDirectConnectGatewayAttachments = struct
 end
 
 module DescribeDirectConnectGateways = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1533,23 +1307,19 @@ module DescribeDirectConnectGateways = struct
 end
 
 module DescribeHostedConnections = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1567,23 +1337,19 @@ module DescribeHostedConnections = struct
 end
 
 module DescribeInterconnectLoa = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1602,23 +1368,19 @@ module DescribeInterconnectLoa = struct
 end
 
 module DescribeInterconnects = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1636,23 +1398,19 @@ module DescribeInterconnects = struct
 end
 
 module DescribeLags = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1670,23 +1428,19 @@ module DescribeLags = struct
 end
 
 module DescribeLoa = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1704,23 +1458,19 @@ module DescribeLoa = struct
 end
 
 module DescribeLocations = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1738,23 +1488,19 @@ module DescribeLocations = struct
 end
 
 module DescribeRouterConfiguration = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1773,23 +1519,19 @@ module DescribeRouterConfiguration = struct
 end
 
 module DescribeTags = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1807,23 +1549,19 @@ module DescribeTags = struct
 end
 
 module DescribeVirtualGateways = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1841,23 +1579,19 @@ module DescribeVirtualGateways = struct
 end
 
 module DescribeVirtualInterfaces = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1875,23 +1609,19 @@ module DescribeVirtualInterfaces = struct
 end
 
 module DisassociateConnectionFromLag = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1909,23 +1639,19 @@ module DisassociateConnectionFromLag = struct
 end
 
 module DisassociateMacSecKey = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1944,23 +1670,19 @@ module DisassociateMacSecKey = struct
 end
 
 module ListVirtualInterfaceTestHistory = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1979,23 +1701,19 @@ module ListVirtualInterfaceTestHistory = struct
 end
 
 module StartBgpFailoverTest = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2014,23 +1732,19 @@ module StartBgpFailoverTest = struct
 end
 
 module StopBgpFailoverTest = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2049,30 +1763,21 @@ module StopBgpFailoverTest = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.directconnect#DuplicateTagKeysException"
-    | `TooManyTagsException _ -> "com.amazonaws.directconnect#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _, "DuplicateTagKeysException" ->
-          `DuplicateTagKeysException
-            (Json_deserializers.duplicate_tag_keys_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2090,23 +1795,19 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2124,23 +1825,19 @@ module UntagResource = struct
 end
 
 module UpdateConnection = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2158,23 +1855,19 @@ module UpdateConnection = struct
 end
 
 module UpdateDirectConnectGateway = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2193,23 +1886,19 @@ module UpdateDirectConnectGateway = struct
 end
 
 module UpdateDirectConnectGatewayAssociation = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2229,23 +1918,19 @@ module UpdateDirectConnectGatewayAssociation = struct
 end
 
 module UpdateLag = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2263,23 +1948,19 @@ module UpdateLag = struct
 end
 
 module UpdateVirtualInterfaceAttributes = struct
-  let error_to_string = function
-    | `DirectConnectClientException _ -> "com.amazonaws.directconnect#DirectConnectClientException"
-    | `DirectConnectServerException _ -> "com.amazonaws.directconnect#DirectConnectServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DirectConnectClientException of direct_connect_client_exception
+    | `DirectConnectServerException of direct_connect_server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DirectConnectClientException" ->
-          `DirectConnectClientException
-            (Json_deserializers.direct_connect_client_exception_of_yojson tree path)
-      | _, "DirectConnectServerException" ->
-          `DirectConnectServerException
-            (Json_deserializers.direct_connect_server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

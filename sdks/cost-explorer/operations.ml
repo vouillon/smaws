@@ -1,19 +1,109 @@
 open Types
 open Service_metadata
 
-module CreateAnomalyMonitor = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownMonitorException of unknown_monitor_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `UnknownSubscriptionException of unknown_subscription_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `AnalysisNotFoundException of analysis_not_found_exception
+    | `BillExpirationException of bill_expiration_exception
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `RequestChangedException of request_changed_exception
+    | `UnresolvableUsageUnitException of unresolvable_usage_unit_exception
+    | `GenerationExistsException of generation_exists_exception
+    | `BackfillLimitExceededException of backfill_limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
   let error_to_string = function
     | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
+    | `UnknownMonitorException _ -> "com.amazonaws.costexplorer#UnknownMonitorException"
+    | `ServiceQuotaExceededException _ -> "com.amazonaws.costexplorer#ServiceQuotaExceededException"
+    | `UnknownSubscriptionException _ -> "com.amazonaws.costexplorer#UnknownSubscriptionException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
+    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
+    | `AnalysisNotFoundException _ -> "com.amazonaws.costexplorer#AnalysisNotFoundException"
+    | `BillExpirationException _ -> "com.amazonaws.costexplorer#BillExpirationException"
+    | `BillingViewHealthStatusException _ ->
+        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
+    | `RequestChangedException _ -> "com.amazonaws.costexplorer#RequestChangedException"
+    | `UnresolvableUsageUnitException _ ->
+        "com.amazonaws.costexplorer#UnresolvableUsageUnitException"
+    | `GenerationExistsException _ -> "com.amazonaws.costexplorer#GenerationExistsException"
+    | `BackfillLimitExceededException _ ->
+        "com.amazonaws.costexplorer#BackfillLimitExceededException"
+    | `TooManyTagsException _ -> "com.amazonaws.costexplorer#TooManyTagsException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
     let handler handler tree path = function
       | _, "LimitExceededException" ->
           `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "UnknownMonitorException" ->
+          `UnknownMonitorException
+            (Json_deserializers.unknown_monitor_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "UnknownSubscriptionException" ->
+          `UnknownSubscriptionException
+            (Json_deserializers.unknown_subscription_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "DataUnavailableException" ->
+          `DataUnavailableException
+            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
+      | _, "AnalysisNotFoundException" ->
+          `AnalysisNotFoundException
+            (Json_deserializers.analysis_not_found_exception_of_yojson tree path)
+      | _, "BillExpirationException" ->
+          `BillExpirationException
+            (Json_deserializers.bill_expiration_exception_of_yojson tree path)
+      | _, "BillingViewHealthStatusException" ->
+          `BillingViewHealthStatusException
+            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
+      | _, "RequestChangedException" ->
+          `RequestChangedException
+            (Json_deserializers.request_changed_exception_of_yojson tree path)
+      | _, "UnresolvableUsageUnitException" ->
+          `UnresolvableUsageUnitException
+            (Json_deserializers.unresolvable_usage_unit_exception_of_yojson tree path)
+      | _, "GenerationExistsException" ->
+          `GenerationExistsException
+            (Json_deserializers.generation_exists_exception_of_yojson tree path)
+      | _, "BackfillLimitExceededException" ->
+          `BackfillLimitExceededException
+            (Json_deserializers.backfill_limit_exceeded_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateAnomalyMonitor = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -32,22 +122,19 @@ module CreateAnomalyMonitor = struct
 end
 
 module CreateAnomalySubscription = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `UnknownMonitorException _ -> "com.amazonaws.costexplorer#UnknownMonitorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownMonitorException of unknown_monitor_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnknownMonitorException" ->
-          `UnknownMonitorException
-            (Json_deserializers.unknown_monitor_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -66,22 +153,19 @@ module CreateAnomalySubscription = struct
 end
 
 module CreateCostCategoryDefinition = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.costexplorer#ServiceQuotaExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -100,22 +184,19 @@ module CreateCostCategoryDefinition = struct
 end
 
 module DeleteAnomalyMonitor = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `UnknownMonitorException _ -> "com.amazonaws.costexplorer#UnknownMonitorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownMonitorException of unknown_monitor_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnknownMonitorException" ->
-          `UnknownMonitorException
-            (Json_deserializers.unknown_monitor_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -134,22 +215,19 @@ module DeleteAnomalyMonitor = struct
 end
 
 module DeleteAnomalySubscription = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `UnknownSubscriptionException _ -> "com.amazonaws.costexplorer#UnknownSubscriptionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownSubscriptionException of unknown_subscription_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnknownSubscriptionException" ->
-          `UnknownSubscriptionException
-            (Json_deserializers.unknown_subscription_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -168,22 +246,19 @@ module DeleteAnomalySubscription = struct
 end
 
 module DeleteCostCategoryDefinition = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -202,22 +277,19 @@ module DeleteCostCategoryDefinition = struct
 end
 
 module DescribeCostCategoryDefinition = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -236,22 +308,19 @@ module DescribeCostCategoryDefinition = struct
 end
 
 module GetAnomalies = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -286,26 +355,20 @@ module GetAnomalies = struct
 end
 
 module GetAnomalyMonitors = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `UnknownMonitorException _ -> "com.amazonaws.costexplorer#UnknownMonitorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownMonitorException of unknown_monitor_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnknownMonitorException" ->
-          `UnknownMonitorException
-            (Json_deserializers.unknown_monitor_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -342,26 +405,20 @@ module GetAnomalyMonitors = struct
 end
 
 module GetAnomalySubscriptions = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `UnknownSubscriptionException _ -> "com.amazonaws.costexplorer#UnknownSubscriptionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownSubscriptionException of unknown_subscription_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnknownSubscriptionException" ->
-          `UnknownSubscriptionException
-            (Json_deserializers.unknown_subscription_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -400,22 +457,19 @@ module GetAnomalySubscriptions = struct
 end
 
 module GetApproximateUsageRecords = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -434,26 +488,20 @@ module GetApproximateUsageRecords = struct
 end
 
 module GetCommitmentPurchaseAnalysis = struct
-  let error_to_string = function
-    | `AnalysisNotFoundException _ -> "com.amazonaws.costexplorer#AnalysisNotFoundException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AnalysisNotFoundException of analysis_not_found_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AnalysisNotFoundException" ->
-          `AnalysisNotFoundException
-            (Json_deserializers.analysis_not_found_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -472,43 +520,24 @@ module GetCommitmentPurchaseAnalysis = struct
 end
 
 module GetCostAndUsage = struct
-  let error_to_string = function
-    | `BillExpirationException _ -> "com.amazonaws.costexplorer#BillExpirationException"
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `RequestChangedException _ -> "com.amazonaws.costexplorer#RequestChangedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillExpirationException of bill_expiration_exception
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RequestChangedException of request_changed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillExpirationException" ->
-          `BillExpirationException
-            (Json_deserializers.bill_expiration_exception_of_yojson tree path)
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RequestChangedException" ->
-          `RequestChangedException
-            (Json_deserializers.request_changed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -527,35 +556,22 @@ module GetCostAndUsage = struct
 end
 
 module GetCostAndUsageComparisons = struct
-  let error_to_string = function
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -594,43 +610,24 @@ module GetCostAndUsageComparisons = struct
 end
 
 module GetCostAndUsageWithResources = struct
-  let error_to_string = function
-    | `BillExpirationException _ -> "com.amazonaws.costexplorer#BillExpirationException"
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `RequestChangedException _ -> "com.amazonaws.costexplorer#RequestChangedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillExpirationException of bill_expiration_exception
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RequestChangedException of request_changed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillExpirationException" ->
-          `BillExpirationException
-            (Json_deserializers.bill_expiration_exception_of_yojson tree path)
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RequestChangedException" ->
-          `RequestChangedException
-            (Json_deserializers.request_changed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -649,43 +646,24 @@ module GetCostAndUsageWithResources = struct
 end
 
 module GetCostCategories = struct
-  let error_to_string = function
-    | `BillExpirationException _ -> "com.amazonaws.costexplorer#BillExpirationException"
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `RequestChangedException _ -> "com.amazonaws.costexplorer#RequestChangedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillExpirationException of bill_expiration_exception
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RequestChangedException of request_changed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillExpirationException" ->
-          `BillExpirationException
-            (Json_deserializers.bill_expiration_exception_of_yojson tree path)
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RequestChangedException" ->
-          `RequestChangedException
-            (Json_deserializers.request_changed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -704,35 +682,22 @@ module GetCostCategories = struct
 end
 
 module GetCostComparisonDrivers = struct
-  let error_to_string = function
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -771,31 +736,21 @@ module GetCostComparisonDrivers = struct
 end
 
 module GetCostForecast = struct
-  let error_to_string = function
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -814,43 +769,24 @@ module GetCostForecast = struct
 end
 
 module GetDimensionValues = struct
-  let error_to_string = function
-    | `BillExpirationException _ -> "com.amazonaws.costexplorer#BillExpirationException"
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `RequestChangedException _ -> "com.amazonaws.costexplorer#RequestChangedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillExpirationException of bill_expiration_exception
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RequestChangedException of request_changed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillExpirationException" ->
-          `BillExpirationException
-            (Json_deserializers.bill_expiration_exception_of_yojson tree path)
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RequestChangedException" ->
-          `RequestChangedException
-            (Json_deserializers.request_changed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -869,26 +805,20 @@ module GetDimensionValues = struct
 end
 
 module GetReservationCoverage = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -907,26 +837,20 @@ module GetReservationCoverage = struct
 end
 
 module GetReservationPurchaseRecommendation = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -966,26 +890,20 @@ module GetReservationPurchaseRecommendation = struct
 end
 
 module GetReservationUtilization = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1004,22 +922,19 @@ module GetReservationUtilization = struct
 end
 
 module GetRightsizingRecommendation = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1058,22 +973,19 @@ module GetRightsizingRecommendation = struct
 end
 
 module GetSavingsPlanPurchaseRecommendationDetails = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1094,26 +1006,20 @@ module GetSavingsPlanPurchaseRecommendationDetails = struct
 end
 
 module GetSavingsPlansCoverage = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1149,22 +1055,19 @@ module GetSavingsPlansCoverage = struct
 end
 
 module GetSavingsPlansPurchaseRecommendation = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1184,22 +1087,19 @@ module GetSavingsPlansPurchaseRecommendation = struct
 end
 
 module GetSavingsPlansUtilization = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1218,26 +1118,20 @@ module GetSavingsPlansUtilization = struct
 end
 
 module GetSavingsPlansUtilizationDetails = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1274,43 +1168,24 @@ module GetSavingsPlansUtilizationDetails = struct
 end
 
 module GetTags = struct
-  let error_to_string = function
-    | `BillExpirationException _ -> "com.amazonaws.costexplorer#BillExpirationException"
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `RequestChangedException _ -> "com.amazonaws.costexplorer#RequestChangedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillExpirationException of bill_expiration_exception
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RequestChangedException of request_changed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillExpirationException" ->
-          `BillExpirationException
-            (Json_deserializers.bill_expiration_exception_of_yojson tree path)
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RequestChangedException" ->
-          `RequestChangedException
-            (Json_deserializers.request_changed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1328,36 +1203,22 @@ module GetTags = struct
 end
 
 module GetUsageForecast = struct
-  let error_to_string = function
-    | `BillingViewHealthStatusException _ ->
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException"
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | `UnresolvableUsageUnitException _ ->
-        "com.amazonaws.costexplorer#UnresolvableUsageUnitException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnresolvableUsageUnitException of unresolvable_usage_unit_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BillingViewHealthStatusException" ->
-          `BillingViewHealthStatusException
-            (Json_deserializers.billing_view_health_status_exception_of_yojson tree path)
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnresolvableUsageUnitException" ->
-          `UnresolvableUsageUnitException
-            (Json_deserializers.unresolvable_usage_unit_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1376,26 +1237,20 @@ module GetUsageForecast = struct
 end
 
 module ListCommitmentPurchaseAnalyses = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1434,22 +1289,19 @@ module ListCommitmentPurchaseAnalyses = struct
 end
 
 module ListCostAllocationTagBackfillHistory = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1489,22 +1341,19 @@ module ListCostAllocationTagBackfillHistory = struct
 end
 
 module ListCostAllocationTags = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1543,18 +1392,17 @@ module ListCostAllocationTags = struct
 end
 
 module ListCostCategoryDefinitions = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1593,22 +1441,19 @@ module ListCostCategoryDefinitions = struct
 end
 
 module ListCostCategoryResourceAssociations = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1648,26 +1493,20 @@ module ListCostCategoryResourceAssociations = struct
 end
 
 module ListSavingsPlansPurchaseRecommendationGeneration = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.costexplorer#InvalidNextTokenException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1712,22 +1551,19 @@ module ListSavingsPlansPurchaseRecommendationGeneration = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1746,18 +1582,17 @@ module ListTagsForResource = struct
 end
 
 module ProvideAnomalyFeedback = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1776,30 +1611,21 @@ module ProvideAnomalyFeedback = struct
 end
 
 module StartCommitmentPurchaseAnalysis = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `GenerationExistsException _ -> "com.amazonaws.costexplorer#GenerationExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.costexplorer#ServiceQuotaExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `GenerationExistsException of generation_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "GenerationExistsException" ->
-          `GenerationExistsException
-            (Json_deserializers.generation_exists_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1818,23 +1644,19 @@ module StartCommitmentPurchaseAnalysis = struct
 end
 
 module StartCostAllocationTagBackfill = struct
-  let error_to_string = function
-    | `BackfillLimitExceededException _ ->
-        "com.amazonaws.costexplorer#BackfillLimitExceededException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `BackfillLimitExceededException of backfill_limit_exceeded_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "BackfillLimitExceededException" ->
-          `BackfillLimitExceededException
-            (Json_deserializers.backfill_limit_exceeded_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1853,30 +1675,21 @@ module StartCostAllocationTagBackfill = struct
 end
 
 module StartSavingsPlansPurchaseRecommendationGeneration = struct
-  let error_to_string = function
-    | `DataUnavailableException _ -> "com.amazonaws.costexplorer#DataUnavailableException"
-    | `GenerationExistsException _ -> "com.amazonaws.costexplorer#GenerationExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.costexplorer#ServiceQuotaExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `GenerationExistsException of generation_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DataUnavailableException" ->
-          `DataUnavailableException
-            (Json_deserializers.data_unavailable_exception_of_yojson tree path)
-      | _, "GenerationExistsException" ->
-          `GenerationExistsException
-            (Json_deserializers.generation_exists_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1901,25 +1714,20 @@ module StartSavingsPlansPurchaseRecommendationGeneration = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.costexplorer#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1937,22 +1745,19 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1970,22 +1775,19 @@ module UntagResource = struct
 end
 
 module UpdateAnomalyMonitor = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `UnknownMonitorException _ -> "com.amazonaws.costexplorer#UnknownMonitorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownMonitorException of unknown_monitor_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnknownMonitorException" ->
-          `UnknownMonitorException
-            (Json_deserializers.unknown_monitor_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2004,26 +1806,20 @@ module UpdateAnomalyMonitor = struct
 end
 
 module UpdateAnomalySubscription = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `UnknownMonitorException _ -> "com.amazonaws.costexplorer#UnknownMonitorException"
-    | `UnknownSubscriptionException _ -> "com.amazonaws.costexplorer#UnknownSubscriptionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnknownMonitorException of unknown_monitor_exception
+    | `UnknownSubscriptionException of unknown_subscription_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnknownMonitorException" ->
-          `UnknownMonitorException
-            (Json_deserializers.unknown_monitor_exception_of_yojson tree path)
-      | _, "UnknownSubscriptionException" ->
-          `UnknownSubscriptionException
-            (Json_deserializers.unknown_subscription_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2042,18 +1838,17 @@ module UpdateAnomalySubscription = struct
 end
 
 module UpdateCostAllocationTagsStatus = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2072,26 +1867,20 @@ module UpdateCostAllocationTagsStatus = struct
 end
 
 module UpdateCostCategoryDefinition = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.costexplorer#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.costexplorer#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.costexplorer#ServiceQuotaExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

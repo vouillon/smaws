@@ -3,10 +3,21 @@ open Service_metadata
 open Query_deserializers
 open Ec2_query_serializers
 
-module AcceptAddressTransfer = struct
+module Errors = struct
+  type t = [ | Smaws_Lib.Protocols.Ec2Query.error ]
+
   let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
 
   let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
+end
+
+module AcceptAddressTransfer = struct
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -25,9 +36,11 @@ module AcceptAddressTransfer = struct
 end
 
 module AcceptCapacityReservationBillingOwnership = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -48,9 +61,11 @@ module AcceptCapacityReservationBillingOwnership = struct
 end
 
 module AcceptReservedInstancesExchangeQuote = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -70,9 +85,11 @@ module AcceptReservedInstancesExchangeQuote = struct
 end
 
 module AcceptTransitGatewayClientVpnAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -93,9 +110,11 @@ module AcceptTransitGatewayClientVpnAttachment = struct
 end
 
 module AcceptTransitGatewayMulticastDomainAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -118,9 +137,11 @@ module AcceptTransitGatewayMulticastDomainAssociations = struct
 end
 
 module AcceptTransitGatewayPeeringAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -140,9 +161,11 @@ module AcceptTransitGatewayPeeringAttachment = struct
 end
 
 module AcceptTransitGatewayVpcAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -161,9 +184,11 @@ module AcceptTransitGatewayVpcAttachment = struct
 end
 
 module AcceptVpcEndpointConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -182,9 +207,11 @@ module AcceptVpcEndpointConnections = struct
 end
 
 module AcceptVpcPeeringConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -203,9 +230,11 @@ module AcceptVpcPeeringConnection = struct
 end
 
 module AdvertiseByoipCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -224,9 +253,11 @@ module AdvertiseByoipCidr = struct
 end
 
 module AllocateAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -245,9 +276,11 @@ module AllocateAddress = struct
 end
 
 module AllocateHosts = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -266,9 +299,11 @@ module AllocateHosts = struct
 end
 
 module AllocateIpamPoolCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -287,9 +322,11 @@ module AllocateIpamPoolCidr = struct
 end
 
 module ApplySecurityGroupsToClientVpnTargetNetwork = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -311,9 +348,11 @@ module ApplySecurityGroupsToClientVpnTargetNetwork = struct
 end
 
 module AssignIpv6Addresses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -332,9 +371,11 @@ module AssignIpv6Addresses = struct
 end
 
 module AssignPrivateIpAddresses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -353,9 +394,11 @@ module AssignPrivateIpAddresses = struct
 end
 
 module AssignPrivateNatGatewayAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -374,9 +417,11 @@ module AssignPrivateNatGatewayAddress = struct
 end
 
 module AssociateAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -395,9 +440,11 @@ module AssociateAddress = struct
 end
 
 module AssociateCapacityReservationBillingOwner = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -418,9 +465,11 @@ module AssociateCapacityReservationBillingOwner = struct
 end
 
 module AssociateClientVpnTargetNetwork = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -439,9 +488,11 @@ module AssociateClientVpnTargetNetwork = struct
 end
 
 module AssociateDhcpOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -460,9 +511,11 @@ module AssociateDhcpOptions = struct
 end
 
 module AssociateEnclaveCertificateIamRole = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -481,9 +534,11 @@ module AssociateEnclaveCertificateIamRole = struct
 end
 
 module AssociateIamInstanceProfile = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -502,9 +557,11 @@ module AssociateIamInstanceProfile = struct
 end
 
 module AssociateInstanceEventWindow = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -523,9 +580,11 @@ module AssociateInstanceEventWindow = struct
 end
 
 module AssociateIpamByoasn = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -544,9 +603,11 @@ module AssociateIpamByoasn = struct
 end
 
 module AssociateIpamResourceDiscovery = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -565,9 +626,11 @@ module AssociateIpamResourceDiscovery = struct
 end
 
 module AssociateNatGatewayAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -586,9 +649,11 @@ module AssociateNatGatewayAddress = struct
 end
 
 module AssociateRouteServer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -607,9 +672,11 @@ module AssociateRouteServer = struct
 end
 
 module AssociateRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -628,9 +695,11 @@ module AssociateRouteTable = struct
 end
 
 module AssociateSecurityGroupVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -649,9 +718,11 @@ module AssociateSecurityGroupVpc = struct
 end
 
 module AssociateSubnetCidrBlock = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -670,9 +741,11 @@ module AssociateSubnetCidrBlock = struct
 end
 
 module AssociateTransitGatewayMulticastDomain = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -692,9 +765,11 @@ module AssociateTransitGatewayMulticastDomain = struct
 end
 
 module AssociateTransitGatewayPolicyTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -713,9 +788,11 @@ module AssociateTransitGatewayPolicyTable = struct
 end
 
 module AssociateTransitGatewayRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -734,9 +811,11 @@ module AssociateTransitGatewayRouteTable = struct
 end
 
 module AssociateTrunkInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -755,9 +834,11 @@ module AssociateTrunkInterface = struct
 end
 
 module AssociateVpcCidrBlock = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -776,9 +857,11 @@ module AssociateVpcCidrBlock = struct
 end
 
 module AttachClassicLinkVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -797,9 +880,11 @@ module AttachClassicLinkVpc = struct
 end
 
 module AttachImageWatermark = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -818,9 +903,11 @@ module AttachImageWatermark = struct
 end
 
 module AttachInternetGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -839,9 +926,11 @@ module AttachInternetGateway = struct
 end
 
 module AttachNetworkInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -860,9 +949,11 @@ module AttachNetworkInterface = struct
 end
 
 module AttachVerifiedAccessTrustProvider = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -881,9 +972,11 @@ module AttachVerifiedAccessTrustProvider = struct
 end
 
 module AttachVolume = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -902,9 +995,11 @@ module AttachVolume = struct
 end
 
 module AttachVpnGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -923,9 +1018,11 @@ module AttachVpnGateway = struct
 end
 
 module AuthorizeClientVpnIngress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -944,9 +1041,11 @@ module AuthorizeClientVpnIngress = struct
 end
 
 module AuthorizeSecurityGroupEgress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -965,9 +1064,11 @@ module AuthorizeSecurityGroupEgress = struct
 end
 
 module AuthorizeSecurityGroupIngress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -986,9 +1087,11 @@ module AuthorizeSecurityGroupIngress = struct
 end
 
 module BundleInstance = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1007,9 +1110,11 @@ module BundleInstance = struct
 end
 
 module CancelBundleTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1028,9 +1133,11 @@ module CancelBundleTask = struct
 end
 
 module CancelCapacityReservation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1049,9 +1156,11 @@ module CancelCapacityReservation = struct
 end
 
 module CancelCapacityReservationFleets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1070,9 +1179,11 @@ module CancelCapacityReservationFleets = struct
 end
 
 module CancelConversionTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1091,9 +1202,11 @@ module CancelConversionTask = struct
 end
 
 module CancelDeclarativePoliciesReport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1112,9 +1225,11 @@ module CancelDeclarativePoliciesReport = struct
 end
 
 module CancelExportTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1133,9 +1248,11 @@ module CancelExportTask = struct
 end
 
 module CancelImageLaunchPermission = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1154,9 +1271,11 @@ module CancelImageLaunchPermission = struct
 end
 
 module CancelImportTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1175,9 +1294,11 @@ module CancelImportTask = struct
 end
 
 module CancelReservedInstancesListing = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1196,9 +1317,11 @@ module CancelReservedInstancesListing = struct
 end
 
 module CancelSpotFleetRequests = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1217,9 +1340,11 @@ module CancelSpotFleetRequests = struct
 end
 
 module CancelSpotInstanceRequests = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1238,9 +1363,11 @@ module CancelSpotInstanceRequests = struct
 end
 
 module ConfirmProductInstance = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1259,9 +1386,11 @@ module ConfirmProductInstance = struct
 end
 
 module CopyFpgaImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1280,9 +1409,11 @@ module CopyFpgaImage = struct
 end
 
 module CopyImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1300,9 +1431,11 @@ module CopyImage = struct
 end
 
 module CopySnapshot = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1321,9 +1454,11 @@ module CopySnapshot = struct
 end
 
 module CopyVolumes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1342,9 +1477,11 @@ module CopyVolumes = struct
 end
 
 module CreateCapacityManagerDataExport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1363,9 +1500,11 @@ module CreateCapacityManagerDataExport = struct
 end
 
 module CreateCapacityReservation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1384,9 +1523,11 @@ module CreateCapacityReservation = struct
 end
 
 module CreateCapacityReservationBySplitting = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1406,9 +1547,11 @@ module CreateCapacityReservationBySplitting = struct
 end
 
 module CreateCapacityReservationCancellationQuote = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1429,9 +1572,11 @@ module CreateCapacityReservationCancellationQuote = struct
 end
 
 module CreateCapacityReservationFleet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1450,9 +1595,11 @@ module CreateCapacityReservationFleet = struct
 end
 
 module CreateCarrierGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1471,9 +1618,11 @@ module CreateCarrierGateway = struct
 end
 
 module CreateClientVpnEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1492,9 +1641,11 @@ module CreateClientVpnEndpoint = struct
 end
 
 module CreateClientVpnRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1513,9 +1664,11 @@ module CreateClientVpnRoute = struct
 end
 
 module CreateCoipCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1534,9 +1687,11 @@ module CreateCoipCidr = struct
 end
 
 module CreateCoipPool = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1555,9 +1710,11 @@ module CreateCoipPool = struct
 end
 
 module CreateCustomerGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1576,9 +1733,11 @@ module CreateCustomerGateway = struct
 end
 
 module CreateDefaultSubnet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1597,9 +1756,11 @@ module CreateDefaultSubnet = struct
 end
 
 module CreateDefaultVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1618,9 +1779,11 @@ module CreateDefaultVpc = struct
 end
 
 module CreateDelegateMacVolumeOwnershipTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1640,9 +1803,11 @@ module CreateDelegateMacVolumeOwnershipTask = struct
 end
 
 module CreateDhcpOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1661,9 +1826,11 @@ module CreateDhcpOptions = struct
 end
 
 module CreateEgressOnlyInternetGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1682,9 +1849,11 @@ module CreateEgressOnlyInternetGateway = struct
 end
 
 module CreateFleet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1703,9 +1872,11 @@ module CreateFleet = struct
 end
 
 module CreateFlowLogs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1724,9 +1895,11 @@ module CreateFlowLogs = struct
 end
 
 module CreateFpgaImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1745,9 +1918,11 @@ module CreateFpgaImage = struct
 end
 
 module CreateImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1766,9 +1941,11 @@ module CreateImage = struct
 end
 
 module CreateImageUsageReport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1787,9 +1964,11 @@ module CreateImageUsageReport = struct
 end
 
 module CreateInstanceConnectEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1808,9 +1987,11 @@ module CreateInstanceConnectEndpoint = struct
 end
 
 module CreateInstanceEventWindow = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1829,9 +2010,11 @@ module CreateInstanceEventWindow = struct
 end
 
 module CreateInstanceExportTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1850,9 +2033,11 @@ module CreateInstanceExportTask = struct
 end
 
 module CreateInternetGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1871,9 +2056,11 @@ module CreateInternetGateway = struct
 end
 
 module CreateInterruptibleCapacityReservationAllocation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1896,9 +2083,11 @@ module CreateInterruptibleCapacityReservationAllocation = struct
 end
 
 module CreateIpam = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1917,9 +2106,11 @@ module CreateIpam = struct
 end
 
 module CreateIpamExternalResourceVerificationToken = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1940,9 +2131,11 @@ module CreateIpamExternalResourceVerificationToken = struct
 end
 
 module CreateIpamPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1961,9 +2154,11 @@ module CreateIpamPolicy = struct
 end
 
 module CreateIpamPool = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -1982,9 +2177,11 @@ module CreateIpamPool = struct
 end
 
 module CreateIpamPrefixListResolver = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2003,9 +2200,11 @@ module CreateIpamPrefixListResolver = struct
 end
 
 module CreateIpamPrefixListResolverTarget = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2024,9 +2223,11 @@ module CreateIpamPrefixListResolverTarget = struct
 end
 
 module CreateIpamResourceDiscovery = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2045,9 +2246,11 @@ module CreateIpamResourceDiscovery = struct
 end
 
 module CreateIpamScope = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2066,9 +2269,11 @@ module CreateIpamScope = struct
 end
 
 module CreateKeyPair = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2086,9 +2291,11 @@ module CreateKeyPair = struct
 end
 
 module CreateLaunchTemplate = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2107,9 +2314,11 @@ module CreateLaunchTemplate = struct
 end
 
 module CreateLaunchTemplateVersion = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2128,9 +2337,11 @@ module CreateLaunchTemplateVersion = struct
 end
 
 module CreateLocalGatewayRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2149,9 +2360,11 @@ module CreateLocalGatewayRoute = struct
 end
 
 module CreateLocalGatewayRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2170,9 +2383,11 @@ module CreateLocalGatewayRouteTable = struct
 end
 
 module CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2199,9 +2414,11 @@ module CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation = struct
 end
 
 module CreateLocalGatewayRouteTableVpcAssociation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2222,9 +2439,11 @@ module CreateLocalGatewayRouteTableVpcAssociation = struct
 end
 
 module CreateLocalGatewayVirtualInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2243,9 +2462,11 @@ module CreateLocalGatewayVirtualInterface = struct
 end
 
 module CreateLocalGatewayVirtualInterfaceGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2266,9 +2487,11 @@ module CreateLocalGatewayVirtualInterfaceGroup = struct
 end
 
 module CreateMacSystemIntegrityProtectionModificationTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2291,9 +2514,11 @@ module CreateMacSystemIntegrityProtectionModificationTask = struct
 end
 
 module CreateManagedPrefixList = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2312,9 +2537,11 @@ module CreateManagedPrefixList = struct
 end
 
 module CreateNatGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2333,9 +2560,11 @@ module CreateNatGateway = struct
 end
 
 module CreateNetworkAcl = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2354,9 +2583,11 @@ module CreateNetworkAcl = struct
 end
 
 module CreateNetworkAclEntry = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2375,9 +2606,11 @@ module CreateNetworkAclEntry = struct
 end
 
 module CreateNetworkInsightsAccessScope = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2396,9 +2629,11 @@ module CreateNetworkInsightsAccessScope = struct
 end
 
 module CreateNetworkInsightsPath = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2417,9 +2652,11 @@ module CreateNetworkInsightsPath = struct
 end
 
 module CreateNetworkInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2438,9 +2675,11 @@ module CreateNetworkInterface = struct
 end
 
 module CreateNetworkInterfacePermission = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2459,9 +2698,11 @@ module CreateNetworkInterfacePermission = struct
 end
 
 module CreatePlacementGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2480,9 +2721,11 @@ module CreatePlacementGroup = struct
 end
 
 module CreatePublicIpv4Pool = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2501,9 +2744,11 @@ module CreatePublicIpv4Pool = struct
 end
 
 module CreateReplaceRootVolumeTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2522,9 +2767,11 @@ module CreateReplaceRootVolumeTask = struct
 end
 
 module CreateReservedInstancesListing = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2543,9 +2790,11 @@ module CreateReservedInstancesListing = struct
 end
 
 module CreateRestoreImageTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2564,9 +2813,11 @@ module CreateRestoreImageTask = struct
 end
 
 module CreateRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2585,9 +2836,11 @@ module CreateRoute = struct
 end
 
 module CreateRouteServer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2606,9 +2859,11 @@ module CreateRouteServer = struct
 end
 
 module CreateRouteServerEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2627,9 +2882,11 @@ module CreateRouteServerEndpoint = struct
 end
 
 module CreateRouteServerPeer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2648,9 +2905,11 @@ module CreateRouteServerPeer = struct
 end
 
 module CreateRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2669,9 +2928,11 @@ module CreateRouteTable = struct
 end
 
 module CreateSecondaryNetwork = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2690,9 +2951,11 @@ module CreateSecondaryNetwork = struct
 end
 
 module CreateSecondarySubnet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2711,9 +2974,11 @@ module CreateSecondarySubnet = struct
 end
 
 module CreateSecurityGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2732,9 +2997,11 @@ module CreateSecurityGroup = struct
 end
 
 module CreateSnapshot = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2752,9 +3019,11 @@ module CreateSnapshot = struct
 end
 
 module CreateSnapshots = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2773,9 +3042,11 @@ module CreateSnapshots = struct
 end
 
 module CreateSpotDatafeedSubscription = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2794,9 +3065,11 @@ module CreateSpotDatafeedSubscription = struct
 end
 
 module CreateStoreImageTask = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2815,9 +3088,11 @@ module CreateStoreImageTask = struct
 end
 
 module CreateSubnet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2836,9 +3111,11 @@ module CreateSubnet = struct
 end
 
 module CreateSubnetCidrReservation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2857,9 +3134,11 @@ module CreateSubnetCidrReservation = struct
 end
 
 module CreateTags = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2878,9 +3157,11 @@ module CreateTags = struct
 end
 
 module CreateTrafficMirrorFilter = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2899,9 +3180,11 @@ module CreateTrafficMirrorFilter = struct
 end
 
 module CreateTrafficMirrorFilterRule = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2920,9 +3203,11 @@ module CreateTrafficMirrorFilterRule = struct
 end
 
 module CreateTrafficMirrorSession = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2941,9 +3226,11 @@ module CreateTrafficMirrorSession = struct
 end
 
 module CreateTrafficMirrorTarget = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2962,9 +3249,11 @@ module CreateTrafficMirrorTarget = struct
 end
 
 module CreateTransitGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -2983,9 +3272,11 @@ module CreateTransitGateway = struct
 end
 
 module CreateTransitGatewayConnect = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3004,9 +3295,11 @@ module CreateTransitGatewayConnect = struct
 end
 
 module CreateTransitGatewayConnectPeer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3025,9 +3318,11 @@ module CreateTransitGatewayConnectPeer = struct
 end
 
 module CreateTransitGatewayMeteringPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3046,9 +3341,11 @@ module CreateTransitGatewayMeteringPolicy = struct
 end
 
 module CreateTransitGatewayMeteringPolicyEntry = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3069,9 +3366,11 @@ module CreateTransitGatewayMeteringPolicyEntry = struct
 end
 
 module CreateTransitGatewayMulticastDomain = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3090,9 +3389,11 @@ module CreateTransitGatewayMulticastDomain = struct
 end
 
 module CreateTransitGatewayPeeringAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3112,9 +3413,11 @@ module CreateTransitGatewayPeeringAttachment = struct
 end
 
 module CreateTransitGatewayPolicyTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3133,9 +3436,11 @@ module CreateTransitGatewayPolicyTable = struct
 end
 
 module CreateTransitGatewayPrefixListReference = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3156,9 +3461,11 @@ module CreateTransitGatewayPrefixListReference = struct
 end
 
 module CreateTransitGatewayRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3177,9 +3484,11 @@ module CreateTransitGatewayRoute = struct
 end
 
 module CreateTransitGatewayRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3198,9 +3507,11 @@ module CreateTransitGatewayRouteTable = struct
 end
 
 module CreateTransitGatewayRouteTableAnnouncement = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3221,9 +3532,11 @@ module CreateTransitGatewayRouteTableAnnouncement = struct
 end
 
 module CreateTransitGatewayVpcAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3242,9 +3555,11 @@ module CreateTransitGatewayVpcAttachment = struct
 end
 
 module CreateVerifiedAccessEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3263,9 +3578,11 @@ module CreateVerifiedAccessEndpoint = struct
 end
 
 module CreateVerifiedAccessGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3284,9 +3601,11 @@ module CreateVerifiedAccessGroup = struct
 end
 
 module CreateVerifiedAccessInstance = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3305,9 +3624,11 @@ module CreateVerifiedAccessInstance = struct
 end
 
 module CreateVerifiedAccessTrustProvider = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3326,9 +3647,11 @@ module CreateVerifiedAccessTrustProvider = struct
 end
 
 module CreateVolume = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3346,9 +3669,11 @@ module CreateVolume = struct
 end
 
 module CreateVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3366,9 +3691,11 @@ module CreateVpc = struct
 end
 
 module CreateVpcBlockPublicAccessExclusion = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3388,9 +3715,11 @@ module CreateVpcBlockPublicAccessExclusion = struct
 end
 
 module CreateVpcEncryptionControl = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3409,9 +3738,11 @@ module CreateVpcEncryptionControl = struct
 end
 
 module CreateVpcEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3430,9 +3761,11 @@ module CreateVpcEndpoint = struct
 end
 
 module CreateVpcEndpointConnectionNotification = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3453,9 +3786,11 @@ module CreateVpcEndpointConnectionNotification = struct
 end
 
 module CreateVpcEndpointServiceConfiguration = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3475,9 +3810,11 @@ module CreateVpcEndpointServiceConfiguration = struct
 end
 
 module CreateVpcPeeringConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3496,9 +3833,11 @@ module CreateVpcPeeringConnection = struct
 end
 
 module CreateVpnConcentrator = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3517,9 +3856,11 @@ module CreateVpnConcentrator = struct
 end
 
 module CreateVpnConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3538,9 +3879,11 @@ module CreateVpnConnection = struct
 end
 
 module CreateVpnConnectionRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3559,9 +3902,11 @@ module CreateVpnConnectionRoute = struct
 end
 
 module CreateVpnGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3580,9 +3925,11 @@ module CreateVpnGateway = struct
 end
 
 module DeleteCapacityManagerDataExport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3601,9 +3948,11 @@ module DeleteCapacityManagerDataExport = struct
 end
 
 module DeleteCarrierGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3622,9 +3971,11 @@ module DeleteCarrierGateway = struct
 end
 
 module DeleteClientVpnEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3643,9 +3994,11 @@ module DeleteClientVpnEndpoint = struct
 end
 
 module DeleteClientVpnRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3664,9 +4017,11 @@ module DeleteClientVpnRoute = struct
 end
 
 module DeleteCoipCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3685,9 +4040,11 @@ module DeleteCoipCidr = struct
 end
 
 module DeleteCoipPool = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3706,9 +4063,11 @@ module DeleteCoipPool = struct
 end
 
 module DeleteCustomerGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3727,9 +4086,11 @@ module DeleteCustomerGateway = struct
 end
 
 module DeleteDhcpOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3748,9 +4109,11 @@ module DeleteDhcpOptions = struct
 end
 
 module DeleteEgressOnlyInternetGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3769,9 +4132,11 @@ module DeleteEgressOnlyInternetGateway = struct
 end
 
 module DeleteFleets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3790,9 +4155,11 @@ module DeleteFleets = struct
 end
 
 module DeleteFlowLogs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3811,9 +4178,11 @@ module DeleteFlowLogs = struct
 end
 
 module DeleteFpgaImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3832,9 +4201,11 @@ module DeleteFpgaImage = struct
 end
 
 module DeleteImageUsageReport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3853,9 +4224,11 @@ module DeleteImageUsageReport = struct
 end
 
 module DeleteInstanceConnectEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3874,9 +4247,11 @@ module DeleteInstanceConnectEndpoint = struct
 end
 
 module DeleteInstanceEventWindow = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3895,9 +4270,11 @@ module DeleteInstanceEventWindow = struct
 end
 
 module DeleteInternetGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3916,9 +4293,11 @@ module DeleteInternetGateway = struct
 end
 
 module DeleteIpam = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3937,9 +4316,11 @@ module DeleteIpam = struct
 end
 
 module DeleteIpamExternalResourceVerificationToken = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3960,9 +4341,11 @@ module DeleteIpamExternalResourceVerificationToken = struct
 end
 
 module DeleteIpamPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -3981,9 +4364,11 @@ module DeleteIpamPolicy = struct
 end
 
 module DeleteIpamPool = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4002,9 +4387,11 @@ module DeleteIpamPool = struct
 end
 
 module DeleteIpamPrefixListResolver = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4023,9 +4410,11 @@ module DeleteIpamPrefixListResolver = struct
 end
 
 module DeleteIpamPrefixListResolverTarget = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4044,9 +4433,11 @@ module DeleteIpamPrefixListResolverTarget = struct
 end
 
 module DeleteIpamResourceDiscovery = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4065,9 +4456,11 @@ module DeleteIpamResourceDiscovery = struct
 end
 
 module DeleteIpamScope = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4086,9 +4479,11 @@ module DeleteIpamScope = struct
 end
 
 module DeleteKeyPair = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4107,9 +4502,11 @@ module DeleteKeyPair = struct
 end
 
 module DeleteLaunchTemplate = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4128,9 +4525,11 @@ module DeleteLaunchTemplate = struct
 end
 
 module DeleteLaunchTemplateVersions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4149,9 +4548,11 @@ module DeleteLaunchTemplateVersions = struct
 end
 
 module DeleteLocalGatewayRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4170,9 +4571,11 @@ module DeleteLocalGatewayRoute = struct
 end
 
 module DeleteLocalGatewayRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4191,9 +4594,11 @@ module DeleteLocalGatewayRouteTable = struct
 end
 
 module DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4220,9 +4625,11 @@ module DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation = struct
 end
 
 module DeleteLocalGatewayRouteTableVpcAssociation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4243,9 +4650,11 @@ module DeleteLocalGatewayRouteTableVpcAssociation = struct
 end
 
 module DeleteLocalGatewayVirtualInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4264,9 +4673,11 @@ module DeleteLocalGatewayVirtualInterface = struct
 end
 
 module DeleteLocalGatewayVirtualInterfaceGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4287,9 +4698,11 @@ module DeleteLocalGatewayVirtualInterfaceGroup = struct
 end
 
 module DeleteManagedPrefixList = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4308,9 +4721,11 @@ module DeleteManagedPrefixList = struct
 end
 
 module DeleteNatGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4329,9 +4744,11 @@ module DeleteNatGateway = struct
 end
 
 module DeleteNetworkAcl = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4350,9 +4767,11 @@ module DeleteNetworkAcl = struct
 end
 
 module DeleteNetworkAclEntry = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4371,9 +4790,11 @@ module DeleteNetworkAclEntry = struct
 end
 
 module DeleteNetworkInsightsAccessScope = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4392,9 +4813,11 @@ module DeleteNetworkInsightsAccessScope = struct
 end
 
 module DeleteNetworkInsightsAccessScopeAnalysis = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4415,9 +4838,11 @@ module DeleteNetworkInsightsAccessScopeAnalysis = struct
 end
 
 module DeleteNetworkInsightsAnalysis = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4436,9 +4861,11 @@ module DeleteNetworkInsightsAnalysis = struct
 end
 
 module DeleteNetworkInsightsPath = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4457,9 +4884,11 @@ module DeleteNetworkInsightsPath = struct
 end
 
 module DeleteNetworkInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4478,9 +4907,11 @@ module DeleteNetworkInterface = struct
 end
 
 module DeleteNetworkInterfacePermission = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4499,9 +4930,11 @@ module DeleteNetworkInterfacePermission = struct
 end
 
 module DeletePlacementGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4520,9 +4953,11 @@ module DeletePlacementGroup = struct
 end
 
 module DeletePublicIpv4Pool = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4541,9 +4976,11 @@ module DeletePublicIpv4Pool = struct
 end
 
 module DeleteQueuedReservedInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4562,9 +4999,11 @@ module DeleteQueuedReservedInstances = struct
 end
 
 module DeleteRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4583,9 +5022,11 @@ module DeleteRoute = struct
 end
 
 module DeleteRouteServer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4604,9 +5045,11 @@ module DeleteRouteServer = struct
 end
 
 module DeleteRouteServerEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4625,9 +5068,11 @@ module DeleteRouteServerEndpoint = struct
 end
 
 module DeleteRouteServerPeer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4646,9 +5091,11 @@ module DeleteRouteServerPeer = struct
 end
 
 module DeleteRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4667,9 +5114,11 @@ module DeleteRouteTable = struct
 end
 
 module DeleteSecondaryNetwork = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4688,9 +5137,11 @@ module DeleteSecondaryNetwork = struct
 end
 
 module DeleteSecondarySubnet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4709,9 +5160,11 @@ module DeleteSecondarySubnet = struct
 end
 
 module DeleteSecurityGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4730,9 +5183,11 @@ module DeleteSecurityGroup = struct
 end
 
 module DeleteSnapshot = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4751,9 +5206,11 @@ module DeleteSnapshot = struct
 end
 
 module DeleteSpotDatafeedSubscription = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4772,9 +5229,11 @@ module DeleteSpotDatafeedSubscription = struct
 end
 
 module DeleteSubnet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4793,9 +5252,11 @@ module DeleteSubnet = struct
 end
 
 module DeleteSubnetCidrReservation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4814,9 +5275,11 @@ module DeleteSubnetCidrReservation = struct
 end
 
 module DeleteTags = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4835,9 +5298,11 @@ module DeleteTags = struct
 end
 
 module DeleteTrafficMirrorFilter = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4856,9 +5321,11 @@ module DeleteTrafficMirrorFilter = struct
 end
 
 module DeleteTrafficMirrorFilterRule = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4877,9 +5344,11 @@ module DeleteTrafficMirrorFilterRule = struct
 end
 
 module DeleteTrafficMirrorSession = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4898,9 +5367,11 @@ module DeleteTrafficMirrorSession = struct
 end
 
 module DeleteTrafficMirrorTarget = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4919,9 +5390,11 @@ module DeleteTrafficMirrorTarget = struct
 end
 
 module DeleteTransitGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4940,9 +5413,11 @@ module DeleteTransitGateway = struct
 end
 
 module DeleteTransitGatewayClientVpnAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4963,9 +5438,11 @@ module DeleteTransitGatewayClientVpnAttachment = struct
 end
 
 module DeleteTransitGatewayConnect = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -4984,9 +5461,11 @@ module DeleteTransitGatewayConnect = struct
 end
 
 module DeleteTransitGatewayConnectPeer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5005,9 +5484,11 @@ module DeleteTransitGatewayConnectPeer = struct
 end
 
 module DeleteTransitGatewayMeteringPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5026,9 +5507,11 @@ module DeleteTransitGatewayMeteringPolicy = struct
 end
 
 module DeleteTransitGatewayMeteringPolicyEntry = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5049,9 +5532,11 @@ module DeleteTransitGatewayMeteringPolicyEntry = struct
 end
 
 module DeleteTransitGatewayMulticastDomain = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5070,9 +5555,11 @@ module DeleteTransitGatewayMulticastDomain = struct
 end
 
 module DeleteTransitGatewayPeeringAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5092,9 +5579,11 @@ module DeleteTransitGatewayPeeringAttachment = struct
 end
 
 module DeleteTransitGatewayPolicyTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5113,9 +5602,11 @@ module DeleteTransitGatewayPolicyTable = struct
 end
 
 module DeleteTransitGatewayPrefixListReference = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5136,9 +5627,11 @@ module DeleteTransitGatewayPrefixListReference = struct
 end
 
 module DeleteTransitGatewayRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5157,9 +5650,11 @@ module DeleteTransitGatewayRoute = struct
 end
 
 module DeleteTransitGatewayRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5178,9 +5673,11 @@ module DeleteTransitGatewayRouteTable = struct
 end
 
 module DeleteTransitGatewayRouteTableAnnouncement = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5201,9 +5698,11 @@ module DeleteTransitGatewayRouteTableAnnouncement = struct
 end
 
 module DeleteTransitGatewayVpcAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5222,9 +5721,11 @@ module DeleteTransitGatewayVpcAttachment = struct
 end
 
 module DeleteVerifiedAccessEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5243,9 +5744,11 @@ module DeleteVerifiedAccessEndpoint = struct
 end
 
 module DeleteVerifiedAccessGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5264,9 +5767,11 @@ module DeleteVerifiedAccessGroup = struct
 end
 
 module DeleteVerifiedAccessInstance = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5285,9 +5790,11 @@ module DeleteVerifiedAccessInstance = struct
 end
 
 module DeleteVerifiedAccessTrustProvider = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5306,9 +5813,11 @@ module DeleteVerifiedAccessTrustProvider = struct
 end
 
 module DeleteVolume = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5327,9 +5836,11 @@ module DeleteVolume = struct
 end
 
 module DeleteVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5348,9 +5859,11 @@ module DeleteVpc = struct
 end
 
 module DeleteVpcBlockPublicAccessExclusion = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5370,9 +5883,11 @@ module DeleteVpcBlockPublicAccessExclusion = struct
 end
 
 module DeleteVpcEncryptionControl = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5391,9 +5906,11 @@ module DeleteVpcEncryptionControl = struct
 end
 
 module DeleteVpcEndpointConnectionNotifications = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5414,9 +5931,11 @@ module DeleteVpcEndpointConnectionNotifications = struct
 end
 
 module DeleteVpcEndpointServiceConfigurations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5436,9 +5955,11 @@ module DeleteVpcEndpointServiceConfigurations = struct
 end
 
 module DeleteVpcEndpoints = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5457,9 +5978,11 @@ module DeleteVpcEndpoints = struct
 end
 
 module DeleteVpcPeeringConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5478,9 +6001,11 @@ module DeleteVpcPeeringConnection = struct
 end
 
 module DeleteVpnConcentrator = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5499,9 +6024,11 @@ module DeleteVpnConcentrator = struct
 end
 
 module DeleteVpnConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5520,9 +6047,11 @@ module DeleteVpnConnection = struct
 end
 
 module DeleteVpnConnectionRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5541,9 +6070,11 @@ module DeleteVpnConnectionRoute = struct
 end
 
 module DeleteVpnGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5562,9 +6093,11 @@ module DeleteVpnGateway = struct
 end
 
 module DeprovisionByoipCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5583,9 +6116,11 @@ module DeprovisionByoipCidr = struct
 end
 
 module DeprovisionIpamByoasn = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5604,9 +6139,11 @@ module DeprovisionIpamByoasn = struct
 end
 
 module DeprovisionIpamPoolCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5625,9 +6162,11 @@ module DeprovisionIpamPoolCidr = struct
 end
 
 module DeprovisionPublicIpv4PoolCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5646,9 +6185,11 @@ module DeprovisionPublicIpv4PoolCidr = struct
 end
 
 module DeregisterImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5667,9 +6208,11 @@ module DeregisterImage = struct
 end
 
 module DeregisterInstanceEventNotificationAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5691,9 +6234,11 @@ module DeregisterInstanceEventNotificationAttributes = struct
 end
 
 module DeregisterTransitGatewayMulticastGroupMembers = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5715,9 +6260,11 @@ module DeregisterTransitGatewayMulticastGroupMembers = struct
 end
 
 module DeregisterTransitGatewayMulticastGroupSources = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5739,9 +6286,11 @@ module DeregisterTransitGatewayMulticastGroupSources = struct
 end
 
 module DescribeAccountAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5760,9 +6309,11 @@ module DescribeAccountAttributes = struct
 end
 
 module DescribeAccountVpcEncryptionControl = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5781,9 +6332,11 @@ module DescribeAccountVpcEncryptionControl = struct
 end
 
 module DescribeAddressTransfers = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5822,9 +6375,11 @@ module DescribeAddressTransfers = struct
 end
 
 module DescribeAddresses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5843,9 +6398,11 @@ module DescribeAddresses = struct
 end
 
 module DescribeAddressesAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5884,9 +6441,11 @@ module DescribeAddressesAttribute = struct
 end
 
 module DescribeAggregateIdFormat = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5905,9 +6464,11 @@ module DescribeAggregateIdFormat = struct
 end
 
 module DescribeAvailabilityZones = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5926,9 +6487,11 @@ module DescribeAvailabilityZones = struct
 end
 
 module DescribeAwsNetworkPerformanceMetricSubscriptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5971,9 +6534,11 @@ module DescribeAwsNetworkPerformanceMetricSubscriptions = struct
 end
 
 module DescribeBundleTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -5992,9 +6557,11 @@ module DescribeBundleTasks = struct
 end
 
 module DescribeByoipCidrs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6031,9 +6598,11 @@ module DescribeByoipCidrs = struct
 end
 
 module DescribeCapacityBlockExtensionHistory = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6073,9 +6642,11 @@ module DescribeCapacityBlockExtensionHistory = struct
 end
 
 module DescribeCapacityBlockExtensionOfferings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6116,9 +6687,11 @@ module DescribeCapacityBlockExtensionOfferings = struct
 end
 
 module DescribeCapacityBlockOfferings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6157,9 +6730,11 @@ module DescribeCapacityBlockOfferings = struct
 end
 
 module DescribeCapacityBlockStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6198,9 +6773,11 @@ module DescribeCapacityBlockStatus = struct
 end
 
 module DescribeCapacityBlocks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6239,9 +6816,11 @@ module DescribeCapacityBlocks = struct
 end
 
 module DescribeCapacityManagerDataExports = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6280,9 +6859,11 @@ module DescribeCapacityManagerDataExports = struct
 end
 
 module DescribeCapacityReservationBillingRequests = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6323,9 +6904,11 @@ module DescribeCapacityReservationBillingRequests = struct
 end
 
 module DescribeCapacityReservationCancellationQuotes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6347,9 +6930,11 @@ module DescribeCapacityReservationCancellationQuotes = struct
 end
 
 module DescribeCapacityReservationFleets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6388,9 +6973,11 @@ module DescribeCapacityReservationFleets = struct
 end
 
 module DescribeCapacityReservationTopology = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6409,9 +6996,11 @@ module DescribeCapacityReservationTopology = struct
 end
 
 module DescribeCapacityReservations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6450,9 +7039,11 @@ module DescribeCapacityReservations = struct
 end
 
 module DescribeCarrierGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6491,9 +7082,11 @@ module DescribeCarrierGateways = struct
 end
 
 module DescribeClassicLinkInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6532,9 +7125,11 @@ module DescribeClassicLinkInstances = struct
 end
 
 module DescribeClientVpnAuthorizationRules = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6573,9 +7168,11 @@ module DescribeClientVpnAuthorizationRules = struct
 end
 
 module DescribeClientVpnConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6614,9 +7211,11 @@ module DescribeClientVpnConnections = struct
 end
 
 module DescribeClientVpnEndpoints = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6655,9 +7254,11 @@ module DescribeClientVpnEndpoints = struct
 end
 
 module DescribeClientVpnRoutes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6696,9 +7297,11 @@ module DescribeClientVpnRoutes = struct
 end
 
 module DescribeClientVpnTargetNetworks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6737,9 +7340,11 @@ module DescribeClientVpnTargetNetworks = struct
 end
 
 module DescribeCoipPools = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6776,9 +7381,11 @@ module DescribeCoipPools = struct
 end
 
 module DescribeConversionTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6797,9 +7404,11 @@ module DescribeConversionTasks = struct
 end
 
 module DescribeCustomerGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6818,9 +7427,11 @@ module DescribeCustomerGateways = struct
 end
 
 module DescribeDeclarativePoliciesReports = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6839,9 +7450,11 @@ module DescribeDeclarativePoliciesReports = struct
 end
 
 module DescribeDhcpOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6878,9 +7491,11 @@ module DescribeDhcpOptions = struct
 end
 
 module DescribeEgressOnlyInternetGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6919,9 +7534,11 @@ module DescribeEgressOnlyInternetGateways = struct
 end
 
 module DescribeElasticGpus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6940,9 +7557,11 @@ module DescribeElasticGpus = struct
 end
 
 module DescribeExportImageTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -6981,9 +7600,11 @@ module DescribeExportImageTasks = struct
 end
 
 module DescribeExportTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7002,9 +7623,11 @@ module DescribeExportTasks = struct
 end
 
 module DescribeFastLaunchImages = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7043,9 +7666,11 @@ module DescribeFastLaunchImages = struct
 end
 
 module DescribeFastSnapshotRestores = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7084,9 +7709,11 @@ module DescribeFastSnapshotRestores = struct
 end
 
 module DescribeFleetHistory = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7105,9 +7732,11 @@ module DescribeFleetHistory = struct
 end
 
 module DescribeFleetInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7126,9 +7755,11 @@ module DescribeFleetInstances = struct
 end
 
 module DescribeFleets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7165,9 +7796,11 @@ module DescribeFleets = struct
 end
 
 module DescribeFlowLogs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7204,9 +7837,11 @@ module DescribeFlowLogs = struct
 end
 
 module DescribeFpgaImageAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7225,9 +7860,11 @@ module DescribeFpgaImageAttribute = struct
 end
 
 module DescribeFpgaImages = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7264,9 +7901,11 @@ module DescribeFpgaImages = struct
 end
 
 module DescribeHostReservationOfferings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7305,9 +7944,11 @@ module DescribeHostReservationOfferings = struct
 end
 
 module DescribeHostReservations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7346,9 +7987,11 @@ module DescribeHostReservations = struct
 end
 
 module DescribeHosts = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7385,9 +8028,11 @@ module DescribeHosts = struct
 end
 
 module DescribeIamInstanceProfileAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7427,9 +8072,11 @@ module DescribeIamInstanceProfileAssociations = struct
 end
 
 module DescribeIdFormat = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7448,9 +8095,11 @@ module DescribeIdFormat = struct
 end
 
 module DescribeIdentityIdFormat = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7469,9 +8118,11 @@ module DescribeIdentityIdFormat = struct
 end
 
 module DescribeImageAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7490,9 +8141,11 @@ module DescribeImageAttribute = struct
 end
 
 module DescribeImageReferences = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7531,9 +8184,11 @@ module DescribeImageReferences = struct
 end
 
 module DescribeImageUsageReportEntries = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7572,9 +8227,11 @@ module DescribeImageUsageReportEntries = struct
 end
 
 module DescribeImageUsageReports = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7613,9 +8270,11 @@ module DescribeImageUsageReports = struct
 end
 
 module DescribeImages = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7652,9 +8311,11 @@ module DescribeImages = struct
 end
 
 module DescribeImportImageTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7693,9 +8354,11 @@ module DescribeImportImageTasks = struct
 end
 
 module DescribeImportSnapshotTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7734,9 +8397,11 @@ module DescribeImportSnapshotTasks = struct
 end
 
 module DescribeInstanceAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7755,9 +8420,11 @@ module DescribeInstanceAttribute = struct
 end
 
 module DescribeInstanceConnectEndpoints = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7796,9 +8463,11 @@ module DescribeInstanceConnectEndpoints = struct
 end
 
 module DescribeInstanceCreditSpecifications = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7837,9 +8506,11 @@ module DescribeInstanceCreditSpecifications = struct
 end
 
 module DescribeInstanceEventNotificationAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7860,9 +8531,11 @@ module DescribeInstanceEventNotificationAttributes = struct
 end
 
 module DescribeInstanceEventWindows = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7901,9 +8574,11 @@ module DescribeInstanceEventWindows = struct
 end
 
 module DescribeInstanceImageMetadata = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7942,9 +8617,11 @@ module DescribeInstanceImageMetadata = struct
 end
 
 module DescribeInstanceSqlHaHistoryStates = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7963,9 +8640,11 @@ module DescribeInstanceSqlHaHistoryStates = struct
 end
 
 module DescribeInstanceSqlHaStates = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -7984,9 +8663,11 @@ module DescribeInstanceSqlHaStates = struct
 end
 
 module DescribeInstanceStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8025,9 +8706,11 @@ module DescribeInstanceStatus = struct
 end
 
 module DescribeInstanceTopology = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8066,9 +8749,11 @@ module DescribeInstanceTopology = struct
 end
 
 module DescribeInstanceTypeOfferings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8107,9 +8792,11 @@ module DescribeInstanceTypeOfferings = struct
 end
 
 module DescribeInstanceTypes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8146,9 +8833,11 @@ module DescribeInstanceTypes = struct
 end
 
 module DescribeInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8185,9 +8874,11 @@ module DescribeInstances = struct
 end
 
 module DescribeInternetGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8226,9 +8917,11 @@ module DescribeInternetGateways = struct
 end
 
 module DescribeIpamByoasn = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8247,9 +8940,11 @@ module DescribeIpamByoasn = struct
 end
 
 module DescribeIpamExternalResourceVerificationTokens = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8271,9 +8966,11 @@ module DescribeIpamExternalResourceVerificationTokens = struct
 end
 
 module DescribeIpamPolicies = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8292,9 +8989,11 @@ module DescribeIpamPolicies = struct
 end
 
 module DescribeIpamPoolAllocations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8333,9 +9032,11 @@ module DescribeIpamPoolAllocations = struct
 end
 
 module DescribeIpamPools = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8372,9 +9073,11 @@ module DescribeIpamPools = struct
 end
 
 module DescribeIpamPrefixListResolverTargets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8414,9 +9117,11 @@ module DescribeIpamPrefixListResolverTargets = struct
 end
 
 module DescribeIpamPrefixListResolvers = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8455,9 +9160,11 @@ module DescribeIpamPrefixListResolvers = struct
 end
 
 module DescribeIpamResourceDiscoveries = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8496,9 +9203,11 @@ module DescribeIpamResourceDiscoveries = struct
 end
 
 module DescribeIpamResourceDiscoveryAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8539,9 +9248,11 @@ module DescribeIpamResourceDiscoveryAssociations = struct
 end
 
 module DescribeIpamScopes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8578,9 +9289,11 @@ module DescribeIpamScopes = struct
 end
 
 module DescribeIpams = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8617,9 +9330,11 @@ module DescribeIpams = struct
 end
 
 module DescribeIpv6Pools = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8656,9 +9371,11 @@ module DescribeIpv6Pools = struct
 end
 
 module DescribeKeyPairs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8677,9 +9394,11 @@ module DescribeKeyPairs = struct
 end
 
 module DescribeLaunchTemplateVersions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8718,9 +9437,11 @@ module DescribeLaunchTemplateVersions = struct
 end
 
 module DescribeLaunchTemplates = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8759,9 +9480,11 @@ module DescribeLaunchTemplates = struct
 end
 
 module DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8815,9 +9538,11 @@ module DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations = struct
 end
 
 module DescribeLocalGatewayRouteTableVpcAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8859,9 +9584,11 @@ module DescribeLocalGatewayRouteTableVpcAssociations = struct
 end
 
 module DescribeLocalGatewayRouteTables = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8900,9 +9627,11 @@ module DescribeLocalGatewayRouteTables = struct
 end
 
 module DescribeLocalGatewayVirtualInterfaceGroups = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8943,9 +9672,11 @@ module DescribeLocalGatewayVirtualInterfaceGroups = struct
 end
 
 module DescribeLocalGatewayVirtualInterfaces = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -8985,9 +9716,11 @@ module DescribeLocalGatewayVirtualInterfaces = struct
 end
 
 module DescribeLocalGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9024,9 +9757,11 @@ module DescribeLocalGateways = struct
 end
 
 module DescribeLockedSnapshots = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9045,9 +9780,11 @@ module DescribeLockedSnapshots = struct
 end
 
 module DescribeMacHosts = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9084,9 +9821,11 @@ module DescribeMacHosts = struct
 end
 
 module DescribeMacModificationTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9125,9 +9864,11 @@ module DescribeMacModificationTasks = struct
 end
 
 module DescribeManagedPrefixLists = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9166,9 +9907,11 @@ module DescribeManagedPrefixLists = struct
 end
 
 module DescribeMovingAddresses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9207,9 +9950,11 @@ module DescribeMovingAddresses = struct
 end
 
 module DescribeNatGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9246,9 +9991,11 @@ module DescribeNatGateways = struct
 end
 
 module DescribeNetworkAcls = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9285,9 +10032,11 @@ module DescribeNetworkAcls = struct
 end
 
 module DescribeNetworkInsightsAccessScopeAnalyses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9328,9 +10077,11 @@ module DescribeNetworkInsightsAccessScopeAnalyses = struct
 end
 
 module DescribeNetworkInsightsAccessScopes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9369,9 +10120,11 @@ module DescribeNetworkInsightsAccessScopes = struct
 end
 
 module DescribeNetworkInsightsAnalyses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9410,9 +10163,11 @@ module DescribeNetworkInsightsAnalyses = struct
 end
 
 module DescribeNetworkInsightsPaths = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9451,9 +10206,11 @@ module DescribeNetworkInsightsPaths = struct
 end
 
 module DescribeNetworkInterfaceAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9472,9 +10229,11 @@ module DescribeNetworkInterfaceAttribute = struct
 end
 
 module DescribeNetworkInterfacePermissions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9513,9 +10272,11 @@ module DescribeNetworkInterfacePermissions = struct
 end
 
 module DescribeNetworkInterfaces = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9554,9 +10315,11 @@ module DescribeNetworkInterfaces = struct
 end
 
 module DescribeOutpostLags = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9575,9 +10338,11 @@ module DescribeOutpostLags = struct
 end
 
 module DescribePlacementGroups = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9596,9 +10361,11 @@ module DescribePlacementGroups = struct
 end
 
 module DescribePrefixLists = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9635,9 +10402,11 @@ module DescribePrefixLists = struct
 end
 
 module DescribePrincipalIdFormat = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9676,9 +10445,11 @@ module DescribePrincipalIdFormat = struct
 end
 
 module DescribePublicIpv4Pools = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9717,9 +10488,11 @@ module DescribePublicIpv4Pools = struct
 end
 
 module DescribeRegions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9738,9 +10511,11 @@ module DescribeRegions = struct
 end
 
 module DescribeReplaceRootVolumeTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9779,9 +10554,11 @@ module DescribeReplaceRootVolumeTasks = struct
 end
 
 module DescribeReservedInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9800,9 +10577,11 @@ module DescribeReservedInstances = struct
 end
 
 module DescribeReservedInstancesListings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9821,9 +10600,11 @@ module DescribeReservedInstancesListings = struct
 end
 
 module DescribeReservedInstancesModifications = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9863,9 +10644,11 @@ module DescribeReservedInstancesModifications = struct
 end
 
 module DescribeReservedInstancesOfferings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9904,9 +10687,11 @@ module DescribeReservedInstancesOfferings = struct
 end
 
 module DescribeRouteServerEndpoints = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9945,9 +10730,11 @@ module DescribeRouteServerEndpoints = struct
 end
 
 module DescribeRouteServerPeers = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -9986,9 +10773,11 @@ module DescribeRouteServerPeers = struct
 end
 
 module DescribeRouteServers = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10025,9 +10814,11 @@ module DescribeRouteServers = struct
 end
 
 module DescribeRouteTables = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10064,9 +10855,11 @@ module DescribeRouteTables = struct
 end
 
 module DescribeScheduledInstanceAvailability = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10106,9 +10899,11 @@ module DescribeScheduledInstanceAvailability = struct
 end
 
 module DescribeScheduledInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10147,9 +10942,11 @@ module DescribeScheduledInstances = struct
 end
 
 module DescribeSecondaryInterfaces = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10188,9 +10985,11 @@ module DescribeSecondaryInterfaces = struct
 end
 
 module DescribeSecondaryNetworks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10229,9 +11028,11 @@ module DescribeSecondaryNetworks = struct
 end
 
 module DescribeSecondarySubnets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10270,9 +11071,11 @@ module DescribeSecondarySubnets = struct
 end
 
 module DescribeSecurityGroupReferences = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10291,9 +11094,11 @@ module DescribeSecurityGroupReferences = struct
 end
 
 module DescribeSecurityGroupRules = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10332,9 +11137,11 @@ module DescribeSecurityGroupRules = struct
 end
 
 module DescribeSecurityGroupVpcAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10374,9 +11181,11 @@ module DescribeSecurityGroupVpcAssociations = struct
 end
 
 module DescribeSecurityGroups = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10415,9 +11224,11 @@ module DescribeSecurityGroups = struct
 end
 
 module DescribeServiceLinkVirtualInterfaces = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10437,9 +11248,11 @@ module DescribeServiceLinkVirtualInterfaces = struct
 end
 
 module DescribeSnapshotAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10458,9 +11271,11 @@ module DescribeSnapshotAttribute = struct
 end
 
 module DescribeSnapshotTierStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10499,9 +11314,11 @@ module DescribeSnapshotTierStatus = struct
 end
 
 module DescribeSnapshots = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10538,9 +11355,11 @@ module DescribeSnapshots = struct
 end
 
 module DescribeSpotDatafeedSubscription = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10559,9 +11378,11 @@ module DescribeSpotDatafeedSubscription = struct
 end
 
 module DescribeSpotFleetInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10580,9 +11401,11 @@ module DescribeSpotFleetInstances = struct
 end
 
 module DescribeSpotFleetRequestHistory = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10601,9 +11424,11 @@ module DescribeSpotFleetRequestHistory = struct
 end
 
 module DescribeSpotFleetRequests = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10642,9 +11467,11 @@ module DescribeSpotFleetRequests = struct
 end
 
 module DescribeSpotInstanceRequests = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10683,9 +11510,11 @@ module DescribeSpotInstanceRequests = struct
 end
 
 module DescribeSpotPriceHistory = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10724,9 +11553,11 @@ module DescribeSpotPriceHistory = struct
 end
 
 module DescribeStaleSecurityGroups = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10765,9 +11596,11 @@ module DescribeStaleSecurityGroups = struct
 end
 
 module DescribeStoreImageTasks = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10806,9 +11639,11 @@ module DescribeStoreImageTasks = struct
 end
 
 module DescribeSubnets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10845,9 +11680,11 @@ module DescribeSubnets = struct
 end
 
 module DescribeTags = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10883,9 +11720,11 @@ module DescribeTags = struct
 end
 
 module DescribeTrafficMirrorFilterRules = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10904,9 +11743,11 @@ module DescribeTrafficMirrorFilterRules = struct
 end
 
 module DescribeTrafficMirrorFilters = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10945,9 +11786,11 @@ module DescribeTrafficMirrorFilters = struct
 end
 
 module DescribeTrafficMirrorSessions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -10986,9 +11829,11 @@ module DescribeTrafficMirrorSessions = struct
 end
 
 module DescribeTrafficMirrorTargets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11027,9 +11872,11 @@ module DescribeTrafficMirrorTargets = struct
 end
 
 module DescribeTransitGatewayAttachments = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11068,9 +11915,11 @@ module DescribeTransitGatewayAttachments = struct
 end
 
 module DescribeTransitGatewayConnectPeers = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11109,9 +11958,11 @@ module DescribeTransitGatewayConnectPeers = struct
 end
 
 module DescribeTransitGatewayConnects = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11150,9 +12001,11 @@ module DescribeTransitGatewayConnects = struct
 end
 
 module DescribeTransitGatewayMeteringPolicies = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11172,9 +12025,11 @@ module DescribeTransitGatewayMeteringPolicies = struct
 end
 
 module DescribeTransitGatewayMulticastDomains = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11214,9 +12069,11 @@ module DescribeTransitGatewayMulticastDomains = struct
 end
 
 module DescribeTransitGatewayPeeringAttachments = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11257,9 +12114,11 @@ module DescribeTransitGatewayPeeringAttachments = struct
 end
 
 module DescribeTransitGatewayPolicyTables = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11298,9 +12157,11 @@ module DescribeTransitGatewayPolicyTables = struct
 end
 
 module DescribeTransitGatewayRouteTableAnnouncements = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11342,9 +12203,11 @@ module DescribeTransitGatewayRouteTableAnnouncements = struct
 end
 
 module DescribeTransitGatewayRouteTables = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11383,9 +12246,11 @@ module DescribeTransitGatewayRouteTables = struct
 end
 
 module DescribeTransitGatewayVpcAttachments = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11425,9 +12290,11 @@ module DescribeTransitGatewayVpcAttachments = struct
 end
 
 module DescribeTransitGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11466,9 +12333,11 @@ module DescribeTransitGateways = struct
 end
 
 module DescribeTrunkInterfaceAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11507,9 +12376,11 @@ module DescribeTrunkInterfaceAssociations = struct
 end
 
 module DescribeVerifiedAccessEndpoints = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11548,9 +12419,11 @@ module DescribeVerifiedAccessEndpoints = struct
 end
 
 module DescribeVerifiedAccessGroups = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11589,9 +12462,11 @@ module DescribeVerifiedAccessGroups = struct
 end
 
 module DescribeVerifiedAccessInstanceLoggingConfigurations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11634,9 +12509,11 @@ module DescribeVerifiedAccessInstanceLoggingConfigurations = struct
 end
 
 module DescribeVerifiedAccessInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11675,9 +12552,11 @@ module DescribeVerifiedAccessInstances = struct
 end
 
 module DescribeVerifiedAccessTrustProviders = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11717,9 +12596,11 @@ module DescribeVerifiedAccessTrustProviders = struct
 end
 
 module DescribeVolumeAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11738,9 +12619,11 @@ module DescribeVolumeAttribute = struct
 end
 
 module DescribeVolumeStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11777,9 +12660,11 @@ module DescribeVolumeStatus = struct
 end
 
 module DescribeVolumes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11816,9 +12701,11 @@ module DescribeVolumes = struct
 end
 
 module DescribeVolumesModifications = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11857,9 +12744,11 @@ module DescribeVolumesModifications = struct
 end
 
 module DescribeVpcAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11878,9 +12767,11 @@ module DescribeVpcAttribute = struct
 end
 
 module DescribeVpcBlockPublicAccessExclusions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11901,9 +12792,11 @@ module DescribeVpcBlockPublicAccessExclusions = struct
 end
 
 module DescribeVpcBlockPublicAccessOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11923,9 +12816,11 @@ module DescribeVpcBlockPublicAccessOptions = struct
 end
 
 module DescribeVpcClassicLink = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11944,9 +12839,11 @@ module DescribeVpcClassicLink = struct
 end
 
 module DescribeVpcClassicLinkDnsSupport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -11985,9 +12882,11 @@ module DescribeVpcClassicLinkDnsSupport = struct
 end
 
 module DescribeVpcEncryptionControls = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12006,9 +12905,11 @@ module DescribeVpcEncryptionControls = struct
 end
 
 module DescribeVpcEndpointAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12027,9 +12928,11 @@ module DescribeVpcEndpointAssociations = struct
 end
 
 module DescribeVpcEndpointConnectionNotifications = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12070,9 +12973,11 @@ module DescribeVpcEndpointConnectionNotifications = struct
 end
 
 module DescribeVpcEndpointConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12111,9 +13016,11 @@ module DescribeVpcEndpointConnections = struct
 end
 
 module DescribeVpcEndpointServiceConfigurations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12154,9 +13061,11 @@ module DescribeVpcEndpointServiceConfigurations = struct
 end
 
 module DescribeVpcEndpointServicePermissions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12196,9 +13105,11 @@ module DescribeVpcEndpointServicePermissions = struct
 end
 
 module DescribeVpcEndpointServices = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12217,9 +13128,11 @@ module DescribeVpcEndpointServices = struct
 end
 
 module DescribeVpcEndpoints = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12256,9 +13169,11 @@ module DescribeVpcEndpoints = struct
 end
 
 module DescribeVpcPeeringConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12297,9 +13212,11 @@ module DescribeVpcPeeringConnections = struct
 end
 
 module DescribeVpcs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12335,9 +13252,11 @@ module DescribeVpcs = struct
 end
 
 module DescribeVpnConcentrators = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12376,9 +13295,11 @@ module DescribeVpnConcentrators = struct
 end
 
 module DescribeVpnConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12397,9 +13318,11 @@ module DescribeVpnConnections = struct
 end
 
 module DescribeVpnGateways = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12418,9 +13341,11 @@ module DescribeVpnGateways = struct
 end
 
 module DetachClassicLinkVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12439,9 +13364,11 @@ module DetachClassicLinkVpc = struct
 end
 
 module DetachImageWatermark = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12460,9 +13387,11 @@ module DetachImageWatermark = struct
 end
 
 module DetachInternetGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12481,9 +13410,11 @@ module DetachInternetGateway = struct
 end
 
 module DetachNetworkInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12502,9 +13433,11 @@ module DetachNetworkInterface = struct
 end
 
 module DetachVerifiedAccessTrustProvider = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12523,9 +13456,11 @@ module DetachVerifiedAccessTrustProvider = struct
 end
 
 module DetachVolume = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12544,9 +13479,11 @@ module DetachVolume = struct
 end
 
 module DetachVpnGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12565,9 +13502,11 @@ module DetachVpnGateway = struct
 end
 
 module DisableAddressTransfer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12586,9 +13525,11 @@ module DisableAddressTransfer = struct
 end
 
 module DisableAllowedImagesSettings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12607,9 +13548,11 @@ module DisableAllowedImagesSettings = struct
 end
 
 module DisableAwsNetworkPerformanceMetricSubscription = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12631,9 +13574,11 @@ module DisableAwsNetworkPerformanceMetricSubscription = struct
 end
 
 module DisableCapacityManager = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12652,9 +13597,11 @@ module DisableCapacityManager = struct
 end
 
 module DisableEbsEncryptionByDefault = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12673,9 +13620,11 @@ module DisableEbsEncryptionByDefault = struct
 end
 
 module DisableFastLaunch = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12694,9 +13643,11 @@ module DisableFastLaunch = struct
 end
 
 module DisableFastSnapshotRestores = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12715,9 +13666,11 @@ module DisableFastSnapshotRestores = struct
 end
 
 module DisableImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12736,9 +13689,11 @@ module DisableImage = struct
 end
 
 module DisableImageBlockPublicAccess = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12757,9 +13712,11 @@ module DisableImageBlockPublicAccess = struct
 end
 
 module DisableImageDeprecation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12778,9 +13735,11 @@ module DisableImageDeprecation = struct
 end
 
 module DisableImageDeregistrationProtection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12799,9 +13758,11 @@ module DisableImageDeregistrationProtection = struct
 end
 
 module DisableInstanceSqlHaStandbyDetections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12821,9 +13782,11 @@ module DisableInstanceSqlHaStandbyDetections = struct
 end
 
 module DisableIpamOrganizationAdminAccount = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12842,9 +13805,11 @@ module DisableIpamOrganizationAdminAccount = struct
 end
 
 module DisableIpamPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12863,9 +13828,11 @@ module DisableIpamPolicy = struct
 end
 
 module DisableRouteServerPropagation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12884,9 +13851,11 @@ module DisableRouteServerPropagation = struct
 end
 
 module DisableSerialConsoleAccess = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12905,9 +13874,11 @@ module DisableSerialConsoleAccess = struct
 end
 
 module DisableSnapshotBlockPublicAccess = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12926,9 +13897,11 @@ module DisableSnapshotBlockPublicAccess = struct
 end
 
 module DisableTransitGatewayRouteTablePropagation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12949,9 +13922,11 @@ module DisableTransitGatewayRouteTablePropagation = struct
 end
 
 module DisableVgwRoutePropagation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12970,9 +13945,11 @@ module DisableVgwRoutePropagation = struct
 end
 
 module DisableVpcClassicLink = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -12991,9 +13968,11 @@ module DisableVpcClassicLink = struct
 end
 
 module DisableVpcClassicLinkDnsSupport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13012,9 +13991,11 @@ module DisableVpcClassicLinkDnsSupport = struct
 end
 
 module DisassociateAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13033,9 +14014,11 @@ module DisassociateAddress = struct
 end
 
 module DisassociateCapacityReservationBillingOwner = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13056,9 +14039,11 @@ module DisassociateCapacityReservationBillingOwner = struct
 end
 
 module DisassociateClientVpnTargetNetwork = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13077,9 +14062,11 @@ module DisassociateClientVpnTargetNetwork = struct
 end
 
 module DisassociateEnclaveCertificateIamRole = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13099,9 +14086,11 @@ module DisassociateEnclaveCertificateIamRole = struct
 end
 
 module DisassociateIamInstanceProfile = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13120,9 +14109,11 @@ module DisassociateIamInstanceProfile = struct
 end
 
 module DisassociateInstanceEventWindow = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13141,9 +14132,11 @@ module DisassociateInstanceEventWindow = struct
 end
 
 module DisassociateIpamByoasn = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13162,9 +14155,11 @@ module DisassociateIpamByoasn = struct
 end
 
 module DisassociateIpamResourceDiscovery = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13183,9 +14178,11 @@ module DisassociateIpamResourceDiscovery = struct
 end
 
 module DisassociateNatGatewayAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13204,9 +14201,11 @@ module DisassociateNatGatewayAddress = struct
 end
 
 module DisassociateRouteServer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13225,9 +14224,11 @@ module DisassociateRouteServer = struct
 end
 
 module DisassociateRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13246,9 +14247,11 @@ module DisassociateRouteTable = struct
 end
 
 module DisassociateSecurityGroupVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13267,9 +14270,11 @@ module DisassociateSecurityGroupVpc = struct
 end
 
 module DisassociateSubnetCidrBlock = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13288,9 +14293,11 @@ module DisassociateSubnetCidrBlock = struct
 end
 
 module DisassociateTransitGatewayMulticastDomain = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13311,9 +14318,11 @@ module DisassociateTransitGatewayMulticastDomain = struct
 end
 
 module DisassociateTransitGatewayPolicyTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13333,9 +14342,11 @@ module DisassociateTransitGatewayPolicyTable = struct
 end
 
 module DisassociateTransitGatewayRouteTable = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13355,9 +14366,11 @@ module DisassociateTransitGatewayRouteTable = struct
 end
 
 module DisassociateTrunkInterface = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13376,9 +14389,11 @@ module DisassociateTrunkInterface = struct
 end
 
 module DisassociateVpcCidrBlock = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13397,9 +14412,11 @@ module DisassociateVpcCidrBlock = struct
 end
 
 module EnableAddressTransfer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13418,9 +14435,11 @@ module EnableAddressTransfer = struct
 end
 
 module EnableAllowedImagesSettings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13439,9 +14458,11 @@ module EnableAllowedImagesSettings = struct
 end
 
 module EnableAwsNetworkPerformanceMetricSubscription = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13463,9 +14484,11 @@ module EnableAwsNetworkPerformanceMetricSubscription = struct
 end
 
 module EnableCapacityManager = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13484,9 +14507,11 @@ module EnableCapacityManager = struct
 end
 
 module EnableEbsEncryptionByDefault = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13505,9 +14530,11 @@ module EnableEbsEncryptionByDefault = struct
 end
 
 module EnableFastLaunch = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13526,9 +14553,11 @@ module EnableFastLaunch = struct
 end
 
 module EnableFastSnapshotRestores = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13547,9 +14576,11 @@ module EnableFastSnapshotRestores = struct
 end
 
 module EnableImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13568,9 +14599,11 @@ module EnableImage = struct
 end
 
 module EnableImageBlockPublicAccess = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13589,9 +14622,11 @@ module EnableImageBlockPublicAccess = struct
 end
 
 module EnableImageDeprecation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13610,9 +14645,11 @@ module EnableImageDeprecation = struct
 end
 
 module EnableImageDeregistrationProtection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13631,9 +14668,11 @@ module EnableImageDeregistrationProtection = struct
 end
 
 module EnableInstanceSqlHaStandbyDetections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13653,9 +14692,11 @@ module EnableInstanceSqlHaStandbyDetections = struct
 end
 
 module EnableIpamOrganizationAdminAccount = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13674,9 +14715,11 @@ module EnableIpamOrganizationAdminAccount = struct
 end
 
 module EnableIpamPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13695,9 +14738,11 @@ module EnableIpamPolicy = struct
 end
 
 module EnableReachabilityAnalyzerOrganizationSharing = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13719,9 +14764,11 @@ module EnableReachabilityAnalyzerOrganizationSharing = struct
 end
 
 module EnableRouteServerPropagation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13740,9 +14787,11 @@ module EnableRouteServerPropagation = struct
 end
 
 module EnableSerialConsoleAccess = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13761,9 +14810,11 @@ module EnableSerialConsoleAccess = struct
 end
 
 module EnableSnapshotBlockPublicAccess = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13782,9 +14833,11 @@ module EnableSnapshotBlockPublicAccess = struct
 end
 
 module EnableTransitGatewayRouteTablePropagation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13805,9 +14858,11 @@ module EnableTransitGatewayRouteTablePropagation = struct
 end
 
 module EnableVgwRoutePropagation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13826,9 +14881,11 @@ module EnableVgwRoutePropagation = struct
 end
 
 module EnableVolumeIO = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13847,9 +14904,11 @@ module EnableVolumeIO = struct
 end
 
 module EnableVpcClassicLink = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13868,9 +14927,11 @@ module EnableVpcClassicLink = struct
 end
 
 module EnableVpcClassicLinkDnsSupport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13889,9 +14950,11 @@ module EnableVpcClassicLinkDnsSupport = struct
 end
 
 module ExportClientVpnClientCertificateRevocationList = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13914,9 +14977,11 @@ module ExportClientVpnClientCertificateRevocationList = struct
 end
 
 module ExportClientVpnClientConfiguration = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13935,9 +15000,11 @@ module ExportClientVpnClientConfiguration = struct
 end
 
 module ExportImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13956,9 +15023,11 @@ module ExportImage = struct
 end
 
 module ExportTransitGatewayRoutes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -13977,9 +15046,11 @@ module ExportTransitGatewayRoutes = struct
 end
 
 module ExportVerifiedAccessInstanceClientConfiguration = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14002,9 +15073,11 @@ module ExportVerifiedAccessInstanceClientConfiguration = struct
 end
 
 module GetActiveVpnTunnelStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14023,9 +15096,11 @@ module GetActiveVpnTunnelStatus = struct
 end
 
 module GetAllowedImagesSettings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14044,9 +15119,11 @@ module GetAllowedImagesSettings = struct
 end
 
 module GetAssociatedEnclaveCertificateIamRoles = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14067,9 +15144,11 @@ module GetAssociatedEnclaveCertificateIamRoles = struct
 end
 
 module GetAssociatedIpv6PoolCidrs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14108,9 +15187,11 @@ module GetAssociatedIpv6PoolCidrs = struct
 end
 
 module GetAwsNetworkPerformanceData = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14149,9 +15230,11 @@ module GetAwsNetworkPerformanceData = struct
 end
 
 module GetCapacityManagerAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14170,9 +15253,11 @@ module GetCapacityManagerAttributes = struct
 end
 
 module GetCapacityManagerMetricData = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14211,9 +15296,11 @@ module GetCapacityManagerMetricData = struct
 end
 
 module GetCapacityManagerMetricDimensions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14252,9 +15339,11 @@ module GetCapacityManagerMetricDimensions = struct
 end
 
 module GetCapacityManagerMonitoredTagKeys = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14293,9 +15382,11 @@ module GetCapacityManagerMonitoredTagKeys = struct
 end
 
 module GetCapacityReservationUsage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14314,9 +15405,11 @@ module GetCapacityReservationUsage = struct
 end
 
 module GetCoipPoolUsage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14335,9 +15428,11 @@ module GetCoipPoolUsage = struct
 end
 
 module GetConsoleOutput = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14356,9 +15451,11 @@ module GetConsoleOutput = struct
 end
 
 module GetConsoleScreenshot = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14377,9 +15474,11 @@ module GetConsoleScreenshot = struct
 end
 
 module GetDeclarativePoliciesReportSummary = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14398,9 +15497,11 @@ module GetDeclarativePoliciesReportSummary = struct
 end
 
 module GetDefaultCreditSpecification = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14419,9 +15520,11 @@ module GetDefaultCreditSpecification = struct
 end
 
 module GetEbsDefaultKmsKeyId = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14440,9 +15543,11 @@ module GetEbsDefaultKmsKeyId = struct
 end
 
 module GetEbsEncryptionByDefault = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14461,9 +15566,11 @@ module GetEbsEncryptionByDefault = struct
 end
 
 module GetEnabledIpamPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14482,9 +15589,11 @@ module GetEnabledIpamPolicy = struct
 end
 
 module GetFlowLogsIntegrationTemplate = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14503,9 +15612,11 @@ module GetFlowLogsIntegrationTemplate = struct
 end
 
 module GetGroupsForCapacityReservation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14544,9 +15655,11 @@ module GetGroupsForCapacityReservation = struct
 end
 
 module GetHostReservationPurchasePreview = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14565,9 +15678,11 @@ module GetHostReservationPurchasePreview = struct
 end
 
 module GetImageAncestry = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14586,9 +15701,11 @@ module GetImageAncestry = struct
 end
 
 module GetImageBlockPublicAccessState = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14607,9 +15724,11 @@ module GetImageBlockPublicAccessState = struct
 end
 
 module GetInstanceMetadataDefaults = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14628,9 +15747,11 @@ module GetInstanceMetadataDefaults = struct
 end
 
 module GetInstanceTpmEkPub = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14649,9 +15770,11 @@ module GetInstanceTpmEkPub = struct
 end
 
 module GetInstanceTypesFromInstanceRequirements = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14692,9 +15815,11 @@ module GetInstanceTypesFromInstanceRequirements = struct
 end
 
 module GetInstanceUefiData = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14713,9 +15838,11 @@ module GetInstanceUefiData = struct
 end
 
 module GetIpamAddressHistory = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14754,9 +15881,11 @@ module GetIpamAddressHistory = struct
 end
 
 module GetIpamDiscoveredAccounts = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14795,9 +15924,11 @@ module GetIpamDiscoveredAccounts = struct
 end
 
 module GetIpamDiscoveredPublicAddresses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14816,9 +15947,11 @@ module GetIpamDiscoveredPublicAddresses = struct
 end
 
 module GetIpamDiscoveredResourceCidrs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14857,9 +15990,11 @@ module GetIpamDiscoveredResourceCidrs = struct
 end
 
 module GetIpamPolicyAllocationRules = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14878,9 +16013,11 @@ module GetIpamPolicyAllocationRules = struct
 end
 
 module GetIpamPolicyOrganizationTargets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14899,9 +16036,11 @@ module GetIpamPolicyOrganizationTargets = struct
 end
 
 module GetIpamPoolAllocations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14940,9 +16079,11 @@ module GetIpamPoolAllocations = struct
 end
 
 module GetIpamPoolCidrs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -14979,9 +16120,11 @@ module GetIpamPoolCidrs = struct
 end
 
 module GetIpamPrefixListResolverRules = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15020,9 +16163,11 @@ module GetIpamPrefixListResolverRules = struct
 end
 
 module GetIpamPrefixListResolverVersionEntries = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15063,9 +16208,11 @@ module GetIpamPrefixListResolverVersionEntries = struct
 end
 
 module GetIpamPrefixListResolverVersions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15104,9 +16251,11 @@ module GetIpamPrefixListResolverVersions = struct
 end
 
 module GetIpamResourceCidrs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15143,9 +16292,11 @@ module GetIpamResourceCidrs = struct
 end
 
 module GetLaunchTemplateData = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15164,9 +16315,11 @@ module GetLaunchTemplateData = struct
 end
 
 module GetManagedPrefixListAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15205,9 +16358,11 @@ module GetManagedPrefixListAssociations = struct
 end
 
 module GetManagedPrefixListEntries = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15246,9 +16401,11 @@ module GetManagedPrefixListEntries = struct
 end
 
 module GetManagedResourceVisibility = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15267,9 +16424,11 @@ module GetManagedResourceVisibility = struct
 end
 
 module GetNetworkInsightsAccessScopeAnalysisFindings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15311,9 +16470,11 @@ module GetNetworkInsightsAccessScopeAnalysisFindings = struct
 end
 
 module GetNetworkInsightsAccessScopeContent = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15333,9 +16494,11 @@ module GetNetworkInsightsAccessScopeContent = struct
 end
 
 module GetPasswordData = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15354,9 +16517,11 @@ module GetPasswordData = struct
 end
 
 module GetReservedInstancesExchangeQuote = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15375,9 +16540,11 @@ module GetReservedInstancesExchangeQuote = struct
 end
 
 module GetRouteServerAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15396,9 +16563,11 @@ module GetRouteServerAssociations = struct
 end
 
 module GetRouteServerPropagations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15417,9 +16586,11 @@ module GetRouteServerPropagations = struct
 end
 
 module GetRouteServerRoutingDatabase = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15438,9 +16609,11 @@ module GetRouteServerRoutingDatabase = struct
 end
 
 module GetSecurityGroupsForVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15479,9 +16652,11 @@ module GetSecurityGroupsForVpc = struct
 end
 
 module GetSerialConsoleAccessStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15500,9 +16675,11 @@ module GetSerialConsoleAccessStatus = struct
 end
 
 module GetSnapshotBlockPublicAccessState = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15521,9 +16698,11 @@ module GetSnapshotBlockPublicAccessState = struct
 end
 
 module GetSpotPlacementScores = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15562,9 +16741,11 @@ module GetSpotPlacementScores = struct
 end
 
 module GetSubnetCidrReservations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15583,9 +16764,11 @@ module GetSubnetCidrReservations = struct
 end
 
 module GetTransitGatewayAttachmentPropagations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15626,9 +16809,11 @@ module GetTransitGatewayAttachmentPropagations = struct
 end
 
 module GetTransitGatewayMeteringPolicyEntries = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15649,9 +16834,11 @@ module GetTransitGatewayMeteringPolicyEntries = struct
 end
 
 module GetTransitGatewayMulticastDomainAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15693,9 +16880,11 @@ module GetTransitGatewayMulticastDomainAssociations = struct
 end
 
 module GetTransitGatewayPolicyTableAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15736,9 +16925,11 @@ module GetTransitGatewayPolicyTableAssociations = struct
 end
 
 module GetTransitGatewayPolicyTableEntries = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15758,9 +16949,11 @@ module GetTransitGatewayPolicyTableEntries = struct
 end
 
 module GetTransitGatewayPrefixListReferences = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15800,9 +16993,11 @@ module GetTransitGatewayPrefixListReferences = struct
 end
 
 module GetTransitGatewayRouteTableAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15843,9 +17038,11 @@ module GetTransitGatewayRouteTableAssociations = struct
 end
 
 module GetTransitGatewayRouteTablePropagations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15886,9 +17083,11 @@ module GetTransitGatewayRouteTablePropagations = struct
 end
 
 module GetVerifiedAccessEndpointPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15907,9 +17106,11 @@ module GetVerifiedAccessEndpointPolicy = struct
 end
 
 module GetVerifiedAccessEndpointTargets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15928,9 +17129,11 @@ module GetVerifiedAccessEndpointTargets = struct
 end
 
 module GetVerifiedAccessGroupPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15949,9 +17152,11 @@ module GetVerifiedAccessGroupPolicy = struct
 end
 
 module GetVpcResourcesBlockingEncryptionEnforcement = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15973,9 +17178,11 @@ module GetVpcResourcesBlockingEncryptionEnforcement = struct
 end
 
 module GetVpnConnectionDeviceSampleConfiguration = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -15996,9 +17203,11 @@ module GetVpnConnectionDeviceSampleConfiguration = struct
 end
 
 module GetVpnConnectionDeviceTypes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16037,9 +17246,11 @@ module GetVpnConnectionDeviceTypes = struct
 end
 
 module GetVpnTunnelReplacementStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16058,9 +17269,11 @@ module GetVpnTunnelReplacementStatus = struct
 end
 
 module ImportClientVpnClientCertificateRevocationList = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16083,9 +17296,11 @@ module ImportClientVpnClientCertificateRevocationList = struct
 end
 
 module ImportImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16104,9 +17319,11 @@ module ImportImage = struct
 end
 
 module ImportInstance = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16125,9 +17342,11 @@ module ImportInstance = struct
 end
 
 module ImportKeyPair = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16146,9 +17365,11 @@ module ImportKeyPair = struct
 end
 
 module ImportSnapshot = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16167,9 +17388,11 @@ module ImportSnapshot = struct
 end
 
 module ImportVolume = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16188,9 +17411,11 @@ module ImportVolume = struct
 end
 
 module ListImagesInRecycleBin = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16229,9 +17454,11 @@ module ListImagesInRecycleBin = struct
 end
 
 module ListSnapshotsInRecycleBin = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16270,9 +17497,11 @@ module ListSnapshotsInRecycleBin = struct
 end
 
 module ListVolumesInRecycleBin = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16291,9 +17520,11 @@ module ListVolumesInRecycleBin = struct
 end
 
 module LockSnapshot = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16312,9 +17543,11 @@ module LockSnapshot = struct
 end
 
 module ModifyAccountVpcEncryptionControl = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16333,9 +17566,11 @@ module ModifyAccountVpcEncryptionControl = struct
 end
 
 module ModifyAddressAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16354,9 +17589,11 @@ module ModifyAddressAttribute = struct
 end
 
 module ModifyAvailabilityZoneGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16375,9 +17612,11 @@ module ModifyAvailabilityZoneGroup = struct
 end
 
 module ModifyCapacityReservation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16396,9 +17635,11 @@ module ModifyCapacityReservation = struct
 end
 
 module ModifyCapacityReservationFleet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16417,9 +17658,11 @@ module ModifyCapacityReservationFleet = struct
 end
 
 module ModifyClientVpnEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16438,9 +17681,11 @@ module ModifyClientVpnEndpoint = struct
 end
 
 module ModifyDefaultCreditSpecification = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16459,9 +17704,11 @@ module ModifyDefaultCreditSpecification = struct
 end
 
 module ModifyEbsDefaultKmsKeyId = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16480,9 +17727,11 @@ module ModifyEbsDefaultKmsKeyId = struct
 end
 
 module ModifyFleet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16501,9 +17750,11 @@ module ModifyFleet = struct
 end
 
 module ModifyFpgaImageAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16522,9 +17773,11 @@ module ModifyFpgaImageAttribute = struct
 end
 
 module ModifyHosts = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16543,9 +17796,11 @@ module ModifyHosts = struct
 end
 
 module ModifyIdFormat = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16564,9 +17819,11 @@ module ModifyIdFormat = struct
 end
 
 module ModifyIdentityIdFormat = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16585,9 +17842,11 @@ module ModifyIdentityIdFormat = struct
 end
 
 module ModifyImageAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16606,9 +17865,11 @@ module ModifyImageAttribute = struct
 end
 
 module ModifyInstanceAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16627,9 +17888,11 @@ module ModifyInstanceAttribute = struct
 end
 
 module ModifyInstanceCapacityReservationAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16650,9 +17913,11 @@ module ModifyInstanceCapacityReservationAttributes = struct
 end
 
 module ModifyInstanceConnectEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16671,9 +17936,11 @@ module ModifyInstanceConnectEndpoint = struct
 end
 
 module ModifyInstanceCpuOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16692,9 +17959,11 @@ module ModifyInstanceCpuOptions = struct
 end
 
 module ModifyInstanceCreditSpecification = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16713,9 +17982,11 @@ module ModifyInstanceCreditSpecification = struct
 end
 
 module ModifyInstanceEventStartTime = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16734,9 +18005,11 @@ module ModifyInstanceEventStartTime = struct
 end
 
 module ModifyInstanceEventWindow = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16755,9 +18028,11 @@ module ModifyInstanceEventWindow = struct
 end
 
 module ModifyInstanceMaintenanceOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16776,9 +18051,11 @@ module ModifyInstanceMaintenanceOptions = struct
 end
 
 module ModifyInstanceMetadataDefaults = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16797,9 +18074,11 @@ module ModifyInstanceMetadataDefaults = struct
 end
 
 module ModifyInstanceMetadataOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16818,9 +18097,11 @@ module ModifyInstanceMetadataOptions = struct
 end
 
 module ModifyInstanceNetworkPerformanceOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16839,9 +18120,11 @@ module ModifyInstanceNetworkPerformanceOptions = struct
 end
 
 module ModifyInstancePlacement = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16860,9 +18143,11 @@ module ModifyInstancePlacement = struct
 end
 
 module ModifyIpam = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16881,9 +18166,11 @@ module ModifyIpam = struct
 end
 
 module ModifyIpamPolicyAllocationRules = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16902,9 +18189,11 @@ module ModifyIpamPolicyAllocationRules = struct
 end
 
 module ModifyIpamPool = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16923,9 +18212,11 @@ module ModifyIpamPool = struct
 end
 
 module ModifyIpamPoolAllocation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16944,9 +18235,11 @@ module ModifyIpamPoolAllocation = struct
 end
 
 module ModifyIpamPrefixListResolver = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16965,9 +18258,11 @@ module ModifyIpamPrefixListResolver = struct
 end
 
 module ModifyIpamPrefixListResolverTarget = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -16986,9 +18281,11 @@ module ModifyIpamPrefixListResolverTarget = struct
 end
 
 module ModifyIpamResourceCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17007,9 +18304,11 @@ module ModifyIpamResourceCidr = struct
 end
 
 module ModifyIpamResourceDiscovery = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17028,9 +18327,11 @@ module ModifyIpamResourceDiscovery = struct
 end
 
 module ModifyIpamScope = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17049,9 +18350,11 @@ module ModifyIpamScope = struct
 end
 
 module ModifyLaunchTemplate = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17070,9 +18373,11 @@ module ModifyLaunchTemplate = struct
 end
 
 module ModifyLocalGatewayRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17091,9 +18396,11 @@ module ModifyLocalGatewayRoute = struct
 end
 
 module ModifyManagedPrefixList = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17112,9 +18419,11 @@ module ModifyManagedPrefixList = struct
 end
 
 module ModifyManagedResourceVisibility = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17133,9 +18442,11 @@ module ModifyManagedResourceVisibility = struct
 end
 
 module ModifyNetworkInterfaceAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17154,9 +18465,11 @@ module ModifyNetworkInterfaceAttribute = struct
 end
 
 module ModifyPrivateDnsNameOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17175,9 +18488,11 @@ module ModifyPrivateDnsNameOptions = struct
 end
 
 module ModifyPublicIpDnsNameOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17196,9 +18511,11 @@ module ModifyPublicIpDnsNameOptions = struct
 end
 
 module ModifyReservedInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17217,9 +18534,11 @@ module ModifyReservedInstances = struct
 end
 
 module ModifyRouteServer = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17238,9 +18557,11 @@ module ModifyRouteServer = struct
 end
 
 module ModifySecurityGroupRules = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17259,9 +18580,11 @@ module ModifySecurityGroupRules = struct
 end
 
 module ModifySnapshotAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17280,9 +18603,11 @@ module ModifySnapshotAttribute = struct
 end
 
 module ModifySnapshotTier = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17301,9 +18626,11 @@ module ModifySnapshotTier = struct
 end
 
 module ModifySpotFleetRequest = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17322,9 +18649,11 @@ module ModifySpotFleetRequest = struct
 end
 
 module ModifySubnetAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17343,9 +18672,11 @@ module ModifySubnetAttribute = struct
 end
 
 module ModifyTrafficMirrorFilterNetworkServices = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17366,9 +18697,11 @@ module ModifyTrafficMirrorFilterNetworkServices = struct
 end
 
 module ModifyTrafficMirrorFilterRule = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17387,9 +18720,11 @@ module ModifyTrafficMirrorFilterRule = struct
 end
 
 module ModifyTrafficMirrorSession = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17408,9 +18743,11 @@ module ModifyTrafficMirrorSession = struct
 end
 
 module ModifyTransitGateway = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17429,9 +18766,11 @@ module ModifyTransitGateway = struct
 end
 
 module ModifyTransitGatewayMeteringPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17450,9 +18789,11 @@ module ModifyTransitGatewayMeteringPolicy = struct
 end
 
 module ModifyTransitGatewayPrefixListReference = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17473,9 +18814,11 @@ module ModifyTransitGatewayPrefixListReference = struct
 end
 
 module ModifyTransitGatewayVpcAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17494,9 +18837,11 @@ module ModifyTransitGatewayVpcAttachment = struct
 end
 
 module ModifyVerifiedAccessEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17515,9 +18860,11 @@ module ModifyVerifiedAccessEndpoint = struct
 end
 
 module ModifyVerifiedAccessEndpointPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17536,9 +18883,11 @@ module ModifyVerifiedAccessEndpointPolicy = struct
 end
 
 module ModifyVerifiedAccessGroup = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17557,9 +18906,11 @@ module ModifyVerifiedAccessGroup = struct
 end
 
 module ModifyVerifiedAccessGroupPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17578,9 +18929,11 @@ module ModifyVerifiedAccessGroupPolicy = struct
 end
 
 module ModifyVerifiedAccessInstance = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17599,9 +18952,11 @@ module ModifyVerifiedAccessInstance = struct
 end
 
 module ModifyVerifiedAccessInstanceLoggingConfiguration = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17624,9 +18979,11 @@ module ModifyVerifiedAccessInstanceLoggingConfiguration = struct
 end
 
 module ModifyVerifiedAccessTrustProvider = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17645,9 +19002,11 @@ module ModifyVerifiedAccessTrustProvider = struct
 end
 
 module ModifyVolume = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17666,9 +19025,11 @@ module ModifyVolume = struct
 end
 
 module ModifyVolumeAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17687,9 +19048,11 @@ module ModifyVolumeAttribute = struct
 end
 
 module ModifyVpcAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17708,9 +19071,11 @@ module ModifyVpcAttribute = struct
 end
 
 module ModifyVpcBlockPublicAccessExclusion = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17730,9 +19095,11 @@ module ModifyVpcBlockPublicAccessExclusion = struct
 end
 
 module ModifyVpcBlockPublicAccessOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17751,9 +19118,11 @@ module ModifyVpcBlockPublicAccessOptions = struct
 end
 
 module ModifyVpcEncryptionControl = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17772,9 +19141,11 @@ module ModifyVpcEncryptionControl = struct
 end
 
 module ModifyVpcEndpoint = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17793,9 +19164,11 @@ module ModifyVpcEndpoint = struct
 end
 
 module ModifyVpcEndpointConnectionNotification = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17816,9 +19189,11 @@ module ModifyVpcEndpointConnectionNotification = struct
 end
 
 module ModifyVpcEndpointPayerResponsibility = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17838,9 +19213,11 @@ module ModifyVpcEndpointPayerResponsibility = struct
 end
 
 module ModifyVpcEndpointServiceConfiguration = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17860,9 +19237,11 @@ module ModifyVpcEndpointServiceConfiguration = struct
 end
 
 module ModifyVpcEndpointServicePayerResponsibility = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17883,9 +19262,11 @@ module ModifyVpcEndpointServicePayerResponsibility = struct
 end
 
 module ModifyVpcEndpointServicePermissions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17904,9 +19285,11 @@ module ModifyVpcEndpointServicePermissions = struct
 end
 
 module ModifyVpcPeeringConnectionOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17925,9 +19308,11 @@ module ModifyVpcPeeringConnectionOptions = struct
 end
 
 module ModifyVpcTenancy = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17946,9 +19331,11 @@ module ModifyVpcTenancy = struct
 end
 
 module ModifyVpnConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17967,9 +19354,11 @@ module ModifyVpnConnection = struct
 end
 
 module ModifyVpnConnectionOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -17988,9 +19377,11 @@ module ModifyVpnConnectionOptions = struct
 end
 
 module ModifyVpnTunnelCertificate = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18009,9 +19400,11 @@ module ModifyVpnTunnelCertificate = struct
 end
 
 module ModifyVpnTunnelOptions = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18030,9 +19423,11 @@ module ModifyVpnTunnelOptions = struct
 end
 
 module MonitorInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18051,9 +19446,11 @@ module MonitorInstances = struct
 end
 
 module MoveAddressToVpc = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18072,9 +19469,11 @@ module MoveAddressToVpc = struct
 end
 
 module MoveByoipCidrToIpam = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18093,9 +19492,11 @@ module MoveByoipCidrToIpam = struct
 end
 
 module MoveCapacityReservationInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18114,9 +19515,11 @@ module MoveCapacityReservationInstances = struct
 end
 
 module ProvisionByoipCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18135,9 +19538,11 @@ module ProvisionByoipCidr = struct
 end
 
 module ProvisionIpamByoasn = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18156,9 +19561,11 @@ module ProvisionIpamByoasn = struct
 end
 
 module ProvisionIpamPoolCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18177,9 +19584,11 @@ module ProvisionIpamPoolCidr = struct
 end
 
 module ProvisionPublicIpv4PoolCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18198,9 +19607,11 @@ module ProvisionPublicIpv4PoolCidr = struct
 end
 
 module PurchaseCapacityBlock = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18219,9 +19630,11 @@ module PurchaseCapacityBlock = struct
 end
 
 module PurchaseCapacityBlockExtension = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18240,9 +19653,11 @@ module PurchaseCapacityBlockExtension = struct
 end
 
 module PurchaseHostReservation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18261,9 +19676,11 @@ module PurchaseHostReservation = struct
 end
 
 module PurchaseReservedInstancesOffering = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18282,9 +19699,11 @@ module PurchaseReservedInstancesOffering = struct
 end
 
 module PurchaseScheduledInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18303,9 +19722,11 @@ module PurchaseScheduledInstances = struct
 end
 
 module RebootInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18324,9 +19745,11 @@ module RebootInstances = struct
 end
 
 module RegisterImage = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18345,9 +19768,11 @@ module RegisterImage = struct
 end
 
 module RegisterInstanceEventNotificationAttributes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18368,9 +19793,11 @@ module RegisterInstanceEventNotificationAttributes = struct
 end
 
 module RegisterTransitGatewayMulticastGroupMembers = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18391,9 +19818,11 @@ module RegisterTransitGatewayMulticastGroupMembers = struct
 end
 
 module RegisterTransitGatewayMulticastGroupSources = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18414,9 +19843,11 @@ module RegisterTransitGatewayMulticastGroupSources = struct
 end
 
 module RejectCapacityReservationBillingOwnership = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18437,9 +19868,11 @@ module RejectCapacityReservationBillingOwnership = struct
 end
 
 module RejectTransitGatewayClientVpnAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18460,9 +19893,11 @@ module RejectTransitGatewayClientVpnAttachment = struct
 end
 
 module RejectTransitGatewayMulticastDomainAssociations = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18485,9 +19920,11 @@ module RejectTransitGatewayMulticastDomainAssociations = struct
 end
 
 module RejectTransitGatewayPeeringAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18507,9 +19944,11 @@ module RejectTransitGatewayPeeringAttachment = struct
 end
 
 module RejectTransitGatewayVpcAttachment = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18528,9 +19967,11 @@ module RejectTransitGatewayVpcAttachment = struct
 end
 
 module RejectVpcEndpointConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18549,9 +19990,11 @@ module RejectVpcEndpointConnections = struct
 end
 
 module RejectVpcPeeringConnection = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18570,9 +20013,11 @@ module RejectVpcPeeringConnection = struct
 end
 
 module ReleaseAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18591,9 +20036,11 @@ module ReleaseAddress = struct
 end
 
 module ReleaseHosts = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18612,9 +20059,11 @@ module ReleaseHosts = struct
 end
 
 module ReleaseIpamPoolAllocation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18633,9 +20082,11 @@ module ReleaseIpamPoolAllocation = struct
 end
 
 module ReplaceIamInstanceProfileAssociation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18655,9 +20106,11 @@ module ReplaceIamInstanceProfileAssociation = struct
 end
 
 module ReplaceImageCriteriaInAllowedImagesSettings = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18679,9 +20132,11 @@ module ReplaceImageCriteriaInAllowedImagesSettings = struct
 end
 
 module ReplaceNetworkAclAssociation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18700,9 +20155,11 @@ module ReplaceNetworkAclAssociation = struct
 end
 
 module ReplaceNetworkAclEntry = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18721,9 +20178,11 @@ module ReplaceNetworkAclEntry = struct
 end
 
 module ReplaceRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18742,9 +20201,11 @@ module ReplaceRoute = struct
 end
 
 module ReplaceRouteTableAssociation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18763,9 +20224,11 @@ module ReplaceRouteTableAssociation = struct
 end
 
 module ReplaceTransitGatewayRoute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18784,9 +20247,11 @@ module ReplaceTransitGatewayRoute = struct
 end
 
 module ReplaceVpnTunnel = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18805,9 +20270,11 @@ module ReplaceVpnTunnel = struct
 end
 
 module ReportInstanceStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18826,9 +20293,11 @@ module ReportInstanceStatus = struct
 end
 
 module RequestSpotFleet = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18847,9 +20316,11 @@ module RequestSpotFleet = struct
 end
 
 module RequestSpotInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18868,9 +20339,11 @@ module RequestSpotInstances = struct
 end
 
 module ResetAddressAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18889,9 +20362,11 @@ module ResetAddressAttribute = struct
 end
 
 module ResetEbsDefaultKmsKeyId = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18910,9 +20385,11 @@ module ResetEbsDefaultKmsKeyId = struct
 end
 
 module ResetFpgaImageAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18931,9 +20408,11 @@ module ResetFpgaImageAttribute = struct
 end
 
 module ResetImageAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18952,9 +20431,11 @@ module ResetImageAttribute = struct
 end
 
 module ResetInstanceAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18973,9 +20454,11 @@ module ResetInstanceAttribute = struct
 end
 
 module ResetNetworkInterfaceAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -18994,9 +20477,11 @@ module ResetNetworkInterfaceAttribute = struct
 end
 
 module ResetSnapshotAttribute = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19015,9 +20500,11 @@ module ResetSnapshotAttribute = struct
 end
 
 module RestoreAddressToClassic = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19036,9 +20523,11 @@ module RestoreAddressToClassic = struct
 end
 
 module RestoreImageFromRecycleBin = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19057,9 +20546,11 @@ module RestoreImageFromRecycleBin = struct
 end
 
 module RestoreManagedPrefixListVersion = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19078,9 +20569,11 @@ module RestoreManagedPrefixListVersion = struct
 end
 
 module RestoreSnapshotFromRecycleBin = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19099,9 +20592,11 @@ module RestoreSnapshotFromRecycleBin = struct
 end
 
 module RestoreSnapshotTier = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19120,9 +20615,11 @@ module RestoreSnapshotTier = struct
 end
 
 module RestoreVolumeFromRecycleBin = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19141,9 +20638,11 @@ module RestoreVolumeFromRecycleBin = struct
 end
 
 module RevokeClientVpnIngress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19162,9 +20661,11 @@ module RevokeClientVpnIngress = struct
 end
 
 module RevokeSecurityGroupEgress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19183,9 +20684,11 @@ module RevokeSecurityGroupEgress = struct
 end
 
 module RevokeSecurityGroupIngress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19204,9 +20707,11 @@ module RevokeSecurityGroupIngress = struct
 end
 
 module RunInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19224,9 +20729,11 @@ module RunInstances = struct
 end
 
 module RunScheduledInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19245,9 +20752,11 @@ module RunScheduledInstances = struct
 end
 
 module SearchLocalGatewayRoutes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19286,9 +20795,11 @@ module SearchLocalGatewayRoutes = struct
 end
 
 module SearchTransitGatewayMulticastGroups = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19327,9 +20838,11 @@ module SearchTransitGatewayMulticastGroups = struct
 end
 
 module SearchTransitGatewayRoutes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19368,9 +20881,11 @@ module SearchTransitGatewayRoutes = struct
 end
 
 module SendDiagnosticInterrupt = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19389,9 +20904,11 @@ module SendDiagnosticInterrupt = struct
 end
 
 module StartDeclarativePoliciesReport = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19410,9 +20927,11 @@ module StartDeclarativePoliciesReport = struct
 end
 
 module StartInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19431,9 +20950,11 @@ module StartInstances = struct
 end
 
 module StartNetworkInsightsAccessScopeAnalysis = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19454,9 +20975,11 @@ module StartNetworkInsightsAccessScopeAnalysis = struct
 end
 
 module StartNetworkInsightsAnalysis = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19475,9 +20998,11 @@ module StartNetworkInsightsAnalysis = struct
 end
 
 module StartVpcEndpointServicePrivateDnsVerification = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19499,9 +21024,11 @@ module StartVpcEndpointServicePrivateDnsVerification = struct
 end
 
 module StopInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19520,9 +21047,11 @@ module StopInstances = struct
 end
 
 module TerminateClientVpnConnections = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19541,9 +21070,11 @@ module TerminateClientVpnConnections = struct
 end
 
 module TerminateInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19562,9 +21093,11 @@ module TerminateInstances = struct
 end
 
 module UnassignIpv6Addresses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19583,9 +21116,11 @@ module UnassignIpv6Addresses = struct
 end
 
 module UnassignPrivateIpAddresses = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19604,9 +21139,11 @@ module UnassignPrivateIpAddresses = struct
 end
 
 module UnassignPrivateNatGatewayAddress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19625,9 +21162,11 @@ module UnassignPrivateNatGatewayAddress = struct
 end
 
 module UnlockSnapshot = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19646,9 +21185,11 @@ module UnlockSnapshot = struct
 end
 
 module UnmonitorInstances = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19667,9 +21208,11 @@ module UnmonitorInstances = struct
 end
 
 module UpdateCapacityManagerMonitoredTagKeys = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19689,9 +21232,11 @@ module UpdateCapacityManagerMonitoredTagKeys = struct
 end
 
 module UpdateCapacityManagerOrganizationsAccess = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19712,9 +21257,11 @@ module UpdateCapacityManagerOrganizationsAccess = struct
 end
 
 module UpdateInterruptibleCapacityReservationAllocation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19737,9 +21284,11 @@ module UpdateInterruptibleCapacityReservationAllocation = struct
 end
 
 module UpdateSecurityGroupRuleDescriptionsEgress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19760,9 +21309,11 @@ module UpdateSecurityGroupRuleDescriptionsEgress = struct
 end
 
 module UpdateSecurityGroupRuleDescriptionsIngress = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -19783,9 +21334,11 @@ module UpdateSecurityGroupRuleDescriptionsIngress = struct
 end
 
 module WithdrawByoipCidr = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =

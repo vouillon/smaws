@@ -1,7 +1,13 @@
 open Types
 open Service_metadata
 
-module CreatePerformanceAnalysisReport = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
+
   let error_to_string = function
     | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
     | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
@@ -21,6 +27,17 @@ module CreatePerformanceAnalysisReport = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreatePerformanceAnalysisReport = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -39,25 +56,14 @@ module CreatePerformanceAnalysisReport = struct
 end
 
 module DeletePerformanceAnalysisReport = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -76,25 +82,14 @@ module DeletePerformanceAnalysisReport = struct
 end
 
 module DescribeDimensionKeys = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -130,25 +125,14 @@ module DescribeDimensionKeys = struct
 end
 
 module GetDimensionKeyDetails = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -167,25 +151,14 @@ module GetDimensionKeyDetails = struct
 end
 
 module GetPerformanceAnalysisReport = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -204,25 +177,14 @@ module GetPerformanceAnalysisReport = struct
 end
 
 module GetResourceMetadata = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -241,25 +203,14 @@ module GetResourceMetadata = struct
 end
 
 module GetResourceMetrics = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -293,25 +244,14 @@ module GetResourceMetrics = struct
 end
 
 module ListAvailableResourceDimensions = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -347,25 +287,14 @@ module ListAvailableResourceDimensions = struct
 end
 
 module ListAvailableResourceMetrics = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -401,25 +330,14 @@ module ListAvailableResourceMetrics = struct
 end
 
 module ListPerformanceAnalysisReportRecommendations = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -461,25 +379,14 @@ module ListPerformanceAnalysisReportRecommendations = struct
 end
 
 module ListPerformanceAnalysisReports = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -515,25 +422,14 @@ module ListPerformanceAnalysisReports = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -552,25 +448,14 @@ module ListTagsForResource = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -588,25 +473,14 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InternalServiceError _ -> "com.amazonaws.pi#InternalServiceError"
-    | `InvalidArgumentException _ -> "com.amazonaws.pi#InvalidArgumentException"
-    | `NotAuthorizedException _ -> "com.amazonaws.pi#NotAuthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `NotAuthorizedException of not_authorized_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceError" ->
-          `InternalServiceError (Json_deserializers.internal_service_error_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "NotAuthorizedException" ->
-          `NotAuthorizedException (Json_deserializers.not_authorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

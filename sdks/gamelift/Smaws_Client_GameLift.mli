@@ -2138,48 +2138,55 @@ val make_accept_match_input :
   accept_match_input
 (** {1:operations Operations} *)
 
-module AcceptMatch : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception
+    | `ConflictException of conflict_exception
+    | `OutOfCapacityException of out_of_capacity_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `NotReadyException of not_ready_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `GameSessionFullException of game_session_full_exception
+    | `InvalidGameSessionStatusException of invalid_game_session_status_exception ]
 
-  val operation :
-    ( accept_match_input,
-      accept_match_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AcceptMatch : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (accept_match_input, accept_match_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_match_input ->
-    ( accept_match_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (accept_match_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     accept_match_input ->
-    ( accept_match_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (accept_match_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -2208,54 +2215,32 @@ end
    events} (reference)"]
 
 module ClaimGameServer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `OutOfCapacityException of out_of_capacity_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( claim_game_server_input,
-      claim_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `OutOfCapacityException of out_of_capacity_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (claim_game_server_input, claim_game_server_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     claim_game_server_input ->
-    ( claim_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `OutOfCapacityException of out_of_capacity_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (claim_game_server_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     claim_game_server_input ->
     ( claim_game_server_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `OutOfCapacityException of out_of_capacity_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2286,55 +2271,30 @@ end
    Servers FleetIQ Guide}"]
 
 module CreateAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_alias_input,
-      create_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_alias_input, create_alias_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_alias_input ->
-    ( create_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_alias_input ->
-    ( create_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_alias_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -2356,51 +2316,29 @@ end
    }All APIs by task}"]
 
 module CreateBuild : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_build_input,
-      create_build_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_build_input, create_build_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_build_input ->
-    ( create_build_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_build_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_build_input ->
-    ( create_build_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_build_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere\n\n\
@@ -2438,7 +2376,7 @@ end
    }All APIs by task}"]
 
 module CreateContainerFleet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -2446,50 +2384,25 @@ module CreateContainerFleet : sig
     | `LimitExceededException of limit_exceeded_exception
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_container_fleet_input,
-      create_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (create_container_fleet_input, create_container_fleet_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_container_fleet_input ->
-    ( create_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (create_container_fleet_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_container_fleet_input ->
     ( create_container_fleet_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2554,7 +2467,7 @@ end
    } Security best practices for Amazon GameLift Servers}."]
 
 module CreateContainerGroupDefinition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -2562,50 +2475,28 @@ module CreateContainerGroupDefinition : sig
     | `LimitExceededException of limit_exceeded_exception
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_container_group_definition_input,
       create_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_container_group_definition_input ->
-    ( create_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (create_container_group_definition_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_container_group_definition_input ->
     ( create_container_group_definition_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2679,7 +2570,7 @@ end
    }UpdateContainerGroupDefinition}, and optionally save the update as a new version."]
 
 module CreateFleet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -2689,57 +2580,23 @@ module CreateFleet : sig
     | `NotReadyException of not_ready_exception
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_fleet_input,
-      create_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_fleet_input, create_fleet_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_fleet_input ->
-    ( create_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (create_fleet_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_fleet_input ->
-    ( create_fleet_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_fleet_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -2798,7 +2655,7 @@ end
    }Multi-location fleets}"]
 
 module CreateFleetLocations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -2808,56 +2665,25 @@ module CreateFleetLocations : sig
     | `NotFoundException of not_found_exception
     | `NotReadyException of not_ready_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_fleet_locations_input,
-      create_fleet_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (create_fleet_locations_input, create_fleet_locations_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_fleet_locations_input ->
-    ( create_fleet_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (create_fleet_locations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_fleet_locations_input ->
     ( create_fleet_locations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2885,50 +2711,34 @@ end
    GameLift Servers service locations} for managed hosting."]
 
 module CreateGameServerGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_game_server_group_input,
       create_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_game_server_group_input ->
-    ( create_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_game_server_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_game_server_group_input ->
     ( create_game_server_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2966,7 +2776,7 @@ end
    Servers FleetIQ Guide}"]
 
 module CreateGameSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
@@ -2978,62 +2788,25 @@ module CreateGameSession : sig
     | `NotFoundException of not_found_exception
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_game_session_input,
-      create_game_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (create_game_session_input, create_game_session_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_game_session_input ->
-    ( create_game_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (create_game_session_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_game_session_input ->
     ( create_game_session_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3074,54 +2847,35 @@ end
    }All APIs by task}"]
 
 module CreateGameSessionQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_game_session_queue_input,
       create_game_session_queue_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_game_session_queue_input ->
-    ( create_game_session_queue_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_game_session_queue_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_game_session_queue_input ->
     ( create_game_session_queue_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3190,109 +2944,65 @@ end
    }All APIs by task}"]
 
 module CreateLocation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_location_input,
-      create_location_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_location_input, create_location_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_location_input ->
-    ( create_location_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_location_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_location_input ->
-    ( create_location_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_location_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} Anywhere\n\n\
   \ Creates a custom location for use in an Anywhere fleet."]
 
 module CreateMatchmakingConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_matchmaking_configuration_input,
       create_matchmaking_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_matchmaking_configuration_input ->
-    ( create_matchmaking_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (create_matchmaking_configuration_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_matchmaking_configuration_input ->
     ( create_matchmaking_configuration_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3319,50 +3029,34 @@ end
    up FlexMatch event notification}"]
 
 module CreateMatchmakingRuleSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_matchmaking_rule_set_input,
       create_matchmaking_rule_set_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_matchmaking_rule_set_input ->
-    ( create_matchmaking_rule_set_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (create_matchmaking_rule_set_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_matchmaking_rule_set_input ->
     ( create_matchmaking_rule_set_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3386,7 +3080,7 @@ end
    }Matchmaking with FlexMatch}}}"]
 
 module CreatePlayerSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GameSessionFullException of game_session_full_exception
     | `InternalServiceException of internal_service_exception
@@ -3394,50 +3088,25 @@ module CreatePlayerSession : sig
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_player_session_input,
-      create_player_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GameSessionFullException of game_session_full_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (create_player_session_input, create_player_session_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_player_session_input ->
-    ( create_player_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GameSessionFullException of game_session_full_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_player_session_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_player_session_input ->
     ( create_player_session_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GameSessionFullException of game_session_full_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3461,7 +3130,7 @@ end
    }All APIs by task}"]
 
 module CreatePlayerSessions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GameSessionFullException of game_session_full_exception
     | `InternalServiceException of internal_service_exception
@@ -3469,50 +3138,25 @@ module CreatePlayerSessions : sig
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_player_sessions_input,
-      create_player_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GameSessionFullException of game_session_full_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (create_player_sessions_input, create_player_sessions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_player_sessions_input ->
-    ( create_player_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GameSessionFullException of game_session_full_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_player_sessions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_player_sessions_input ->
     ( create_player_sessions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GameSessionFullException of game_session_full_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3536,51 +3180,29 @@ end
    }All APIs by task}"]
 
 module CreateScript : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_script_input,
-      create_script_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_script_input, create_script_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_script_input ->
-    ( create_script_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_script_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_script_input ->
-    ( create_script_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_script_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere\n\n\
@@ -3613,46 +3235,33 @@ end
    }All APIs by task}"]
 
 module CreateVpcPeeringAuthorization : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_vpc_peering_authorization_input,
       create_vpc_peering_authorization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_vpc_peering_authorization_input ->
-    ( create_vpc_peering_authorization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_vpc_peering_authorization_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_vpc_peering_authorization_input ->
     ( create_vpc_peering_authorization_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3692,46 +3301,33 @@ end
    }All APIs by task}"]
 
 module CreateVpcPeeringConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_vpc_peering_connection_input,
       create_vpc_peering_connection_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_vpc_peering_connection_input ->
-    ( create_vpc_peering_connection_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (create_vpc_peering_connection_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_vpc_peering_connection_input ->
     ( create_vpc_peering_connection_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3772,50 +3368,31 @@ end
    }All APIs by task}"]
 
 module DeleteAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_alias_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_alias_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_alias_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_alias_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3829,50 +3406,31 @@ end
    }All APIs by task}"]
 
 module DeleteBuild : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_build_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_build_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_build_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_build_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3889,54 +3447,32 @@ end
    }All APIs by task}"]
 
 module DeleteContainerFleet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_container_fleet_input,
-      delete_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_container_fleet_input, delete_container_fleet_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_fleet_input ->
-    ( delete_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (delete_container_fleet_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_container_fleet_input ->
     ( delete_container_fleet_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3951,54 +3487,35 @@ end
    Amazon GameLift Servers Fleets}"]
 
 module DeleteContainerGroupDefinition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_container_group_definition_input,
       delete_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_group_definition_input ->
-    ( delete_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (delete_container_group_definition_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_container_group_definition_input ->
     ( delete_container_group_definition_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4028,54 +3545,32 @@ end
    }Manage a container group definition}}}"]
 
 module DeleteFleet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidFleetStatusException of invalid_fleet_status_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_fleet_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_fleet_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_fleet_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_fleet_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4095,50 +3590,31 @@ end
    Amazon GameLift Servers Fleets}"]
 
 module DeleteFleetLocations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_fleet_locations_input,
-      delete_fleet_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_fleet_locations_input, delete_fleet_locations_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_fleet_locations_input ->
-    ( delete_fleet_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (delete_fleet_locations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_fleet_locations_input ->
     ( delete_fleet_locations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4155,46 +3631,33 @@ end
    Amazon GameLift Servers fleets}"]
 
 module DeleteGameServerGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_game_server_group_input,
       delete_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_game_server_group_input ->
-    ( delete_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (delete_game_server_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_game_server_group_input ->
     ( delete_game_server_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4220,50 +3683,34 @@ end
    Servers FleetIQ Guide}"]
 
 module DeleteGameSessionQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_game_session_queue_input,
       delete_game_session_queue_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_game_session_queue_input ->
-    ( delete_game_session_queue_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (delete_game_session_queue_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_game_session_queue_input ->
     ( delete_game_session_queue_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4274,47 +3721,28 @@ end
    specify the queue name."]
 
 module DeleteLocation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_location_input,
-      delete_location_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_location_input, delete_location_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_location_input ->
-    ( delete_location_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (delete_location_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_location_input ->
-    ( delete_location_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_location_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} Anywhere\n\n\
@@ -4325,50 +3753,34 @@ end
    }DeregisterCompute}."]
 
 module DeleteMatchmakingConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_matchmaking_configuration_input,
       delete_matchmaking_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_matchmaking_configuration_input ->
-    ( delete_matchmaking_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (delete_matchmaking_configuration_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_matchmaking_configuration_input ->
     ( delete_matchmaking_configuration_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4378,50 +3790,34 @@ end
    active matchmaking tickets."]
 
 module DeleteMatchmakingRuleSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_matchmaking_rule_set_input,
       delete_matchmaking_rule_set_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_matchmaking_rule_set_input ->
-    ( delete_matchmaking_rule_set_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (delete_matchmaking_rule_set_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_matchmaking_rule_set_input ->
     ( delete_matchmaking_rule_set_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4434,50 +3830,34 @@ end
    }Build a rule set}}}"]
 
 module DeleteScalingPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_scaling_policy_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_scaling_policy_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_scaling_policy_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4490,50 +3870,31 @@ end
    }StopFleetActions}. This operation suspends all policies for the fleet."]
 
 module DeleteScript : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_script_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_script_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_script_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_script_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4553,46 +3914,33 @@ end
    }All APIs by task}"]
 
 module DeleteVpcPeeringAuthorization : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_vpc_peering_authorization_input,
       delete_vpc_peering_authorization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_vpc_peering_authorization_input ->
-    ( delete_vpc_peering_authorization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (delete_vpc_peering_authorization_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_vpc_peering_authorization_input ->
     ( delete_vpc_peering_authorization_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4607,46 +3955,33 @@ end
    }All APIs by task}"]
 
 module DeleteVpcPeeringConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_vpc_peering_connection_input,
       delete_vpc_peering_connection_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_vpc_peering_connection_input ->
-    ( delete_vpc_peering_connection_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (delete_vpc_peering_connection_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_vpc_peering_connection_input ->
     ( delete_vpc_peering_connection_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4662,46 +3997,30 @@ end
    }All APIs by task}"]
 
 module DeregisterCompute : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( deregister_compute_input,
-      deregister_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (deregister_compute_input, deregister_compute_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_compute_input ->
-    ( deregister_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (deregister_compute_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_compute_input ->
     ( deregister_compute_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4714,46 +4033,33 @@ end
    specify the compute name and the fleet ID."]
 
 module DeregisterGameServer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deregister_game_server_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_game_server_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_game_server_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4768,47 +4074,28 @@ end
    Servers FleetIQ Guide}"]
 
 module DescribeAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_alias_input,
-      describe_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_alias_input, describe_alias_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_alias_input ->
-    ( describe_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_alias_input ->
-    ( describe_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_alias_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4822,47 +4109,28 @@ end
    }All APIs by task}"]
 
 module DescribeBuild : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_build_input,
-      describe_build_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_build_input, describe_build_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_build_input ->
-    ( describe_build_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_build_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_build_input ->
-    ( describe_build_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_build_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2\n\n\
@@ -4876,51 +4144,30 @@ end
    }All APIs by task}"]
 
 module DescribeCompute : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_compute_input,
-      describe_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_compute_input, describe_compute_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_compute_input ->
-    ( describe_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_compute_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_compute_input ->
-    ( describe_compute_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_compute_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4943,50 +4190,34 @@ end
    For an Anywhere fleet, this operation returns information about the registered compute.}}"]
 
 module DescribeContainerFleet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_container_fleet_input,
       describe_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_container_fleet_input ->
-    ( describe_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_container_fleet_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_container_fleet_input ->
     ( describe_container_fleet_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5006,50 +4237,34 @@ end
    number."]
 
 module DescribeContainerGroupDefinition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_container_group_definition_input,
       describe_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_container_group_definition_input ->
-    ( describe_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_container_group_definition_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_container_group_definition_input ->
     ( describe_container_group_definition_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5072,54 +4287,35 @@ end
    }Manage a container group definition}}}"]
 
 module DescribeContainerGroupPortMappings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_container_group_port_mappings_input,
       describe_container_group_port_mappings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_container_group_port_mappings_input ->
-    ( describe_container_group_port_mappings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_container_group_port_mappings_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_container_group_port_mappings_input ->
     ( describe_container_group_port_mappings_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5152,46 +4348,33 @@ end
    }Create a container group definition}"]
 
 module DescribeEC2InstanceLimits : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_ec2_instance_limits_input,
       describe_ec2_instance_limits_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_ec2_instance_limits_input ->
-    ( describe_ec2_instance_limits_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_ec2_instance_limits_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_ec2_instance_limits_input ->
     ( describe_ec2_instance_limits_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5237,56 +4420,39 @@ end
    Amazon GameLift Servers fleets}"]
 
 module DescribeFleetAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_attributes_input,
       describe_fleet_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_attributes_input ->
-    ( describe_fleet_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_fleet_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_attributes_input ->
     ( describe_fleet_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_fleet_attributes_input,
       describe_fleet_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5294,14 +4460,7 @@ module DescribeFleetAttributes : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_attributes_input ->
-    ( describe_fleet_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (describe_fleet_attributes_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5329,61 +4488,40 @@ end
    Amazon GameLift Servers fleets}"]
 
 module DescribeFleetCapacity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_capacity_input,
       describe_fleet_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_capacity_input ->
-    ( describe_fleet_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_fleet_capacity_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_capacity_input ->
     ( describe_fleet_capacity_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_fleet_capacity_input,
       describe_fleet_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5391,15 +4529,7 @@ module DescribeFleetCapacity : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_capacity_input ->
-    ( describe_fleet_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_fleet_capacity_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5437,50 +4567,34 @@ end
    }GameLift metrics for fleets}"]
 
 module DescribeFleetDeployment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_deployment_input,
       describe_fleet_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_deployment_input ->
-    ( describe_fleet_deployment_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_fleet_deployment_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_deployment_input ->
     ( describe_fleet_deployment_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5496,77 +4610,42 @@ end
    returned."]
 
 module DescribeFleetEvents : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_fleet_events_input,
-      describe_fleet_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_fleet_events_input, describe_fleet_events_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_events_input ->
-    ( describe_fleet_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_fleet_events_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_events_input ->
     ( describe_fleet_events_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_fleet_events_input,
-      describe_fleet_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_fleet_events_input, describe_fleet_events_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_events_input ->
-    ( describe_fleet_events_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_fleet_events_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5588,61 +4667,40 @@ end
    Amazon GameLift Servers fleets}"]
 
 module DescribeFleetLocationAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_location_attributes_input,
       describe_fleet_location_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_attributes_input ->
-    ( describe_fleet_location_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_fleet_location_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_attributes_input ->
     ( describe_fleet_location_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_fleet_location_attributes_input,
       describe_fleet_location_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5650,15 +4708,7 @@ module DescribeFleetLocationAttributes : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_attributes_input ->
-    ( describe_fleet_location_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_fleet_location_attributes_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5684,50 +4734,34 @@ end
    GameLift Servers service locations} for managed hosting"]
 
 module DescribeFleetLocationCapacity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_location_capacity_input,
       describe_fleet_location_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_capacity_input ->
-    ( describe_fleet_location_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_fleet_location_capacity_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_capacity_input ->
     ( describe_fleet_location_capacity_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5752,50 +4786,34 @@ end
    }GameLift metrics for fleets}"]
 
 module DescribeFleetLocationUtilization : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_location_utilization_input,
       describe_fleet_location_utilization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_utilization_input ->
-    ( describe_fleet_location_utilization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_fleet_location_utilization_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_location_utilization_input ->
     ( describe_fleet_location_utilization_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5817,50 +4835,34 @@ end
    }GameLift metrics for fleets}"]
 
 module DescribeFleetPortSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_port_settings_input,
       describe_fleet_port_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_port_settings_input ->
-    ( describe_fleet_port_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_fleet_port_settings_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_port_settings_input ->
     ( describe_fleet_port_settings_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5882,56 +4884,39 @@ end
    Amazon GameLift Servers fleets}"]
 
 module DescribeFleetUtilization : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_fleet_utilization_input,
       describe_fleet_utilization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_utilization_input ->
-    ( describe_fleet_utilization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_fleet_utilization_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_utilization_input ->
     ( describe_fleet_utilization_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_fleet_utilization_input,
       describe_fleet_utilization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -5939,14 +4924,7 @@ module DescribeFleetUtilization : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_fleet_utilization_input ->
-    ( describe_fleet_utilization_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (describe_fleet_utilization_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -5983,46 +4961,30 @@ end
    }GameLift Metrics for Fleets}"]
 
 module DescribeGameServer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_game_server_input,
-      describe_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_game_server_input, describe_game_server_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_input ->
-    ( describe_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_game_server_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_input ->
     ( describe_game_server_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6036,46 +4998,33 @@ end
    Servers FleetIQ Guide}"]
 
 module DescribeGameServerGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_game_server_group_input,
       describe_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_group_input ->
-    ( describe_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_game_server_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_group_input ->
     ( describe_game_server_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6091,56 +5040,39 @@ end
    Servers FleetIQ Guide}"]
 
 module DescribeGameServerInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_game_server_instances_input,
       describe_game_server_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_instances_input ->
-    ( describe_game_server_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_game_server_instances_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_instances_input ->
     ( describe_game_server_instances_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_game_server_instances_input,
       describe_game_server_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6148,14 +5080,7 @@ module DescribeGameServerInstances : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_game_server_instances_input ->
-    ( describe_game_server_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (describe_game_server_instances_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6180,66 +5105,41 @@ end
    Servers FleetIQ Guide}"]
 
 module DescribeGameSessionDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_game_session_details_input,
       describe_game_session_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_details_input ->
-    ( describe_game_session_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_game_session_details_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_details_input ->
     ( describe_game_session_details_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_game_session_details_input,
       describe_game_session_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6247,16 +5147,7 @@ module DescribeGameSessionDetails : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_details_input ->
-    ( describe_game_session_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_game_session_details_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6291,46 +5182,33 @@ end
    }All APIs by task}"]
 
 module DescribeGameSessionPlacement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_game_session_placement_input,
       describe_game_session_placement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_placement_input ->
-    ( describe_game_session_placement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_game_session_placement_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_placement_input ->
     ( describe_game_session_placement_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6347,56 +5225,39 @@ end
    } Event-based game session placement guidance} in the Amazon GameLift Toolkit."]
 
 module DescribeGameSessionQueues : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_game_session_queues_input,
       describe_game_session_queues_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_queues_input ->
-    ( describe_game_session_queues_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_game_session_queues_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_queues_input ->
     ( describe_game_session_queues_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_game_session_queues_input,
       describe_game_session_queues_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6404,14 +5265,7 @@ module DescribeGameSessionQueues : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_game_session_queues_input ->
-    ( describe_game_session_queues_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (describe_game_session_queues_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6429,83 +5283,43 @@ end
    Your Queues}"]
 
 module DescribeGameSessions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_game_sessions_input,
-      describe_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_game_sessions_input, describe_game_sessions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_game_sessions_input ->
-    ( describe_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_game_sessions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_game_sessions_input ->
     ( describe_game_sessions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_game_sessions_input,
-      describe_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_game_sessions_input, describe_game_sessions_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_game_sessions_input ->
-    ( describe_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_game_sessions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6545,77 +5359,42 @@ end
    }All APIs by task}"]
 
 module DescribeInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_instances_input,
-      describe_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_instances_input, describe_instances_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_instances_input ->
-    ( describe_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_instances_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_instances_input ->
     ( describe_instances_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_instances_input,
-      describe_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_instances_input, describe_instances_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_instances_input ->
-    ( describe_instances_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_instances_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6654,42 +5433,29 @@ end
    }All APIs by task}"]
 
 module DescribeMatchmaking : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_matchmaking_input,
-      describe_matchmaking_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_matchmaking_input, describe_matchmaking_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_input ->
-    ( describe_matchmaking_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_matchmaking_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_input ->
     ( describe_matchmaking_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6711,51 +5477,38 @@ end
    Up FlexMatch event notification}"]
 
 module DescribeMatchmakingConfigurations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_matchmaking_configurations_input,
       describe_matchmaking_configurations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_configurations_input ->
-    ( describe_matchmaking_configurations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_matchmaking_configurations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_configurations_input ->
     ( describe_matchmaking_configurations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_matchmaking_configurations_input,
       describe_matchmaking_configurations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6763,13 +5516,7 @@ module DescribeMatchmakingConfigurations : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_configurations_input ->
-    ( describe_matchmaking_configurations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_matchmaking_configurations_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6791,56 +5538,39 @@ end
    Setting up FlexMatch matchmakers}"]
 
 module DescribeMatchmakingRuleSets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_matchmaking_rule_sets_input,
       describe_matchmaking_rule_sets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_rule_sets_input ->
-    ( describe_matchmaking_rule_sets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_matchmaking_rule_sets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_rule_sets_input ->
     ( describe_matchmaking_rule_sets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_matchmaking_rule_sets_input,
       describe_matchmaking_rule_sets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6848,14 +5578,7 @@ module DescribeMatchmakingRuleSets : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_matchmaking_rule_sets_input ->
-    ( describe_matchmaking_rule_sets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_matchmaking_rule_sets_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6875,56 +5598,39 @@ end
    }Build a rule set}}}"]
 
 module DescribePlayerSessions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_player_sessions_input,
       describe_player_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_player_sessions_input ->
-    ( describe_player_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_player_sessions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_player_sessions_input ->
     ( describe_player_sessions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_player_sessions_input,
       describe_player_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -6932,14 +5638,7 @@ module DescribePlayerSessions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_player_sessions_input ->
-    ( describe_player_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (describe_player_sessions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -6969,46 +5668,33 @@ end
    }All APIs by task}"]
 
 module DescribeRuntimeConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_runtime_configuration_input,
       describe_runtime_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_runtime_configuration_input ->
-    ( describe_runtime_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_runtime_configuration_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_runtime_configuration_input ->
     ( describe_runtime_configuration_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7030,61 +5716,40 @@ end
    }Running multiple processes on a fleet}"]
 
 module DescribeScalingPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_scaling_policies_input,
       describe_scaling_policies_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_policies_input ->
-    ( describe_scaling_policies_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (describe_scaling_policies_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_policies_input ->
     ( describe_scaling_policies_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_scaling_policies_input,
       describe_scaling_policies_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -7092,15 +5757,7 @@ module DescribeScalingPolicies : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_scaling_policies_input ->
-    ( describe_scaling_policies_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (describe_scaling_policies_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7119,47 +5776,28 @@ end
    status of the scaling policies, which remains ACTIVE."]
 
 module DescribeScript : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_script_input,
-      describe_script_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_script_input, describe_script_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_script_input ->
-    ( describe_script_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_script_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_script_input ->
-    ( describe_script_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_script_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2\n\n\
@@ -7175,42 +5813,32 @@ end
    }All APIs by task}"]
 
 module DescribeVpcPeeringAuthorizations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_vpc_peering_authorizations_input,
       describe_vpc_peering_authorizations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_vpc_peering_authorizations_input ->
-    ( describe_vpc_peering_authorizations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_vpc_peering_authorizations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_vpc_peering_authorizations_input ->
     ( describe_vpc_peering_authorizations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7224,46 +5852,33 @@ end
    }All APIs by task}"]
 
 module DescribeVpcPeeringConnections : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_vpc_peering_connections_input,
       describe_vpc_peering_connections_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_vpc_peering_connections_input ->
-    ( describe_vpc_peering_connections_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (describe_vpc_peering_connections_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_vpc_peering_connections_input ->
     ( describe_vpc_peering_connections_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7281,50 +5896,31 @@ end
    }All APIs by task}"]
 
 module GetComputeAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_compute_access_input,
-      get_compute_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (get_compute_access_input, get_compute_access_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_compute_access_input ->
-    ( get_compute_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (get_compute_access_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_compute_access_input ->
     ( get_compute_access_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7348,50 +5944,31 @@ end
    } Starting a session (CLI)} in the {i Amazon EC2 Systems Manager User Guide}.}}"]
 
 module GetComputeAuthToken : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_compute_auth_token_input,
-      get_compute_auth_token_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (get_compute_auth_token_input, get_compute_auth_token_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_compute_auth_token_input ->
-    ( get_compute_auth_token_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (get_compute_auth_token_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_compute_auth_token_input ->
     ( get_compute_auth_token_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7420,46 +5997,33 @@ end
    reference guides} (for version 5.x)}}"]
 
 module GetGameSessionLogUrl : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_game_session_log_url_input,
       get_game_session_log_url_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_game_session_log_url_input ->
-    ( get_game_session_log_url_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (get_game_session_log_url_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_game_session_log_url_input ->
     ( get_game_session_log_url_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7477,46 +6041,30 @@ end
    }All APIs by task}"]
 
 module GetInstanceAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_instance_access_input,
-      get_instance_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (get_instance_access_input, get_instance_access_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_access_input ->
-    ( get_instance_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (get_instance_access_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_access_input ->
     ( get_instance_access_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7552,7 +6100,7 @@ end
    }All APIs by task}"]
 
 module GetPlayerConnectionDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidGameSessionStatusException of invalid_game_session_status_exception
@@ -7560,50 +6108,28 @@ module GetPlayerConnectionDetails : sig
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_player_connection_details_input,
       get_player_connection_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_player_connection_details_input ->
-    ( get_player_connection_details_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (get_player_connection_details_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_player_connection_details_input ->
     ( get_player_connection_details_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7626,65 +6152,36 @@ end
    your game clients directly connect to the game server endpoint."]
 
 module ListAliases : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_aliases_input,
-      list_aliases_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_aliases_input, list_aliases_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_aliases_input ->
-    ( list_aliases_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (list_aliases_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_aliases_input ->
-    ( list_aliases_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_aliases_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_aliases_input,
-      list_aliases_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_aliases_input, list_aliases_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_aliases_input ->
-    ( list_aliases_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (list_aliases_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7704,65 +6201,34 @@ end
    }All APIs by task}"]
 
 module ListBuilds : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_builds_input,
-      list_builds_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_builds_input, list_builds_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_builds_input ->
-    ( list_builds_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> list_builds_input -> (list_builds_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_builds_input ->
-    ( list_builds_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_builds_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_builds_input,
-      list_builds_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_builds_input, list_builds_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_builds_input ->
-    ( list_builds_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (list_builds_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7785,71 +6251,37 @@ end
    }All APIs by task}"]
 
 module ListCompute : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_compute_input,
-      list_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_compute_input, list_compute_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_compute_input ->
-    ( list_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (list_compute_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_compute_input ->
-    ( list_compute_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_compute_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_compute_input,
-      list_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_compute_input, list_compute_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_compute_input ->
-    ( list_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (list_compute_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7876,71 +6308,41 @@ end
    [GameLiftAgentEndpoint].}}"]
 
 module ListContainerFleets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_container_fleets_input,
-      list_container_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (list_container_fleets_input, list_container_fleets_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_container_fleets_input ->
-    ( list_container_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (list_container_fleets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_container_fleets_input ->
     ( list_container_fleets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_container_fleets_input,
-      list_container_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_container_fleets_input, list_container_fleets_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_container_fleets_input ->
-    ( list_container_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (list_container_fleets_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -7965,61 +6367,40 @@ end
   \  Fleet IDs are returned in no particular order."]
 
 module ListContainerGroupDefinitionVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_container_group_definition_versions_input,
       list_container_group_definition_versions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_container_group_definition_versions_input ->
-    ( list_container_group_definition_versions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (list_container_group_definition_versions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_container_group_definition_versions_input ->
     ( list_container_group_definition_versions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_container_group_definition_versions_input,
       list_container_group_definition_versions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -8027,15 +6408,7 @@ module ListContainerGroupDefinitionVersions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_container_group_definition_versions_input ->
-    ( list_container_group_definition_versions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (list_container_group_definition_versions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8063,56 +6436,39 @@ end
    }Manage a container group definition}}}"]
 
 module ListContainerGroupDefinitions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_container_group_definitions_input,
       list_container_group_definitions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_container_group_definitions_input ->
-    ( list_container_group_definitions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (list_container_group_definitions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_container_group_definitions_input ->
     ( list_container_group_definitions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_container_group_definitions_input,
       list_container_group_definitions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -8120,14 +6476,7 @@ module ListContainerGroupDefinitions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_container_group_definitions_input ->
-    ( list_container_group_definitions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (list_container_group_definitions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8155,77 +6504,42 @@ end
   \  This operation returns the list of container group definitions in no particular order."]
 
 module ListFleetDeployments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_fleet_deployments_input,
-      list_fleet_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (list_fleet_deployments_input, list_fleet_deployments_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_fleet_deployments_input ->
-    ( list_fleet_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (list_fleet_deployments_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_fleet_deployments_input ->
     ( list_fleet_deployments_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_fleet_deployments_input,
-      list_fleet_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_fleet_deployments_input, list_fleet_deployments_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_fleet_deployments_input ->
-    ( list_fleet_deployments_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (list_fleet_deployments_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8247,71 +6561,35 @@ end
   \  Deployments are returned starting with the latest."]
 
 module ListFleets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_fleets_input,
-      list_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_fleets_input, list_fleets_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_fleets_input ->
-    ( list_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> list_fleets_input -> (list_fleets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_fleets_input ->
-    ( list_fleets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_fleets_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_fleets_input,
-      list_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_fleets_input, list_fleets_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_fleets_input ->
-    ( list_fleets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (list_fleets_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8337,51 +6615,38 @@ end
   \  Fleet IDs are returned in no particular order."]
 
 module ListGameServerGroups : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_game_server_groups_input,
       list_game_server_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_game_server_groups_input ->
-    ( list_game_server_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (list_game_server_groups_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_game_server_groups_input ->
     ( list_game_server_groups_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_game_server_groups_input,
       list_game_server_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -8389,13 +6654,7 @@ module ListGameServerGroups : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_game_server_groups_input ->
-    ( list_game_server_groups_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (list_game_server_groups_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8407,65 +6666,40 @@ end
   "{b This API works with the following fleet types:} EC2 (FleetIQ)\n\n Lists a game server groups."]
 
 module ListGameServers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_game_servers_input,
-      list_game_servers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (list_game_servers_input, list_game_servers_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_game_servers_input ->
-    ( list_game_servers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (list_game_servers_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_game_servers_input ->
     ( list_game_servers_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_game_servers_input,
-      list_game_servers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_game_servers_input, list_game_servers_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_game_servers_input ->
-    ( list_game_servers_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (list_game_servers_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8483,65 +6717,36 @@ end
    Servers FleetIQ Guide}"]
 
 module ListLocations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_locations_input,
-      list_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_locations_input, list_locations_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_locations_input ->
-    ( list_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (list_locations_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_locations_input ->
-    ( list_locations_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_locations_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_locations_input,
-      list_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_locations_input, list_locations_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_locations_input ->
-    ( list_locations_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (list_locations_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8559,65 +6764,36 @@ end
    locations}"]
 
 module ListScripts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_scripts_input,
-      list_scripts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_scripts_input, list_scripts_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_scripts_input ->
-    ( list_scripts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (list_scripts_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_scripts_input ->
-    ( list_scripts_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_scripts_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_scripts_input,
-      list_scripts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_scripts_input, list_scripts_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_scripts_input ->
-    ( list_scripts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
-    Seq.t
+    (list_scripts_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -8638,50 +6814,34 @@ end
    }All APIs by task}"]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8702,50 +6862,31 @@ end
    }All APIs by task}"]
 
 module PutScalingPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_scaling_policy_input,
-      put_scaling_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (put_scaling_policy_input, put_scaling_policy_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_scaling_policy_input ->
-    ( put_scaling_policy_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (put_scaling_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_scaling_policy_input ->
     ( put_scaling_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8803,55 +6944,31 @@ end
    temporarily suspended, the new policy will be in force once the fleet actions are restarted."]
 
 module RegisterCompute : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotReadyException of not_ready_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( register_compute_input,
-      register_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (register_compute_input, register_compute_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_compute_input ->
-    ( register_compute_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (register_compute_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_compute_input ->
-    ( register_compute_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (register_compute_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} Anywhere, Container\n\n\
@@ -8881,50 +6998,31 @@ end
    reference guides} (for version 5.x)}}"]
 
 module RegisterGameServer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( register_game_server_input,
-      register_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (register_game_server_input, register_game_server_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_game_server_input ->
-    ( register_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (register_game_server_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_game_server_input ->
     ( register_game_server_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8945,46 +7043,33 @@ end
    Servers FleetIQ Guide}"]
 
 module RequestUploadCredentials : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( request_upload_credentials_input,
       request_upload_credentials_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     request_upload_credentials_input ->
-    ( request_upload_credentials_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (request_upload_credentials_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     request_upload_credentials_input ->
     ( request_upload_credentials_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9005,51 +7090,29 @@ end
    }All APIs by task}"]
 
 module ResolveAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( resolve_alias_input,
-      resolve_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (resolve_alias_input, resolve_alias_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     resolve_alias_input ->
-    ( resolve_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (resolve_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     resolve_alias_input ->
-    ( resolve_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (resolve_alias_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -9064,46 +7127,33 @@ end
    }All APIs by task}"]
 
 module ResumeGameServerGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( resume_game_server_group_input,
       resume_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     resume_game_server_group_input ->
-    ( resume_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (resume_game_server_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     resume_game_server_group_input ->
     ( resume_game_server_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9122,83 +7172,43 @@ end
    Servers FleetIQ Guide}"]
 
 module SearchGameSessions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( search_game_sessions_input,
-      search_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (search_game_sessions_input, search_game_sessions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_game_sessions_input ->
-    ( search_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (search_game_sessions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     search_game_sessions_input ->
     ( search_game_sessions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( search_game_sessions_input,
-      search_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Paginator.t
+    (search_game_sessions_input, search_game_sessions_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     search_game_sessions_input ->
-    ( search_game_sessions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
-    Seq.t
+    (search_game_sessions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -9270,50 +7280,31 @@ end
    }All APIs by task}"]
 
 module StartFleetActions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_fleet_actions_input,
-      start_fleet_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (start_fleet_actions_input, start_fleet_actions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_fleet_actions_input ->
-    ( start_fleet_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (start_fleet_actions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_fleet_actions_input ->
     ( start_fleet_actions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9335,50 +7326,34 @@ end
    Amazon GameLift Servers fleets}"]
 
 module StartGameSessionPlacement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_game_session_placement_input,
       start_game_session_placement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_game_session_placement_input ->
-    ( start_game_session_placement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (start_game_session_placement_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_game_session_placement_input ->
     ( start_game_session_placement_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9446,46 +7421,30 @@ end
    a different queue."]
 
 module StartMatchBackfill : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_match_backfill_input,
-      start_match_backfill_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (start_match_backfill_input, start_match_backfill_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_match_backfill_input ->
-    ( start_match_backfill_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (start_match_backfill_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_match_backfill_input ->
     ( start_match_backfill_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9522,46 +7481,30 @@ end
    Amazon GameLift Servers FlexMatch works}"]
 
 module StartMatchmaking : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_matchmaking_input,
-      start_matchmaking_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (start_matchmaking_input, start_matchmaking_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_matchmaking_input ->
-    ( start_matchmaking_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (start_matchmaking_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_matchmaking_input ->
     ( start_matchmaking_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9589,50 +7532,31 @@ end
    Amazon GameLift Servers FlexMatch works}"]
 
 module StopFleetActions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( stop_fleet_actions_input,
-      stop_fleet_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (stop_fleet_actions_input, stop_fleet_actions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_fleet_actions_input ->
-    ( stop_fleet_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (stop_fleet_actions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_fleet_actions_input ->
     ( stop_fleet_actions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9660,46 +7584,33 @@ end
    Amazon GameLift Servers Fleets}"]
 
 module StopGameSessionPlacement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_game_session_placement_input,
       stop_game_session_placement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_game_session_placement_input ->
-    ( stop_game_session_placement_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (stop_game_session_placement_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_game_session_placement_input ->
     ( stop_game_session_placement_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9715,47 +7626,29 @@ end
    }TerminateGameSession}."]
 
 module StopMatchmaking : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( stop_matchmaking_input,
-      stop_matchmaking_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (stop_matchmaking_input, stop_matchmaking_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_matchmaking_input ->
-    ( stop_matchmaking_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (stop_matchmaking_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_matchmaking_input ->
-    ( stop_matchmaking_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_matchmaking_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -9773,46 +7666,33 @@ end
    FlexMatch to a game client}"]
 
 module SuspendGameServerGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( suspend_game_server_group_input,
       suspend_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     suspend_game_server_group_input ->
-    ( suspend_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (suspend_game_server_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     suspend_game_server_group_input ->
     ( suspend_game_server_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9837,51 +7717,29 @@ end
    Servers FleetIQ Guide}"]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -9903,54 +7761,32 @@ end
    }All APIs by task}"]
 
 module TerminateGameSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidGameSessionStatusException of invalid_game_session_status_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `NotReadyException of not_ready_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( terminate_game_session_input,
-      terminate_game_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (terminate_game_session_input, terminate_game_session_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     terminate_game_session_input ->
-    ( terminate_game_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (terminate_game_session_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     terminate_game_session_input ->
     ( terminate_game_session_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9994,51 +7830,30 @@ end
    }Go})"]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `TaggingFailedException of tagging_failed_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `TaggingFailedException of tagging_failed_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -10060,47 +7875,28 @@ end
    }All APIs by task}"]
 
 module UpdateAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_alias_input,
-      update_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_alias_input, update_alias_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_alias_input ->
-    ( update_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_alias_input ->
-    ( update_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_alias_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -10114,47 +7910,28 @@ end
    }All APIs by task}"]
 
 module UpdateBuild : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_build_input,
-      update_build_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_build_input, update_build_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_build_input ->
-    ( update_build_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_build_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_build_input ->
-    ( update_build_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_build_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2\n\n\
@@ -10169,7 +7946,7 @@ end
    }All APIs by task}"]
 
 module UpdateContainerFleet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
@@ -10177,50 +7954,25 @@ module UpdateContainerFleet : sig
     | `NotFoundException of not_found_exception
     | `NotReadyException of not_ready_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_container_fleet_input,
-      update_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (update_container_fleet_input, update_container_fleet_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_container_fleet_input ->
-    ( update_container_fleet_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (update_container_fleet_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_container_fleet_input ->
     ( update_container_fleet_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10262,54 +8014,35 @@ end
    cancelled."]
 
 module UpdateContainerGroupDefinition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_container_group_definition_input,
       update_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_container_group_definition_input ->
-    ( update_container_group_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (update_container_group_definition_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_container_group_definition_input ->
     ( update_container_group_definition_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10343,7 +8076,7 @@ end
    }ListFleetDeployments}."]
 
 module UpdateFleetAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -10351,50 +8084,28 @@ module UpdateFleetAttributes : sig
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_fleet_attributes_input,
       update_fleet_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_attributes_input ->
-    ( update_fleet_attributes_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_fleet_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_attributes_input ->
     ( update_fleet_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10414,7 +8125,7 @@ end
    Amazon GameLift Servers fleets}"]
 
 module UpdateFleetCapacity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -10423,53 +8134,25 @@ module UpdateFleetCapacity : sig
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
     | `UnauthorizedException of unauthorized_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_fleet_capacity_input,
-      update_fleet_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    Smaws_Lib.Operation.t
+    (update_fleet_capacity_input, update_fleet_capacity_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_capacity_input ->
-    ( update_fleet_capacity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (update_fleet_capacity_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_capacity_input ->
     ( update_fleet_capacity_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10523,7 +8206,7 @@ end
    }Scaling fleet capacity}"]
 
 module UpdateFleetPortSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -10531,50 +8214,28 @@ module UpdateFleetPortSettings : sig
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_fleet_port_settings_input,
       update_fleet_port_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_port_settings_input ->
-    ( update_fleet_port_settings_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_fleet_port_settings_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_fleet_port_settings_input ->
     ( update_fleet_port_settings_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10595,46 +8256,30 @@ end
    Amazon GameLift Servers fleets}"]
 
 module UpdateGameServer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_game_server_input,
-      update_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (update_game_server_input, update_game_server_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_server_input ->
-    ( update_game_server_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_game_server_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_game_server_input ->
     ( update_game_server_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10660,46 +8305,33 @@ end
    Servers FleetIQ Guide}"]
 
 module UpdateGameServerGroup : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_game_server_group_input,
       update_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_server_group_input ->
-    ( update_game_server_group_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_game_server_group_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_game_server_group_input ->
     ( update_game_server_group_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10720,7 +8352,7 @@ end
    Servers FleetIQ Guide}"]
 
 module UpdateGameSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
@@ -10728,50 +8360,25 @@ module UpdateGameSession : sig
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
     | `NotReadyException of not_ready_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_game_session_input,
-      update_game_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+    (update_game_session_input, update_game_session_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_session_input ->
-    ( update_game_session_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_game_session_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_game_session_input ->
     ( update_game_session_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidGameSessionStatusException of invalid_game_session_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `NotReadyException of not_ready_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10785,46 +8392,33 @@ end
    }All APIs by task}"]
 
 module UpdateGameSessionQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_game_session_queue_input,
       update_game_session_queue_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_game_session_queue_input ->
-    ( update_game_session_queue_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_game_session_queue_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_game_session_queue_input ->
     ( update_game_session_queue_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10837,46 +8431,33 @@ end
    Multi-Region Queues}"]
 
 module UpdateMatchmakingConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_matchmaking_configuration_input,
       update_matchmaking_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_matchmaking_configuration_input ->
-    ( update_matchmaking_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (update_matchmaking_configuration_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_matchmaking_configuration_input ->
     ( update_matchmaking_configuration_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10889,54 +8470,35 @@ end
    Design a FlexMatch matchmaker}"]
 
 module UpdateRuntimeConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidFleetStatusException of invalid_fleet_status_exception
     | `InvalidRequestException of invalid_request_exception
     | `LimitExceededException of limit_exceeded_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_runtime_configuration_input,
       update_runtime_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_runtime_configuration_input ->
-    ( update_runtime_configuration_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_runtime_configuration_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_runtime_configuration_input ->
     ( update_runtime_configuration_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidFleetStatusException of invalid_fleet_status_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10958,47 +8520,28 @@ end
    Amazon GameLift Servers fleets}"]
 
 module UpdateScript : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
     | `NotFoundException of not_found_exception
-    | `UnauthorizedException of unauthorized_exception ] ->
-    string
+    | `UnauthorizedException of unauthorized_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_script_input,
-      update_script_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_script_input, update_script_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_script_input ->
-    ( update_script_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ] )
-    result
+    (update_script_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_script_input ->
-    ( update_script_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `NotFoundException of not_found_exception
-      | `UnauthorizedException of unauthorized_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_script_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2\n\n\
@@ -11021,42 +8564,32 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module ValidateMatchmakingRuleSet : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidRequestException of invalid_request_exception
-    | `UnsupportedRegionException of unsupported_region_exception ] ->
-    string
+    | `UnsupportedRegionException of unsupported_region_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( validate_matchmaking_rule_set_input,
       validate_matchmaking_rule_set_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     validate_matchmaking_rule_set_input ->
-    ( validate_matchmaking_rule_set_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ] )
-    result
+    (validate_matchmaking_rule_set_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     validate_matchmaking_rule_set_input ->
     ( validate_matchmaking_rule_set_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `UnsupportedRegionException of unsupported_region_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

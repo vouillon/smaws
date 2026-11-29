@@ -1,7 +1,20 @@
 open Types
 open Service_metadata
 
-module AssociateConfigurationItemsToApplication = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ConflictErrorException of conflict_error_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
   let error_to_string = function
     | `AuthorizationErrorException _ ->
         "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
@@ -13,6 +26,16 @@ module AssociateConfigurationItemsToApplication = struct
         "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
     | `ServerInternalErrorException _ ->
         "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
+    | `ResourceNotFoundException _ ->
+        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
+    | `OperationNotPermittedException _ ->
+        "com.amazonaws.applicationdiscoveryservice#OperationNotPermittedException"
+    | `LimitExceededException _ ->
+        "com.amazonaws.applicationdiscoveryservice#LimitExceededException"
+    | `ConflictErrorException _ ->
+        "com.amazonaws.applicationdiscoveryservice#ConflictErrorException"
+    | `ResourceInUseException _ ->
+        "com.amazonaws.applicationdiscoveryservice#ResourceInUseException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -32,10 +55,41 @@ module AssociateConfigurationItemsToApplication = struct
       | _, "ServerInternalErrorException" ->
           `ServerInternalErrorException
             (Json_deserializers.server_internal_error_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "OperationNotPermittedException" ->
+          `OperationNotPermittedException
+            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "ConflictErrorException" ->
+          `ConflictErrorException (Json_deserializers.conflict_error_exception_of_yojson tree path)
+      | _, "ResourceInUseException" ->
+          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateConfigurationItemsToApplication = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -56,35 +110,21 @@ module AssociateConfigurationItemsToApplication = struct
 end
 
 module BatchDeleteAgents = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -103,40 +143,22 @@ module BatchDeleteAgents = struct
 end
 
 module BatchDeleteImportData = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -155,40 +177,22 @@ module BatchDeleteImportData = struct
 end
 
 module CreateApplication = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -207,45 +211,23 @@ module CreateApplication = struct
 end
 
 module CreateTags = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -263,40 +245,22 @@ module CreateTags = struct
 end
 
 module DeleteApplications = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -315,45 +279,23 @@ module DeleteApplications = struct
 end
 
 module DeleteTags = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -371,40 +313,22 @@ module DeleteTags = struct
 end
 
 module DescribeAgents = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -440,35 +364,21 @@ module DescribeAgents = struct
 end
 
 module DescribeBatchDeleteConfigurationTask = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -488,40 +398,22 @@ module DescribeBatchDeleteConfigurationTask = struct
 end
 
 module DescribeConfigurations = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -540,50 +432,24 @@ module DescribeConfigurations = struct
 end
 
 module DescribeContinuousExports = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.applicationdiscoveryservice#OperationNotPermittedException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -622,45 +488,23 @@ module DescribeContinuousExports = struct
 end
 
 module DescribeExportConfigurations = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -699,40 +543,22 @@ module DescribeExportConfigurations = struct
 end
 
 module DescribeExportTasks = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -769,40 +595,22 @@ module DescribeExportTasks = struct
 end
 
 module DescribeImportTasks = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -839,45 +647,23 @@ module DescribeImportTasks = struct
 end
 
 module DescribeTags = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -912,40 +698,22 @@ module DescribeTags = struct
 end
 
 module DisassociateConfigurationItemsFromApplication = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -968,45 +736,23 @@ module DisassociateConfigurationItemsFromApplication = struct
 end
 
 module ExportConfigurations = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.applicationdiscoveryservice#OperationNotPermittedException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1025,40 +771,22 @@ module ExportConfigurations = struct
 end
 
 module GetDiscoverySummary = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1077,45 +805,23 @@ module GetDiscoverySummary = struct
 end
 
 module ListConfigurations = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1152,40 +858,22 @@ module ListConfigurations = struct
 end
 
 module ListServerNeighbors = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1204,49 +892,24 @@ module ListServerNeighbors = struct
 end
 
 module StartBatchDeleteConfigurationTask = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `LimitExceededException _ ->
-        "com.amazonaws.applicationdiscoveryservice#LimitExceededException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.applicationdiscoveryservice#OperationNotPermittedException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1266,53 +929,25 @@ module StartBatchDeleteConfigurationTask = struct
 end
 
 module StartContinuousExport = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `ConflictErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ConflictErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.applicationdiscoveryservice#OperationNotPermittedException"
-    | `ResourceInUseException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceInUseException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `ConflictErrorException of conflict_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "ConflictErrorException" ->
-          `ConflictErrorException (Json_deserializers.conflict_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1331,40 +966,22 @@ module StartContinuousExport = struct
 end
 
 module StartDataCollectionByAgentIds = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1383,45 +1000,23 @@ module StartDataCollectionByAgentIds = struct
 end
 
 module StartExportTask = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.applicationdiscoveryservice#OperationNotPermittedException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1440,44 +1035,23 @@ module StartExportTask = struct
 end
 
 module StartImportTask = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ResourceInUseException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceInUseException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1496,54 +1070,25 @@ module StartImportTask = struct
 end
 
 module StopContinuousExport = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.applicationdiscoveryservice#OperationNotPermittedException"
-    | `ResourceInUseException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceInUseException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ResourceNotFoundException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1562,40 +1107,22 @@ module StopContinuousExport = struct
 end
 
 module StopDataCollectionByAgentIds = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1614,40 +1141,22 @@ module StopDataCollectionByAgentIds = struct
 end
 
 module UpdateApplication = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#AuthorizationErrorException"
-    | `HomeRegionNotSetException _ ->
-        "com.amazonaws.applicationdiscoveryservice#HomeRegionNotSetException"
-    | `InvalidParameterException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterException"
-    | `InvalidParameterValueException _ ->
-        "com.amazonaws.applicationdiscoveryservice#InvalidParameterValueException"
-    | `ServerInternalErrorException _ ->
-        "com.amazonaws.applicationdiscoveryservice#ServerInternalErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `HomeRegionNotSetException of home_region_not_set_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `ServerInternalErrorException of server_internal_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AuthorizationErrorException" ->
-          `AuthorizationErrorException
-            (Json_deserializers.authorization_error_exception_of_yojson tree path)
-      | _, "HomeRegionNotSetException" ->
-          `HomeRegionNotSetException
-            (Json_deserializers.home_region_not_set_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "InvalidParameterValueException" ->
-          `InvalidParameterValueException
-            (Json_deserializers.invalid_parameter_value_exception_of_yojson tree path)
-      | _, "ServerInternalErrorException" ->
-          `ServerInternalErrorException
-            (Json_deserializers.server_internal_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

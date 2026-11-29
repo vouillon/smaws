@@ -415,44 +415,58 @@ val make_add_tags_input :
   tags:tag_list -> load_balancer_names:load_balancer_names -> unit -> add_tags_input
 (** {1:operations Operations} *)
 
-module AddTags : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `DuplicateTagKeysException of duplicate_tag_keys_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `SubnetNotFoundException of subnet_not_found_exception
+    | `DuplicatePolicyNameException of duplicate_policy_name_exception
+    | `TooManyPoliciesException of too_many_policies_exception
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `DuplicateAccessPointNameException of duplicate_access_point_name_exception
+    | `InvalidSchemeException of invalid_scheme_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `TooManyAccessPointsException of too_many_access_points_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception
+    | `DuplicateListenerException of duplicate_listener_exception
+    | `PolicyTypeNotFoundException of policy_type_not_found_exception
+    | `InvalidEndPointException of invalid_end_point_exception
+    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `DependencyThrottleException of dependency_throttle_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
 
-  val operation :
-    ( add_tags_input,
-      add_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AddTags : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (add_tags_input, add_tags_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    add_tags_input ->
-    ( add_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> add_tags_input -> (add_tags_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_tags_input ->
-    ( add_tags_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (add_tags_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds the specified tags to the specified load balancer. Each load balancer can have a maximum \
@@ -464,42 +478,32 @@ end
    Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module ApplySecurityGroupsToLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `InvalidSecurityGroupException of invalid_security_group_exception ] ->
-    string
+    | `InvalidSecurityGroupException of invalid_security_group_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( apply_security_groups_to_load_balancer_input,
       apply_security_groups_to_load_balancer_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     apply_security_groups_to_load_balancer_input ->
-    ( apply_security_groups_to_load_balancer_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception ] )
-    result
+    (apply_security_groups_to_load_balancer_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     apply_security_groups_to_load_balancer_input ->
     ( apply_security_groups_to_load_balancer_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -510,46 +514,33 @@ end
    }Security Groups for Load Balancers in a VPC} in the {i Classic Load Balancers Guide}."]
 
 module AttachLoadBalancerToSubnets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `InvalidSubnetException of invalid_subnet_exception
-    | `SubnetNotFoundException of subnet_not_found_exception ] ->
-    string
+    | `SubnetNotFoundException of subnet_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_load_balancer_to_subnets_input,
       attach_load_balancer_to_subnets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `SubnetNotFoundException of subnet_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancer_to_subnets_input ->
-    ( attach_load_balancer_to_subnets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `SubnetNotFoundException of subnet_not_found_exception ] )
-    result
+    (attach_load_balancer_to_subnets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancer_to_subnets_input ->
     ( attach_load_balancer_to_subnets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `SubnetNotFoundException of subnet_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -560,34 +551,27 @@ end
    Remove Subnets for Your Load Balancer in a VPC} in the {i Classic Load Balancers Guide}."]
 
 module ConfigureHealthCheck : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `AccessPointNotFoundException of access_point_not_found_exception ] ->
-    string
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( configure_health_check_input,
-      configure_health_check_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (configure_health_check_input, configure_health_check_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     configure_health_check_input ->
-    ( configure_health_check_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    result
+    (configure_health_check_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     configure_health_check_input ->
     ( configure_health_check_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -598,46 +582,33 @@ end
    }Configure Health Checks for Your Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module CreateAppCookieStickinessPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `DuplicatePolicyNameException of duplicate_policy_name_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `TooManyPoliciesException of too_many_policies_exception ] ->
-    string
+    | `TooManyPoliciesException of too_many_policies_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_app_cookie_stickiness_policy_input,
       create_app_cookie_stickiness_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyPoliciesException of too_many_policies_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_app_cookie_stickiness_policy_input ->
-    ( create_app_cookie_stickiness_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyPoliciesException of too_many_policies_exception ] )
-    result
+    (create_app_cookie_stickiness_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_app_cookie_stickiness_policy_input ->
     ( create_app_cookie_stickiness_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyPoliciesException of too_many_policies_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -655,46 +626,33 @@ end
    }Application-Controlled Session Stickiness} in the {i Classic Load Balancers Guide}."]
 
 module CreateLBCookieStickinessPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `DuplicatePolicyNameException of duplicate_policy_name_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `TooManyPoliciesException of too_many_policies_exception ] ->
-    string
+    | `TooManyPoliciesException of too_many_policies_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_lb_cookie_stickiness_policy_input,
       create_lb_cookie_stickiness_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyPoliciesException of too_many_policies_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_lb_cookie_stickiness_policy_input ->
-    ( create_lb_cookie_stickiness_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyPoliciesException of too_many_policies_exception ] )
-    result
+    (create_lb_cookie_stickiness_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_lb_cookie_stickiness_policy_input ->
     ( create_lb_cookie_stickiness_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `TooManyPoliciesException of too_many_policies_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -714,7 +672,7 @@ end
    }Duration-Based Session Stickiness} in the {i Classic Load Balancers Guide}."]
 
 module CreateLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CertificateNotFoundException of certificate_not_found_exception
     | `DuplicateAccessPointNameException of duplicate_access_point_name_exception
@@ -727,65 +685,25 @@ module CreateLoadBalancer : sig
     | `SubnetNotFoundException of subnet_not_found_exception
     | `TooManyAccessPointsException of too_many_access_points_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_access_point_input,
-      create_access_point_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateAccessPointNameException of duplicate_access_point_name_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSchemeException of invalid_scheme_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `SubnetNotFoundException of subnet_not_found_exception
-      | `TooManyAccessPointsException of too_many_access_points_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    Smaws_Lib.Operation.t
+    (create_access_point_input, create_access_point_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_access_point_input ->
-    ( create_access_point_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateAccessPointNameException of duplicate_access_point_name_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSchemeException of invalid_scheme_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `SubnetNotFoundException of subnet_not_found_exception
-      | `TooManyAccessPointsException of too_many_access_points_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    (create_access_point_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_access_point_input ->
     ( create_access_point_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateAccessPointNameException of duplicate_access_point_name_exception
-      | `DuplicateTagKeysException of duplicate_tag_keys_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `InvalidSchemeException of invalid_scheme_exception
-      | `InvalidSecurityGroupException of invalid_security_group_exception
-      | `InvalidSubnetException of invalid_subnet_exception
-      | `OperationNotPermittedException of operation_not_permitted_exception
-      | `SubnetNotFoundException of subnet_not_found_exception
-      | `TooManyAccessPointsException of too_many_access_points_exception
-      | `TooManyTagsException of too_many_tags_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -802,50 +720,34 @@ end
    Your Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module CreateLoadBalancerListeners : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `CertificateNotFoundException of certificate_not_found_exception
     | `DuplicateListenerException of duplicate_listener_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_load_balancer_listener_input,
       create_load_balancer_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_listener_input ->
-    ( create_load_balancer_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    (create_load_balancer_listener_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_listener_input ->
     ( create_load_balancer_listener_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `DuplicateListenerException of duplicate_listener_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -857,50 +759,34 @@ end
    }Listeners for Your Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module CreateLoadBalancerPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `DuplicatePolicyNameException of duplicate_policy_name_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `PolicyTypeNotFoundException of policy_type_not_found_exception
-    | `TooManyPoliciesException of too_many_policies_exception ] ->
-    string
+    | `TooManyPoliciesException of too_many_policies_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_load_balancer_policy_input,
       create_load_balancer_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `PolicyTypeNotFoundException of policy_type_not_found_exception
-      | `TooManyPoliciesException of too_many_policies_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_policy_input ->
-    ( create_load_balancer_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `PolicyTypeNotFoundException of policy_type_not_found_exception
-      | `TooManyPoliciesException of too_many_policies_exception ] )
-    result
+    (create_load_balancer_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_policy_input ->
     ( create_load_balancer_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DuplicatePolicyNameException of duplicate_policy_name_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `PolicyTypeNotFoundException of policy_type_not_found_exception
-      | `TooManyPoliciesException of too_many_policies_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -909,25 +795,25 @@ end
    listener or the application server, depending on the policy type."]
 
 module DeleteLoadBalancer : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_access_point_input,
-      delete_access_point_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (delete_access_point_input, delete_access_point_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_access_point_input ->
-    (delete_access_point_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (delete_access_point_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_access_point_input ->
     ( delete_access_point_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -940,71 +826,60 @@ end
    {!module-DeleteLoadBalancer} still succeeds."]
 
 module DeleteLoadBalancerListeners : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `AccessPointNotFoundException of access_point_not_found_exception ] ->
-    string
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_load_balancer_listener_input,
       delete_load_balancer_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_listener_input ->
-    ( delete_load_balancer_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    result
+    (delete_load_balancer_listener_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_listener_input ->
     ( delete_load_balancer_listener_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified listeners from the specified load balancer."]
 
 module DeleteLoadBalancerPolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] ->
-    string
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_load_balancer_policy_input,
       delete_load_balancer_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_policy_input ->
-    ( delete_load_balancer_policy_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] )
-    result
+    (delete_load_balancer_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_policy_input ->
     ( delete_load_balancer_policy_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1012,38 +887,28 @@ end
    for any listeners."]
 
 module DeregisterInstancesFromLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `InvalidEndPointException of invalid_end_point_exception ] ->
-    string
+    | `InvalidEndPointException of invalid_end_point_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( deregister_end_points_input,
-      deregister_end_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
-    Smaws_Lib.Operation.t
+    (deregister_end_points_input, deregister_end_points_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deregister_end_points_input ->
-    ( deregister_end_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
-    result
+    (deregister_end_points_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deregister_end_points_input ->
     ( deregister_end_points_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1056,25 +921,28 @@ end
    }Register or De-Register EC2 Instances} in the {i Classic Load Balancers Guide}."]
 
 module DescribeAccountLimits : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_account_limits_input,
       describe_account_limits_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_account_limits_input ->
-    (describe_account_limits_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (describe_account_limits_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_account_limits_input ->
     ( describe_account_limits_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1084,38 +952,31 @@ end
    Your Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module DescribeInstanceHealth : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `InvalidEndPointException of invalid_end_point_exception ] ->
-    string
+    | `InvalidEndPointException of invalid_end_point_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_end_point_state_input,
       describe_end_point_state_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_end_point_state_input ->
-    ( describe_end_point_state_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
-    result
+    (describe_end_point_state_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_end_point_state_input ->
     ( describe_end_point_state_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1126,75 +987,61 @@ end
    returned."]
 
 module DescribeLoadBalancerAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ] ->
-    string
+    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_load_balancer_attributes_input,
       describe_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_attributes_input ->
-    ( describe_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ] )
-    result
+    (describe_load_balancer_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_attributes_input ->
     ( describe_load_balancer_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes the attributes for the specified load balancer."]
 
 module DescribeLoadBalancerPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `PolicyNotFoundException of policy_not_found_exception ] ->
-    string
+    | `PolicyNotFoundException of policy_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_load_balancer_policies_input,
       describe_load_balancer_policies_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `PolicyNotFoundException of policy_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_policies_input ->
-    ( describe_load_balancer_policies_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `PolicyNotFoundException of policy_not_found_exception ] )
-    result
+    (describe_load_balancer_policies_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_policies_input ->
     ( describe_load_balancer_policies_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `PolicyNotFoundException of policy_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1206,34 +1053,30 @@ end
    policies. The names of the sample policies have the [ELBSample-] prefix."]
 
 module DescribeLoadBalancerPolicyTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `PolicyTypeNotFoundException of policy_type_not_found_exception ] ->
-    string
+    | `PolicyTypeNotFoundException of policy_type_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_load_balancer_policy_types_input,
       describe_load_balancer_policy_types_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `PolicyTypeNotFoundException of policy_type_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_policy_types_input ->
-    ( describe_load_balancer_policy_types_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `PolicyTypeNotFoundException of policy_type_not_found_exception ] )
-    result
+    (describe_load_balancer_policy_types_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_load_balancer_policy_types_input ->
     ( describe_load_balancer_policy_types_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `PolicyTypeNotFoundException of policy_type_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1247,59 +1090,39 @@ end
    {!module-SetLoadBalancerPoliciesForBackendServer} to set the policy."]
 
 module DescribeLoadBalancers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `DependencyThrottleException of dependency_throttle_exception ] ->
-    string
+    | `DependencyThrottleException of dependency_throttle_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_access_points_input,
-      describe_access_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DependencyThrottleException of dependency_throttle_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_access_points_input, describe_access_points_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_access_points_input ->
-    ( describe_access_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DependencyThrottleException of dependency_throttle_exception ] )
-    result
+    (describe_access_points_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_access_points_input ->
     ( describe_access_points_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DependencyThrottleException of dependency_throttle_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_access_points_input,
-      describe_access_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DependencyThrottleException of dependency_throttle_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_access_points_input, describe_access_points_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_access_points_input ->
-    ( describe_access_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `DependencyThrottleException of dependency_throttle_exception ] )
-    result
-    Seq.t
+    (describe_access_points_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1312,71 +1135,54 @@ end
    describes all of your load balancers."]
 
 module DescribeTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `AccessPointNotFoundException of access_point_not_found_exception ] ->
-    string
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_tags_input,
-      describe_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_tags_input, describe_tags_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_input ->
-    ( describe_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    result
+    (describe_tags_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_tags_input ->
-    ( describe_tags_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_tags_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Describes the tags associated with the specified load balancers."]
 
 module DetachLoadBalancerFromSubnets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] ->
-    string
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_load_balancer_from_subnets_input,
       detach_load_balancer_from_subnets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_load_balancer_from_subnets_input ->
-    ( detach_load_balancer_from_subnets_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] )
-    result
+    (detach_load_balancer_from_subnets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_load_balancer_from_subnets_input ->
     ( detach_load_balancer_from_subnets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1386,38 +1192,31 @@ end
    remaining routable subnets."]
 
 module DisableAvailabilityZonesForLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] ->
-    string
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_availability_zones_input,
       remove_availability_zones_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_availability_zones_input ->
-    ( remove_availability_zones_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ] )
-    result
+    (remove_availability_zones_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_availability_zones_input ->
     ( remove_availability_zones_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1433,34 +1232,27 @@ end
    Remove Availability Zones} in the {i Classic Load Balancers Guide}."]
 
 module EnableAvailabilityZonesForLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `AccessPointNotFoundException of access_point_not_found_exception ] ->
-    string
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( add_availability_zones_input,
-      add_availability_zones_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (add_availability_zones_input, add_availability_zones_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_availability_zones_input ->
-    ( add_availability_zones_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    result
+    (add_availability_zones_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_availability_zones_input ->
     ( add_availability_zones_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1473,42 +1265,32 @@ end
    Remove Availability Zones} in the {i Classic Load Balancers Guide}."]
 
 module ModifyLoadBalancerAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ] ->
-    string
+    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( modify_load_balancer_attributes_input,
       modify_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_load_balancer_attributes_input ->
-    ( modify_load_balancer_attributes_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ] )
-    result
+    (modify_load_balancer_attributes_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_load_balancer_attributes_input ->
     ( modify_load_balancer_attributes_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1531,38 +1313,28 @@ end
    Connection Timeout}}}"]
 
 module RegisterInstancesWithLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
-    | `InvalidEndPointException of invalid_end_point_exception ] ->
-    string
+    | `InvalidEndPointException of invalid_end_point_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( register_end_points_input,
-      register_end_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
-    Smaws_Lib.Operation.t
+    (register_end_points_input, register_end_points_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_end_points_input ->
-    ( register_end_points_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
-    result
+    (register_end_points_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_end_points_input ->
     ( register_end_points_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1585,83 +1357,55 @@ end
    }Register or De-Register EC2 Instances} in the {i Classic Load Balancers Guide}."]
 
 module RemoveTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `AccessPointNotFoundException of access_point_not_found_exception ] ->
-    string
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( remove_tags_input,
-      remove_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (remove_tags_input, remove_tags_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    remove_tags_input ->
-    ( remove_tags_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> remove_tags_input -> (remove_tags_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_tags_input ->
-    ( remove_tags_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (remove_tags_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes one or more tags from the specified load balancer."]
 
 module SetLoadBalancerListenerSSLCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `CertificateNotFoundException of certificate_not_found_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `ListenerNotFoundException of listener_not_found_exception
-    | `UnsupportedProtocolException of unsupported_protocol_exception ] ->
-    string
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_load_balancer_listener_ssl_certificate_input,
       set_load_balancer_listener_ssl_certificate_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_load_balancer_listener_ssl_certificate_input ->
-    ( set_load_balancer_listener_ssl_certificate_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
-    result
+    (set_load_balancer_listener_ssl_certificate_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_load_balancer_listener_ssl_certificate_input ->
     ( set_load_balancer_listener_ssl_certificate_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `CertificateNotFoundException of certificate_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `UnsupportedProtocolException of unsupported_protocol_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1672,42 +1416,32 @@ end
    }Replace the SSL Certificate for Your Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module SetLoadBalancerPoliciesForBackendServer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-    | `PolicyNotFoundException of policy_not_found_exception ] ->
-    string
+    | `PolicyNotFoundException of policy_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_load_balancer_policies_for_backend_server_input,
       set_load_balancer_policies_for_backend_server_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `PolicyNotFoundException of policy_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_load_balancer_policies_for_backend_server_input ->
-    ( set_load_balancer_policies_for_backend_server_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `PolicyNotFoundException of policy_not_found_exception ] )
-    result
+    (set_load_balancer_policies_for_backend_server_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_load_balancer_policies_for_backend_server_input ->
     ( set_load_balancer_policies_for_backend_server_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `PolicyNotFoundException of policy_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1728,46 +1462,33 @@ end
    }Configure Proxy Protocol Support} in the {i Classic Load Balancers Guide}."]
 
 module SetLoadBalancerPoliciesOfListener : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `AccessPointNotFoundException of access_point_not_found_exception
     | `InvalidConfigurationRequestException of invalid_configuration_request_exception
     | `ListenerNotFoundException of listener_not_found_exception
-    | `PolicyNotFoundException of policy_not_found_exception ] ->
-    string
+    | `PolicyNotFoundException of policy_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_load_balancer_policies_of_listener_input,
       set_load_balancer_policies_of_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `PolicyNotFoundException of policy_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_load_balancer_policies_of_listener_input ->
-    ( set_load_balancer_policies_of_listener_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `PolicyNotFoundException of policy_not_found_exception ] )
-    result
+    (set_load_balancer_policies_of_listener_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_load_balancer_policies_of_listener_input ->
     ( set_load_balancer_policies_of_listener_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidConfigurationRequestException of invalid_configuration_request_exception
-      | `ListenerNotFoundException of listener_not_found_exception
-      | `PolicyNotFoundException of policy_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1788,9 +1509,7 @@ module Waiters : sig
   val any_instance_in_service :
     ( describe_end_point_state_input,
       describe_end_point_state_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
+      [> DescribeInstanceHealth.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_any_instance_in_service :
@@ -1798,12 +1517,7 @@ module Waiters : sig
     max_wait:float ->
     describe_end_point_state_input ->
     ( ( describe_end_point_state_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `AccessPointNotFoundException of access_point_not_found_exception
-         | `InvalidEndPointException of invalid_end_point_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeInstanceHealth.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_end_point_state_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -1814,9 +1528,7 @@ module Waiters : sig
   val instance_deregistered :
     ( describe_end_point_state_input,
       describe_end_point_state_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
+      [> DescribeInstanceHealth.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_instance_deregistered :
@@ -1824,12 +1536,7 @@ module Waiters : sig
     max_wait:float ->
     describe_end_point_state_input ->
     ( ( describe_end_point_state_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `AccessPointNotFoundException of access_point_not_found_exception
-         | `InvalidEndPointException of invalid_end_point_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeInstanceHealth.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_end_point_state_output, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -1840,9 +1547,7 @@ module Waiters : sig
   val instance_in_service :
     ( describe_end_point_state_input,
       describe_end_point_state_output,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `AccessPointNotFoundException of access_point_not_found_exception
-      | `InvalidEndPointException of invalid_end_point_exception ] )
+      [> DescribeInstanceHealth.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_instance_in_service :
@@ -1850,12 +1555,7 @@ module Waiters : sig
     max_wait:float ->
     describe_end_point_state_input ->
     ( ( describe_end_point_state_output Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error
-         | `AccessPointNotFoundException of access_point_not_found_exception
-         | `InvalidEndPointException of invalid_end_point_exception ]
-         as
-         'error)
-        * Smaws_Lib.Response.metadata )
+        ([> DescribeInstanceHealth.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (describe_end_point_state_output, 'error) Smaws_Lib.Waiter.failure )
     result

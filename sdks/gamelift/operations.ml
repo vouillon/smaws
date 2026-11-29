@@ -1,12 +1,46 @@
 open Types
 open Service_metadata
 
-module AcceptMatch = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception
+    | `ConflictException of conflict_exception
+    | `OutOfCapacityException of out_of_capacity_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `NotReadyException of not_ready_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `GameSessionFullException of game_session_full_exception
+    | `InvalidGameSessionStatusException of invalid_game_session_status_exception ]
+
   let error_to_string = function
     | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
     | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
     | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
     | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
+    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
+    | `OutOfCapacityException _ -> "com.amazonaws.gamelift#OutOfCapacityException"
+    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
+    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
+    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
+    | `NotReadyException _ -> "com.amazonaws.gamelift#NotReadyException"
+    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
+    | `FleetCapacityExceededException _ -> "com.amazonaws.gamelift#FleetCapacityExceededException"
+    | `IdempotentParameterMismatchException _ ->
+        "com.amazonaws.gamelift#IdempotentParameterMismatchException"
+    | `TerminalRoutingStrategyException _ ->
+        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
+    | `GameSessionFullException _ -> "com.amazonaws.gamelift#GameSessionFullException"
+    | `InvalidGameSessionStatusException _ ->
+        "com.amazonaws.gamelift#InvalidGameSessionStatusException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -22,10 +56,58 @@ module AcceptMatch = struct
       | _, "UnsupportedRegionException" ->
           `UnsupportedRegionException
             (Json_deserializers.unsupported_region_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "OutOfCapacityException" ->
+          `OutOfCapacityException (Json_deserializers.out_of_capacity_exception_of_yojson tree path)
+      | _, "UnauthorizedException" ->
+          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "TaggingFailedException" ->
+          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
+      | _, "NotReadyException" ->
+          `NotReadyException (Json_deserializers.not_ready_exception_of_yojson tree path)
+      | _, "InvalidFleetStatusException" ->
+          `InvalidFleetStatusException
+            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
+      | _, "FleetCapacityExceededException" ->
+          `FleetCapacityExceededException
+            (Json_deserializers.fleet_capacity_exceeded_exception_of_yojson tree path)
+      | _, "IdempotentParameterMismatchException" ->
+          `IdempotentParameterMismatchException
+            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
+      | _, "TerminalRoutingStrategyException" ->
+          `TerminalRoutingStrategyException
+            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
+      | _, "GameSessionFullException" ->
+          `GameSessionFullException
+            (Json_deserializers.game_session_full_exception_of_yojson tree path)
+      | _, "InvalidGameSessionStatusException" ->
+          `InvalidGameSessionStatusException
+            (Json_deserializers.invalid_game_session_status_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcceptMatch = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -43,35 +125,23 @@ module AcceptMatch = struct
 end
 
 module ClaimGameServer = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `OutOfCapacityException _ -> "com.amazonaws.gamelift#OutOfCapacityException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `OutOfCapacityException of out_of_capacity_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "OutOfCapacityException" ->
-          `OutOfCapacityException (Json_deserializers.out_of_capacity_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -89,35 +159,23 @@ module ClaimGameServer = struct
 end
 
 module CreateAlias = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -135,32 +193,22 @@ module CreateAlias = struct
 end
 
 module CreateBuild = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -178,39 +226,24 @@ module CreateBuild = struct
 end
 
 module CreateContainerFleet = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -229,39 +262,24 @@ module CreateContainerFleet = struct
 end
 
 module CreateContainerGroupDefinition = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -280,45 +298,26 @@ module CreateContainerGroupDefinition = struct
 end
 
 module CreateFleet = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `NotReadyException _ -> "com.amazonaws.gamelift#NotReadyException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `NotReadyException of not_ready_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "NotReadyException" ->
-          `NotReadyException (Json_deserializers.not_ready_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -336,46 +335,26 @@ module CreateFleet = struct
 end
 
 module CreateFleetLocations = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `NotReadyException _ -> "com.amazonaws.gamelift#NotReadyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `NotReadyException of not_ready_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidFleetStatusException" ->
-          `InvalidFleetStatusException
-            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "NotReadyException" ->
-          `NotReadyException (Json_deserializers.not_ready_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -394,32 +373,22 @@ module CreateFleetLocations = struct
 end
 
 module CreateGameServerGroup = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -438,57 +407,28 @@ module CreateGameServerGroup = struct
 end
 
 module CreateGameSession = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `FleetCapacityExceededException _ -> "com.amazonaws.gamelift#FleetCapacityExceededException"
-    | `IdempotentParameterMismatchException _ ->
-        "com.amazonaws.gamelift#IdempotentParameterMismatchException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TerminalRoutingStrategyException _ ->
-        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `FleetCapacityExceededException of fleet_capacity_exceeded_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "FleetCapacityExceededException" ->
-          `FleetCapacityExceededException
-            (Json_deserializers.fleet_capacity_exceeded_exception_of_yojson tree path)
-      | _, "IdempotentParameterMismatchException" ->
-          `IdempotentParameterMismatchException
-            (Json_deserializers.idempotent_parameter_mismatch_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidFleetStatusException" ->
-          `InvalidFleetStatusException
-            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TerminalRoutingStrategyException" ->
-          `TerminalRoutingStrategyException
-            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -507,35 +447,23 @@ module CreateGameSession = struct
 end
 
 module CreateGameSessionQueue = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -554,35 +482,23 @@ module CreateGameSessionQueue = struct
 end
 
 module CreateLocation = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -600,36 +516,23 @@ module CreateLocation = struct
 end
 
 module CreateMatchmakingConfiguration = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -648,33 +551,22 @@ module CreateMatchmakingConfiguration = struct
 end
 
 module CreateMatchmakingRuleSet = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -693,43 +585,24 @@ module CreateMatchmakingRuleSet = struct
 end
 
 module CreatePlayerSession = struct
-  let error_to_string = function
-    | `GameSessionFullException _ -> "com.amazonaws.gamelift#GameSessionFullException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidGameSessionStatusException _ ->
-        "com.amazonaws.gamelift#InvalidGameSessionStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TerminalRoutingStrategyException _ ->
-        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GameSessionFullException of game_session_full_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GameSessionFullException" ->
-          `GameSessionFullException
-            (Json_deserializers.game_session_full_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidGameSessionStatusException" ->
-          `InvalidGameSessionStatusException
-            (Json_deserializers.invalid_game_session_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TerminalRoutingStrategyException" ->
-          `TerminalRoutingStrategyException
-            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -748,43 +621,24 @@ module CreatePlayerSession = struct
 end
 
 module CreatePlayerSessions = struct
-  let error_to_string = function
-    | `GameSessionFullException _ -> "com.amazonaws.gamelift#GameSessionFullException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidGameSessionStatusException _ ->
-        "com.amazonaws.gamelift#InvalidGameSessionStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TerminalRoutingStrategyException _ ->
-        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `GameSessionFullException of game_session_full_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "GameSessionFullException" ->
-          `GameSessionFullException
-            (Json_deserializers.game_session_full_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidGameSessionStatusException" ->
-          `InvalidGameSessionStatusException
-            (Json_deserializers.invalid_game_session_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TerminalRoutingStrategyException" ->
-          `TerminalRoutingStrategyException
-            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -803,32 +657,22 @@ module CreatePlayerSessions = struct
 end
 
 module CreateScript = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -846,29 +690,21 @@ module CreateScript = struct
 end
 
 module CreateVpcPeeringAuthorization = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -887,29 +723,21 @@ module CreateVpcPeeringAuthorization = struct
 end
 
 module CreateVpcPeeringConnection = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -928,32 +756,22 @@ module CreateVpcPeeringConnection = struct
 end
 
 module DeleteAlias = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -972,32 +790,22 @@ module DeleteAlias = struct
 end
 
 module DeleteBuild = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1016,36 +824,23 @@ module DeleteBuild = struct
 end
 
 module DeleteContainerFleet = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1064,36 +859,23 @@ module DeleteContainerFleet = struct
 end
 
 module DeleteContainerGroupDefinition = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1112,36 +894,23 @@ module DeleteContainerGroupDefinition = struct
 end
 
 module DeleteFleet = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidFleetStatusException" ->
-          `InvalidFleetStatusException
-            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1160,33 +929,22 @@ module DeleteFleet = struct
 end
 
 module DeleteFleetLocations = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1205,29 +963,21 @@ module DeleteFleetLocations = struct
 end
 
 module DeleteGameServerGroup = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1246,32 +996,22 @@ module DeleteGameServerGroup = struct
 end
 
 module DeleteGameSessionQueue = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1290,29 +1030,21 @@ module DeleteGameSessionQueue = struct
 end
 
 module DeleteLocation = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1330,33 +1062,22 @@ module DeleteLocation = struct
 end
 
 module DeleteMatchmakingConfiguration = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1375,33 +1096,22 @@ module DeleteMatchmakingConfiguration = struct
 end
 
 module DeleteMatchmakingRuleSet = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1420,33 +1130,22 @@ module DeleteMatchmakingRuleSet = struct
 end
 
 module DeleteScalingPolicy = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1465,32 +1164,22 @@ module DeleteScalingPolicy = struct
 end
 
 module DeleteScript = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1509,29 +1198,21 @@ module DeleteScript = struct
 end
 
 module DeleteVpcPeeringAuthorization = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1550,29 +1231,21 @@ module DeleteVpcPeeringAuthorization = struct
 end
 
 module DeleteVpcPeeringConnection = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1591,29 +1264,21 @@ module DeleteVpcPeeringConnection = struct
 end
 
 module DeregisterCompute = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1632,29 +1297,21 @@ module DeregisterCompute = struct
 end
 
 module DeregisterGameServer = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1673,29 +1330,21 @@ module DeregisterGameServer = struct
 end
 
 module DescribeAlias = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1713,29 +1362,21 @@ module DescribeAlias = struct
 end
 
 module DescribeBuild = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1753,33 +1394,22 @@ module DescribeBuild = struct
 end
 
 module DescribeCompute = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1797,33 +1427,22 @@ module DescribeCompute = struct
 end
 
 module DescribeContainerFleet = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1842,33 +1461,22 @@ module DescribeContainerFleet = struct
 end
 
 module DescribeContainerGroupDefinition = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1887,36 +1495,23 @@ module DescribeContainerGroupDefinition = struct
 end
 
 module DescribeContainerGroupPortMappings = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1936,30 +1531,21 @@ module DescribeContainerGroupPortMappings = struct
 end
 
 module DescribeEC2InstanceLimits = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1978,29 +1564,21 @@ module DescribeEC2InstanceLimits = struct
 end
 
 module DescribeFleetAttributes = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2039,33 +1617,22 @@ module DescribeFleetAttributes = struct
 end
 
 module DescribeFleetCapacity = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2102,33 +1669,22 @@ module DescribeFleetCapacity = struct
 end
 
 module DescribeFleetDeployment = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2147,33 +1703,22 @@ module DescribeFleetDeployment = struct
 end
 
 module DescribeFleetEvents = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2210,33 +1755,22 @@ module DescribeFleetEvents = struct
 end
 
 module DescribeFleetLocationAttributes = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2272,33 +1806,22 @@ module DescribeFleetLocationAttributes = struct
 end
 
 module DescribeFleetLocationCapacity = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2317,33 +1840,22 @@ module DescribeFleetLocationCapacity = struct
 end
 
 module DescribeFleetLocationUtilization = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2362,33 +1874,22 @@ module DescribeFleetLocationUtilization = struct
 end
 
 module DescribeFleetPortSettings = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2407,29 +1908,21 @@ module DescribeFleetPortSettings = struct
 end
 
 module DescribeFleetUtilization = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2468,29 +1961,21 @@ module DescribeFleetUtilization = struct
 end
 
 module DescribeGameServer = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2509,29 +1994,21 @@ module DescribeGameServer = struct
 end
 
 module DescribeGameServerGroup = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2550,29 +2027,21 @@ module DescribeGameServerGroup = struct
 end
 
 module DescribeGameServerInstances = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2611,38 +2080,23 @@ module DescribeGameServerInstances = struct
 end
 
 module DescribeGameSessionDetails = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TerminalRoutingStrategyException _ ->
-        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TerminalRoutingStrategyException" ->
-          `TerminalRoutingStrategyException
-            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2681,29 +2135,21 @@ module DescribeGameSessionDetails = struct
 end
 
 module DescribeGameSessionPlacement = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2722,29 +2168,21 @@ module DescribeGameSessionPlacement = struct
 end
 
 module DescribeGameSessionQueues = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2783,38 +2221,23 @@ module DescribeGameSessionQueues = struct
 end
 
 module DescribeGameSessions = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TerminalRoutingStrategyException _ ->
-        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TerminalRoutingStrategyException" ->
-          `TerminalRoutingStrategyException
-            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2851,33 +2274,22 @@ module DescribeGameSessions = struct
 end
 
 module DescribeInstances = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2914,27 +2326,20 @@ module DescribeInstances = struct
 end
 
 module DescribeMatchmaking = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2953,27 +2358,20 @@ module DescribeMatchmaking = struct
 end
 
 module DescribeMatchmakingConfigurations = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3012,30 +2410,21 @@ module DescribeMatchmakingConfigurations = struct
 end
 
 module DescribeMatchmakingRuleSets = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3074,29 +2463,21 @@ module DescribeMatchmakingRuleSets = struct
 end
 
 module DescribePlayerSessions = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3133,29 +2514,21 @@ module DescribePlayerSessions = struct
 end
 
 module DescribeRuntimeConfiguration = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3174,33 +2547,22 @@ module DescribeRuntimeConfiguration = struct
 end
 
 module DescribeScalingPolicies = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3239,29 +2601,21 @@ module DescribeScalingPolicies = struct
 end
 
 module DescribeScript = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3279,26 +2633,20 @@ module DescribeScript = struct
 end
 
 module DescribeVpcPeeringAuthorizations = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3317,29 +2665,21 @@ module DescribeVpcPeeringAuthorizations = struct
 end
 
 module DescribeVpcPeeringConnections = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3358,33 +2698,22 @@ module DescribeVpcPeeringConnections = struct
 end
 
 module GetComputeAccess = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3403,33 +2732,22 @@ module GetComputeAccess = struct
 end
 
 module GetComputeAuthToken = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3448,29 +2766,21 @@ module GetComputeAuthToken = struct
 end
 
 module GetGameSessionLogUrl = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3489,29 +2799,21 @@ module GetGameSessionLogUrl = struct
 end
 
 module GetInstanceAccess = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3530,41 +2832,24 @@ module GetInstanceAccess = struct
 end
 
 module GetPlayerConnectionDetails = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidGameSessionStatusException _ ->
-        "com.amazonaws.gamelift#InvalidGameSessionStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidGameSessionStatusException" ->
-          `InvalidGameSessionStatusException
-            (Json_deserializers.invalid_game_session_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3583,26 +2868,20 @@ module GetPlayerConnectionDetails = struct
 end
 
 module ListAliases = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3637,26 +2916,20 @@ module ListAliases = struct
 end
 
 module ListBuilds = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3691,30 +2964,21 @@ module ListBuilds = struct
 end
 
 module ListCompute = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3749,30 +3013,21 @@ module ListCompute = struct
 end
 
 module ListContainerFleets = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3809,33 +3064,22 @@ module ListContainerFleets = struct
 end
 
 module ListContainerGroupDefinitionVersions = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3875,30 +3119,21 @@ module ListContainerGroupDefinitionVersions = struct
 end
 
 module ListContainerGroupDefinitions = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3937,33 +3172,22 @@ module ListContainerGroupDefinitions = struct
 end
 
 module ListFleetDeployments = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4000,29 +3224,21 @@ module ListFleetDeployments = struct
 end
 
 module ListFleets = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4057,26 +3273,20 @@ module ListFleets = struct
 end
 
 module ListGameServerGroups = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4113,26 +3323,20 @@ module ListGameServerGroups = struct
 end
 
 module ListGameServers = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4168,26 +3372,20 @@ module ListGameServers = struct
 end
 
 module ListLocations = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4222,26 +3420,20 @@ module ListLocations = struct
 end
 
 module ListScripts = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4276,33 +3468,22 @@ module ListScripts = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4321,33 +3502,22 @@ module ListTagsForResource = struct
 end
 
 module PutScalingPolicy = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4366,35 +3536,23 @@ module PutScalingPolicy = struct
 end
 
 module RegisterCompute = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotReadyException _ -> "com.amazonaws.gamelift#NotReadyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotReadyException of not_ready_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotReadyException" ->
-          `NotReadyException (Json_deserializers.not_ready_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4412,32 +3570,22 @@ module RegisterCompute = struct
 end
 
 module RegisterGameServer = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4456,29 +3604,21 @@ module RegisterGameServer = struct
 end
 
 module RequestUploadCredentials = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4497,34 +3637,22 @@ module RequestUploadCredentials = struct
 end
 
 module ResolveAlias = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TerminalRoutingStrategyException _ ->
-        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TerminalRoutingStrategyException" ->
-          `TerminalRoutingStrategyException
-            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4542,29 +3670,21 @@ module ResolveAlias = struct
 end
 
 module ResumeGameServerGroup = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4583,38 +3703,23 @@ module ResumeGameServerGroup = struct
 end
 
 module SearchGameSessions = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TerminalRoutingStrategyException _ ->
-        "com.amazonaws.gamelift#TerminalRoutingStrategyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TerminalRoutingStrategyException" ->
-          `TerminalRoutingStrategyException
-            (Json_deserializers.terminal_routing_strategy_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4651,33 +3756,22 @@ module SearchGameSessions = struct
 end
 
 module StartFleetActions = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4696,33 +3790,22 @@ module StartFleetActions = struct
 end
 
 module StartGameSessionPlacement = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4741,30 +3824,21 @@ module StartGameSessionPlacement = struct
 end
 
 module StartMatchBackfill = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4783,30 +3857,21 @@ module StartMatchBackfill = struct
 end
 
 module StartMatchmaking = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4824,33 +3889,22 @@ module StartMatchmaking = struct
 end
 
 module StopFleetActions = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4869,29 +3923,21 @@ module StopFleetActions = struct
 end
 
 module StopGameSessionPlacement = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4910,30 +3956,21 @@ module StopGameSessionPlacement = struct
 end
 
 module StopMatchmaking = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4951,29 +3988,21 @@ module StopMatchmaking = struct
 end
 
 module SuspendGameServerGroup = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -4992,33 +4021,22 @@ module SuspendGameServerGroup = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5036,37 +4054,23 @@ module TagResource = struct
 end
 
 module TerminateGameSession = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidGameSessionStatusException _ ->
-        "com.amazonaws.gamelift#InvalidGameSessionStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `NotReadyException _ -> "com.amazonaws.gamelift#NotReadyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `NotReadyException of not_ready_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidGameSessionStatusException" ->
-          `InvalidGameSessionStatusException
-            (Json_deserializers.invalid_game_session_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "NotReadyException" ->
-          `NotReadyException (Json_deserializers.not_ready_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5085,33 +4089,22 @@ module TerminateGameSession = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `TaggingFailedException _ -> "com.amazonaws.gamelift#TaggingFailedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `TaggingFailedException of tagging_failed_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "TaggingFailedException" ->
-          `TaggingFailedException (Json_deserializers.tagging_failed_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5129,29 +4122,21 @@ module UntagResource = struct
 end
 
 module UpdateAlias = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5169,29 +4154,21 @@ module UpdateAlias = struct
 end
 
 module UpdateBuild = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5209,39 +4186,24 @@ module UpdateBuild = struct
 end
 
 module UpdateContainerFleet = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `NotReadyException _ -> "com.amazonaws.gamelift#NotReadyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `NotReadyException of not_ready_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "NotReadyException" ->
-          `NotReadyException (Json_deserializers.not_ready_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5260,36 +4222,23 @@ module UpdateContainerFleet = struct
 end
 
 module UpdateContainerGroupDefinition = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5308,39 +4257,24 @@ module UpdateContainerGroupDefinition = struct
 end
 
 module UpdateFleetAttributes = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidFleetStatusException" ->
-          `InvalidFleetStatusException
-            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5359,43 +4293,25 @@ module UpdateFleetAttributes = struct
 end
 
 module UpdateFleetCapacity = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidFleetStatusException" ->
-          `InvalidFleetStatusException
-            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5414,39 +4330,24 @@ module UpdateFleetCapacity = struct
 end
 
 module UpdateFleetPortSettings = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidFleetStatusException" ->
-          `InvalidFleetStatusException
-            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5465,29 +4366,21 @@ module UpdateFleetPortSettings = struct
 end
 
 module UpdateGameServer = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5506,29 +4399,21 @@ module UpdateGameServer = struct
 end
 
 module UpdateGameServerGroup = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5547,40 +4432,24 @@ module UpdateGameServerGroup = struct
 end
 
 module UpdateGameSession = struct
-  let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.gamelift#ConflictException"
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidGameSessionStatusException _ ->
-        "com.amazonaws.gamelift#InvalidGameSessionStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `NotReadyException _ -> "com.amazonaws.gamelift#NotReadyException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidGameSessionStatusException of invalid_game_session_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `NotReadyException of not_ready_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidGameSessionStatusException" ->
-          `InvalidGameSessionStatusException
-            (Json_deserializers.invalid_game_session_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "NotReadyException" ->
-          `NotReadyException (Json_deserializers.not_ready_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5599,29 +4468,21 @@ module UpdateGameSession = struct
 end
 
 module UpdateGameSessionQueue = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5640,30 +4501,21 @@ module UpdateGameSessionQueue = struct
 end
 
 module UpdateMatchmakingConfiguration = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5682,36 +4534,23 @@ module UpdateMatchmakingConfiguration = struct
 end
 
 module UpdateRuntimeConfiguration = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidFleetStatusException _ -> "com.amazonaws.gamelift#InvalidFleetStatusException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.gamelift#LimitExceededException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidFleetStatusException of invalid_fleet_status_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidFleetStatusException" ->
-          `InvalidFleetStatusException
-            (Json_deserializers.invalid_fleet_status_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5730,29 +4569,21 @@ module UpdateRuntimeConfiguration = struct
 end
 
 module UpdateScript = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `NotFoundException _ -> "com.amazonaws.gamelift#NotFoundException"
-    | `UnauthorizedException _ -> "com.amazonaws.gamelift#UnauthorizedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `NotFoundException of not_found_exception
+    | `UnauthorizedException of unauthorized_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "UnauthorizedException" ->
-          `UnauthorizedException (Json_deserializers.unauthorized_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -5770,27 +4601,20 @@ module UpdateScript = struct
 end
 
 module ValidateMatchmakingRuleSet = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.gamelift#InternalServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.gamelift#InvalidRequestException"
-    | `UnsupportedRegionException _ -> "com.amazonaws.gamelift#UnsupportedRegionException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `UnsupportedRegionException of unsupported_region_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "UnsupportedRegionException" ->
-          `UnsupportedRegionException
-            (Json_deserializers.unsupported_region_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

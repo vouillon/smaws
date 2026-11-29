@@ -1,12 +1,27 @@
 open Types
 open Service_metadata
 
-module AcceptDomainTransferFromAnotherAwsAccount = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DomainLimitExceeded of domain_limit_exceeded
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d
+    | `DnssecLimitExceeded of dnssec_limit_exceeded
+    | `DuplicateRequest of duplicate_request
+    | `TLDRulesViolation of tld_rules_violation
+    | `TLDInMaintenance of tld_in_maintenance ]
+
   let error_to_string = function
     | `DomainLimitExceeded _ -> "com.amazonaws.route53domains#DomainLimitExceeded"
     | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
     | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
     | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
+    | `DnssecLimitExceeded _ -> "com.amazonaws.route53domains#DnssecLimitExceeded"
+    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
+    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
+    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -18,10 +33,36 @@ module AcceptDomainTransferFromAnotherAwsAccount = struct
           `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
       | _, "UnsupportedTLD" ->
           `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
+      | _, "DnssecLimitExceeded" ->
+          `DnssecLimitExceeded (Json_deserializers.dnssec_limit_exceeded_of_yojson tree path)
+      | _, "DuplicateRequest" ->
+          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
+      | _, "TLDRulesViolation" ->
+          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
+      | _, "TLDInMaintenance" ->
+          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AcceptDomainTransferFromAnotherAwsAccount = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DomainLimitExceeded of domain_limit_exceeded
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -42,32 +83,23 @@ module AcceptDomainTransferFromAnotherAwsAccount = struct
 end
 
 module AssociateDelegationSignerToDomain = struct
-  let error_to_string = function
-    | `DnssecLimitExceeded _ -> "com.amazonaws.route53domains#DnssecLimitExceeded"
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DnssecLimitExceeded of dnssec_limit_exceeded
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DnssecLimitExceeded" ->
-          `DnssecLimitExceeded (Json_deserializers.dnssec_limit_exceeded_of_yojson tree path)
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -87,23 +119,20 @@ module AssociateDelegationSignerToDomain = struct
 end
 
 module CancelDomainTransferToAnotherAwsAccount = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -124,23 +153,20 @@ module CancelDomainTransferToAnotherAwsAccount = struct
 end
 
 module CheckDomainAvailability = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `TLDInMaintenance of tld_in_maintenance
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "TLDInMaintenance" ->
-          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -159,23 +185,20 @@ module CheckDomainAvailability = struct
 end
 
 module CheckDomainTransferability = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `TLDInMaintenance of tld_in_maintenance
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "TLDInMaintenance" ->
-          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -194,26 +217,21 @@ module CheckDomainTransferability = struct
 end
 
 module DeleteDomain = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -231,23 +249,20 @@ module DeleteDomain = struct
 end
 
 module DeleteTagsForDomain = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -266,20 +281,19 @@ module DeleteTagsForDomain = struct
 end
 
 module DisableDomainAutoRenew = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -298,29 +312,22 @@ module DisableDomainAutoRenew = struct
 end
 
 module DisableDomainTransferLock = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -339,29 +346,22 @@ module DisableDomainTransferLock = struct
 end
 
 module DisassociateDelegationSignerFromDomain = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -381,23 +381,20 @@ module DisassociateDelegationSignerFromDomain = struct
 end
 
 module EnableDomainAutoRenew = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -416,29 +413,22 @@ module EnableDomainAutoRenew = struct
 end
 
 module EnableDomainTransferLock = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -457,23 +447,20 @@ module EnableDomainTransferLock = struct
 end
 
 module GetContactReachabilityStatus = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -492,20 +479,19 @@ module GetContactReachabilityStatus = struct
 end
 
 module GetDomainDetail = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -524,23 +510,20 @@ module GetDomainDetail = struct
 end
 
 module GetDomainSuggestions = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `TLDInMaintenance of tld_in_maintenance
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "TLDInMaintenance" ->
-          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -559,17 +542,16 @@ module GetDomainSuggestions = struct
 end
 
 module GetOperationDetail = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -588,17 +570,16 @@ module GetOperationDetail = struct
 end
 
 module ListDomains = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -633,17 +614,16 @@ module ListDomains = struct
 end
 
 module ListOperations = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -679,20 +659,19 @@ module ListOperations = struct
 end
 
 module ListPrices = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -727,23 +706,20 @@ module ListPrices = struct
 end
 
 module ListTagsForDomain = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -762,26 +738,21 @@ module ListTagsForDomain = struct
 end
 
 module PushDomain = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDInMaintenance of tld_in_maintenance
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDInMaintenance" ->
-          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -800,32 +771,23 @@ module PushDomain = struct
 end
 
 module RegisterDomain = struct
-  let error_to_string = function
-    | `DomainLimitExceeded _ -> "com.amazonaws.route53domains#DomainLimitExceeded"
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DomainLimitExceeded of domain_limit_exceeded
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DomainLimitExceeded" ->
-          `DomainLimitExceeded (Json_deserializers.domain_limit_exceeded_of_yojson tree path)
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -843,23 +805,20 @@ module RegisterDomain = struct
 end
 
 module RejectDomainTransferFromAnotherAwsAccount = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -880,29 +839,22 @@ module RejectDomainTransferFromAnotherAwsAccount = struct
 end
 
 module RenewDomain = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -920,26 +872,21 @@ module RenewDomain = struct
 end
 
 module ResendContactReachabilityEmail = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDInMaintenance of tld_in_maintenance
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDInMaintenance" ->
-          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -958,20 +905,19 @@ module ResendContactReachabilityEmail = struct
 end
 
 module ResendOperationAuthorization = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `TLDInMaintenance of tld_in_maintenance ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "TLDInMaintenance" ->
-          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -990,23 +936,20 @@ module ResendOperationAuthorization = struct
 end
 
 module RetrieveDomainAuthCode = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `TLDInMaintenance _ -> "com.amazonaws.route53domains#TLDInMaintenance"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `TLDInMaintenance of tld_in_maintenance
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "TLDInMaintenance" ->
-          `TLDInMaintenance (Json_deserializers.tld_in_maintenance_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1025,32 +968,23 @@ module RetrieveDomainAuthCode = struct
 end
 
 module TransferDomain = struct
-  let error_to_string = function
-    | `DomainLimitExceeded _ -> "com.amazonaws.route53domains#DomainLimitExceeded"
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DomainLimitExceeded of domain_limit_exceeded
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DomainLimitExceeded" ->
-          `DomainLimitExceeded (Json_deserializers.domain_limit_exceeded_of_yojson tree path)
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1068,26 +1002,21 @@ module TransferDomain = struct
 end
 
 module TransferDomainToAnotherAwsAccount = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1107,29 +1036,22 @@ module TransferDomainToAnotherAwsAccount = struct
 end
 
 module UpdateDomainContact = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1148,29 +1070,22 @@ module UpdateDomainContact = struct
 end
 
 module UpdateDomainContactPrivacy = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1189,29 +1104,22 @@ module UpdateDomainContactPrivacy = struct
 end
 
 module UpdateDomainNameservers = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.route53domains#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `TLDRulesViolation _ -> "com.amazonaws.route53domains#TLDRulesViolation"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `TLDRulesViolation of tld_rules_violation
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "TLDRulesViolation" ->
-          `TLDRulesViolation (Json_deserializers.tld_rules_violation_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1230,23 +1138,20 @@ module UpdateDomainNameservers = struct
 end
 
 module UpdateTagsForDomain = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | `OperationLimitExceeded _ -> "com.amazonaws.route53domains#OperationLimitExceeded"
-    | `UnsupportedTLD _ -> "com.amazonaws.route53domains#UnsupportedTLD"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationLimitExceeded of operation_limit_exceeded
+    | `UnsupportedTLD of unsupported_tl_d ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationLimitExceeded" ->
-          `OperationLimitExceeded (Json_deserializers.operation_limit_exceeded_of_yojson tree path)
-      | _, "UnsupportedTLD" ->
-          `UnsupportedTLD (Json_deserializers.unsupported_tl_d_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1265,17 +1170,16 @@ module UpdateTagsForDomain = struct
 end
 
 module ViewBilling = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.route53domains#InvalidInput"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

@@ -1,128 +1,110 @@
 open Types
 
-module AcceptPortfolioShare : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `DuplicateResourceException of duplicate_resource_exception
+    | `InvalidStateException of invalid_state_exception
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception
+    | `OperationNotSupportedException of operation_not_supported_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AcceptPortfolioShare : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParametersException of invalid_parameters_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( accept_portfolio_share_input,
-      accept_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (accept_portfolio_share_input, accept_portfolio_share_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     accept_portfolio_share_input ->
-    ( accept_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (accept_portfolio_share_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     accept_portfolio_share_input ->
     ( accept_portfolio_share_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Accepts an offer to share the specified portfolio."]
 
 module AssociateBudgetWithResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_budget_with_resource_input,
       associate_budget_with_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_budget_with_resource_input ->
-    ( associate_budget_with_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (associate_budget_with_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_budget_with_resource_input ->
     ( associate_budget_with_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Associates the specified budget with the specified resource."]
 
 module AssociatePrincipalWithPortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_principal_with_portfolio_input,
       associate_principal_with_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_principal_with_portfolio_input ->
-    ( associate_principal_with_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (associate_principal_with_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_principal_with_portfolio_input ->
     ( associate_principal_with_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -147,42 +129,32 @@ end
    already exist in the recipient account before it can be associated."]
 
 module AssociateProductWithPortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_product_with_portfolio_input,
       associate_product_with_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_product_with_portfolio_input ->
-    ( associate_product_with_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (associate_product_with_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_product_with_portfolio_input ->
     ( associate_product_with_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -190,204 +162,151 @@ end
   \ A delegated admin is authorized to invoke this command."]
 
 module AssociateServiceActionWithProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_service_action_with_provisioning_artifact_input,
       associate_service_action_with_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_service_action_with_provisioning_artifact_input ->
-    ( associate_service_action_with_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (associate_service_action_with_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_service_action_with_provisioning_artifact_input ->
     ( associate_service_action_with_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Associates a self-service action with a provisioning artifact."]
 
 module AssociateTagOptionWithResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_tag_option_with_resource_input,
       associate_tag_option_with_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_tag_option_with_resource_input ->
-    ( associate_tag_option_with_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (associate_tag_option_with_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_tag_option_with_resource_input ->
     ( associate_tag_option_with_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Associate the specified TagOption with the specified portfolio or product."]
 
 module BatchAssociateServiceActionWithProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_associate_service_action_with_provisioning_artifact_input,
       batch_associate_service_action_with_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_service_action_with_provisioning_artifact_input ->
-    ( batch_associate_service_action_with_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (batch_associate_service_action_with_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_associate_service_action_with_provisioning_artifact_input ->
     ( batch_associate_service_action_with_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Associates multiple self-service actions with provisioning artifacts."]
 
 module BatchDisassociateServiceActionFromProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_disassociate_service_action_from_provisioning_artifact_input,
       batch_disassociate_service_action_from_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_disassociate_service_action_from_provisioning_artifact_input ->
-    ( batch_disassociate_service_action_from_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (batch_disassociate_service_action_from_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_disassociate_service_action_from_provisioning_artifact_input ->
     ( batch_disassociate_service_action_from_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Disassociates a batch of self-service actions from the specified provisioning artifact."]
 
 module CopyProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( copy_product_input,
-      copy_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (copy_product_input, copy_product_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     copy_product_input ->
-    ( copy_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (copy_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     copy_product_input ->
-    ( copy_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (copy_product_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Copies the specified source product to the specified target product or a new product.\n\n\
@@ -398,136 +317,86 @@ end
    {!module-DescribeCopyProductStatus}."]
 
 module CreateConstraint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_constraint_input,
-      create_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (create_constraint_input, create_constraint_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_constraint_input ->
-    ( create_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_constraint_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_constraint_input ->
     ( create_constraint_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a constraint.\n\n A delegated admin is authorized to invoke this command."]
 
 module CreatePortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_portfolio_input,
-      create_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_portfolio_input, create_portfolio_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_portfolio_input ->
-    ( create_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (create_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_portfolio_input ->
-    ( create_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_portfolio_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates a portfolio.\n\n A delegated admin is authorized to invoke this command."]
 
 module CreatePortfolioShare : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
     | `LimitExceededException of limit_exceeded_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_portfolio_share_input,
-      create_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (create_portfolio_share_input, create_portfolio_share_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_portfolio_share_input ->
-    ( create_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_portfolio_share_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_portfolio_share_input ->
     ( create_portfolio_share_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -553,43 +422,27 @@ end
    before it can be associated."]
 
 module CreateProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_product_input,
-      create_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_product_input, create_product_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_product_input ->
-    ( create_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (create_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_product_input ->
-    ( create_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_product_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a product.\n\n\
@@ -599,42 +452,32 @@ end
    template source in the information data section."]
 
 module CreateProvisionedProductPlan : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_provisioned_product_plan_input,
       create_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_provisioned_product_plan_input ->
-    ( create_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_provisioned_product_plan_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_provisioned_product_plan_input ->
     ( create_provisioned_product_plan_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -647,42 +490,32 @@ end
    To create or modify the provisioned product, use {!module-ExecuteProvisionedProductPlan}."]
 
 module CreateProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_provisioning_artifact_input,
       create_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_provisioning_artifact_input ->
-    ( create_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (create_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_provisioning_artifact_input ->
     ( create_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -693,163 +526,112 @@ end
    template source in the information data section."]
 
 module CreateServiceAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `LimitExceededException of limit_exceeded_exception ] ->
-    string
+    | `LimitExceededException of limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_service_action_input,
-      create_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_service_action_input, create_service_action_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_service_action_input ->
-    ( create_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception ] )
-    result
+    (create_service_action_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_service_action_input ->
     ( create_service_action_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a self-service action."]
 
 module CreateTagOption : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_tag_option_input,
-      create_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_tag_option_input, create_tag_option_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_tag_option_input ->
-    ( create_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (create_tag_option_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_tag_option_input ->
     ( create_tag_option_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a TagOption."]
 
 module DeleteConstraint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_constraint_input,
-      delete_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_constraint_input, delete_constraint_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_constraint_input ->
-    ( delete_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_constraint_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_constraint_input ->
     ( delete_constraint_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes the specified constraint.\n\n A delegated admin is authorized to invoke this command."]
 
 module DeletePortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_portfolio_input,
-      delete_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_portfolio_input, delete_portfolio_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_portfolio_input ->
-    ( delete_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (delete_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_portfolio_input ->
-    ( delete_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_portfolio_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified portfolio.\n\n\
@@ -858,46 +640,30 @@ end
   \ A delegated admin is authorized to invoke this command."]
 
 module DeletePortfolioShare : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_portfolio_share_input,
-      delete_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_portfolio_share_input, delete_portfolio_share_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_portfolio_share_input ->
-    ( delete_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_portfolio_share_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_portfolio_share_input ->
     ( delete_portfolio_share_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -908,47 +674,28 @@ end
    are removed."]
 
 module DeleteProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_product_input,
-      delete_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_product_input, delete_product_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_product_input ->
-    ( delete_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (delete_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_product_input ->
-    ( delete_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_product_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified product.\n\n\
@@ -956,79 +703,62 @@ end
   \ A delegated admin is authorized to invoke this command."]
 
 module DeleteProvisionedProductPlan : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_provisioned_product_plan_input,
       delete_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_provisioned_product_plan_input ->
-    ( delete_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_provisioned_product_plan_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_provisioned_product_plan_input ->
     ( delete_provisioned_product_plan_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified plan."]
 
 module DeleteProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_provisioning_artifact_input,
       delete_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_provisioning_artifact_input ->
-    ( delete_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_provisioning_artifact_input ->
     ( delete_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1039,83 +769,57 @@ end
    least one provisioning artifact."]
 
 module DeleteServiceAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_service_action_input,
-      delete_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_service_action_input, delete_service_action_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_service_action_input ->
-    ( delete_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (delete_service_action_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_service_action_input ->
     ( delete_service_action_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a self-service action."]
 
 module DeleteTagOption : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceInUseException of resource_in_use_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_tag_option_input,
-      delete_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_tag_option_input, delete_tag_option_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_tag_option_input ->
-    ( delete_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (delete_tag_option_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_tag_option_input ->
     ( delete_tag_option_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1123,100 +827,82 @@ end
   \ You cannot delete a TagOption if it is associated with a product or portfolio."]
 
 module DescribeConstraint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_constraint_input,
-      describe_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_constraint_input, describe_constraint_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_constraint_input ->
-    ( describe_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_constraint_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_constraint_input ->
     ( describe_constraint_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about the specified constraint."]
 
 module DescribeCopyProductStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_copy_product_status_input,
       describe_copy_product_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_copy_product_status_input ->
-    ( describe_copy_product_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_copy_product_status_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_copy_product_status_input ->
     ( describe_copy_product_status_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets the status of the specified copy product operation."]
 
 module DescribePortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_portfolio_input,
-      describe_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_portfolio_input, describe_portfolio_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_portfolio_input ->
-    ( describe_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_portfolio_input ->
     ( describe_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1224,42 +910,32 @@ end
   \ A delegated admin is authorized to invoke this command."]
 
 module DescribePortfolioShareStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_portfolio_share_status_input,
       describe_portfolio_share_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_portfolio_share_status_input ->
-    ( describe_portfolio_share_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_portfolio_share_status_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_portfolio_share_status_input ->
     ( describe_portfolio_share_status_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1267,46 +943,37 @@ end
    management account in the organization or by a delegated admin."]
 
 module DescribePortfolioShares : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_portfolio_shares_input,
       describe_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_portfolio_shares_input ->
-    ( describe_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_portfolio_shares_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_portfolio_shares_input ->
     ( describe_portfolio_shares_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_portfolio_shares_input,
       describe_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1314,12 +981,7 @@ module DescribePortfolioShares : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_portfolio_shares_input ->
-    ( describe_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (describe_portfolio_shares_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1334,39 +996,27 @@ end
    {!Types.type-describe_portfolio_shares_input.type_} parameters are both required."]
 
 module DescribeProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_product_input,
-      describe_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_product_input, describe_product_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_product_input ->
-    ( describe_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_product_input ->
-    ( describe_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_product_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Gets information about the specified product.\n\n\
@@ -1374,187 +1024,149 @@ end
    {!module-DescribeProductAsAdmin} should be used instead."]
 
 module DescribeProductAsAdmin : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_product_as_admin_input,
       describe_product_as_admin_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_product_as_admin_input ->
-    ( describe_product_as_admin_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_product_as_admin_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_product_as_admin_input ->
     ( describe_product_as_admin_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Gets information about the specified product. This operation is run with administrator access."]
 
 module DescribeProductView : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_product_view_input,
-      describe_product_view_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_product_view_input, describe_product_view_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_product_view_input ->
-    ( describe_product_view_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_product_view_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_product_view_input ->
     ( describe_product_view_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about the specified product."]
 
 module DescribeProvisionedProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_provisioned_product_input,
       describe_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioned_product_input ->
-    ( describe_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_provisioned_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioned_product_input ->
     ( describe_provisioned_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about the specified provisioned product."]
 
 module DescribeProvisionedProductPlan : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_provisioned_product_plan_input,
       describe_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioned_product_plan_input ->
-    ( describe_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_provisioned_product_plan_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioned_product_plan_input ->
     ( describe_provisioned_product_plan_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about the resource changes for the specified plan."]
 
 module DescribeProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_provisioning_artifact_input,
       describe_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioning_artifact_input ->
-    ( describe_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioning_artifact_input ->
     ( describe_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1562,38 +1174,31 @@ end
    specified product."]
 
 module DescribeProvisioningParameters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_provisioning_parameters_input,
       describe_provisioning_parameters_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioning_parameters_input ->
-    ( describe_provisioning_parameters_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_provisioning_parameters_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_provisioning_parameters_input ->
     ( describe_provisioning_parameters_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1607,35 +1212,25 @@ end
    [sc-tagoption-conflict-portfolioId-productId]."]
 
 module DescribeRecord : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_record_input,
-      describe_record_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_record_input, describe_record_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_record_input ->
-    ( describe_record_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_record_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_record_input ->
-    ( describe_record_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_record_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Gets information about the specified request operation.\n\n\
@@ -1648,71 +1243,60 @@ end
    was the owner."]
 
 module DescribeServiceAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_service_action_input,
       describe_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_service_action_input ->
-    ( describe_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_service_action_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_service_action_input ->
     ( describe_service_action_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes a self-service action."]
 
 module DescribeServiceActionExecutionParameters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_service_action_execution_parameters_input,
       describe_service_action_execution_parameters_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_service_action_execution_parameters_input ->
-    ( describe_service_action_execution_parameters_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (describe_service_action_execution_parameters_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_service_action_execution_parameters_input ->
     ( describe_service_action_execution_parameters_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1720,79 +1304,59 @@ end
    product and returns a map of the results to the user."]
 
 module DescribeTagOption : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_tag_option_input,
-      describe_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_tag_option_input, describe_tag_option_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_tag_option_input ->
-    ( describe_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (describe_tag_option_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_tag_option_input ->
     ( describe_tag_option_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets information about the specified TagOption."]
 
 module DisableAWSOrganizationsAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidStateException of invalid_state_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disable_aws_organizations_access_input,
       disable_aws_organizations_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_aws_organizations_access_input ->
-    ( disable_aws_organizations_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (disable_aws_organizations_access_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_aws_organizations_access_input ->
     ( disable_aws_organizations_access_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1810,71 +1374,60 @@ end
    previously shared portfolio."]
 
 module DisassociateBudgetFromResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_budget_from_resource_input,
       disassociate_budget_from_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_budget_from_resource_input ->
-    ( disassociate_budget_from_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (disassociate_budget_from_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_budget_from_resource_input ->
     ( disassociate_budget_from_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Disassociates the specified budget from the specified resource."]
 
 module DisassociatePrincipalFromPortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_principal_from_portfolio_input,
       disassociate_principal_from_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_principal_from_portfolio_input ->
-    ( disassociate_principal_from_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (disassociate_principal_from_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_principal_from_portfolio_input ->
     ( disassociate_principal_from_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1900,42 +1453,32 @@ end
    principals that match the principal whose access you are removing."]
 
 module DisassociateProductFromPortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_product_from_portfolio_input,
       disassociate_product_from_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_product_from_portfolio_input ->
-    ( disassociate_product_from_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (disassociate_product_from_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_product_from_portfolio_input ->
     ( disassociate_product_from_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceInUseException of resource_in_use_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1943,38 +1486,31 @@ end
   \ A delegated admin is authorized to invoke this command."]
 
 module DisassociateServiceActionFromProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_service_action_from_provisioning_artifact_input,
       disassociate_service_action_from_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_service_action_from_provisioning_artifact_input ->
-    ( disassociate_service_action_from_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (disassociate_service_action_from_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_service_action_from_provisioning_artifact_input ->
     ( disassociate_service_action_from_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1982,79 +1518,62 @@ end
    artifact."]
 
 module DisassociateTagOptionFromResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_tag_option_from_resource_input,
       disassociate_tag_option_from_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_tag_option_from_resource_input ->
-    ( disassociate_tag_option_from_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (disassociate_tag_option_from_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_tag_option_from_resource_input ->
     ( disassociate_tag_option_from_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Disassociates the specified TagOption from the specified resource."]
 
 module EnableAWSOrganizationsAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidStateException of invalid_state_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( enable_aws_organizations_access_input,
       enable_aws_organizations_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_aws_organizations_access_input ->
-    ( enable_aws_organizations_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (enable_aws_organizations_access_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_aws_organizations_access_input ->
     ( enable_aws_organizations_access_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2074,121 +1593,94 @@ end
    no longer authorized to do so. Amazon Web Services is working to resolve this issue."]
 
 module ExecuteProvisionedProductPlan : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( execute_provisioned_product_plan_input,
       execute_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_provisioned_product_plan_input ->
-    ( execute_provisioned_product_plan_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (execute_provisioned_product_plan_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     execute_provisioned_product_plan_input ->
     ( execute_provisioned_product_plan_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Provisions or modifies a product based on the resource changes for the specified plan."]
 
 module ExecuteProvisionedProductServiceAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( execute_provisioned_product_service_action_input,
       execute_provisioned_product_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_provisioned_product_service_action_input ->
-    ( execute_provisioned_product_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (execute_provisioned_product_service_action_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     execute_provisioned_product_service_action_input ->
     ( execute_provisioned_product_service_action_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Executes a self-service action against a provisioned product."]
 
 module GetAWSOrganizationsAccessStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_aws_organizations_access_status_input,
       get_aws_organizations_access_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_aws_organizations_access_status_input ->
-    ( get_aws_organizations_access_status_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_aws_organizations_access_status_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_aws_organizations_access_status_input ->
     ( get_aws_organizations_access_status_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2196,46 +1688,37 @@ end
    the management account in the organization or by a delegated admin."]
 
 module GetProvisionedProductOutputs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_provisioned_product_outputs_input,
       get_provisioned_product_outputs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_provisioned_product_outputs_input ->
-    ( get_provisioned_product_outputs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (get_provisioned_product_outputs_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_provisioned_product_outputs_input ->
     ( get_provisioned_product_outputs_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_provisioned_product_outputs_input,
       get_provisioned_product_outputs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2243,12 +1726,7 @@ module GetProvisionedProductOutputs : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_provisioned_product_outputs_input ->
-    ( get_provisioned_product_outputs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (get_provisioned_product_outputs_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2259,46 +1737,33 @@ end
    of one or more output keys, and responds with the key/value pairs of those outputs."]
 
 module ImportAsProvisionedProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( import_as_provisioned_product_input,
       import_as_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_as_provisioned_product_input ->
-    ( import_as_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (import_as_provisioned_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     import_as_provisioned_product_input ->
     ( import_as_provisioned_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2322,46 +1787,37 @@ end
    have the [IMPORT_COMPLETE] status before you import another."]
 
 module ListAcceptedPortfolioShares : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `OperationNotSupportedException of operation_not_supported_exception ] ->
-    string
+    | `OperationNotSupportedException of operation_not_supported_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_accepted_portfolio_shares_input,
       list_accepted_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_accepted_portfolio_shares_input ->
-    ( list_accepted_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ] )
-    result
+    (list_accepted_portfolio_shares_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_accepted_portfolio_shares_input ->
     ( list_accepted_portfolio_shares_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_accepted_portfolio_shares_input,
       list_accepted_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2369,12 +1825,7 @@ module ListAcceptedPortfolioShares : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_accepted_portfolio_shares_input ->
-    ( list_accepted_portfolio_shares_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ] )
-    result
-    Seq.t
+    (list_accepted_portfolio_shares_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2386,46 +1837,37 @@ end
    portfolios for which organizational shares were accepted by this account."]
 
 module ListBudgetsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_budgets_for_resource_input,
       list_budgets_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_budgets_for_resource_input ->
-    ( list_budgets_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_budgets_for_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_budgets_for_resource_input ->
     ( list_budgets_for_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_budgets_for_resource_input,
       list_budgets_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2433,12 +1875,7 @@ module ListBudgetsForResource : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_budgets_for_resource_input ->
-    ( list_budgets_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_budgets_for_resource_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2446,46 +1883,37 @@ end
 [@@ocaml.doc "Lists all the budgets associated to the specified resource."]
 
 module ListConstraintsForPortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_constraints_for_portfolio_input,
       list_constraints_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_constraints_for_portfolio_input ->
-    ( list_constraints_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_constraints_for_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_constraints_for_portfolio_input ->
     ( list_constraints_for_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_constraints_for_portfolio_input,
       list_constraints_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2493,12 +1921,7 @@ module ListConstraintsForPortfolio : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_constraints_for_portfolio_input ->
-    ( list_constraints_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_constraints_for_portfolio_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2506,59 +1929,39 @@ end
 [@@ocaml.doc "Lists the constraints for the specified portfolio and product."]
 
 module ListLaunchPaths : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_launch_paths_input,
-      list_launch_paths_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_launch_paths_input, list_launch_paths_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_launch_paths_input ->
-    ( list_launch_paths_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_launch_paths_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_launch_paths_input ->
     ( list_launch_paths_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_launch_paths_input,
-      list_launch_paths_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_launch_paths_input, list_launch_paths_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_launch_paths_input ->
-    ( list_launch_paths_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_launch_paths_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2574,51 +1977,38 @@ end
    }Granting users access} in the {i Service Catalog User Guide}."]
 
 module ListOrganizationPortfolioAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_organization_portfolio_access_input,
       list_organization_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_organization_portfolio_access_input ->
-    ( list_organization_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_organization_portfolio_access_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_organization_portfolio_access_input ->
     ( list_organization_portfolio_access_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_organization_portfolio_access_input,
       list_organization_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2626,13 +2016,7 @@ module ListOrganizationPortfolioAccess : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_organization_portfolio_access_input ->
-    ( list_organization_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_organization_portfolio_access_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2643,59 +2027,39 @@ end
   \ If a delegated admin is de-registered, they can no longer perform this operation."]
 
 module ListPortfolioAccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_portfolio_access_input,
-      list_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (list_portfolio_access_input, list_portfolio_access_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_portfolio_access_input ->
-    ( list_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_portfolio_access_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_portfolio_access_input ->
     ( list_portfolio_access_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_portfolio_access_input,
-      list_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_portfolio_access_input, list_portfolio_access_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_portfolio_access_input ->
-    ( list_portfolio_access_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_portfolio_access_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2706,53 +2070,34 @@ end
    a delegated admin is de-registered, they can no longer perform this operation."]
 
 module ListPortfolios : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_portfolios_input,
-      list_portfolios_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_portfolios_input, list_portfolios_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_portfolios_input ->
-    ( list_portfolios_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (list_portfolios_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_portfolios_input ->
-    ( list_portfolios_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_portfolios_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_portfolios_input,
-      list_portfolios_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_portfolios_input, list_portfolios_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_portfolios_input ->
-    ( list_portfolios_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
-    Seq.t
+    (list_portfolios_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2760,46 +2105,37 @@ end
 [@@ocaml.doc "Lists all portfolios in the catalog."]
 
 module ListPortfoliosForProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_portfolios_for_product_input,
       list_portfolios_for_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_portfolios_for_product_input ->
-    ( list_portfolios_for_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_portfolios_for_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_portfolios_for_product_input ->
     ( list_portfolios_for_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_portfolios_for_product_input,
       list_portfolios_for_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2807,12 +2143,7 @@ module ListPortfoliosForProduct : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_portfolios_for_product_input ->
-    ( list_portfolios_for_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_portfolios_for_product_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2820,46 +2151,37 @@ end
 [@@ocaml.doc "Lists all portfolios that the specified product is associated with."]
 
 module ListPrincipalsForPortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_principals_for_portfolio_input,
       list_principals_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_principals_for_portfolio_input ->
-    ( list_principals_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_principals_for_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_principals_for_portfolio_input ->
     ( list_principals_for_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_principals_for_portfolio_input,
       list_principals_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2867,12 +2189,7 @@ module ListPrincipalsForPortfolio : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_principals_for_portfolio_input ->
-    ( list_principals_for_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_principals_for_portfolio_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2882,121 +2199,98 @@ end
    associated with the specified portfolio."]
 
 module ListProvisionedProductPlans : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_provisioned_product_plans_input,
       list_provisioned_product_plans_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_provisioned_product_plans_input ->
-    ( list_provisioned_product_plans_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_provisioned_product_plans_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_provisioned_product_plans_input ->
     ( list_provisioned_product_plans_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Lists the plans for the specified provisioned product or all plans to which the user has access."]
 
 module ListProvisioningArtifacts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_provisioning_artifacts_input,
       list_provisioning_artifacts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_provisioning_artifacts_input ->
-    ( list_provisioning_artifacts_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_provisioning_artifacts_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_provisioning_artifacts_input ->
     ( list_provisioning_artifacts_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists all provisioning artifacts (also known as versions) for the specified product."]
 
 module ListProvisioningArtifactsForServiceAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_provisioning_artifacts_for_service_action_input,
       list_provisioning_artifacts_for_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_provisioning_artifacts_for_service_action_input ->
-    ( list_provisioning_artifacts_for_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_provisioning_artifacts_for_service_action_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_provisioning_artifacts_for_service_action_input ->
     ( list_provisioning_artifacts_for_service_action_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_provisioning_artifacts_for_service_action_input,
       list_provisioning_artifacts_for_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3004,12 +2298,7 @@ module ListProvisioningArtifactsForServiceAction : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_provisioning_artifacts_for_service_action_input ->
-    ( list_provisioning_artifacts_for_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_provisioning_artifacts_for_service_action_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3018,84 +2307,64 @@ end
   "Lists all provisioning artifacts (also known as versions) for the specified self-service action."]
 
 module ListRecordHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_record_history_input,
-      list_record_history_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    Smaws_Lib.Operation.t
+    (list_record_history_input, list_record_history_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_record_history_input ->
-    ( list_record_history_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (list_record_history_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_record_history_input ->
     ( list_record_history_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists the specified requests or all performed requests."]
 
 module ListResourcesForTagOption : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_resources_for_tag_option_input,
       list_resources_for_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_resources_for_tag_option_input ->
-    ( list_resources_for_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (list_resources_for_tag_option_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_resources_for_tag_option_input ->
     ( list_resources_for_tag_option_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_resources_for_tag_option_input,
       list_resources_for_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3103,13 +2372,7 @@ module ListResourcesForTagOption : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_resources_for_tag_option_input ->
-    ( list_resources_for_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
-    Seq.t
+    (list_resources_for_tag_option_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3117,53 +2380,38 @@ end
 [@@ocaml.doc "Lists the resources associated with the specified TagOption."]
 
 module ListServiceActions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_service_actions_input,
-      list_service_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    Smaws_Lib.Operation.t
+    (list_service_actions_input, list_service_actions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_service_actions_input ->
-    ( list_service_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (list_service_actions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_service_actions_input ->
     ( list_service_actions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_service_actions_input,
-      list_service_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_service_actions_input, list_service_actions_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_service_actions_input ->
-    ( list_service_actions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
-    Seq.t
+    (list_service_actions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3171,46 +2419,37 @@ end
 [@@ocaml.doc "Lists all self-service actions."]
 
 module ListServiceActionsForProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_service_actions_for_provisioning_artifact_input,
       list_service_actions_for_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_service_actions_for_provisioning_artifact_input ->
-    ( list_service_actions_for_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_service_actions_for_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_service_actions_for_provisioning_artifact_input ->
     ( list_service_actions_for_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_service_actions_for_provisioning_artifact_input,
       list_service_actions_for_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3218,12 +2457,7 @@ module ListServiceActionsForProvisioningArtifact : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_service_actions_for_provisioning_artifact_input ->
-    ( list_service_actions_for_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (list_service_actions_for_provisioning_artifact_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3233,38 +2467,31 @@ end
    Provisioning Artifact ID."]
 
 module ListStackInstancesForProvisionedProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_stack_instances_for_provisioned_product_input,
       list_stack_instances_for_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_stack_instances_for_provisioned_product_input ->
-    ( list_stack_instances_for_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (list_stack_instances_for_provisioned_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_stack_instances_for_provisioned_product_input ->
     ( list_stack_instances_for_provisioned_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3273,59 +2500,37 @@ end
    with a specific Amazon Web Services account name or Region."]
 
 module ListTagOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_tag_options_input,
-      list_tag_options_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (list_tag_options_input, list_tag_options_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tag_options_input ->
-    ( list_tag_options_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (list_tag_options_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tag_options_input ->
-    ( list_tag_options_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_tag_options_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_tag_options_input,
-      list_tag_options_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_tag_options_input, list_tag_options_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_tag_options_input ->
-    ( list_tag_options_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
-    Seq.t
+    (list_tag_options_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3333,153 +2538,119 @@ end
 [@@ocaml.doc "Lists the specified TagOptions or all TagOptions."]
 
 module NotifyProvisionProductEngineWorkflowResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( notify_provision_product_engine_workflow_result_input,
       notify_provision_product_engine_workflow_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     notify_provision_product_engine_workflow_result_input ->
-    ( notify_provision_product_engine_workflow_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (notify_provision_product_engine_workflow_result_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     notify_provision_product_engine_workflow_result_input ->
     ( notify_provision_product_engine_workflow_result_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Notifies the result of the provisioning engine execution."]
 
 module NotifyTerminateProvisionedProductEngineWorkflowResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( notify_terminate_provisioned_product_engine_workflow_result_input,
       notify_terminate_provisioned_product_engine_workflow_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     notify_terminate_provisioned_product_engine_workflow_result_input ->
-    ( notify_terminate_provisioned_product_engine_workflow_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (notify_terminate_provisioned_product_engine_workflow_result_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     notify_terminate_provisioned_product_engine_workflow_result_input ->
     ( notify_terminate_provisioned_product_engine_workflow_result_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Notifies the result of the terminate engine execution."]
 
 module NotifyUpdateProvisionedProductEngineWorkflowResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( notify_update_provisioned_product_engine_workflow_result_input,
       notify_update_provisioned_product_engine_workflow_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     notify_update_provisioned_product_engine_workflow_result_input ->
-    ( notify_update_provisioned_product_engine_workflow_result_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (notify_update_provisioned_product_engine_workflow_result_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     notify_update_provisioned_product_engine_workflow_result_input ->
     ( notify_update_provisioned_product_engine_workflow_result_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Notifies the result of the update engine execution."]
 
 module ProvisionProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( provision_product_input,
-      provision_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (provision_product_input, provision_product_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     provision_product_input ->
-    ( provision_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (provision_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     provision_product_input ->
     ( provision_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3497,67 +2668,56 @@ end
    }Granting users access} in the {i Service Catalog User Guide}."]
 
 module RejectPortfolioShare : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( reject_portfolio_share_input,
-      reject_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (reject_portfolio_share_input, reject_portfolio_share_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reject_portfolio_share_input ->
-    ( reject_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (reject_portfolio_share_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reject_portfolio_share_input ->
     ( reject_portfolio_share_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Rejects an offer to share the specified portfolio."]
 
 module ScanProvisionedProducts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( scan_provisioned_products_input,
       scan_provisioned_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     scan_provisioned_products_input ->
-    ( scan_provisioned_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (scan_provisioned_products_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     scan_provisioned_products_input ->
     ( scan_provisioned_products_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3565,53 +2725,34 @@ end
   \ To use additional filtering, see {!module-SearchProvisionedProducts}."]
 
 module SearchProducts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( search_products_input,
-      search_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (search_products_input, search_products_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_products_input ->
-    ( search_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (search_products_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     search_products_input ->
-    ( search_products_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (search_products_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( search_products_input,
-      search_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (search_products_input, search_products_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     search_products_input ->
-    ( search_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
-    Seq.t
+    (search_products_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3619,46 +2760,37 @@ end
 [@@ocaml.doc "Gets information about the products to which the caller has access."]
 
 module SearchProductsAsAdmin : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( search_products_as_admin_input,
       search_products_as_admin_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_products_as_admin_input ->
-    ( search_products_as_admin_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (search_products_as_admin_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     search_products_as_admin_input ->
     ( search_products_as_admin_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( search_products_as_admin_input,
       search_products_as_admin_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3666,12 +2798,7 @@ module SearchProductsAsAdmin : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     search_products_as_admin_input ->
-    ( search_products_as_admin_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-    Seq.t
+    (search_products_as_admin_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3679,41 +2806,36 @@ end
 [@@ocaml.doc "Gets information about the products for the specified portfolio or all products."]
 
 module SearchProvisionedProducts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `InvalidParametersException of invalid_parameters_exception ] ->
-    string
+    | `InvalidParametersException of invalid_parameters_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( search_provisioned_products_input,
       search_provisioned_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_provisioned_products_input ->
-    ( search_provisioned_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
+    (search_provisioned_products_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     search_provisioned_products_input ->
     ( search_provisioned_products_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( search_provisioned_products_input,
       search_provisioned_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -3721,11 +2843,7 @@ module SearchProvisionedProducts : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     search_provisioned_products_input ->
-    ( search_provisioned_products_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception ] )
-    result
-    Seq.t
+    (search_provisioned_products_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -3733,34 +2851,30 @@ end
 [@@ocaml.doc "Gets information about the provisioned products that meet the specified criteria."]
 
 module TerminateProvisionedProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( terminate_provisioned_product_input,
       terminate_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     terminate_provisioned_product_input ->
-    ( terminate_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (terminate_provisioned_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     terminate_provisioned_product_input ->
     ( terminate_provisioned_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3769,129 +2883,85 @@ end
   \ You can check the status of this request using {!module-DescribeRecord}."]
 
 module UpdateConstraint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_constraint_input,
-      update_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_constraint_input, update_constraint_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_constraint_input ->
-    ( update_constraint_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_constraint_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_constraint_input ->
     ( update_constraint_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the specified constraint."]
 
 module UpdatePortfolio : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_portfolio_input,
-      update_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (update_portfolio_input, update_portfolio_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_portfolio_input ->
-    ( update_portfolio_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (update_portfolio_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_portfolio_input ->
-    ( update_portfolio_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `LimitExceededException of limit_exceeded_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_portfolio_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the specified portfolio.\n\n You cannot update a product that was shared with you."]
 
 module UpdatePortfolioShare : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_portfolio_share_input,
-      update_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_portfolio_share_input, update_portfolio_share_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_portfolio_share_input ->
-    ( update_portfolio_share_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_portfolio_share_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_portfolio_share_input ->
     ( update_portfolio_share_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3917,79 +2987,56 @@ end
    before it can be associated."]
 
 module UpdateProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_product_input,
-      update_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_product_input, update_product_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_product_input ->
-    ( update_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (update_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_product_input ->
-    ( update_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_product_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Updates the specified product."]
 
 module UpdateProvisionedProduct : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_provisioned_product_input,
       update_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_provisioned_product_input ->
-    ( update_provisioned_product_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_provisioned_product_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_provisioned_product_input ->
     ( update_provisioned_product_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4000,79 +3047,62 @@ end
   \ You can check the status of this request using {!module-DescribeRecord}."]
 
 module UpdateProvisionedProductProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
     | `InvalidStateException of invalid_state_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_provisioned_product_properties_input,
       update_provisioned_product_properties_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_provisioned_product_properties_input ->
-    ( update_provisioned_product_properties_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_provisioned_product_properties_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_provisioned_product_properties_input ->
     ( update_provisioned_product_properties_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `InvalidStateException of invalid_state_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Requests updates to the properties of the specified provisioned product."]
 
 module UpdateProvisioningArtifact : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_provisioning_artifact_input,
       update_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_provisioning_artifact_input ->
-    ( update_provisioning_artifact_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_provisioning_artifact_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_provisioning_artifact_input ->
     ( update_provisioning_artifact_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4081,83 +3111,57 @@ end
   \ You cannot update a provisioning artifact for a product that was shared with you."]
 
 module UpdateServiceAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidParametersException of invalid_parameters_exception
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_service_action_input,
-      update_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    Smaws_Lib.Operation.t
+    (update_service_action_input, update_service_action_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_service_action_input ->
-    ( update_service_action_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
+    (update_service_action_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_service_action_input ->
     ( update_service_action_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a self-service action."]
 
 module UpdateTagOption : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DuplicateResourceException of duplicate_resource_exception
     | `InvalidParametersException of invalid_parameters_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] ->
-    string
+    | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_tag_option_input,
-      update_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    Smaws_Lib.Operation.t
+    (update_tag_option_input, update_tag_option_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_tag_option_input ->
-    ( update_tag_option_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
-    result
+    (update_tag_option_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_tag_option_input ->
     ( update_tag_option_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DuplicateResourceException of duplicate_resource_exception
-      | `InvalidParametersException of invalid_parameters_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the specified TagOption."]

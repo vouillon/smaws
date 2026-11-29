@@ -3,10 +3,82 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module ActivateOrganizationsAccess = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationNotFoundException of operation_not_found_exception
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception
+    | `TypeConfigurationNotFoundException of type_configuration_not_found_exception
+    | `TokenAlreadyExistsException of token_already_exists_exception
+    | `AlreadyExistsException of already_exists_exception
+    | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ConcurrentResourcesLimitExceededException of concurrent_resources_limit_exceeded_exception
+    | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception
+    | `StaleRequestException of stale_request_exception
+    | `CreatedButModifiedException of created_but_modified_exception
+    | `NameAlreadyExistsException of name_already_exists_exception
+    | `InvalidChangeSetStatusException of invalid_change_set_status_exception
+    | `GeneratedTemplateNotFoundException of generated_template_not_found_exception
+    | `StackSetNotEmptyException of stack_set_not_empty_exception
+    | `ChangeSetNotFoundException of change_set_not_found_exception
+    | `ResourceScanNotFoundException of resource_scan_not_found_exception
+    | `StackInstanceNotFoundException of stack_instance_not_found_exception
+    | `StackRefactorNotFoundException of stack_refactor_not_found_exception
+    | `HookResultNotFoundException of hook_result_not_found_exception
+    | `StackNotFoundException of stack_not_found_exception
+    | `ResourceScanInProgressException of resource_scan_in_progress_exception
+    | `InvalidStateTransitionException of invalid_state_transition_exception
+    | `OperationStatusCheckFailedException of operation_status_check_failed_exception
+    | `ResourceScanLimitExceededException of resource_scan_limit_exceeded_exception ]
+
   let error_to_string = function
     | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
     | `OperationNotFoundException _ -> "com.amazonaws.cloudformation#OperationNotFoundException"
+    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
+    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
+    | `TypeConfigurationNotFoundException _ ->
+        "com.amazonaws.cloudformation#TypeConfigurationNotFoundException"
+    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
+    | `AlreadyExistsException _ -> "com.amazonaws.cloudformation#AlreadyExistsException"
+    | `InsufficientCapabilitiesException _ ->
+        "com.amazonaws.cloudformation#InsufficientCapabilitiesException"
+    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
+    | `ConcurrentResourcesLimitExceededException _ ->
+        "com.amazonaws.cloudformation#ConcurrentResourcesLimitExceededException"
+    | `OperationIdAlreadyExistsException _ ->
+        "com.amazonaws.cloudformation#OperationIdAlreadyExistsException"
+    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
+    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
+    | `StaleRequestException _ -> "com.amazonaws.cloudformation#StaleRequestException"
+    | `CreatedButModifiedException _ -> "com.amazonaws.cloudformation#CreatedButModifiedException"
+    | `NameAlreadyExistsException _ -> "com.amazonaws.cloudformation#NameAlreadyExistsException"
+    | `InvalidChangeSetStatusException _ ->
+        "com.amazonaws.cloudformation#InvalidChangeSetStatusException"
+    | `GeneratedTemplateNotFoundException _ ->
+        "com.amazonaws.cloudformation#GeneratedTemplateNotFoundException"
+    | `StackSetNotEmptyException _ -> "com.amazonaws.cloudformation#StackSetNotEmptyException"
+    | `ChangeSetNotFoundException _ -> "com.amazonaws.cloudformation#ChangeSetNotFoundException"
+    | `ResourceScanNotFoundException _ ->
+        "com.amazonaws.cloudformation#ResourceScanNotFoundException"
+    | `StackInstanceNotFoundException _ ->
+        "com.amazonaws.cloudformation#StackInstanceNotFoundException"
+    | `StackRefactorNotFoundException _ ->
+        "com.amazonaws.cloudformation#StackRefactorNotFoundException"
+    | `HookResultNotFoundException _ -> "com.amazonaws.cloudformation#HookResultNotFoundException"
+    | `StackNotFoundException _ -> "com.amazonaws.cloudformation#StackNotFoundException"
+    | `ResourceScanInProgressException _ ->
+        "com.amazonaws.cloudformation#ResourceScanInProgressException"
+    | `InvalidStateTransitionException _ ->
+        "com.amazonaws.cloudformation#InvalidStateTransitionException"
+    | `OperationStatusCheckFailedException _ ->
+        "com.amazonaws.cloudformation#OperationStatusCheckFailedException"
+    | `ResourceScanLimitExceededException _ ->
+        "com.amazonaws.cloudformation#ResourceScanLimitExceededException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -25,6 +97,209 @@ module ActivateOrganizationsAccess = struct
         with
         | Ok s -> `OperationNotFoundException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CFNRegistryException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:cfn_registry_exception_of_xml
+        with
+        | Ok s -> `CFNRegistryException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TypeNotFoundException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:type_not_found_exception_of_xml
+        with
+        | Ok s -> `TypeNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TypeConfigurationNotFoundException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:type_configuration_not_found_exception_of_xml
+        with
+        | Ok s -> `TypeConfigurationNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TokenAlreadyExistsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:token_already_exists_exception_of_xml
+        with
+        | Ok s -> `TokenAlreadyExistsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "AlreadyExistsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:already_exists_exception_of_xml
+        with
+        | Ok s -> `AlreadyExistsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InsufficientCapabilitiesException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:insufficient_capabilities_exception_of_xml
+        with
+        | Ok s -> `InsufficientCapabilitiesException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "LimitExceededException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `LimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ConcurrentResourcesLimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:concurrent_resources_limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `ConcurrentResourcesLimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "OperationIdAlreadyExistsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:operation_id_already_exists_exception_of_xml
+        with
+        | Ok s -> `OperationIdAlreadyExistsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "OperationInProgressException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:operation_in_progress_exception_of_xml
+        with
+        | Ok s -> `OperationInProgressException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "StackSetNotFoundException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:stack_set_not_found_exception_of_xml
+        with
+        | Ok s -> `StackSetNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "StaleRequestException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:stale_request_exception_of_xml
+        with
+        | Ok s -> `StaleRequestException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CreatedButModifiedException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:created_but_modified_exception_of_xml
+        with
+        | Ok s -> `CreatedButModifiedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "NameAlreadyExistsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:name_already_exists_exception_of_xml
+        with
+        | Ok s -> `NameAlreadyExistsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidChangeSetStatus" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_change_set_status_exception_of_xml
+        with
+        | Ok s -> `InvalidChangeSetStatusException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "GeneratedTemplateNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:generated_template_not_found_exception_of_xml
+        with
+        | Ok s -> `GeneratedTemplateNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "StackSetNotEmptyException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:stack_set_not_empty_exception_of_xml
+        with
+        | Ok s -> `StackSetNotEmptyException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ChangeSetNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:change_set_not_found_exception_of_xml
+        with
+        | Ok s -> `ChangeSetNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceScanNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_scan_not_found_exception_of_xml
+        with
+        | Ok s -> `ResourceScanNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "StackInstanceNotFoundException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:stack_instance_not_found_exception_of_xml
+        with
+        | Ok s -> `StackInstanceNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "StackRefactorNotFoundException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:stack_refactor_not_found_exception_of_xml
+        with
+        | Ok s -> `StackRefactorNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "HookResultNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:hook_result_not_found_exception_of_xml
+        with
+        | Ok s -> `HookResultNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "StackNotFoundException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:stack_not_found_exception_of_xml
+        with
+        | Ok s -> `StackNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceScanInProgress" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_scan_in_progress_exception_of_xml
+        with
+        | Ok s -> `ResourceScanInProgressException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidStateTransition" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_state_transition_exception_of_xml
+        with
+        | Ok s -> `InvalidStateTransitionException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ConditionalCheckFailed" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:operation_status_check_failed_exception_of_xml
+        with
+        | Ok s -> `OperationStatusCheckFailedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceScanLimitExceeded" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_scan_limit_exceeded_exception_of_xml
+        with
+        | Ok s -> `ResourceScanLimitExceededException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module ActivateOrganizationsAccess = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationNotFoundException of operation_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -44,27 +319,16 @@ module ActivateOrganizationsAccess = struct
 end
 
 module ActivateType = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -83,28 +347,16 @@ module ActivateType = struct
 end
 
 module BatchDescribeTypeConfigurations = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeConfigurationNotFoundException _ ->
-        "com.amazonaws.cloudformation#TypeConfigurationNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeConfigurationNotFoundException of type_configuration_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeConfigurationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_configuration_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeConfigurationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -124,19 +376,15 @@ module BatchDescribeTypeConfigurations = struct
 end
 
 module CancelUpdateStack = struct
-  let error_to_string = function
-    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TokenAlreadyExistsException of token_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TokenAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:token_already_exists_exception_of_xml
-        with
-        | Ok s -> `TokenAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -156,19 +404,15 @@ module CancelUpdateStack = struct
 end
 
 module ContinueUpdateRollback = struct
-  let error_to_string = function
-    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TokenAlreadyExistsException of token_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TokenAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:token_already_exists_exception_of_xml
-        with
-        | Ok s -> `TokenAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -188,36 +432,17 @@ module ContinueUpdateRollback = struct
 end
 
 module CreateChangeSet = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.cloudformation#AlreadyExistsException"
-    | `InsufficientCapabilitiesException _ ->
-        "com.amazonaws.cloudformation#InsufficientCapabilitiesException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientCapabilitiesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_capabilities_exception_of_xml
-        with
-        | Ok s -> `InsufficientCapabilitiesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -236,36 +461,17 @@ module CreateChangeSet = struct
 end
 
 module CreateGeneratedTemplate = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.cloudformation#AlreadyExistsException"
-    | `ConcurrentResourcesLimitExceededException _ ->
-        "com.amazonaws.cloudformation#ConcurrentResourcesLimitExceededException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `ConcurrentResourcesLimitExceededException of concurrent_resources_limit_exceeded_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConcurrentResourcesLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_resources_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `ConcurrentResourcesLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -285,44 +491,18 @@ module CreateGeneratedTemplate = struct
 end
 
 module CreateStack = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.cloudformation#AlreadyExistsException"
-    | `InsufficientCapabilitiesException _ ->
-        "com.amazonaws.cloudformation#InsufficientCapabilitiesException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
-    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TokenAlreadyExistsException of token_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientCapabilitiesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_capabilities_exception_of_xml
-        with
-        | Ok s -> `InsufficientCapabilitiesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TokenAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:token_already_exists_exception_of_xml
-        with
-        | Ok s -> `TokenAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -341,60 +521,20 @@ module CreateStack = struct
 end
 
 module CreateStackInstances = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
-    | `OperationIdAlreadyExistsException _ ->
-        "com.amazonaws.cloudformation#OperationIdAlreadyExistsException"
-    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | `StaleRequestException _ -> "com.amazonaws.cloudformation#StaleRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception
+    | `StaleRequestException of stale_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationIdAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_id_already_exists_exception_of_xml
-        with
-        | Ok s -> `OperationIdAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleRequestException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_request_exception_of_xml
-        with
-        | Ok s -> `StaleRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -414,9 +554,11 @@ module CreateStackInstances = struct
 end
 
 module CreateStackRefactor = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -436,35 +578,17 @@ module CreateStackRefactor = struct
 end
 
 module CreateStackSet = struct
-  let error_to_string = function
-    | `CreatedButModifiedException _ -> "com.amazonaws.cloudformation#CreatedButModifiedException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
-    | `NameAlreadyExistsException _ -> "com.amazonaws.cloudformation#NameAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CreatedButModifiedException of created_but_modified_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NameAlreadyExistsException of name_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CreatedButModifiedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:created_but_modified_exception_of_xml
-        with
-        | Ok s -> `CreatedButModifiedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NameAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:name_already_exists_exception_of_xml
-        with
-        | Ok s -> `NameAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -483,27 +607,16 @@ module CreateStackSet = struct
 end
 
 module DeactivateOrganizationsAccess = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `OperationNotFoundException _ -> "com.amazonaws.cloudformation#OperationNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationNotFoundException of operation_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_found_exception_of_xml
-        with
-        | Ok s -> `OperationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -523,27 +636,16 @@ module DeactivateOrganizationsAccess = struct
 end
 
 module DeactivateType = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -562,20 +664,15 @@ module DeactivateType = struct
 end
 
 module DeleteChangeSet = struct
-  let error_to_string = function
-    | `InvalidChangeSetStatusException _ ->
-        "com.amazonaws.cloudformation#InvalidChangeSetStatusException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidChangeSetStatusException of invalid_change_set_status_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidChangeSetStatus" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_change_set_status_exception_of_xml
-        with
-        | Ok s -> `InvalidChangeSetStatusException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -594,29 +691,16 @@ module DeleteChangeSet = struct
 end
 
 module DeleteGeneratedTemplate = struct
-  let error_to_string = function
-    | `ConcurrentResourcesLimitExceededException _ ->
-        "com.amazonaws.cloudformation#ConcurrentResourcesLimitExceededException"
-    | `GeneratedTemplateNotFoundException _ ->
-        "com.amazonaws.cloudformation#GeneratedTemplateNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ConcurrentResourcesLimitExceededException of concurrent_resources_limit_exceeded_exception
+    | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ConcurrentResourcesLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_resources_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `ConcurrentResourcesLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "GeneratedTemplateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:generated_template_not_found_exception_of_xml
-        with
-        | Ok s -> `GeneratedTemplateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -636,19 +720,15 @@ module DeleteGeneratedTemplate = struct
 end
 
 module DeleteStack = struct
-  let error_to_string = function
-    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TokenAlreadyExistsException of token_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TokenAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:token_already_exists_exception_of_xml
-        with
-        | Ok s -> `TokenAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -668,52 +748,19 @@ module DeleteStack = struct
 end
 
 module DeleteStackInstances = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `OperationIdAlreadyExistsException _ ->
-        "com.amazonaws.cloudformation#OperationIdAlreadyExistsException"
-    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | `StaleRequestException _ -> "com.amazonaws.cloudformation#StaleRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception
+    | `StaleRequestException of stale_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationIdAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_id_already_exists_exception_of_xml
-        with
-        | Ok s -> `OperationIdAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleRequestException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_request_exception_of_xml
-        with
-        | Ok s -> `StaleRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -733,27 +780,16 @@ module DeleteStackInstances = struct
 end
 
 module DeleteStackSet = struct
-  let error_to_string = function
-    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
-    | `StackSetNotEmptyException _ -> "com.amazonaws.cloudformation#StackSetNotEmptyException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackSetNotEmptyException of stack_set_not_empty_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationInProgressException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotEmptyException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_empty_exception_of_xml
-        with
-        | Ok s -> `StackSetNotEmptyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -772,27 +808,16 @@ module DeleteStackSet = struct
 end
 
 module DeregisterType = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -811,9 +836,11 @@ module DeregisterType = struct
 end
 
 module DescribeAccountLimits = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -851,19 +878,15 @@ module DescribeAccountLimits = struct
 end
 
 module DescribeChangeSet = struct
-  let error_to_string = function
-    | `ChangeSetNotFoundException _ -> "com.amazonaws.cloudformation#ChangeSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ChangeSetNotFoundException of change_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ChangeSetNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:change_set_not_found_exception_of_xml
-        with
-        | Ok s -> `ChangeSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -901,19 +924,15 @@ module DescribeChangeSet = struct
 end
 
 module DescribeChangeSetHooks = struct
-  let error_to_string = function
-    | `ChangeSetNotFoundException _ -> "com.amazonaws.cloudformation#ChangeSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ChangeSetNotFoundException of change_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ChangeSetNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:change_set_not_found_exception_of_xml
-        with
-        | Ok s -> `ChangeSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -933,9 +952,11 @@ module DescribeChangeSetHooks = struct
 end
 
 module DescribeEvents = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -971,20 +992,15 @@ module DescribeEvents = struct
 end
 
 module DescribeGeneratedTemplate = struct
-  let error_to_string = function
-    | `GeneratedTemplateNotFoundException _ ->
-        "com.amazonaws.cloudformation#GeneratedTemplateNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "GeneratedTemplateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:generated_template_not_found_exception_of_xml
-        with
-        | Ok s -> `GeneratedTemplateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1004,27 +1020,16 @@ module DescribeGeneratedTemplate = struct
 end
 
 module DescribeOrganizationsAccess = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `OperationNotFoundException _ -> "com.amazonaws.cloudformation#OperationNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationNotFoundException of operation_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_found_exception_of_xml
-        with
-        | Ok s -> `OperationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1044,19 +1049,14 @@ module DescribeOrganizationsAccess = struct
 end
 
 module DescribePublisher = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1076,20 +1076,15 @@ module DescribePublisher = struct
 end
 
 module DescribeResourceScan = struct
-  let error_to_string = function
-    | `ResourceScanNotFoundException _ ->
-        "com.amazonaws.cloudformation#ResourceScanNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceScanNotFoundException of resource_scan_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceScanNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_scan_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceScanNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1109,9 +1104,11 @@ module DescribeResourceScan = struct
 end
 
 module DescribeStackDriftDetectionStatus = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1131,9 +1128,11 @@ module DescribeStackDriftDetectionStatus = struct
 end
 
 module DescribeStackEvents = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1171,28 +1170,16 @@ module DescribeStackEvents = struct
 end
 
 module DescribeStackInstance = struct
-  let error_to_string = function
-    | `StackInstanceNotFoundException _ ->
-        "com.amazonaws.cloudformation#StackInstanceNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `StackInstanceNotFoundException of stack_instance_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "StackInstanceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_instance_not_found_exception_of_xml
-        with
-        | Ok s -> `StackInstanceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1212,20 +1199,15 @@ module DescribeStackInstance = struct
 end
 
 module DescribeStackRefactor = struct
-  let error_to_string = function
-    | `StackRefactorNotFoundException _ ->
-        "com.amazonaws.cloudformation#StackRefactorNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `StackRefactorNotFoundException of stack_refactor_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "StackRefactorNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_refactor_not_found_exception_of_xml
-        with
-        | Ok s -> `StackRefactorNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1245,9 +1227,11 @@ module DescribeStackRefactor = struct
 end
 
 module DescribeStackResource = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1267,9 +1251,11 @@ module DescribeStackResource = struct
 end
 
 module DescribeStackResourceDrifts = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1306,9 +1292,11 @@ module DescribeStackResourceDrifts = struct
 end
 
 module DescribeStackResources = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1328,19 +1316,15 @@ module DescribeStackResources = struct
 end
 
 module DescribeStackSet = struct
-  let error_to_string = function
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1359,27 +1343,16 @@ module DescribeStackSet = struct
 end
 
 module DescribeStackSetOperation = struct
-  let error_to_string = function
-    | `OperationNotFoundException _ -> "com.amazonaws.cloudformation#OperationNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationNotFoundException of operation_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_found_exception_of_xml
-        with
-        | Ok s -> `OperationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1399,9 +1372,11 @@ module DescribeStackSetOperation = struct
 end
 
 module DescribeStacks = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1437,27 +1412,16 @@ module DescribeStacks = struct
 end
 
 module DescribeType = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1476,19 +1440,14 @@ module DescribeType = struct
 end
 
 module DescribeTypeRegistration = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1508,9 +1467,11 @@ module DescribeTypeRegistration = struct
 end
 
 module DetectStackDrift = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1529,9 +1490,11 @@ module DetectStackDrift = struct
 end
 
 module DetectStackResourceDrift = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1551,35 +1514,17 @@ module DetectStackResourceDrift = struct
 end
 
 module DetectStackSetDrift = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1599,9 +1544,11 @@ module DetectStackSetDrift = struct
 end
 
 module EstimateTemplateCost = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1621,45 +1568,18 @@ module EstimateTemplateCost = struct
 end
 
 module ExecuteChangeSet = struct
-  let error_to_string = function
-    | `ChangeSetNotFoundException _ -> "com.amazonaws.cloudformation#ChangeSetNotFoundException"
-    | `InsufficientCapabilitiesException _ ->
-        "com.amazonaws.cloudformation#InsufficientCapabilitiesException"
-    | `InvalidChangeSetStatusException _ ->
-        "com.amazonaws.cloudformation#InvalidChangeSetStatusException"
-    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ChangeSetNotFoundException of change_set_not_found_exception
+    | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+    | `InvalidChangeSetStatusException of invalid_change_set_status_exception
+    | `TokenAlreadyExistsException of token_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ChangeSetNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:change_set_not_found_exception_of_xml
-        with
-        | Ok s -> `ChangeSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientCapabilitiesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_capabilities_exception_of_xml
-        with
-        | Ok s -> `InsufficientCapabilitiesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidChangeSetStatus" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_change_set_status_exception_of_xml
-        with
-        | Ok s -> `InvalidChangeSetStatusException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TokenAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:token_already_exists_exception_of_xml
-        with
-        | Ok s -> `TokenAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1678,9 +1598,11 @@ module ExecuteChangeSet = struct
 end
 
 module ExecuteStackRefactor = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1700,20 +1622,15 @@ module ExecuteStackRefactor = struct
 end
 
 module GetGeneratedTemplate = struct
-  let error_to_string = function
-    | `GeneratedTemplateNotFoundException _ ->
-        "com.amazonaws.cloudformation#GeneratedTemplateNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `GeneratedTemplateNotFoundException of generated_template_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "GeneratedTemplateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:generated_template_not_found_exception_of_xml
-        with
-        | Ok s -> `GeneratedTemplateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1733,19 +1650,15 @@ module GetGeneratedTemplate = struct
 end
 
 module GetHookResult = struct
-  let error_to_string = function
-    | `HookResultNotFoundException _ -> "com.amazonaws.cloudformation#HookResultNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `HookResultNotFoundException of hook_result_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "HookResultNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:hook_result_not_found_exception_of_xml
-        with
-        | Ok s -> `HookResultNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1764,9 +1677,11 @@ module GetHookResult = struct
 end
 
 module GetStackPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1785,19 +1700,15 @@ module GetStackPolicy = struct
 end
 
 module GetTemplate = struct
-  let error_to_string = function
-    | `ChangeSetNotFoundException _ -> "com.amazonaws.cloudformation#ChangeSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ChangeSetNotFoundException of change_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ChangeSetNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:change_set_not_found_exception_of_xml
-        with
-        | Ok s -> `ChangeSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1816,19 +1727,15 @@ module GetTemplate = struct
 end
 
 module GetTemplateSummary = struct
-  let error_to_string = function
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1848,68 +1755,21 @@ module GetTemplateSummary = struct
 end
 
 module ImportStacksToStackSet = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
-    | `OperationIdAlreadyExistsException _ ->
-        "com.amazonaws.cloudformation#OperationIdAlreadyExistsException"
-    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
-    | `StackNotFoundException _ -> "com.amazonaws.cloudformation#StackNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | `StaleRequestException _ -> "com.amazonaws.cloudformation#StaleRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackNotFoundException of stack_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception
+    | `StaleRequestException of stale_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationIdAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_id_already_exists_exception_of_xml
-        with
-        | Ok s -> `OperationIdAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_not_found_exception_of_xml
-        with
-        | Ok s -> `StackNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleRequestException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_request_exception_of_xml
-        with
-        | Ok s -> `StaleRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1929,9 +1789,11 @@ module ImportStacksToStackSet = struct
 end
 
 module ListChangeSets = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1968,9 +1830,11 @@ module ListChangeSets = struct
 end
 
 module ListExports = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2006,9 +1870,11 @@ module ListExports = struct
 end
 
 module ListGeneratedTemplates = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2046,19 +1912,15 @@ module ListGeneratedTemplates = struct
 end
 
 module ListHookResults = struct
-  let error_to_string = function
-    | `HookResultNotFoundException _ -> "com.amazonaws.cloudformation#HookResultNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `HookResultNotFoundException of hook_result_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "HookResultNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:hook_result_not_found_exception_of_xml
-        with
-        | Ok s -> `HookResultNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2077,9 +1939,11 @@ module ListHookResults = struct
 end
 
 module ListImports = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2115,29 +1979,16 @@ module ListImports = struct
 end
 
 module ListResourceScanRelatedResources = struct
-  let error_to_string = function
-    | `ResourceScanInProgressException _ ->
-        "com.amazonaws.cloudformation#ResourceScanInProgressException"
-    | `ResourceScanNotFoundException _ ->
-        "com.amazonaws.cloudformation#ResourceScanNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceScanInProgressException of resource_scan_in_progress_exception
+    | `ResourceScanNotFoundException of resource_scan_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceScanInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_scan_in_progress_exception_of_xml
-        with
-        | Ok s -> `ResourceScanInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceScanNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_scan_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceScanNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2177,29 +2028,16 @@ module ListResourceScanRelatedResources = struct
 end
 
 module ListResourceScanResources = struct
-  let error_to_string = function
-    | `ResourceScanInProgressException _ ->
-        "com.amazonaws.cloudformation#ResourceScanInProgressException"
-    | `ResourceScanNotFoundException _ ->
-        "com.amazonaws.cloudformation#ResourceScanNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceScanInProgressException of resource_scan_in_progress_exception
+    | `ResourceScanNotFoundException of resource_scan_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceScanInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_scan_in_progress_exception_of_xml
-        with
-        | Ok s -> `ResourceScanInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceScanNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_scan_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceScanNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2239,9 +2077,11 @@ module ListResourceScanResources = struct
 end
 
 module ListResourceScans = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2279,36 +2119,17 @@ module ListResourceScans = struct
 end
 
 module ListStackInstanceResourceDrifts = struct
-  let error_to_string = function
-    | `OperationNotFoundException _ -> "com.amazonaws.cloudformation#OperationNotFoundException"
-    | `StackInstanceNotFoundException _ ->
-        "com.amazonaws.cloudformation#StackInstanceNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationNotFoundException of operation_not_found_exception
+    | `StackInstanceNotFoundException of stack_instance_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_found_exception_of_xml
-        with
-        | Ok s -> `OperationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackInstanceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_instance_not_found_exception_of_xml
-        with
-        | Ok s -> `StackInstanceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2328,19 +2149,15 @@ module ListStackInstanceResourceDrifts = struct
 end
 
 module ListStackInstances = struct
-  let error_to_string = function
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2378,9 +2195,11 @@ module ListStackInstances = struct
 end
 
 module ListStackRefactorActions = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2420,9 +2239,11 @@ module ListStackRefactorActions = struct
 end
 
 module ListStackRefactors = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2460,9 +2281,11 @@ module ListStackRefactors = struct
 end
 
 module ListStackResources = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2500,19 +2323,15 @@ module ListStackResources = struct
 end
 
 module ListStackSetAutoDeploymentTargets = struct
-  let error_to_string = function
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2532,27 +2351,16 @@ module ListStackSetAutoDeploymentTargets = struct
 end
 
 module ListStackSetOperationResults = struct
-  let error_to_string = function
-    | `OperationNotFoundException _ -> "com.amazonaws.cloudformation#OperationNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationNotFoundException of operation_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_found_exception_of_xml
-        with
-        | Ok s -> `OperationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2592,19 +2400,15 @@ module ListStackSetOperationResults = struct
 end
 
 module ListStackSetOperations = struct
-  let error_to_string = function
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2644,9 +2448,11 @@ module ListStackSetOperations = struct
 end
 
 module ListStackSets = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2682,9 +2488,11 @@ module ListStackSets = struct
 end
 
 module ListStacks = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2719,19 +2527,14 @@ module ListStacks = struct
 end
 
 module ListTypeRegistrations = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2766,19 +2569,14 @@ module ListTypeRegistrations = struct
 end
 
 module ListTypeVersions = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2812,19 +2610,14 @@ module ListTypeVersions = struct
 end
 
 module ListTypes = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2859,27 +2652,16 @@ module ListTypes = struct
 end
 
 module PublishType = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2898,29 +2680,16 @@ module PublishType = struct
 end
 
 module RecordHandlerProgress = struct
-  let error_to_string = function
-    | `InvalidStateTransitionException _ ->
-        "com.amazonaws.cloudformation#InvalidStateTransitionException"
-    | `OperationStatusCheckFailedException _ ->
-        "com.amazonaws.cloudformation#OperationStatusCheckFailedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidStateTransitionException of invalid_state_transition_exception
+    | `OperationStatusCheckFailedException of operation_status_check_failed_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidStateTransition" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_state_transition_exception_of_xml
-        with
-        | Ok s -> `InvalidStateTransitionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConditionalCheckFailed" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_status_check_failed_exception_of_xml
-        with
-        | Ok s -> `OperationStatusCheckFailedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2940,19 +2709,14 @@ module RecordHandlerProgress = struct
 end
 
 module RegisterPublisher = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2972,19 +2736,14 @@ module RegisterPublisher = struct
 end
 
 module RegisterType = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3003,19 +2762,15 @@ module RegisterType = struct
 end
 
 module RollbackStack = struct
-  let error_to_string = function
-    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TokenAlreadyExistsException of token_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TokenAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:token_already_exists_exception_of_xml
-        with
-        | Ok s -> `TokenAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3034,9 +2789,11 @@ module RollbackStack = struct
 end
 
 module SetStackPolicy = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3056,27 +2813,16 @@ module SetStackPolicy = struct
 end
 
 module SetTypeConfiguration = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3096,27 +2842,16 @@ module SetTypeConfiguration = struct
 end
 
 module SetTypeDefaultVersion = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3136,9 +2871,11 @@ module SetTypeDefaultVersion = struct
 end
 
 module SignalResource = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3158,29 +2895,16 @@ module SignalResource = struct
 end
 
 module StartResourceScan = struct
-  let error_to_string = function
-    | `ResourceScanInProgressException _ ->
-        "com.amazonaws.cloudformation#ResourceScanInProgressException"
-    | `ResourceScanLimitExceededException _ ->
-        "com.amazonaws.cloudformation#ResourceScanLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ResourceScanInProgressException of resource_scan_in_progress_exception
+    | `ResourceScanLimitExceededException of resource_scan_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ResourceScanInProgress" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_scan_in_progress_exception_of_xml
-        with
-        | Ok s -> `ResourceScanInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceScanLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_scan_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `ResourceScanLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3200,35 +2924,17 @@ module StartResourceScan = struct
 end
 
 module StopStackSetOperation = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `OperationNotFoundException _ -> "com.amazonaws.cloudformation#OperationNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationNotFoundException of operation_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_found_exception_of_xml
-        with
-        | Ok s -> `OperationNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3248,27 +2954,16 @@ module StopStackSetOperation = struct
 end
 
 module TestType = struct
-  let error_to_string = function
-    | `CFNRegistryException _ -> "com.amazonaws.cloudformation#CFNRegistryException"
-    | `TypeNotFoundException _ -> "com.amazonaws.cloudformation#TypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CFNRegistryException of cfn_registry_exception
+    | `TypeNotFoundException of type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CFNRegistryException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:cfn_registry_exception_of_xml
-        with
-        | Ok s -> `CFNRegistryException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TypeNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:type_not_found_exception_of_xml
-        with
-        | Ok s -> `TypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3286,36 +2981,17 @@ module TestType = struct
 end
 
 module UpdateGeneratedTemplate = struct
-  let error_to_string = function
-    | `AlreadyExistsException _ -> "com.amazonaws.cloudformation#AlreadyExistsException"
-    | `GeneratedTemplateNotFoundException _ ->
-        "com.amazonaws.cloudformation#GeneratedTemplateNotFoundException"
-    | `LimitExceededException _ -> "com.amazonaws.cloudformation#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AlreadyExistsException of already_exists_exception
+    | `GeneratedTemplateNotFoundException of generated_template_not_found_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:already_exists_exception_of_xml
-        with
-        | Ok s -> `AlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "GeneratedTemplateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:generated_template_not_found_exception_of_xml
-        with
-        | Ok s -> `GeneratedTemplateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LimitExceededException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `LimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3335,28 +3011,16 @@ module UpdateGeneratedTemplate = struct
 end
 
 module UpdateStack = struct
-  let error_to_string = function
-    | `InsufficientCapabilitiesException _ ->
-        "com.amazonaws.cloudformation#InsufficientCapabilitiesException"
-    | `TokenAlreadyExistsException _ -> "com.amazonaws.cloudformation#TokenAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientCapabilitiesException of insufficient_capabilities_exception
+    | `TokenAlreadyExistsException of token_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientCapabilitiesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_capabilities_exception_of_xml
-        with
-        | Ok s -> `InsufficientCapabilitiesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TokenAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:token_already_exists_exception_of_xml
-        with
-        | Ok s -> `TokenAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3375,61 +3039,20 @@ module UpdateStack = struct
 end
 
 module UpdateStackInstances = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `OperationIdAlreadyExistsException _ ->
-        "com.amazonaws.cloudformation#OperationIdAlreadyExistsException"
-    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
-    | `StackInstanceNotFoundException _ ->
-        "com.amazonaws.cloudformation#StackInstanceNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | `StaleRequestException _ -> "com.amazonaws.cloudformation#StaleRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackInstanceNotFoundException of stack_instance_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception
+    | `StaleRequestException of stale_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationIdAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_id_already_exists_exception_of_xml
-        with
-        | Ok s -> `OperationIdAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackInstanceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_instance_not_found_exception_of_xml
-        with
-        | Ok s -> `StackInstanceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleRequestException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_request_exception_of_xml
-        with
-        | Ok s -> `StaleRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3449,61 +3072,20 @@ module UpdateStackInstances = struct
 end
 
 module UpdateStackSet = struct
-  let error_to_string = function
-    | `InvalidOperationException _ -> "com.amazonaws.cloudformation#InvalidOperationException"
-    | `OperationIdAlreadyExistsException _ ->
-        "com.amazonaws.cloudformation#OperationIdAlreadyExistsException"
-    | `OperationInProgressException _ -> "com.amazonaws.cloudformation#OperationInProgressException"
-    | `StackInstanceNotFoundException _ ->
-        "com.amazonaws.cloudformation#StackInstanceNotFoundException"
-    | `StackSetNotFoundException _ -> "com.amazonaws.cloudformation#StackSetNotFoundException"
-    | `StaleRequestException _ -> "com.amazonaws.cloudformation#StaleRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InvalidOperationException of invalid_operation_exception
+    | `OperationIdAlreadyExistsException of operation_id_already_exists_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `StackInstanceNotFoundException of stack_instance_not_found_exception
+    | `StackSetNotFoundException of stack_set_not_found_exception
+    | `StaleRequestException of stale_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InvalidOperationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_operation_exception_of_xml
-        with
-        | Ok s -> `InvalidOperationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationIdAlreadyExistsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_id_already_exists_exception_of_xml
-        with
-        | Ok s -> `OperationIdAlreadyExistsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackInstanceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_instance_not_found_exception_of_xml
-        with
-        | Ok s -> `StackInstanceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StackSetNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stack_set_not_found_exception_of_xml
-        with
-        | Ok s -> `StackSetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleRequestException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_request_exception_of_xml
-        with
-        | Ok s -> `StaleRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3522,9 +3104,11 @@ module UpdateStackSet = struct
 end
 
 module UpdateTerminationProtection = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -3544,9 +3128,11 @@ module UpdateTerminationProtection = struct
 end
 
 module ValidateTemplate = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

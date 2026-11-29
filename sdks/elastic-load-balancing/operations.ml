@@ -3,12 +3,68 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AddTags = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `SubnetNotFoundException of subnet_not_found_exception
+    | `DuplicatePolicyNameException of duplicate_policy_name_exception
+    | `TooManyPoliciesException of too_many_policies_exception
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `DuplicateAccessPointNameException of duplicate_access_point_name_exception
+    | `InvalidSchemeException of invalid_scheme_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `TooManyAccessPointsException of too_many_access_points_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception
+    | `DuplicateListenerException of duplicate_listener_exception
+    | `PolicyTypeNotFoundException of policy_type_not_found_exception
+    | `InvalidEndPointException of invalid_end_point_exception
+    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `DependencyThrottleException of dependency_throttle_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
   let error_to_string = function
     | `AccessPointNotFoundException _ ->
         "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
     | `DuplicateTagKeysException _ -> "com.amazonaws.elasticloadbalancing#DuplicateTagKeysException"
     | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancing#TooManyTagsException"
+    | `InvalidConfigurationRequestException _ ->
+        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
+    | `InvalidSecurityGroupException _ ->
+        "com.amazonaws.elasticloadbalancing#InvalidSecurityGroupException"
+    | `InvalidSubnetException _ -> "com.amazonaws.elasticloadbalancing#InvalidSubnetException"
+    | `SubnetNotFoundException _ -> "com.amazonaws.elasticloadbalancing#SubnetNotFoundException"
+    | `DuplicatePolicyNameException _ ->
+        "com.amazonaws.elasticloadbalancing#DuplicatePolicyNameException"
+    | `TooManyPoliciesException _ -> "com.amazonaws.elasticloadbalancing#TooManyPoliciesException"
+    | `CertificateNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancing#CertificateNotFoundException"
+    | `DuplicateAccessPointNameException _ ->
+        "com.amazonaws.elasticloadbalancing#DuplicateAccessPointNameException"
+    | `InvalidSchemeException _ -> "com.amazonaws.elasticloadbalancing#InvalidSchemeException"
+    | `OperationNotPermittedException _ ->
+        "com.amazonaws.elasticloadbalancing#OperationNotPermittedException"
+    | `TooManyAccessPointsException _ ->
+        "com.amazonaws.elasticloadbalancing#TooManyAccessPointsException"
+    | `UnsupportedProtocolException _ ->
+        "com.amazonaws.elasticloadbalancing#UnsupportedProtocolException"
+    | `DuplicateListenerException _ ->
+        "com.amazonaws.elasticloadbalancing#DuplicateListenerException"
+    | `PolicyTypeNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancing#PolicyTypeNotFoundException"
+    | `InvalidEndPointException _ -> "com.amazonaws.elasticloadbalancing#InvalidEndPointException"
+    | `LoadBalancerAttributeNotFoundException _ ->
+        "com.amazonaws.elasticloadbalancing#LoadBalancerAttributeNotFoundException"
+    | `PolicyNotFoundException _ -> "com.amazonaws.elasticloadbalancing#PolicyNotFoundException"
+    | `DependencyThrottleException _ ->
+        "com.amazonaws.elasticloadbalancing#DependencyThrottleException"
+    | `ListenerNotFoundException _ -> "com.amazonaws.elasticloadbalancing#ListenerNotFoundException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -34,6 +90,154 @@ module AddTags = struct
         with
         | Ok s -> `TooManyTagsException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidConfigurationRequest" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_configuration_request_exception_of_xml
+        with
+        | Ok s -> `InvalidConfigurationRequestException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidSecurityGroup" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_security_group_exception_of_xml
+        with
+        | Ok s -> `InvalidSecurityGroupException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidSubnet" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_subnet_exception_of_xml
+        with
+        | Ok s -> `InvalidSubnetException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "SubnetNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:subnet_not_found_exception_of_xml
+        with
+        | Ok s -> `SubnetNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DuplicatePolicyName" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:duplicate_policy_name_exception_of_xml
+        with
+        | Ok s -> `DuplicatePolicyNameException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyPolicies" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_policies_exception_of_xml
+        with
+        | Ok s -> `TooManyPoliciesException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CertificateNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:certificate_not_found_exception_of_xml
+        with
+        | Ok s -> `CertificateNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DuplicateLoadBalancerName" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:duplicate_access_point_name_exception_of_xml
+        with
+        | Ok s -> `DuplicateAccessPointNameException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidScheme" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_scheme_exception_of_xml
+        with
+        | Ok s -> `InvalidSchemeException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "OperationNotPermitted" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:operation_not_permitted_exception_of_xml
+        with
+        | Ok s -> `OperationNotPermittedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyLoadBalancers" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_access_points_exception_of_xml
+        with
+        | Ok s -> `TooManyAccessPointsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "UnsupportedProtocol" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:unsupported_protocol_exception_of_xml
+        with
+        | Ok s -> `UnsupportedProtocolException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DuplicateListener" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:duplicate_listener_exception_of_xml
+        with
+        | Ok s -> `DuplicateListenerException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "PolicyTypeNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:policy_type_not_found_exception_of_xml
+        with
+        | Ok s -> `PolicyTypeNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidInstance" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_end_point_exception_of_xml
+        with
+        | Ok s -> `InvalidEndPointException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "LoadBalancerAttributeNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:load_balancer_attribute_not_found_exception_of_xml
+        with
+        | Ok s -> `LoadBalancerAttributeNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "PolicyNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:policy_not_found_exception_of_xml
+        with
+        | Ok s -> `PolicyNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "DependencyThrottle" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:dependency_throttle_exception_of_xml
+        with
+        | Ok s -> `DependencyThrottleException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ListenerNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:listener_not_found_exception_of_xml
+        with
+        | Ok s -> `ListenerNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AddTags = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -51,38 +255,17 @@ module AddTags = struct
 end
 
 module ApplySecurityGroupsToLoadBalancer = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `InvalidSecurityGroupException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidSecurityGroupException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurityGroup" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_group_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityGroupException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -102,45 +285,18 @@ module ApplySecurityGroupsToLoadBalancer = struct
 end
 
 module AttachLoadBalancerToSubnets = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `InvalidSubnetException _ -> "com.amazonaws.elasticloadbalancing#InvalidSubnetException"
-    | `SubnetNotFoundException _ -> "com.amazonaws.elasticloadbalancing#SubnetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `SubnetNotFoundException of subnet_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_exception_of_xml
-        with
-        | Ok s -> `InvalidSubnetException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubnetNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subnet_not_found_exception_of_xml
-        with
-        | Ok s -> `SubnetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -160,20 +316,15 @@ module AttachLoadBalancerToSubnets = struct
 end
 
 module ConfigureHealthCheck = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -193,46 +344,18 @@ module ConfigureHealthCheck = struct
 end
 
 module CreateAppCookieStickinessPolicy = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `DuplicatePolicyNameException _ ->
-        "com.amazonaws.elasticloadbalancing#DuplicatePolicyNameException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `TooManyPoliciesException _ -> "com.amazonaws.elasticloadbalancing#TooManyPoliciesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `DuplicatePolicyNameException of duplicate_policy_name_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `TooManyPoliciesException of too_many_policies_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicatePolicyName" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_policy_name_exception_of_xml
-        with
-        | Ok s -> `DuplicatePolicyNameException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyPolicies" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_policies_exception_of_xml
-        with
-        | Ok s -> `TooManyPoliciesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -252,46 +375,18 @@ module CreateAppCookieStickinessPolicy = struct
 end
 
 module CreateLBCookieStickinessPolicy = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `DuplicatePolicyNameException _ ->
-        "com.amazonaws.elasticloadbalancing#DuplicatePolicyNameException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `TooManyPoliciesException _ -> "com.amazonaws.elasticloadbalancing#TooManyPoliciesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `DuplicatePolicyNameException of duplicate_policy_name_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `TooManyPoliciesException of too_many_policies_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicatePolicyName" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_policy_name_exception_of_xml
-        with
-        | Ok s -> `DuplicatePolicyNameException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyPolicies" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_policies_exception_of_xml
-        with
-        | Ok s -> `TooManyPoliciesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -311,114 +406,26 @@ module CreateLBCookieStickinessPolicy = struct
 end
 
 module CreateLoadBalancer = struct
-  let error_to_string = function
-    | `CertificateNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#CertificateNotFoundException"
-    | `DuplicateAccessPointNameException _ ->
-        "com.amazonaws.elasticloadbalancing#DuplicateAccessPointNameException"
-    | `DuplicateTagKeysException _ -> "com.amazonaws.elasticloadbalancing#DuplicateTagKeysException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `InvalidSchemeException _ -> "com.amazonaws.elasticloadbalancing#InvalidSchemeException"
-    | `InvalidSecurityGroupException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidSecurityGroupException"
-    | `InvalidSubnetException _ -> "com.amazonaws.elasticloadbalancing#InvalidSubnetException"
-    | `OperationNotPermittedException _ ->
-        "com.amazonaws.elasticloadbalancing#OperationNotPermittedException"
-    | `SubnetNotFoundException _ -> "com.amazonaws.elasticloadbalancing#SubnetNotFoundException"
-    | `TooManyAccessPointsException _ ->
-        "com.amazonaws.elasticloadbalancing#TooManyAccessPointsException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticloadbalancing#TooManyTagsException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancing#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `DuplicateAccessPointNameException of duplicate_access_point_name_exception
+    | `DuplicateTagKeysException of duplicate_tag_keys_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `InvalidSchemeException of invalid_scheme_exception
+    | `InvalidSecurityGroupException of invalid_security_group_exception
+    | `InvalidSubnetException of invalid_subnet_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `SubnetNotFoundException of subnet_not_found_exception
+    | `TooManyAccessPointsException of too_many_access_points_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CertificateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:certificate_not_found_exception_of_xml
-        with
-        | Ok s -> `CertificateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateLoadBalancerName" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_access_point_name_exception_of_xml
-        with
-        | Ok s -> `DuplicateAccessPointNameException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateTagKeys" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_tag_keys_exception_of_xml
-        with
-        | Ok s -> `DuplicateTagKeysException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidScheme" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_scheme_exception_of_xml
-        with
-        | Ok s -> `InvalidSchemeException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurityGroup" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_group_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityGroupException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSubnet" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_subnet_exception_of_xml
-        with
-        | Ok s -> `InvalidSubnetException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationNotPermitted" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_not_permitted_exception_of_xml
-        with
-        | Ok s -> `OperationNotPermittedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubnetNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subnet_not_found_exception_of_xml
-        with
-        | Ok s -> `SubnetNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyLoadBalancers" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_access_points_exception_of_xml
-        with
-        | Ok s -> `TooManyAccessPointsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTags" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
-        with
-        | Ok s -> `TooManyTagsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -438,56 +445,19 @@ module CreateLoadBalancer = struct
 end
 
 module CreateLoadBalancerListeners = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `CertificateNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#CertificateNotFoundException"
-    | `DuplicateListenerException _ ->
-        "com.amazonaws.elasticloadbalancing#DuplicateListenerException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancing#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `DuplicateListenerException of duplicate_listener_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CertificateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:certificate_not_found_exception_of_xml
-        with
-        | Ok s -> `CertificateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicateListener" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_listener_exception_of_xml
-        with
-        | Ok s -> `DuplicateListenerException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -507,55 +477,19 @@ module CreateLoadBalancerListeners = struct
 end
 
 module CreateLoadBalancerPolicy = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `DuplicatePolicyNameException _ ->
-        "com.amazonaws.elasticloadbalancing#DuplicatePolicyNameException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `PolicyTypeNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#PolicyTypeNotFoundException"
-    | `TooManyPoliciesException _ -> "com.amazonaws.elasticloadbalancing#TooManyPoliciesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `DuplicatePolicyNameException of duplicate_policy_name_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `PolicyTypeNotFoundException of policy_type_not_found_exception
+    | `TooManyPoliciesException of too_many_policies_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DuplicatePolicyName" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:duplicate_policy_name_exception_of_xml
-        with
-        | Ok s -> `DuplicatePolicyNameException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyTypeNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_type_not_found_exception_of_xml
-        with
-        | Ok s -> `PolicyTypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyPolicies" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_policies_exception_of_xml
-        with
-        | Ok s -> `TooManyPoliciesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -575,9 +509,11 @@ module CreateLoadBalancerPolicy = struct
 end
 
 module DeleteLoadBalancer = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -597,20 +533,15 @@ module DeleteLoadBalancer = struct
 end
 
 module DeleteLoadBalancerListeners = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -630,29 +561,16 @@ module DeleteLoadBalancerListeners = struct
 end
 
 module DeleteLoadBalancerPolicy = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -672,28 +590,16 @@ module DeleteLoadBalancerPolicy = struct
 end
 
 module DeregisterInstancesFromLoadBalancer = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidEndPointException _ -> "com.amazonaws.elasticloadbalancing#InvalidEndPointException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidEndPointException of invalid_end_point_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInstance" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_end_point_exception_of_xml
-        with
-        | Ok s -> `InvalidEndPointException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -713,9 +619,11 @@ module DeregisterInstancesFromLoadBalancer = struct
 end
 
 module DescribeAccountLimits = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -735,28 +643,16 @@ module DescribeAccountLimits = struct
 end
 
 module DescribeInstanceHealth = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidEndPointException _ -> "com.amazonaws.elasticloadbalancing#InvalidEndPointException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidEndPointException of invalid_end_point_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInstance" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_end_point_exception_of_xml
-        with
-        | Ok s -> `InvalidEndPointException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -776,29 +672,16 @@ module DescribeInstanceHealth = struct
 end
 
 module DescribeLoadBalancerAttributes = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `LoadBalancerAttributeNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#LoadBalancerAttributeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerAttributeNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_attribute_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerAttributeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -818,28 +701,16 @@ module DescribeLoadBalancerAttributes = struct
 end
 
 module DescribeLoadBalancerPolicies = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.elasticloadbalancing#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_not_found_exception_of_xml
-        with
-        | Ok s -> `PolicyNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -859,20 +730,15 @@ module DescribeLoadBalancerPolicies = struct
 end
 
 module DescribeLoadBalancerPolicyTypes = struct
-  let error_to_string = function
-    | `PolicyTypeNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#PolicyTypeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `PolicyTypeNotFoundException of policy_type_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "PolicyTypeNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_type_not_found_exception_of_xml
-        with
-        | Ok s -> `PolicyTypeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -892,29 +758,16 @@ module DescribeLoadBalancerPolicyTypes = struct
 end
 
 module DescribeLoadBalancers = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `DependencyThrottleException _ ->
-        "com.amazonaws.elasticloadbalancing#DependencyThrottleException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `DependencyThrottleException of dependency_throttle_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "DependencyThrottle" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:dependency_throttle_exception_of_xml
-        with
-        | Ok s -> `DependencyThrottleException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -952,20 +805,15 @@ module DescribeLoadBalancers = struct
 end
 
 module DescribeTags = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -985,29 +833,16 @@ module DescribeTags = struct
 end
 
 module DetachLoadBalancerFromSubnets = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1027,29 +862,16 @@ module DetachLoadBalancerFromSubnets = struct
 end
 
 module DisableAvailabilityZonesForLoadBalancer = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1069,20 +891,15 @@ module DisableAvailabilityZonesForLoadBalancer = struct
 end
 
 module EnableAvailabilityZonesForLoadBalancer = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1102,38 +919,17 @@ module EnableAvailabilityZonesForLoadBalancer = struct
 end
 
 module ModifyLoadBalancerAttributes = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `LoadBalancerAttributeNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#LoadBalancerAttributeNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `LoadBalancerAttributeNotFoundException of load_balancer_attribute_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "LoadBalancerAttributeNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:load_balancer_attribute_not_found_exception_of_xml
-        with
-        | Ok s -> `LoadBalancerAttributeNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1153,28 +949,16 @@ module ModifyLoadBalancerAttributes = struct
 end
 
 module RegisterInstancesWithLoadBalancer = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidEndPointException _ -> "com.amazonaws.elasticloadbalancing#InvalidEndPointException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidEndPointException of invalid_end_point_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidInstance" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_end_point_exception_of_xml
-        with
-        | Ok s -> `InvalidEndPointException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1194,20 +978,15 @@ module RegisterInstancesWithLoadBalancer = struct
 end
 
 module RemoveTags = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1225,55 +1004,19 @@ module RemoveTags = struct
 end
 
 module SetLoadBalancerListenerSSLCertificate = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `CertificateNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#CertificateNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.elasticloadbalancing#ListenerNotFoundException"
-    | `UnsupportedProtocolException _ ->
-        "com.amazonaws.elasticloadbalancing#UnsupportedProtocolException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `CertificateNotFoundException of certificate_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `UnsupportedProtocolException of unsupported_protocol_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "CertificateNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:certificate_not_found_exception_of_xml
-        with
-        | Ok s -> `CertificateNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UnsupportedProtocol" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:unsupported_protocol_exception_of_xml
-        with
-        | Ok s -> `UnsupportedProtocolException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1294,37 +1037,17 @@ module SetLoadBalancerListenerSSLCertificate = struct
 end
 
 module SetLoadBalancerPoliciesForBackendServer = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.elasticloadbalancing#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_not_found_exception_of_xml
-        with
-        | Ok s -> `PolicyNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1346,45 +1069,18 @@ module SetLoadBalancerPoliciesForBackendServer = struct
 end
 
 module SetLoadBalancerPoliciesOfListener = struct
-  let error_to_string = function
-    | `AccessPointNotFoundException _ ->
-        "com.amazonaws.elasticloadbalancing#AccessPointNotFoundException"
-    | `InvalidConfigurationRequestException _ ->
-        "com.amazonaws.elasticloadbalancing#InvalidConfigurationRequestException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.elasticloadbalancing#ListenerNotFoundException"
-    | `PolicyNotFoundException _ -> "com.amazonaws.elasticloadbalancing#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AccessPointNotFoundException of access_point_not_found_exception
+    | `InvalidConfigurationRequestException of invalid_configuration_request_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "LoadBalancerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:access_point_not_found_exception_of_xml
-        with
-        | Ok s -> `AccessPointNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidConfigurationRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_configuration_request_exception_of_xml
-        with
-        | Ok s -> `InvalidConfigurationRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ListenerNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:listener_not_found_exception_of_xml
-        with
-        | Ok s -> `ListenerNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PolicyNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:policy_not_found_exception_of_xml
-        with
-        | Ok s -> `PolicyNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

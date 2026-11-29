@@ -1,7 +1,25 @@
 open Types
 open Service_metadata
 
-module AssociateAppBlockBuilderAppBlock = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `EntitlementNotFoundException of entitlement_not_found_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `EntitlementAlreadyExistsException of entitlement_already_exists_exception
+    | `DryRunOperationException of dry_run_operation_exception
+    | `ResourceInUseException of resource_in_use_exception ]
+
   let error_to_string = function
     | `ConcurrentModificationException _ ->
         "com.amazonaws.appstream#ConcurrentModificationException"
@@ -10,6 +28,17 @@ module AssociateAppBlockBuilderAppBlock = struct
     | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
     | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
     | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
+    | `EntitlementNotFoundException _ -> "com.amazonaws.appstream#EntitlementNotFoundException"
+    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
+    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
+    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
+    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
+    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
+    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
+    | `EntitlementAlreadyExistsException _ ->
+        "com.amazonaws.appstream#EntitlementAlreadyExistsException"
+    | `DryRunOperationException _ -> "com.amazonaws.appstream#DryRunOperationException"
+    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -28,10 +57,57 @@ module AssociateAppBlockBuilderAppBlock = struct
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "EntitlementNotFoundException" ->
+          `EntitlementNotFoundException
+            (Json_deserializers.entitlement_not_found_exception_of_yojson tree path)
+      | _, "IncompatibleImageException" ->
+          `IncompatibleImageException
+            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
+      | _, "InvalidAccountStatusException" ->
+          `InvalidAccountStatusException
+            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
+      | _, "ResourceAlreadyExistsException" ->
+          `ResourceAlreadyExistsException
+            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
+      | _, "ResourceNotAvailableException" ->
+          `ResourceNotAvailableException
+            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
+      | _, "InvalidRoleException" ->
+          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
+      | _, "RequestLimitExceededException" ->
+          `RequestLimitExceededException
+            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
+      | _, "EntitlementAlreadyExistsException" ->
+          `EntitlementAlreadyExistsException
+            (Json_deserializers.entitlement_already_exists_exception_of_yojson tree path)
+      | _, "DryRunOperationException" ->
+          `DryRunOperationException
+            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
+      | _, "ResourceInUseException" ->
+          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AssociateAppBlockBuilderAppBlock = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -50,36 +126,22 @@ module AssociateAppBlockBuilderAppBlock = struct
 end
 
 module AssociateApplicationFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -98,30 +160,21 @@ module AssociateApplicationFleet = struct
 end
 
 module AssociateApplicationToEntitlement = struct
-  let error_to_string = function
-    | `EntitlementNotFoundException _ -> "com.amazonaws.appstream#EntitlementNotFoundException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntitlementNotFoundException of entitlement_not_found_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntitlementNotFoundException" ->
-          `EntitlementNotFoundException
-            (Json_deserializers.entitlement_not_found_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -140,39 +193,23 @@ module AssociateApplicationToEntitlement = struct
 end
 
 module AssociateFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -190,37 +227,22 @@ module AssociateFleet = struct
 end
 
 module AssociateSoftwareToImageBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -239,24 +261,19 @@ module AssociateSoftwareToImageBuilder = struct
 end
 
 module BatchAssociateUserStack = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -275,24 +292,19 @@ module BatchAssociateUserStack = struct
 end
 
 module BatchDisassociateUserStack = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -311,38 +323,23 @@ module BatchDisassociateUserStack = struct
 end
 
 module CopyImage = struct
-  let error_to_string = function
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -360,31 +357,21 @@ module CopyImage = struct
 end
 
 module CreateAppBlock = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -402,55 +389,27 @@ module CreateAppBlock = struct
 end
 
 module CreateAppBlockBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "RequestLimitExceededException" ->
-          `RequestLimitExceededException
-            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -469,23 +428,19 @@ module CreateAppBlockBuilder = struct
 end
 
 module CreateAppBlockBuilderStreamingURL = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -505,35 +460,22 @@ module CreateAppBlockBuilderStreamingURL = struct
 end
 
 module CreateApplication = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -552,37 +494,23 @@ module CreateApplication = struct
 end
 
 module CreateDirectoryConfig = struct
-  let error_to_string = function
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -601,31 +529,21 @@ module CreateDirectoryConfig = struct
 end
 
 module CreateEntitlement = struct
-  let error_to_string = function
-    | `EntitlementAlreadyExistsException _ ->
-        "com.amazonaws.appstream#EntitlementAlreadyExistsException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntitlementAlreadyExistsException of entitlement_already_exists_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntitlementAlreadyExistsException" ->
-          `EntitlementAlreadyExistsException
-            (Json_deserializers.entitlement_already_exists_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -644,42 +562,24 @@ module CreateEntitlement = struct
 end
 
 module CreateExportImageTask = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -698,59 +598,28 @@ module CreateExportImageTask = struct
 end
 
 module CreateFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "RequestLimitExceededException" ->
-          `RequestLimitExceededException
-            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -768,59 +637,28 @@ module CreateFleet = struct
 end
 
 module CreateImageBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "RequestLimitExceededException" ->
-          `RequestLimitExceededException
-            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -839,23 +677,19 @@ module CreateImageBuilder = struct
 end
 
 module CreateImageBuilderStreamingURL = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -874,50 +708,26 @@ module CreateImageBuilderStreamingURL = struct
 end
 
 module CreateImportedImage = struct
-  let error_to_string = function
-    | `DryRunOperationException _ -> "com.amazonaws.appstream#DryRunOperationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DryRunOperationException of dry_run_operation_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DryRunOperationException" ->
-          `DryRunOperationException
-            (Json_deserializers.dry_run_operation_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -936,47 +746,25 @@ module CreateImportedImage = struct
 end
 
 module CreateStack = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -994,32 +782,21 @@ module CreateStack = struct
 end
 
 module CreateStreamingURL = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1038,39 +815,23 @@ module CreateStreamingURL = struct
 end
 
 module CreateThemeForStack = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1089,43 +850,24 @@ module CreateThemeForStack = struct
 end
 
 module CreateUpdatedImage = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1144,25 +886,20 @@ module CreateUpdatedImage = struct
 end
 
 module CreateUsageReportSubscription = struct
-  let error_to_string = function
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1181,35 +918,22 @@ module CreateUsageReportSubscription = struct
 end
 
 module CreateUser = struct
-  let error_to_string = function
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceAlreadyExistsException _ -> "com.amazonaws.appstream#ResourceAlreadyExistsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceAlreadyExistsException" ->
-          `ResourceAlreadyExistsException
-            (Json_deserializers.resource_already_exists_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1227,27 +951,20 @@ module CreateUser = struct
 end
 
 module DeleteAppBlock = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1265,31 +982,21 @@ module DeleteAppBlock = struct
 end
 
 module DeleteAppBlockBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1308,31 +1015,21 @@ module DeleteAppBlockBuilder = struct
 end
 
 module DeleteApplication = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1351,22 +1048,19 @@ module DeleteApplication = struct
 end
 
 module DeleteDirectoryConfig = struct
-  let error_to_string = function
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1385,32 +1079,21 @@ module DeleteDirectoryConfig = struct
 end
 
 module DeleteEntitlement = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `EntitlementNotFoundException _ -> "com.amazonaws.appstream#EntitlementNotFoundException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntitlementNotFoundException of entitlement_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "EntitlementNotFoundException" ->
-          `EntitlementNotFoundException
-            (Json_deserializers.entitlement_not_found_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1429,27 +1112,20 @@ module DeleteEntitlement = struct
 end
 
 module DeleteFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1467,31 +1143,21 @@ module DeleteFleet = struct
 end
 
 module DeleteImage = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1509,28 +1175,20 @@ module DeleteImage = struct
 end
 
 module DeleteImageBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1549,23 +1207,19 @@ module DeleteImageBuilder = struct
 end
 
 module DeleteImagePermissions = struct
-  let error_to_string = function
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1584,31 +1238,21 @@ module DeleteImagePermissions = struct
 end
 
 module DeleteStack = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1626,28 +1270,20 @@ module DeleteStack = struct
 end
 
 module DeleteThemeForStack = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1666,23 +1302,19 @@ module DeleteThemeForStack = struct
 end
 
 module DeleteUsageReportSubscription = struct
-  let error_to_string = function
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1701,19 +1333,18 @@ module DeleteUsageReportSubscription = struct
 end
 
 module DeleteUser = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1731,24 +1362,19 @@ module DeleteUser = struct
 end
 
 module DescribeAppBlockBuilderAppBlockAssociations = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1787,23 +1413,19 @@ module DescribeAppBlockBuilderAppBlockAssociations = struct
 end
 
 module DescribeAppBlockBuilders = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1839,23 +1461,19 @@ module DescribeAppBlockBuilders = struct
 end
 
 module DescribeAppBlocks = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1874,24 +1492,19 @@ module DescribeAppBlocks = struct
 end
 
 module DescribeApplicationFleetAssociations = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1911,23 +1524,19 @@ module DescribeApplicationFleetAssociations = struct
 end
 
 module DescribeApplications = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1946,28 +1555,20 @@ module DescribeApplications = struct
 end
 
 module DescribeAppLicenseUsage = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1986,19 +1587,18 @@ module DescribeAppLicenseUsage = struct
 end
 
 module DescribeDirectoryConfigs = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2017,27 +1617,20 @@ module DescribeDirectoryConfigs = struct
 end
 
 module DescribeEntitlements = struct
-  let error_to_string = function
-    | `EntitlementNotFoundException _ -> "com.amazonaws.appstream#EntitlementNotFoundException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntitlementNotFoundException of entitlement_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntitlementNotFoundException" ->
-          `EntitlementNotFoundException
-            (Json_deserializers.entitlement_not_found_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2056,19 +1649,18 @@ module DescribeEntitlements = struct
 end
 
 module DescribeFleets = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2086,19 +1678,18 @@ module DescribeFleets = struct
 end
 
 module DescribeImageBuilders = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2117,19 +1708,18 @@ module DescribeImageBuilders = struct
 end
 
 module DescribeImagePermissions = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2165,24 +1755,19 @@ module DescribeImagePermissions = struct
 end
 
 module DescribeImages = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2215,20 +1800,18 @@ module DescribeImages = struct
 end
 
 module DescribeSessions = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2246,23 +1829,19 @@ module DescribeSessions = struct
 end
 
 module DescribeSoftwareAssociations = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2281,19 +1860,18 @@ module DescribeSoftwareAssociations = struct
 end
 
 module DescribeStacks = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2311,23 +1889,19 @@ module DescribeStacks = struct
 end
 
 module DescribeThemeForStack = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2346,23 +1920,19 @@ module DescribeThemeForStack = struct
 end
 
 module DescribeUsageReportSubscriptions = struct
-  let error_to_string = function
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2381,28 +1951,20 @@ module DescribeUsageReportSubscriptions = struct
 end
 
 module DescribeUsers = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2420,24 +1982,19 @@ module DescribeUsers = struct
 end
 
 module DescribeUserStackAssociations = struct
-  let error_to_string = function
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2456,19 +2013,18 @@ module DescribeUserStackAssociations = struct
 end
 
 module DisableUser = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2486,33 +2042,21 @@ module DisableUser = struct
 end
 
 module DisassociateAppBlockBuilderAppBlock = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2532,29 +2076,20 @@ module DisassociateAppBlockBuilderAppBlock = struct
 end
 
 module DisassociateApplicationFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2573,27 +2108,20 @@ module DisassociateApplicationFleet = struct
 end
 
 module DisassociateApplicationFromEntitlement = struct
-  let error_to_string = function
-    | `EntitlementNotFoundException _ -> "com.amazonaws.appstream#EntitlementNotFoundException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntitlementNotFoundException of entitlement_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntitlementNotFoundException" ->
-          `EntitlementNotFoundException
-            (Json_deserializers.entitlement_not_found_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2613,31 +2141,21 @@ module DisassociateApplicationFromEntitlement = struct
 end
 
 module DisassociateFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2656,33 +2174,21 @@ module DisassociateFleet = struct
 end
 
 module DisassociateSoftwareFromImageBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2702,28 +2208,20 @@ module DisassociateSoftwareFromImageBuilder = struct
 end
 
 module DrainSessionInstance = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2742,23 +2240,19 @@ module DrainSessionInstance = struct
 end
 
 module EnableUser = struct
-  let error_to_string = function
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2776,12 +2270,13 @@ module EnableUser = struct
 end
 
 module ExpireSession = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2799,23 +2294,19 @@ module ExpireSession = struct
 end
 
 module GetExportImageTask = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2834,12 +2325,13 @@ module GetExportImageTask = struct
 end
 
 module ListAssociatedFleets = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2858,12 +2350,13 @@ module ListAssociatedFleets = struct
 end
 
 module ListAssociatedStacks = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2882,27 +2375,20 @@ module ListAssociatedStacks = struct
 end
 
 module ListEntitledApplications = struct
-  let error_to_string = function
-    | `EntitlementNotFoundException _ -> "com.amazonaws.appstream#EntitlementNotFoundException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EntitlementNotFoundException of entitlement_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EntitlementNotFoundException" ->
-          `EntitlementNotFoundException
-            (Json_deserializers.entitlement_not_found_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2921,19 +2407,18 @@ module ListEntitledApplications = struct
 end
 
 module ListExportImageTasks = struct
-  let error_to_string = function
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedException of operation_not_permitted_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2952,19 +2437,18 @@ module ListExportImageTasks = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2983,43 +2467,24 @@ module ListTagsForResource = struct
 end
 
 module StartAppBlockBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "RequestLimitExceededException" ->
-          `RequestLimitExceededException
-            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3038,46 +2503,25 @@ module StartAppBlockBuilder = struct
 end
 
 module StartFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "RequestLimitExceededException" ->
-          `RequestLimitExceededException
-            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3095,36 +2539,22 @@ module StartFleet = struct
 end
 
 module StartImageBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3143,28 +2573,20 @@ module StartImageBuilder = struct
 end
 
 module StartSoftwareDeploymentToImageBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3184,28 +2606,20 @@ module StartSoftwareDeploymentToImageBuilder = struct
 end
 
 module StopAppBlockBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3224,24 +2638,19 @@ module StopAppBlockBuilder = struct
 end
 
 module StopFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3259,28 +2668,20 @@ module StopFleet = struct
 end
 
 module StopImageBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3299,26 +2700,20 @@ module StopImageBuilder = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3336,19 +2731,18 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3366,54 +2760,27 @@ module UntagResource = struct
 end
 
 module UpdateAppBlockBuilder = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "RequestLimitExceededException" ->
-          `RequestLimitExceededException
-            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3432,28 +2799,20 @@ module UpdateAppBlockBuilder = struct
 end
 
 module UpdateApplication = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3472,38 +2831,23 @@ module UpdateApplication = struct
 end
 
 module UpdateDirectoryConfig = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3522,32 +2866,21 @@ module UpdateDirectoryConfig = struct
 end
 
 module UpdateEntitlement = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `EntitlementNotFoundException _ -> "com.amazonaws.appstream#EntitlementNotFoundException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntitlementNotFoundException of entitlement_not_found_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "EntitlementNotFoundException" ->
-          `EntitlementNotFoundException
-            (Json_deserializers.entitlement_not_found_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3566,58 +2899,28 @@ module UpdateEntitlement = struct
 end
 
 module UpdateFleet = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `RequestLimitExceededException _ -> "com.amazonaws.appstream#RequestLimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `RequestLimitExceededException of request_limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "RequestLimitExceededException" ->
-          `RequestLimitExceededException
-            (Json_deserializers.request_limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3635,26 +2938,20 @@ module UpdateFleet = struct
 end
 
 module UpdateImagePermissions = struct
-  let error_to_string = function
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `ResourceNotAvailableException _ -> "com.amazonaws.appstream#ResourceNotAvailableException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotAvailableException of resource_not_available_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotAvailableException" ->
-          `ResourceNotAvailableException
-            (Json_deserializers.resource_not_available_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3673,50 +2970,26 @@ module UpdateImagePermissions = struct
 end
 
 module UpdateStack = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `IncompatibleImageException _ -> "com.amazonaws.appstream#IncompatibleImageException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `InvalidRoleException _ -> "com.amazonaws.appstream#InvalidRoleException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceInUseException _ -> "com.amazonaws.appstream#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `IncompatibleImageException of incompatible_image_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `InvalidRoleException of invalid_role_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "IncompatibleImageException" ->
-          `IncompatibleImageException
-            (Json_deserializers.incompatible_image_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "InvalidRoleException" ->
-          `InvalidRoleException (Json_deserializers.invalid_role_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3734,40 +3007,23 @@ module UpdateStack = struct
 end
 
 module UpdateThemeForStack = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.appstream#ConcurrentModificationException"
-    | `InvalidAccountStatusException _ -> "com.amazonaws.appstream#InvalidAccountStatusException"
-    | `InvalidParameterCombinationException _ ->
-        "com.amazonaws.appstream#InvalidParameterCombinationException"
-    | `LimitExceededException _ -> "com.amazonaws.appstream#LimitExceededException"
-    | `OperationNotPermittedException _ -> "com.amazonaws.appstream#OperationNotPermittedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.appstream#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidAccountStatusException of invalid_account_status_exception
+    | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `OperationNotPermittedException of operation_not_permitted_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidAccountStatusException" ->
-          `InvalidAccountStatusException
-            (Json_deserializers.invalid_account_status_exception_of_yojson tree path)
-      | _, "InvalidParameterCombinationException" ->
-          `InvalidParameterCombinationException
-            (Json_deserializers.invalid_parameter_combination_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "OperationNotPermittedException" ->
-          `OperationNotPermittedException
-            (Json_deserializers.operation_not_permitted_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

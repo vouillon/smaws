@@ -1,7 +1,13 @@
 open Types
 open Service_metadata
 
-module GetEntitlements = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottlingException of throttling_exception ]
+
   let error_to_string = function
     | `InternalServiceErrorException _ ->
         "com.amazonaws.marketplaceentitlementservice#InternalServiceErrorException"
@@ -24,6 +30,17 @@ module GetEntitlements = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module GetEntitlements = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

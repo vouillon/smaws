@@ -1,50 +1,54 @@
 open Types
 
-module AddAttachmentsToSet : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AttachmentLimitExceeded of attachment_limit_exceeded
     | `AttachmentSetExpired of attachment_set_expired
     | `AttachmentSetIdNotFound of attachment_set_id_not_found
     | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
-    | `InternalServerError of internal_server_error ] ->
-    string
+    | `InternalServerError of internal_server_error
+    | `CaseIdNotFound of case_id_not_found
+    | `CaseCreationLimitExceeded of case_creation_limit_exceeded
+    | `AttachmentIdNotFound of attachment_id_not_found
+    | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
+    | `ThrottlingException of throttling_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AddAttachmentsToSet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AttachmentLimitExceeded of attachment_limit_exceeded
+    | `AttachmentSetExpired of attachment_set_expired
+    | `AttachmentSetIdNotFound of attachment_set_id_not_found
+    | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
+    | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_attachments_to_set_request,
       add_attachments_to_set_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentLimitExceeded of attachment_limit_exceeded
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
-      | `InternalServerError of internal_server_error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_attachments_to_set_request ->
-    ( add_attachments_to_set_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentLimitExceeded of attachment_limit_exceeded
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
-      | `InternalServerError of internal_server_error ] )
-    result
+    (add_attachments_to_set_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_attachments_to_set_request ->
     ( add_attachments_to_set_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentLimitExceeded of attachment_limit_exceeded
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `AttachmentSetSizeLimitExceeded of attachment_set_size_limit_exceeded
-      | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -61,46 +65,33 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module AddCommunicationToCase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AttachmentSetExpired of attachment_set_expired
     | `AttachmentSetIdNotFound of attachment_set_id_not_found
     | `CaseIdNotFound of case_id_not_found
-    | `InternalServerError of internal_server_error ] ->
-    string
+    | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( add_communication_to_case_request,
       add_communication_to_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_communication_to_case_request ->
-    ( add_communication_to_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    result
+    (add_communication_to_case_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_communication_to_case_request ->
     ( add_communication_to_case_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -118,47 +109,28 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module CreateCase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AttachmentSetExpired of attachment_set_expired
     | `AttachmentSetIdNotFound of attachment_set_id_not_found
     | `CaseCreationLimitExceeded of case_creation_limit_exceeded
-    | `InternalServerError of internal_server_error ] ->
-    string
+    | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_case_request,
-      create_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `CaseCreationLimitExceeded of case_creation_limit_exceeded
-      | `InternalServerError of internal_server_error ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_case_request, create_case_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_case_request ->
-    ( create_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `CaseCreationLimitExceeded of case_creation_limit_exceeded
-      | `InternalServerError of internal_server_error ] )
-    result
+    (create_case_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_case_request ->
-    ( create_case_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentSetExpired of attachment_set_expired
-      | `AttachmentSetIdNotFound of attachment_set_id_not_found
-      | `CaseCreationLimitExceeded of case_creation_limit_exceeded
-      | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_case_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a case in the Amazon Web Services Support Center. This operation is similar to how you \
@@ -188,42 +160,29 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeAttachment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AttachmentIdNotFound of attachment_id_not_found
     | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
-    | `InternalServerError of internal_server_error ] ->
-    string
+    | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_attachment_request,
-      describe_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentIdNotFound of attachment_id_not_found
-      | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
-      | `InternalServerError of internal_server_error ] )
-    Smaws_Lib.Operation.t
+    (describe_attachment_request, describe_attachment_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_attachment_request ->
-    ( describe_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentIdNotFound of attachment_id_not_found
-      | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
-      | `InternalServerError of internal_server_error ] )
-    result
+    (describe_attachment_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_attachment_request ->
     ( describe_attachment_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AttachmentIdNotFound of attachment_id_not_found
-      | `DescribeAttachmentLimitExceeded of describe_attachment_limit_exceeded
-      | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -240,59 +199,37 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeCases : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CaseIdNotFound of case_id_not_found
-    | `InternalServerError of internal_server_error ] ->
-    string
+    | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_cases_request,
-      describe_cases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    Smaws_Lib.Operation.t
+    (describe_cases_request, describe_cases_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_cases_request ->
-    ( describe_cases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    result
+    (describe_cases_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_cases_request ->
-    ( describe_cases_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_cases_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( describe_cases_request,
-      describe_cases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    Smaws_Lib.Paginator.t
+    (describe_cases_request, describe_cases_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_cases_request ->
-    ( describe_cases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    result
-    Seq.t
+    (describe_cases_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -324,46 +261,37 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeCommunications : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CaseIdNotFound of case_id_not_found
-    | `InternalServerError of internal_server_error ] ->
-    string
+    | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_communications_request,
       describe_communications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_communications_request ->
-    ( describe_communications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    result
+    (describe_communications_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_communications_request ->
     ( describe_communications_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_communications_request,
       describe_communications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -371,12 +299,7 @@ module DescribeCommunications : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_communications_request ->
-    ( describe_communications_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    result
-    Seq.t
+    (describe_communications_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -406,38 +329,31 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeCreateCaseOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_create_case_options_request,
       describe_create_case_options_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_create_case_options_request ->
-    ( describe_create_case_options_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_create_case_options_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_create_case_options_request ->
     ( describe_create_case_options_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -456,29 +372,25 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeServices : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_services_request,
-      describe_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
-    Smaws_Lib.Operation.t
+    (describe_services_request, describe_services_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_services_request ->
-    ( describe_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
-    result
+    (describe_services_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_services_request ->
     ( describe_services_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -500,29 +412,28 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeSeverityLevels : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_severity_levels_request,
       describe_severity_levels_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_severity_levels_request ->
-    ( describe_severity_levels_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
-    result
+    (describe_severity_levels_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_severity_levels_request ->
     ( describe_severity_levels_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -537,38 +448,31 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeSupportedLanguages : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_supported_languages_request,
       describe_supported_languages_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_supported_languages_request ->
-    ( describe_supported_languages_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_supported_languages_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_supported_languages_request ->
     ( describe_supported_languages_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -585,38 +489,31 @@ end
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
 
 module DescribeTrustedAdvisorCheckRefreshStatuses : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_trusted_advisor_check_refresh_statuses_request,
       describe_trusted_advisor_check_refresh_statuses_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_check_refresh_statuses_request ->
-    ( describe_trusted_advisor_check_refresh_statuses_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_trusted_advisor_check_refresh_statuses_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_check_refresh_statuses_request ->
     ( describe_trusted_advisor_check_refresh_statuses_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -638,38 +535,31 @@ end
    Amazon Web Services Support API} in the {i Amazon Web Services Support User Guide}."]
 
 module DescribeTrustedAdvisorCheckResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_trusted_advisor_check_result_request,
       describe_trusted_advisor_check_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_check_result_request ->
-    ( describe_trusted_advisor_check_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_trusted_advisor_check_result_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_check_result_request ->
     ( describe_trusted_advisor_check_result_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -699,38 +589,31 @@ end
    Amazon Web Services Support API} in the {i Amazon Web Services Support User Guide}."]
 
 module DescribeTrustedAdvisorCheckSummaries : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_trusted_advisor_check_summaries_request,
       describe_trusted_advisor_check_summaries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_check_summaries_request ->
-    ( describe_trusted_advisor_check_summaries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_trusted_advisor_check_summaries_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_check_summaries_request ->
     ( describe_trusted_advisor_check_summaries_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -751,38 +634,31 @@ end
    Amazon Web Services Support API} in the {i Amazon Web Services Support User Guide}."]
 
 module DescribeTrustedAdvisorChecks : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServerError of internal_server_error
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_trusted_advisor_checks_request,
       describe_trusted_advisor_checks_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_checks_request ->
-    ( describe_trusted_advisor_checks_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_trusted_advisor_checks_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_trusted_advisor_checks_request ->
     ( describe_trusted_advisor_checks_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerError of internal_server_error
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -805,29 +681,28 @@ end
    Amazon Web Services Support API} in the {i Amazon Web Services Support User Guide}."]
 
 module RefreshTrustedAdvisorCheck : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( refresh_trusted_advisor_check_request,
       refresh_trusted_advisor_check_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     refresh_trusted_advisor_check_request ->
-    ( refresh_trusted_advisor_check_response,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
-    result
+    (refresh_trusted_advisor_check_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     refresh_trusted_advisor_check_request ->
     ( refresh_trusted_advisor_check_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -849,39 +724,26 @@ end
    Amazon Web Services Support API} in the {i Amazon Web Services Support User Guide}."]
 
 module ResolveCase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CaseIdNotFound of case_id_not_found
-    | `InternalServerError of internal_server_error ] ->
-    string
+    | `InternalServerError of internal_server_error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( resolve_case_request,
-      resolve_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (resolve_case_request, resolve_case_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     resolve_case_request ->
-    ( resolve_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ] )
-    result
+    (resolve_case_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     resolve_case_request ->
-    ( resolve_case_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CaseIdNotFound of case_id_not_found
-      | `InternalServerError of internal_server_error ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (resolve_case_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Resolves a support case. This operation takes a {!Types.type-resolve_case_request.case_id} and \

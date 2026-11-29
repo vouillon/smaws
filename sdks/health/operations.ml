@@ -1,19 +1,46 @@
 open Types
 open Service_metadata
 
-module DescribeAffectedAccountsForOrganization = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidPaginationToken of invalid_pagination_token
+    | `UnsupportedLocale of unsupported_locale
+    | `ConcurrentModificationException of concurrent_modification_exception ]
+
   let error_to_string = function
     | `InvalidPaginationToken _ -> "com.amazonaws.health#InvalidPaginationToken"
+    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
+    | `ConcurrentModificationException _ -> "com.amazonaws.health#ConcurrentModificationException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
     let handler handler tree path = function
       | _, "InvalidPaginationToken" ->
           `InvalidPaginationToken (Json_deserializers.invalid_pagination_token_of_yojson tree path)
+      | _, "UnsupportedLocale" ->
+          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
+      | _, "ConcurrentModificationException" ->
+          `ConcurrentModificationException
+            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DescribeAffectedAccountsForOrganization = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -54,21 +81,19 @@ module DescribeAffectedAccountsForOrganization = struct
 end
 
 module DescribeAffectedEntities = struct
-  let error_to_string = function
-    | `InvalidPaginationToken _ -> "com.amazonaws.health#InvalidPaginationToken"
-    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidPaginationToken of invalid_pagination_token
+    | `UnsupportedLocale of unsupported_locale ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidPaginationToken" ->
-          `InvalidPaginationToken (Json_deserializers.invalid_pagination_token_of_yojson tree path)
-      | _, "UnsupportedLocale" ->
-          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -107,21 +132,19 @@ module DescribeAffectedEntities = struct
 end
 
 module DescribeAffectedEntitiesForOrganization = struct
-  let error_to_string = function
-    | `InvalidPaginationToken _ -> "com.amazonaws.health#InvalidPaginationToken"
-    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidPaginationToken of invalid_pagination_token
+    | `UnsupportedLocale of unsupported_locale ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidPaginationToken" ->
-          `InvalidPaginationToken (Json_deserializers.invalid_pagination_token_of_yojson tree path)
-      | _, "UnsupportedLocale" ->
-          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -162,12 +185,13 @@ module DescribeAffectedEntitiesForOrganization = struct
 end
 
 module DescribeEntityAggregates = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -186,12 +210,13 @@ module DescribeEntityAggregates = struct
 end
 
 module DescribeEntityAggregatesForOrganization = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -212,18 +237,17 @@ module DescribeEntityAggregatesForOrganization = struct
 end
 
 module DescribeEventAggregates = struct
-  let error_to_string = function
-    | `InvalidPaginationToken _ -> "com.amazonaws.health#InvalidPaginationToken"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidPaginationToken" ->
-          `InvalidPaginationToken (Json_deserializers.invalid_pagination_token_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -262,18 +286,16 @@ module DescribeEventAggregates = struct
 end
 
 module DescribeEventDetails = struct
-  let error_to_string = function
-    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `UnsupportedLocale of unsupported_locale ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "UnsupportedLocale" ->
-          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -292,18 +314,16 @@ module DescribeEventDetails = struct
 end
 
 module DescribeEventDetailsForOrganization = struct
-  let error_to_string = function
-    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `UnsupportedLocale of unsupported_locale ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "UnsupportedLocale" ->
-          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -323,21 +343,19 @@ module DescribeEventDetailsForOrganization = struct
 end
 
 module DescribeEventTypes = struct
-  let error_to_string = function
-    | `InvalidPaginationToken _ -> "com.amazonaws.health#InvalidPaginationToken"
-    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidPaginationToken of invalid_pagination_token
+    | `UnsupportedLocale of unsupported_locale ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidPaginationToken" ->
-          `InvalidPaginationToken (Json_deserializers.invalid_pagination_token_of_yojson tree path)
-      | _, "UnsupportedLocale" ->
-          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -374,21 +392,19 @@ module DescribeEventTypes = struct
 end
 
 module DescribeEvents = struct
-  let error_to_string = function
-    | `InvalidPaginationToken _ -> "com.amazonaws.health#InvalidPaginationToken"
-    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidPaginationToken of invalid_pagination_token
+    | `UnsupportedLocale of unsupported_locale ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidPaginationToken" ->
-          `InvalidPaginationToken (Json_deserializers.invalid_pagination_token_of_yojson tree path)
-      | _, "UnsupportedLocale" ->
-          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -424,21 +440,19 @@ module DescribeEvents = struct
 end
 
 module DescribeEventsForOrganization = struct
-  let error_to_string = function
-    | `InvalidPaginationToken _ -> "com.amazonaws.health#InvalidPaginationToken"
-    | `UnsupportedLocale _ -> "com.amazonaws.health#UnsupportedLocale"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidPaginationToken of invalid_pagination_token
+    | `UnsupportedLocale of unsupported_locale ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidPaginationToken" ->
-          `InvalidPaginationToken (Json_deserializers.invalid_pagination_token_of_yojson tree path)
-      | _, "UnsupportedLocale" ->
-          `UnsupportedLocale (Json_deserializers.unsupported_locale_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -477,12 +491,13 @@ module DescribeEventsForOrganization = struct
 end
 
 module DescribeHealthServiceStatusForOrganization = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsJson.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler a = a in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -502,19 +517,18 @@ module DescribeHealthServiceStatusForOrganization = struct
 end
 
 module DisableHealthServiceAccessForOrganization = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.health#ConcurrentModificationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -533,19 +547,18 @@ module DisableHealthServiceAccessForOrganization = struct
 end
 
 module EnableHealthServiceAccessForOrganization = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.health#ConcurrentModificationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

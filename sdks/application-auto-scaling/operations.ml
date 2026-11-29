@@ -1,13 +1,33 @@
 open Types
 open Service_metadata
 
-module DeleteScalingPolicy = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `ObjectNotFoundException of object_not_found_exception
+    | `ValidationException of validation_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `FailedResourceAccessException of failed_resource_access_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
   let error_to_string = function
     | `ConcurrentUpdateException _ ->
         "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
     | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
     | `ObjectNotFoundException _ -> "com.amazonaws.applicationautoscaling#ObjectNotFoundException"
     | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
+    | `InvalidNextTokenException _ ->
+        "com.amazonaws.applicationautoscaling#InvalidNextTokenException"
+    | `FailedResourceAccessException _ ->
+        "com.amazonaws.applicationautoscaling#FailedResourceAccessException"
+    | `ResourceNotFoundException _ ->
+        "com.amazonaws.applicationautoscaling#ResourceNotFoundException"
+    | `LimitExceededException _ -> "com.amazonaws.applicationautoscaling#LimitExceededException"
+    | `TooManyTagsException _ -> "com.amazonaws.applicationautoscaling#TooManyTagsException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -23,10 +43,41 @@ module DeleteScalingPolicy = struct
             (Json_deserializers.object_not_found_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "FailedResourceAccessException" ->
+          `FailedResourceAccessException
+            (Json_deserializers.failed_resource_access_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DeleteScalingPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `ObjectNotFoundException of object_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -45,31 +96,21 @@ module DeleteScalingPolicy = struct
 end
 
 module DeleteScheduledAction = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `ObjectNotFoundException _ -> "com.amazonaws.applicationautoscaling#ObjectNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `ObjectNotFoundException of object_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "ObjectNotFoundException" ->
-          `ObjectNotFoundException
-            (Json_deserializers.object_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -88,31 +129,21 @@ module DeleteScheduledAction = struct
 end
 
 module DeregisterScalableTarget = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `ObjectNotFoundException _ -> "com.amazonaws.applicationautoscaling#ObjectNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `ObjectNotFoundException of object_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "ObjectNotFoundException" ->
-          `ObjectNotFoundException
-            (Json_deserializers.object_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -131,32 +162,21 @@ module DeregisterScalableTarget = struct
 end
 
 module DescribeScalableTargets = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `InvalidNextTokenException _ ->
-        "com.amazonaws.applicationautoscaling#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -195,32 +215,21 @@ module DescribeScalableTargets = struct
 end
 
 module DescribeScalingActivities = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `InvalidNextTokenException _ ->
-        "com.amazonaws.applicationautoscaling#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -259,37 +268,22 @@ module DescribeScalingActivities = struct
 end
 
 module DescribeScalingPolicies = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `FailedResourceAccessException _ ->
-        "com.amazonaws.applicationautoscaling#FailedResourceAccessException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `InvalidNextTokenException _ ->
-        "com.amazonaws.applicationautoscaling#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `FailedResourceAccessException of failed_resource_access_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "FailedResourceAccessException" ->
-          `FailedResourceAccessException
-            (Json_deserializers.failed_resource_access_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -328,32 +322,21 @@ module DescribeScalingPolicies = struct
 end
 
 module DescribeScheduledActions = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `InvalidNextTokenException _ ->
-        "com.amazonaws.applicationautoscaling#InvalidNextTokenException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -392,22 +375,19 @@ module DescribeScheduledActions = struct
 end
 
 module GetPredictiveScalingForecast = struct
-  let error_to_string = function
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceException of internal_service_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -426,20 +406,18 @@ module GetPredictiveScalingForecast = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationautoscaling#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -458,39 +436,23 @@ module ListTagsForResource = struct
 end
 
 module PutScalingPolicy = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `FailedResourceAccessException _ ->
-        "com.amazonaws.applicationautoscaling#FailedResourceAccessException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `LimitExceededException _ -> "com.amazonaws.applicationautoscaling#LimitExceededException"
-    | `ObjectNotFoundException _ -> "com.amazonaws.applicationautoscaling#ObjectNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `FailedResourceAccessException of failed_resource_access_exception
+    | `InternalServiceException of internal_service_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ObjectNotFoundException of object_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "FailedResourceAccessException" ->
-          `FailedResourceAccessException
-            (Json_deserializers.failed_resource_access_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ObjectNotFoundException" ->
-          `ObjectNotFoundException
-            (Json_deserializers.object_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -509,34 +471,22 @@ module PutScalingPolicy = struct
 end
 
 module PutScheduledAction = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `LimitExceededException _ -> "com.amazonaws.applicationautoscaling#LimitExceededException"
-    | `ObjectNotFoundException _ -> "com.amazonaws.applicationautoscaling#ObjectNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ObjectNotFoundException of object_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ObjectNotFoundException" ->
-          `ObjectNotFoundException
-            (Json_deserializers.object_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -555,30 +505,21 @@ module PutScheduledAction = struct
 end
 
 module RegisterScalableTarget = struct
-  let error_to_string = function
-    | `ConcurrentUpdateException _ ->
-        "com.amazonaws.applicationautoscaling#ConcurrentUpdateException"
-    | `InternalServiceException _ -> "com.amazonaws.applicationautoscaling#InternalServiceException"
-    | `LimitExceededException _ -> "com.amazonaws.applicationautoscaling#LimitExceededException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentUpdateException of concurrent_update_exception
+    | `InternalServiceException of internal_service_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentUpdateException" ->
-          `ConcurrentUpdateException
-            (Json_deserializers.concurrent_update_exception_of_yojson tree path)
-      | _, "InternalServiceException" ->
-          `InternalServiceException
-            (Json_deserializers.internal_service_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -597,26 +538,20 @@ module RegisterScalableTarget = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationautoscaling#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.applicationautoscaling#TooManyTagsException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -634,23 +569,19 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.applicationautoscaling#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.applicationautoscaling#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

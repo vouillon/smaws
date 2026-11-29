@@ -1,11 +1,23 @@
 open Types
 open Service_metadata
 
-module CreateContainer = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `InternalServerError of internal_server_error
+    | `LimitExceededException of limit_exceeded_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `PolicyNotFoundException of policy_not_found_exception
+    | `CorsPolicyNotFoundException of cors_policy_not_found_exception ]
+
   let error_to_string = function
     | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
     | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
     | `LimitExceededException _ -> "com.amazonaws.mediastore#LimitExceededException"
+    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
+    | `PolicyNotFoundException _ -> "com.amazonaws.mediastore#PolicyNotFoundException"
+    | `CorsPolicyNotFoundException _ -> "com.amazonaws.mediastore#CorsPolicyNotFoundException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -17,10 +29,36 @@ module CreateContainer = struct
           `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
       | _, "LimitExceededException" ->
           `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "ContainerNotFoundException" ->
+          `ContainerNotFoundException
+            (Json_deserializers.container_not_found_exception_of_yojson tree path)
+      | _, "PolicyNotFoundException" ->
+          `PolicyNotFoundException
+            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
+      | _, "CorsPolicyNotFoundException" ->
+          `CorsPolicyNotFoundException
+            (Json_deserializers.cors_policy_not_found_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateContainer = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `InternalServerError of internal_server_error
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -38,26 +76,20 @@ module CreateContainer = struct
 end
 
 module DeleteContainer = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -75,30 +107,21 @@ module DeleteContainer = struct
 end
 
 module DeleteContainerPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | `PolicyNotFoundException _ -> "com.amazonaws.mediastore#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -117,30 +140,21 @@ module DeleteContainerPolicy = struct
 end
 
 module DeleteCorsPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `CorsPolicyNotFoundException _ -> "com.amazonaws.mediastore#CorsPolicyNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `CorsPolicyNotFoundException of cors_policy_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "CorsPolicyNotFoundException" ->
-          `CorsPolicyNotFoundException
-            (Json_deserializers.cors_policy_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -159,30 +173,21 @@ module DeleteCorsPolicy = struct
 end
 
 module DeleteLifecyclePolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | `PolicyNotFoundException _ -> "com.amazonaws.mediastore#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -201,30 +206,21 @@ module DeleteLifecyclePolicy = struct
 end
 
 module DeleteMetricPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | `PolicyNotFoundException _ -> "com.amazonaws.mediastore#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -243,22 +239,19 @@ module DeleteMetricPolicy = struct
 end
 
 module DescribeContainer = struct
-  let error_to_string = function
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -277,30 +270,21 @@ module DescribeContainer = struct
 end
 
 module GetContainerPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | `PolicyNotFoundException _ -> "com.amazonaws.mediastore#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -319,30 +303,21 @@ module GetContainerPolicy = struct
 end
 
 module GetCorsPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `CorsPolicyNotFoundException _ -> "com.amazonaws.mediastore#CorsPolicyNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `CorsPolicyNotFoundException of cors_policy_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "CorsPolicyNotFoundException" ->
-          `CorsPolicyNotFoundException
-            (Json_deserializers.cors_policy_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -360,30 +335,21 @@ module GetCorsPolicy = struct
 end
 
 module GetLifecyclePolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | `PolicyNotFoundException _ -> "com.amazonaws.mediastore#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -402,30 +368,21 @@ module GetLifecyclePolicy = struct
 end
 
 module GetMetricPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | `PolicyNotFoundException _ -> "com.amazonaws.mediastore#PolicyNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error
+    | `PolicyNotFoundException of policy_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _, "PolicyNotFoundException" ->
-          `PolicyNotFoundException
-            (Json_deserializers.policy_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -443,18 +400,16 @@ module GetMetricPolicy = struct
 end
 
 module ListContainers = struct
-  let error_to_string = function
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -486,26 +441,20 @@ module ListContainers = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -524,26 +473,20 @@ module ListTagsForResource = struct
 end
 
 module PutContainerPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -562,26 +505,20 @@ module PutContainerPolicy = struct
 end
 
 module PutCorsPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -599,26 +536,20 @@ module PutCorsPolicy = struct
 end
 
 module PutLifecyclePolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -637,26 +568,20 @@ module PutLifecyclePolicy = struct
 end
 
 module PutMetricPolicy = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -674,26 +599,20 @@ module PutMetricPolicy = struct
 end
 
 module StartAccessLogging = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -712,26 +631,20 @@ module StartAccessLogging = struct
 end
 
 module StopAccessLogging = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -750,26 +663,20 @@ module StopAccessLogging = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -787,26 +694,20 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ContainerInUseException _ -> "com.amazonaws.mediastore#ContainerInUseException"
-    | `ContainerNotFoundException _ -> "com.amazonaws.mediastore#ContainerNotFoundException"
-    | `InternalServerError _ -> "com.amazonaws.mediastore#InternalServerError"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ContainerInUseException of container_in_use_exception
+    | `ContainerNotFoundException of container_not_found_exception
+    | `InternalServerError of internal_server_error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ContainerInUseException" ->
-          `ContainerInUseException
-            (Json_deserializers.container_in_use_exception_of_yojson tree path)
-      | _, "ContainerNotFoundException" ->
-          `ContainerNotFoundException
-            (Json_deserializers.container_not_found_exception_of_yojson tree path)
-      | _, "InternalServerError" ->
-          `InternalServerError (Json_deserializers.internal_server_error_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

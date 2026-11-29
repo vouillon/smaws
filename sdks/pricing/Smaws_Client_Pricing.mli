@@ -109,8 +109,8 @@ val make_describe_services_request :
   describe_services_request
 (** {1:operations Operations} *)
 
-module DescribeServices : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -118,81 +118,54 @@ module DescribeServices : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module DescribeServices : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_services_request,
-      describe_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_services_request, describe_services_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_services_request ->
-    ( describe_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_services_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_services_request ->
     ( describe_services_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_services_request,
-      describe_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_services_request, describe_services_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_services_request ->
-    ( describe_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_services_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -208,7 +181,7 @@ end
    [volumeType], [maxIopsVolume], [operation], [locationType], and [instanceCapacity10xlarge]."]
 
 module GetAttributeValues : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -216,81 +189,36 @@ module GetAttributeValues : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_attribute_values_request,
-      get_attribute_values_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_attribute_values_request, get_attribute_values_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_attribute_values_request ->
-    ( get_attribute_values_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_attribute_values_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_attribute_values_request ->
     ( get_attribute_values_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_attribute_values_request,
-      get_attribute_values_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_attribute_values_request, get_attribute_values_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_attribute_values_request ->
-    ( get_attribute_values_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (get_attribute_values_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -307,54 +235,35 @@ end
    Cost Management User Guide}."]
 
 module GetPriceListFileUrl : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_price_list_file_url_request,
       get_price_list_file_url_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_price_list_file_url_request ->
-    ( get_price_list_file_url_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_price_list_file_url_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_price_list_file_url_request ->
     ( get_price_list_file_url_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -368,7 +277,7 @@ end
    }ListPriceLists} response."]
 
 module GetProducts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -376,81 +285,32 @@ module GetProducts : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_products_request,
-      get_products_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_products_request, get_products_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_products_request ->
-    ( get_products_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_products_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_products_request ->
-    ( get_products_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_products_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_products_request,
-      get_products_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_products_request, get_products_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_products_request ->
-    ( get_products_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (get_products_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -462,7 +322,7 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module ListPriceLists : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -471,86 +331,36 @@ module ListPriceLists : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_price_lists_request,
-      list_price_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_price_lists_request, list_price_lists_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_price_lists_request ->
-    ( list_price_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_price_lists_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_price_lists_request ->
     ( list_price_lists_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_price_lists_request,
-      list_price_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_price_lists_request, list_price_lists_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_price_lists_request ->
-    ( list_price_lists_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_price_lists_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]

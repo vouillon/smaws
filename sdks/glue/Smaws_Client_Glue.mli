@@ -6907,61 +6907,104 @@ val make_associate_glossary_terms_request :
   associate_glossary_terms_request
 (** {1:operations Operations} *)
 
-module AssociateGlossaryTerms : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception
+    | `AlreadyExistsException of already_exists_exception
+    | `GlueEncryptionException of glue_encryption_exception
+    | `OperationTimeoutException of operation_timeout_exception
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
+    | `ResourceNotReadyException of resource_not_ready_exception
+    | `FederationSourceException of federation_source_exception
+    | `FederationSourceRetryableException of federation_source_retryable_exception
+    | `InvalidStateException of invalid_state_exception
+    | `IllegalSessionStateException of illegal_session_state_exception
+    | `FederatedResourceAlreadyExistsException of federated_resource_already_exists_exception
+    | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
+    | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `IntegrationConflictOperationFault of integration_conflict_operation_fault
+    | `IntegrationQuotaExceededFault of integration_quota_exceeded_fault
+    | `InternalServerException of internal_server_exception
+    | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `OperationNotSupportedException of operation_not_supported_exception
+    | `CrawlerRunningException of crawler_running_exception
+    | `SchedulerTransitioningException of scheduler_transitioning_exception
+    | `IntegrationNotFoundFault of integration_not_found_fault
+    | `InvalidIntegrationStateFault of invalid_integration_state_fault
+    | `ConditionCheckFailureException of condition_check_failure_exception
+    | `TargetResourceNotFound of target_resource_not_found
+    | `PermissionTypeMismatchException of permission_type_mismatch_exception
+    | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
+    | `IllegalWorkflowStateException of illegal_workflow_state_exception
+    | `SessionBusyException of session_busy_exception
+    | `IllegalBlueprintStateException of illegal_blueprint_state_exception
+    | `NoScheduleException of no_schedule_exception
+    | `SchedulerRunningException of scheduler_running_exception
+    | `MLTransformNotReadyException of ml_transform_not_ready_exception
+    | `MaterializedViewRefreshTaskRunningException of
+      materialized_view_refresh_task_running_exception
+    | `ColumnStatisticsTaskNotRunningException of column_statistics_task_not_running_exception
+    | `ColumnStatisticsTaskStoppingException of column_statistics_task_stopping_exception
+    | `CrawlerNotRunningException of crawler_not_running_exception
+    | `CrawlerStoppingException of crawler_stopping_exception
+    | `SchedulerNotRunningException of scheduler_not_running_exception
+    | `MaterializedViewRefreshTaskNotRunningException of
+      materialized_view_refresh_task_not_running_exception
+    | `MaterializedViewRefreshTaskStoppingException of
+      materialized_view_refresh_task_stopping_exception
+    | `VersionMismatchException of version_mismatch_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AssociateGlossaryTerms : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `EntityNotFoundException of entity_not_found_exception
+    | `InternalServiceException of internal_service_exception
+    | `InvalidInputException of invalid_input_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_glossary_terms_request,
       associate_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_glossary_terms_request ->
-    ( associate_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (associate_glossary_terms_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_glossary_terms_request ->
     ( associate_glossary_terms_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Associates one or more glossary terms with an asset in Glue Data Catalog."]
 
 module BatchCreatePartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -6969,185 +7012,121 @@ module BatchCreatePartition : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_create_partition_request,
       batch_create_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_create_partition_request ->
-    ( batch_create_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (batch_create_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_create_partition_request ->
     ( batch_create_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates one or more partitions in a batch operation."]
 
 module BatchDeleteConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_delete_connection_request,
       batch_delete_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_connection_request ->
-    ( batch_delete_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_delete_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_connection_request ->
     ( batch_delete_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a list of connection definitions from the Data Catalog."]
 
 module BatchDeletePartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_delete_partition_request,
       batch_delete_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_partition_request ->
-    ( batch_delete_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_delete_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_partition_request ->
     ( batch_delete_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes one or more partitions in a batch operation."]
 
 module BatchDeleteTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNotReadyException of resource_not_ready_exception ] ->
-    string
+    | `ResourceNotReadyException of resource_not_ready_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_delete_table_request,
-      batch_delete_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_delete_table_request, batch_delete_table_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_table_request ->
-    ( batch_delete_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    result
+    (batch_delete_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_table_request ->
     ( batch_delete_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7161,124 +7140,88 @@ end
    {!module-BatchDeletePartition}, to delete any resources that belong to the table."]
 
 module BatchDeleteTableVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_delete_table_version_request,
       batch_delete_table_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_table_version_request ->
-    ( batch_delete_table_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_delete_table_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_delete_table_version_request ->
     ( batch_delete_table_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specified batch of versions of a table."]
 
 module BatchGetBlueprints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_blueprints_request,
-      batch_get_blueprints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_blueprints_request, batch_get_blueprints_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_blueprints_request ->
-    ( batch_get_blueprints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_blueprints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_blueprints_request ->
     ( batch_get_blueprints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves information about a list of blueprints."]
 
 module BatchGetCrawlers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_crawlers_request,
-      batch_get_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_crawlers_request, batch_get_crawlers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_crawlers_request ->
-    ( batch_get_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_crawlers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_crawlers_request ->
     ( batch_get_crawlers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7288,128 +7231,95 @@ end
    permission conditions that uses tags."]
 
 module BatchGetCustomEntityTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_custom_entity_types_request,
       batch_get_custom_entity_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_custom_entity_types_request ->
-    ( batch_get_custom_entity_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_custom_entity_types_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_custom_entity_types_request ->
     ( batch_get_custom_entity_types_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the details for the custom patterns specified by a list of names."]
 
 module BatchGetDataQualityResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_data_quality_result_request,
       batch_get_data_quality_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_data_quality_result_request ->
-    ( batch_get_data_quality_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_data_quality_result_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_data_quality_result_request ->
     ( batch_get_data_quality_result_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a list of data quality results for the specified result IDs."]
 
 module BatchGetDevEndpoints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_dev_endpoints_request,
       batch_get_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_dev_endpoints_request ->
-    ( batch_get_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_dev_endpoints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_dev_endpoints_request ->
     ( batch_get_dev_endpoints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7419,50 +7329,34 @@ end
    including permission conditions that uses tags."]
 
 module BatchGetIterableForms : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_iterable_forms_request,
       batch_get_iterable_forms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_iterable_forms_request ->
-    ( batch_get_iterable_forms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (batch_get_iterable_forms_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_iterable_forms_request ->
     ( batch_get_iterable_forms_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7470,43 +7364,28 @@ end
    request."]
 
 module BatchGetJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_jobs_request,
-      batch_get_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_jobs_request, batch_get_jobs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_jobs_request ->
-    ( batch_get_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_jobs_request ->
-    ( batch_get_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (batch_get_jobs_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns a list of resource metadata for a given list of job names. After calling the \
@@ -7515,7 +7394,7 @@ end
    conditions that uses tags."]
 
 module BatchGetPartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -7524,143 +7403,86 @@ module BatchGetPartition : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `InvalidStateException of invalid_state_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_partition_request,
-      batch_get_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_partition_request, batch_get_partition_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_partition_request ->
-    ( batch_get_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_partition_request ->
     ( batch_get_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves partitions in a batch request."]
 
 module BatchGetTableOptimizer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_get_table_optimizer_request,
       batch_get_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_table_optimizer_request ->
-    ( batch_get_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (batch_get_table_optimizer_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_table_optimizer_request ->
     ( batch_get_table_optimizer_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns the configuration for the specified table optimizers."]
 
 module BatchGetTriggers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_triggers_request,
-      batch_get_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_triggers_request, batch_get_triggers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_triggers_request ->
-    ( batch_get_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_triggers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_triggers_request ->
     ( batch_get_triggers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7670,42 +7492,29 @@ end
    permission conditions that uses tags."]
 
 module BatchGetWorkflows : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_get_workflows_request,
-      batch_get_workflows_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_get_workflows_request, batch_get_workflows_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_get_workflows_request ->
-    ( batch_get_workflows_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_get_workflows_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_get_workflows_request ->
     ( batch_get_workflows_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7715,46 +7524,33 @@ end
    permission conditions that uses tags."]
 
 module BatchPutDataQualityStatisticAnnotation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_put_data_quality_statistic_annotation_request,
       batch_put_data_quality_statistic_annotation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_put_data_quality_statistic_annotation_request ->
-    ( batch_put_data_quality_statistic_annotation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (batch_put_data_quality_statistic_annotation_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_put_data_quality_statistic_annotation_request ->
     ( batch_put_data_quality_statistic_annotation_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7763,226 +7559,155 @@ end
    single statisticId across multiple profiles."]
 
 module BatchStopJobRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( batch_stop_job_run_request,
-      batch_stop_job_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (batch_stop_job_run_request, batch_stop_job_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_stop_job_run_request ->
-    ( batch_stop_job_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_stop_job_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_stop_job_run_request ->
     ( batch_stop_job_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Stops one or more job runs for a specified job definition."]
 
 module BatchUpdatePartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( batch_update_partition_request,
       batch_update_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     batch_update_partition_request ->
-    ( batch_update_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (batch_update_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     batch_update_partition_request ->
     ( batch_update_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates one or more partitions in a batch operation."]
 
 module CancelDataQualityRuleRecommendationRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( cancel_data_quality_rule_recommendation_run_request,
       cancel_data_quality_rule_recommendation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_data_quality_rule_recommendation_run_request ->
-    ( cancel_data_quality_rule_recommendation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (cancel_data_quality_rule_recommendation_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_data_quality_rule_recommendation_run_request ->
     ( cancel_data_quality_rule_recommendation_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Cancels the specified recommendation run that was being used to generate rules."]
 
 module CancelDataQualityRulesetEvaluationRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( cancel_data_quality_ruleset_evaluation_run_request,
       cancel_data_quality_ruleset_evaluation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_data_quality_ruleset_evaluation_run_request ->
-    ( cancel_data_quality_ruleset_evaluation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (cancel_data_quality_ruleset_evaluation_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_data_quality_ruleset_evaluation_run_request ->
     ( cancel_data_quality_ruleset_evaluation_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Cancels a run where a ruleset is being evaluated against a data source."]
 
 module CancelMLTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( cancel_ml_task_run_request,
-      cancel_ml_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (cancel_ml_task_run_request, cancel_ml_task_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_ml_task_run_request ->
-    ( cancel_ml_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (cancel_ml_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_ml_task_run_request ->
     ( cancel_ml_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7992,95 +7717,63 @@ end
    [TransformID] and the task run's {!Types.type-cancel_ml_task_run_request.task_run_id}."]
 
 module CancelStatement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `IllegalSessionStateException of illegal_session_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( cancel_statement_request,
-      cancel_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (cancel_statement_request, cancel_statement_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_statement_request ->
-    ( cancel_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (cancel_statement_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_statement_request ->
     ( cancel_statement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Cancels the statement."]
 
 module CheckSchemaVersionValidity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( check_schema_version_validity_input,
       check_schema_version_validity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     check_schema_version_validity_input ->
-    ( check_schema_version_validity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (check_schema_version_validity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     check_schema_version_validity_input ->
     ( check_schema_version_validity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8089,56 +7782,37 @@ end
    format. Since it does not take a schema set name, no compatibility checks are performed."]
 
 module CreateBlueprint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_blueprint_request,
-      create_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_blueprint_request, create_blueprint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_blueprint_request ->
-    ( create_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_blueprint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_blueprint_request ->
     ( create_blueprint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Registers a blueprint with Glue."]
 
 module CreateCatalog : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -8150,103 +7824,51 @@ module CreateCatalog : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_catalog_request,
-      create_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederatedResourceAlreadyExistsException of federated_resource_already_exists_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_catalog_request, create_catalog_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_catalog_request ->
-    ( create_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederatedResourceAlreadyExistsException of federated_resource_already_exists_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_catalog_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_catalog_request ->
-    ( create_catalog_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederatedResourceAlreadyExistsException of federated_resource_already_exists_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_catalog_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates a new catalog in the Glue Data Catalog."]
 
 module CreateClassifier : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_classifier_request,
-      create_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (create_classifier_request, create_classifier_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_classifier_request ->
-    ( create_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (create_classifier_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_classifier_request ->
     ( create_classifier_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8258,7 +7880,7 @@ end
    is present."]
 
 module CreateColumnStatisticsTaskSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -8266,99 +7888,58 @@ module CreateColumnStatisticsTaskSettings : sig
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_column_statistics_task_settings_request,
       create_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_column_statistics_task_settings_request ->
-    ( create_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_column_statistics_task_settings_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_column_statistics_task_settings_request ->
     ( create_column_statistics_task_settings_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates settings for a column statistics task."]
 
 module CreateConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_connection_request,
-      create_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_connection_request, create_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_connection_request ->
-    ( create_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_connection_request ->
     ( create_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8367,47 +7948,29 @@ end
    permission."]
 
 module CreateCrawler : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_crawler_request,
-      create_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_crawler_request, create_crawler_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_crawler_request ->
-    ( create_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_crawler_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_crawler_request ->
-    ( create_crawler_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_crawler_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new crawler with specified targets, role, configuration, and optional schedule. At \
@@ -8415,7 +7978,7 @@ end
    the [DynamoDBTargets] field."]
 
 module CreateCustomEntityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -8423,50 +7986,28 @@ module CreateCustomEntityType : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_custom_entity_type_request,
       create_custom_entity_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_custom_entity_type_request ->
-    ( create_custom_entity_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_custom_entity_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_custom_entity_type_request ->
     ( create_custom_entity_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8476,50 +8017,34 @@ end
    words. If no context words are passed only a regular expression is checked."]
 
 module CreateDataQualityRuleset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_data_quality_ruleset_request,
       create_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_data_quality_ruleset_request ->
-    ( create_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_data_quality_ruleset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_data_quality_ruleset_request ->
     ( create_data_quality_ruleset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8528,7 +8053,7 @@ end
    information, see the Glue developer guide."]
 
 module CreateDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -8539,65 +8064,31 @@ module CreateDatabase : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_database_request,
-      create_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `FederatedResourceAlreadyExistsException of federated_resource_already_exists_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_database_request, create_database_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_database_request ->
-    ( create_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `FederatedResourceAlreadyExistsException of federated_resource_already_exists_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_database_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_database_request ->
     ( create_database_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `FederatedResourceAlreadyExistsException of federated_resource_already_exists_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new database in a Data Catalog."]
 
 module CreateDevEndpoint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -8606,106 +8097,56 @@ module CreateDevEndpoint : sig
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_dev_endpoint_request,
-      create_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_dev_endpoint_request, create_dev_endpoint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_dev_endpoint_request ->
-    ( create_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_dev_endpoint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_dev_endpoint_request ->
     ( create_dev_endpoint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new development endpoint."]
 
 module CreateGlossary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_glossary_request,
-      create_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (create_glossary_request, create_glossary_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_glossary_request ->
-    ( create_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_glossary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_glossary_request ->
     ( create_glossary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8713,7 +8154,7 @@ end
    that define business concepts."]
 
 module CreateGlossaryTerm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -8721,103 +8162,59 @@ module CreateGlossaryTerm : sig
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_glossary_term_request,
-      create_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (create_glossary_term_request, create_glossary_term_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_glossary_term_request ->
-    ( create_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_glossary_term_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_glossary_term_request ->
     ( create_glossary_term_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a glossary term within a business glossary in Glue Data Catalog."]
 
 module CreateGlueIdentityCenterConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_glue_identity_center_configuration_request,
       create_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_glue_identity_center_configuration_request ->
-    ( create_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (create_glue_identity_center_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_glue_identity_center_configuration_request ->
     ( create_glue_identity_center_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8825,7 +8222,7 @@ end
    Web Services IAM Identity Center for authentication and authorization."]
 
 module CreateIntegration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -8838,65 +8235,25 @@ module CreateIntegration : sig
     | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
     | `ResourceNotFoundException of resource_not_found_exception
     | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_integration_request,
-      create_integration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationQuotaExceededFault of integration_quota_exceeded_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_integration_request, create_integration_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_integration_request ->
-    ( create_integration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationQuotaExceededFault of integration_quota_exceeded_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_integration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_integration_request ->
     ( create_integration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationQuotaExceededFault of integration_quota_exceeded_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `KMSKeyNotAccessibleFault of kms_key_not_accessible_fault
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8905,7 +8262,7 @@ end
    {!Types.type-create_integration_request.target_arn}."]
 
 module CreateIntegrationResourceProperty : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -8914,53 +8271,28 @@ module CreateIntegrationResourceProperty : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_integration_resource_property_request,
       create_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_integration_resource_property_request ->
-    ( create_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_integration_resource_property_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_integration_resource_property_request ->
     ( create_integration_resource_property_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8975,7 +8307,7 @@ end
    respectively."]
 
 module CreateIntegrationTableProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -8983,50 +8315,28 @@ module CreateIntegrationTableProperties : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_integration_table_properties_request,
       create_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_integration_table_properties_request ->
-    ( create_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_integration_table_properties_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_integration_table_properties_request ->
     ( create_integration_table_properties_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9040,7 +8350,7 @@ end
    {!Types.type-create_integration_table_properties_request.target_table_config} respectively."]
 
 module CreateJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -9048,56 +8358,28 @@ module CreateJob : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_job_request,
-      create_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_job_request, create_job_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_job_request ->
-    ( create_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_job_request ->
-    ( create_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_job_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates a new job definition."]
 
 module CreateMLTransform : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -9105,50 +8387,25 @@ module CreateMLTransform : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_ml_transform_request,
-      create_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_ml_transform_request, create_ml_transform_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_ml_transform_request ->
-    ( create_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_ml_transform_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_ml_transform_request ->
     ( create_ml_transform_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9166,7 +8423,7 @@ end
    https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html }Jobs}."]
 
 module CreatePartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -9174,56 +8431,31 @@ module CreatePartition : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_partition_request,
-      create_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_partition_request, create_partition_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_partition_request ->
-    ( create_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_partition_request ->
     ( create_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new partition."]
 
 module CreatePartitionIndex : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -9231,109 +8463,65 @@ module CreatePartitionIndex : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_partition_index_request,
       create_partition_index_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_partition_index_request ->
-    ( create_partition_index_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_partition_index_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_partition_index_request ->
     ( create_partition_index_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a specified partition index in an existing table."]
 
 module CreateRegistry : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_registry_input,
-      create_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_registry_input, create_registry_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_registry_input ->
-    ( create_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_registry_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_registry_input ->
     ( create_registry_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new registry which may be used to hold a collection of schemas."]
 
 module CreateSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -9341,51 +8529,23 @@ module CreateSchema : sig
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_schema_input,
-      create_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_schema_input, create_schema_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_schema_input ->
-    ( create_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_schema_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_schema_input ->
-    ( create_schema_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_schema_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new schema set and registers the schema definition. Returns an error if the schema \
@@ -9400,91 +8560,59 @@ end
    already present."]
 
 module CreateScript : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_script_request,
-      create_script_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_script_request, create_script_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_script_request ->
-    ( create_script_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (create_script_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_script_request ->
-    ( create_script_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_script_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Transforms a directed acyclic graph (DAG) into code."]
 
 module CreateSecurityConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_security_configuration_request,
       create_security_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_security_configuration_request ->
-    ( create_security_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_security_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_security_configuration_request ->
     ( create_security_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9495,7 +8623,7 @@ end
    Data Written by Crawlers, Jobs, and Development Endpoints}."]
 
 module CreateSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -9505,62 +8633,29 @@ module CreateSession : sig
     | `OperationNotSupportedException of operation_not_supported_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_session_request,
-      create_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_session_request, create_session_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_session_request ->
-    ( create_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_session_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_session_request ->
-    ( create_session_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_session_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates a new session."]
 
 module CreateTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -9572,68 +8667,28 @@ module CreateTable : sig
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `ResourceNotReadyException of resource_not_ready_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_table_request,
-      create_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_table_request, create_table_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_table_request ->
-    ( create_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_table_request ->
-    ( create_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_table_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates a new table definition in the Data Catalog."]
 
 module CreateTableOptimizer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -9641,56 +8696,34 @@ module CreateTableOptimizer : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_table_optimizer_request,
       create_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_table_optimizer_request ->
-    ( create_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (create_table_optimizer_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_table_optimizer_request ->
     ( create_table_optimizer_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new table optimizer for a specific function."]
 
 module CreateTrigger : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -9699,54 +8732,24 @@ module CreateTrigger : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_trigger_request,
-      create_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_trigger_request, create_trigger_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_trigger_request ->
-    ( create_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_trigger_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_trigger_request ->
-    ( create_trigger_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_trigger_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new trigger.\n\n\
@@ -9755,60 +8758,38 @@ end
    you intend to keep them within the Job."]
 
 module CreateUsageProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationNotSupportedException of operation_not_supported_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_usage_profile_request,
-      create_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_usage_profile_request, create_usage_profile_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_usage_profile_request ->
-    ( create_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_usage_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_usage_profile_request ->
     ( create_usage_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates an Glue usage profile."]
 
 module CreateUserDefinedFunction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -9816,301 +8797,181 @@ module CreateUserDefinedFunction : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_user_defined_function_request,
       create_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_user_defined_function_request ->
-    ( create_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_user_defined_function_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_user_defined_function_request ->
     ( create_user_defined_function_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new function definition in the Data Catalog."]
 
 module CreateWorkflow : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_workflow_request,
-      create_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (create_workflow_request, create_workflow_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_workflow_request ->
-    ( create_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (create_workflow_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_workflow_request ->
     ( create_workflow_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a new workflow."]
 
 module DeleteAsset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_asset_request,
-      delete_asset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_asset_request, delete_asset_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_asset_request ->
-    ( delete_asset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_asset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_asset_request ->
-    ( delete_asset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_asset_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes an asset from Glue Data Catalog."]
 
 module DeleteAssetType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_asset_type_request,
-      delete_asset_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_asset_type_request, delete_asset_type_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_asset_type_request ->
-    ( delete_asset_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_asset_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_asset_type_request ->
     ( delete_asset_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an asset type from Glue Data Catalog."]
 
 module DeleteAttachment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_attachment_request,
-      delete_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_attachment_request, delete_attachment_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_attachment_request ->
-    ( delete_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_attachment_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_attachment_request ->
     ( delete_attachment_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a form attachment from an asset in Glue Data Catalog."]
 
 module DeleteBlueprint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_blueprint_request,
-      delete_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_blueprint_request, delete_blueprint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_blueprint_request ->
-    ( delete_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_blueprint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_blueprint_request ->
     ( delete_blueprint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an existing blueprint."]
 
 module DeleteCatalog : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -10119,54 +8980,24 @@ module DeleteCatalog : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_catalog_request,
-      delete_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_catalog_request, delete_catalog_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_catalog_request ->
-    ( delete_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_catalog_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_catalog_request ->
-    ( delete_catalog_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_catalog_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes the specified catalog from the Glue Data Catalog.\n\n\
@@ -10182,87 +9013,61 @@ end
    belong to the catalog."]
 
 module DeleteClassifier : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_classifier_request,
-      delete_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_classifier_request, delete_classifier_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_classifier_request ->
-    ( delete_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_classifier_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_classifier_request ->
     ( delete_classifier_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Removes a classifier from the Data Catalog."]
 
 module DeleteColumnStatisticsForPartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_column_statistics_for_partition_request,
       delete_column_statistics_for_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_column_statistics_for_partition_request ->
-    ( delete_column_statistics_for_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_column_statistics_for_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_column_statistics_for_partition_request ->
     ( delete_column_statistics_for_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10271,50 +9076,34 @@ end
    {!module-DeletePartition}."]
 
 module DeleteColumnStatisticsForTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_column_statistics_for_table_request,
       delete_column_statistics_for_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_column_statistics_for_table_request ->
-    ( delete_column_statistics_for_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_column_statistics_for_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_column_statistics_for_table_request ->
     ( delete_column_statistics_for_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10323,132 +9112,93 @@ end
    {!module-DeleteTable}."]
 
 module DeleteColumnStatisticsTaskSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_column_statistics_task_settings_request,
       delete_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_column_statistics_task_settings_request ->
-    ( delete_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_column_statistics_task_settings_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_column_statistics_task_settings_request ->
     ( delete_column_statistics_task_settings_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes settings for a column statistics task."]
 
 module DeleteConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_connection_request,
-      delete_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_connection_request, delete_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_connection_request ->
-    ( delete_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_connection_request ->
     ( delete_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a connection from the Data Catalog."]
 
 module DeleteConnectionType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_connection_type_request,
       delete_connection_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_connection_type_request ->
-    ( delete_connection_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_connection_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_connection_type_request ->
     ( delete_connection_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10458,147 +9208,100 @@ end
    custom connection types."]
 
 module DeleteCrawler : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CrawlerRunningException of crawler_running_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `SchedulerTransitioningException of scheduler_transitioning_exception ] ->
-    string
+    | `SchedulerTransitioningException of scheduler_transitioning_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_crawler_request,
-      delete_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_crawler_request, delete_crawler_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_crawler_request ->
-    ( delete_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ] )
-    result
+    (delete_crawler_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_crawler_request ->
-    ( delete_crawler_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_crawler_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes a specified crawler from the Glue Data Catalog, unless the crawler state is [RUNNING]."]
 
 module DeleteCustomEntityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_custom_entity_type_request,
       delete_custom_entity_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_entity_type_request ->
-    ( delete_custom_entity_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_custom_entity_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_custom_entity_type_request ->
     ( delete_custom_entity_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a custom pattern by specifying its name."]
 
 module DeleteDataQualityRuleset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_data_quality_ruleset_request,
       delete_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_data_quality_ruleset_request ->
-    ( delete_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_data_quality_ruleset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_data_quality_ruleset_request ->
     ( delete_data_quality_ruleset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a data quality ruleset."]
 
 module DeleteDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -10606,50 +9309,25 @@ module DeleteDatabase : sig
     | `FederationSourceRetryableException of federation_source_retryable_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_database_request,
-      delete_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_database_request, delete_database_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_database_request ->
-    ( delete_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_database_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_database_request ->
     ( delete_database_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10665,99 +9343,61 @@ end
    to delete any resources that belong to the database."]
 
 module DeleteDevEndpoint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_dev_endpoint_request,
-      delete_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_dev_endpoint_request, delete_dev_endpoint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_dev_endpoint_request ->
-    ( delete_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_dev_endpoint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_dev_endpoint_request ->
     ( delete_dev_endpoint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specified development endpoint."]
 
 module DeleteFormType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_form_type_request,
-      delete_form_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_form_type_request, delete_form_type_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_form_type_request ->
-    ( delete_form_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_form_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_form_type_request ->
     ( delete_form_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10765,54 +9405,32 @@ end
    referenced by an asset type."]
 
 module DeleteGlossary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_glossary_request,
-      delete_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_glossary_request, delete_glossary_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_glossary_request ->
-    ( delete_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_glossary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_glossary_request ->
     ( delete_glossary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10820,103 +9438,65 @@ end
    contains glossary terms."]
 
 module DeleteGlossaryTerm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_glossary_term_request,
-      delete_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_glossary_term_request, delete_glossary_term_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_glossary_term_request ->
-    ( delete_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_glossary_term_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_glossary_term_request ->
     ( delete_glossary_term_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a glossary term from Glue Data Catalog."]
 
 module DeleteGlueIdentityCenterConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_glue_identity_center_configuration_request,
       delete_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_glue_identity_center_configuration_request ->
-    ( delete_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_glue_identity_center_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_glue_identity_center_configuration_request ->
     ( delete_glue_identity_center_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10924,7 +9504,7 @@ end
    and Amazon Web Services IAM Identity Center."]
 
 module DeleteIntegration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -10936,68 +9516,31 @@ module DeleteIntegration : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidIntegrationStateFault of invalid_integration_state_fault
     | `InvalidStateException of invalid_state_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_integration_request,
-      delete_integration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidIntegrationStateFault of invalid_integration_state_fault
-      | `InvalidStateException of invalid_state_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_integration_request, delete_integration_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_request ->
-    ( delete_integration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidIntegrationStateFault of invalid_integration_state_fault
-      | `InvalidStateException of invalid_state_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_integration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_request ->
     ( delete_integration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidIntegrationStateFault of invalid_integration_state_fault
-      | `InvalidStateException of invalid_state_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified Zero-ETL integration."]
 
 module DeleteIntegrationResourceProperty : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -11005,50 +9548,28 @@ module DeleteIntegrationResourceProperty : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_integration_resource_property_request,
       delete_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_resource_property_request ->
-    ( delete_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_integration_resource_property_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_resource_property_request ->
     ( delete_integration_resource_property_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11056,7 +9577,7 @@ end
    Glue database ARN (for the target)."]
 
 module DeleteIntegrationTableProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -11064,138 +9585,84 @@ module DeleteIntegrationTableProperties : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_integration_table_properties_request,
       delete_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_table_properties_request ->
-    ( delete_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_integration_table_properties_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_integration_table_properties_request ->
     ( delete_integration_table_properties_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes the table properties that have been created for the tables that need to be replicated."]
 
 module DeleteJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_job_request,
-      delete_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_job_request, delete_job_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_job_request ->
-    ( delete_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_job_request ->
-    ( delete_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_job_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a specified job definition. If the job definition is not found, no exception is thrown."]
 
 module DeleteMLTransform : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_ml_transform_request,
-      delete_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_ml_transform_request, delete_ml_transform_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_ml_transform_request ->
-    ( delete_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_ml_transform_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_ml_transform_request ->
     ( delete_ml_transform_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11206,144 +9673,93 @@ end
    Glue jobs that still reference the deleted transform will no longer succeed."]
 
 module DeletePartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_partition_request,
-      delete_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_partition_request, delete_partition_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_partition_request ->
-    ( delete_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_partition_request ->
     ( delete_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specified partition."]
 
 module DeletePartitionIndex : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_partition_index_request,
       delete_partition_index_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_partition_index_request ->
-    ( delete_partition_index_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_partition_index_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_partition_index_request ->
     ( delete_partition_index_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specified partition index from an existing table."]
 
 module DeleteRegistry : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_registry_input,
-      delete_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_registry_input, delete_registry_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_registry_input ->
-    ( delete_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (delete_registry_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_registry_input ->
     ( delete_registry_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11354,96 +9770,61 @@ end
    {!module-RegisterSchemaVersion} APIs."]
 
 module DeleteResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConditionCheckFailureException of condition_check_failure_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_resource_policy_request,
       delete_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionCheckFailureException of condition_check_failure_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
-    ( delete_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionCheckFailureException of condition_check_failure_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_resource_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_resource_policy_request ->
     ( delete_resource_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionCheckFailureException of condition_check_failure_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specified policy."]
 
 module DeleteSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_schema_input,
-      delete_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_schema_input, delete_schema_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_schema_input ->
-    ( delete_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (delete_schema_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_schema_input ->
-    ( delete_schema_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_schema_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the entire schema set, including the schema set and all of its versions. To get the \
@@ -11452,46 +9833,33 @@ end
    {!module-GetSchemaByDefinition}, and {!module-RegisterSchemaVersion} APIs."]
 
 module DeleteSchemaVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_schema_versions_input,
       delete_schema_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_schema_versions_input ->
-    ( delete_schema_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (delete_schema_versions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_schema_versions_input ->
     ( delete_schema_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11510,105 +9878,68 @@ end
    BACKWARDS_FULL, an error is returned."]
 
 module DeleteSecurityConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_security_configuration_request,
       delete_security_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_security_configuration_request ->
-    ( delete_security_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_security_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_security_configuration_request ->
     ( delete_security_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specified security configuration."]
 
 module DeleteSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `IllegalSessionStateException of illegal_session_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_session_request,
-      delete_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_session_request, delete_session_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_session_request ->
-    ( delete_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_session_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_session_request ->
-    ( delete_session_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_session_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes the session."]
 
 module DeleteTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -11617,54 +9948,23 @@ module DeleteTable : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNotReadyException of resource_not_ready_exception ] ->
-    string
+    | `ResourceNotReadyException of resource_not_ready_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_table_request,
-      delete_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_table_request, delete_table_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_table_request ->
-    ( delete_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    result
+    (delete_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_table_request ->
-    ( delete_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_table_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes a table definition from the Data Catalog.\n\n\
@@ -11677,50 +9977,34 @@ end
    belong to the table."]
 
 module DeleteTableOptimizer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_table_optimizer_request,
       delete_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_table_optimizer_request ->
-    ( delete_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_table_optimizer_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_table_optimizer_request ->
     ( delete_table_optimizer_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11728,271 +10012,179 @@ end
    be performed on the table."]
 
 module DeleteTableVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_table_version_request,
-      delete_table_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_table_version_request, delete_table_version_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_table_version_request ->
-    ( delete_table_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_table_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_table_version_request ->
     ( delete_table_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specified version of a table."]
 
 module DeleteTrigger : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_trigger_request,
-      delete_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_trigger_request, delete_trigger_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_trigger_request ->
-    ( delete_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_trigger_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_trigger_request ->
-    ( delete_trigger_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_trigger_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes a specified trigger. If the trigger is not found, no exception is thrown."]
 
 module DeleteUsageProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_usage_profile_request,
-      delete_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_usage_profile_request, delete_usage_profile_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_usage_profile_request ->
-    ( delete_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_usage_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_usage_profile_request ->
     ( delete_usage_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the Glue specified usage profile."]
 
 module DeleteUserDefinedFunction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_user_defined_function_request,
       delete_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_user_defined_function_request ->
-    ( delete_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_user_defined_function_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_user_defined_function_request ->
     ( delete_user_defined_function_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes an existing function definition from the Data Catalog."]
 
 module DeleteWorkflow : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_workflow_request,
-      delete_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_workflow_request, delete_workflow_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_workflow_request ->
-    ( delete_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (delete_workflow_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_workflow_request ->
     ( delete_workflow_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a workflow."]
 
 module DescribeConnectionType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_connection_type_request,
       describe_connection_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_connection_type_request ->
-    ( describe_connection_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_connection_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_connection_type_request ->
     ( describe_connection_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -12004,7 +10196,7 @@ end
    {!module-DeleteConnectionType}"]
 
 module DescribeEntity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -12012,81 +10204,36 @@ module DescribeEntity : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_entity_request,
-      describe_entity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_entity_request, describe_entity_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_entity_request ->
-    ( describe_entity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_entity_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_entity_request ->
     ( describe_entity_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_entity_request,
-      describe_entity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_entity_request, describe_entity_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_entity_request ->
-    ( describe_entity_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (describe_entity_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -12100,7 +10247,7 @@ end
   \  The response includes all the fields which make up the entity."]
 
 module DescribeInboundIntegrations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -12110,62 +10257,34 @@ module DescribeInboundIntegrations : sig
     | `InvalidInputException of invalid_input_exception
     | `OperationNotSupportedException of operation_not_supported_exception
     | `TargetResourceNotFound of target_resource_not_found
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_inbound_integrations_request,
       describe_inbound_integrations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `TargetResourceNotFound of target_resource_not_found
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_inbound_integrations_request ->
-    ( describe_inbound_integrations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `TargetResourceNotFound of target_resource_not_found
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_inbound_integrations_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_inbound_integrations_request ->
     ( describe_inbound_integrations_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `TargetResourceNotFound of target_resource_not_found
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns a list of inbound integrations for the specified integration."]
 
 module DescribeIntegrations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -12173,360 +10292,212 @@ module DescribeIntegrations : sig
     | `InternalServerException of internal_server_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_integrations_request,
       describe_integrations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_integrations_request ->
-    ( describe_integrations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_integrations_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_integrations_request ->
     ( describe_integrations_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "The API is used to retrieve a list of integrations."]
 
 module DisassociateGlossaryTerms : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_glossary_terms_request,
       disassociate_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_glossary_terms_request ->
-    ( disassociate_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (disassociate_glossary_terms_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_glossary_terms_request ->
     ( disassociate_glossary_terms_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Removes the association of one or more glossary terms from an asset in Glue Data Catalog."]
 
 module GetAsset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_asset_input,
-      get_asset_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_asset_input, get_asset_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_asset_input ->
-    ( get_asset_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_asset_input -> (get_asset_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_asset_input ->
-    ( get_asset_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_asset_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves the metadata for an asset in Glue Data Catalog, including its forms, additional \
    attachments, and associated glossary terms."]
 
 module GetAssetType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_asset_type_request,
-      get_asset_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_asset_type_request, get_asset_type_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_asset_type_request ->
-    ( get_asset_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_asset_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_asset_type_request ->
-    ( get_asset_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_asset_type_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves an asset type in Glue Data Catalog by its identifier."]
 
 module GetBlueprint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_blueprint_request,
-      get_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_blueprint_request, get_blueprint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_blueprint_request ->
-    ( get_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_blueprint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_blueprint_request ->
-    ( get_blueprint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_blueprint_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves the details of a blueprint."]
 
 module GetBlueprintRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_blueprint_run_request,
-      get_blueprint_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_blueprint_run_request, get_blueprint_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_blueprint_run_request ->
-    ( get_blueprint_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_blueprint_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_blueprint_run_request ->
     ( get_blueprint_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the details of a blueprint run."]
 
 module GetBlueprintRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_blueprint_runs_request,
-      get_blueprint_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_blueprint_runs_request, get_blueprint_runs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_blueprint_runs_request ->
-    ( get_blueprint_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_blueprint_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_blueprint_runs_request ->
     ( get_blueprint_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_blueprint_runs_request,
-      get_blueprint_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_blueprint_runs_request, get_blueprint_runs_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_blueprint_runs_request ->
-    ( get_blueprint_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_blueprint_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -12534,7 +10505,7 @@ end
 [@@ocaml.doc "Retrieves the details of blueprint runs for a specified blueprint."]
 
 module GetCatalog : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -12543,96 +10514,58 @@ module GetCatalog : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_catalog_request,
-      get_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_catalog_request, get_catalog_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_catalog_request ->
-    ( get_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_catalog_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_catalog_request ->
-    ( get_catalog_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_catalog_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "The name of the Catalog to retrieve. This should be all lowercase."]
 
 module GetCatalogImportStatus : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_catalog_import_status_request,
       get_catalog_import_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_catalog_import_status_request ->
-    ( get_catalog_import_status_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_catalog_import_status_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_catalog_import_status_request ->
     ( get_catalog_import_status_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the status of a migration operation."]
 
 module GetCatalogs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -12641,54 +10574,23 @@ module GetCatalogs : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_catalogs_request,
-      get_catalogs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_catalogs_request, get_catalogs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_catalogs_request ->
-    ( get_catalogs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_catalogs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_catalogs_request ->
-    ( get_catalogs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_catalogs_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves all catalogs defined in a catalog in the Glue Data Catalog. For a Redshift-federated \
@@ -12696,89 +10598,62 @@ end
    the Redshift namespace catalog."]
 
 module GetClassifier : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_classifier_request,
-      get_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_classifier_request, get_classifier_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_classifier_request ->
-    ( get_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_classifier_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_classifier_request ->
-    ( get_classifier_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_classifier_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieve a classifier by name."]
 
 module GetClassifiers : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_classifiers_request,
-      get_classifiers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_classifiers_request, get_classifiers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_classifiers_request ->
-    ( get_classifiers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_classifiers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_classifiers_request ->
     ( get_classifiers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_classifiers_request,
-      get_classifiers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_classifiers_request, get_classifiers_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_classifiers_request ->
-    ( get_classifiers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_classifiers_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -12786,50 +10661,34 @@ end
 [@@ocaml.doc "Lists all classifier objects in the Data Catalog."]
 
 module GetColumnStatisticsForPartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_column_statistics_for_partition_request,
       get_column_statistics_for_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_for_partition_request ->
-    ( get_column_statistics_for_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_column_statistics_for_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_for_partition_request ->
     ( get_column_statistics_for_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -12838,50 +10697,34 @@ end
    {!module-GetPartition}."]
 
 module GetColumnStatisticsForTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_column_statistics_for_table_request,
       get_column_statistics_for_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_for_table_request ->
-    ( get_column_statistics_for_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_column_statistics_for_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_for_table_request ->
     ( get_column_statistics_for_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -12890,81 +10733,66 @@ end
    {!module-GetTable}."]
 
 module GetColumnStatisticsTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_column_statistics_task_run_request,
       get_column_statistics_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_task_run_request ->
-    ( get_column_statistics_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_column_statistics_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_task_run_request ->
     ( get_column_statistics_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Get the associated metadata/information for a task run, given a task run ID."]
 
 module GetColumnStatisticsTaskRuns : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_column_statistics_task_runs_request,
       get_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_task_runs_request ->
-    ( get_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_column_statistics_task_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_task_runs_request ->
     ( get_column_statistics_task_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_column_statistics_task_runs_request,
       get_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -12972,11 +10800,7 @@ module GetColumnStatisticsTaskRuns : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_task_runs_request ->
-    ( get_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_column_statistics_task_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -12984,157 +10808,99 @@ end
 [@@ocaml.doc "Retrieves information about all runs associated with the specified table."]
 
 module GetColumnStatisticsTaskSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_column_statistics_task_settings_request,
       get_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_task_settings_request ->
-    ( get_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_column_statistics_task_settings_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_column_statistics_task_settings_request ->
     ( get_column_statistics_task_settings_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets settings for a column statistics task."]
 
 module GetConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_connection_request,
-      get_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_connection_request, get_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_connection_request ->
-    ( get_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_connection_request ->
-    ( get_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_connection_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves a connection definition from the Data Catalog."]
 
 module GetConnections : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_connections_request,
-      get_connections_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_connections_request, get_connections_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_connections_request ->
-    ( get_connections_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_connections_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_connections_request ->
     ( get_connections_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_connections_request,
-      get_connections_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_connections_request, get_connections_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_connections_request ->
-    ( get_connections_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_connections_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -13142,89 +10908,61 @@ end
 [@@ocaml.doc "Retrieves a list of connection definitions from the Data Catalog."]
 
 module GetCrawler : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_crawler_request,
-      get_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_crawler_request, get_crawler_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_crawler_request ->
-    ( get_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_crawler_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_crawler_request ->
-    ( get_crawler_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_crawler_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves metadata for a specified crawler."]
 
 module GetCrawlerMetrics : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_crawler_metrics_request,
-      get_crawler_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_crawler_metrics_request, get_crawler_metrics_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_crawler_metrics_request ->
-    ( get_crawler_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_crawler_metrics_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_crawler_metrics_request ->
     ( get_crawler_metrics_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_crawler_metrics_request,
-      get_crawler_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_crawler_metrics_request, get_crawler_metrics_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_crawler_metrics_request ->
-    ( get_crawler_metrics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_crawler_metrics_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -13232,52 +10970,33 @@ end
 [@@ocaml.doc "Retrieves metrics about specified crawlers."]
 
 module GetCrawlers : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_crawlers_request,
-      get_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_crawlers_request, get_crawlers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_crawlers_request ->
-    ( get_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_crawlers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_crawlers_request ->
-    ( get_crawlers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_crawlers_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_crawlers_request,
-      get_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_crawlers_request, get_crawlers_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_crawlers_request ->
-    ( get_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_crawlers_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -13285,185 +11004,127 @@ end
 [@@ocaml.doc "Retrieves metadata for all crawlers defined in the customer account."]
 
 module GetCustomEntityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_custom_entity_type_request,
       get_custom_entity_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_custom_entity_type_request ->
-    ( get_custom_entity_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_custom_entity_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_custom_entity_type_request ->
     ( get_custom_entity_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the details of a custom pattern by specifying its name."]
 
 module GetDashboardUrl : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationNotSupportedException of operation_not_supported_exception ] ->
-    string
+    | `OperationNotSupportedException of operation_not_supported_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_dashboard_url_request,
-      get_dashboard_url_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ] )
-    Smaws_Lib.Operation.t
+    (get_dashboard_url_request, get_dashboard_url_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_dashboard_url_request ->
-    ( get_dashboard_url_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ] )
-    result
+    (get_dashboard_url_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_dashboard_url_request ->
     ( get_dashboard_url_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the URL for the Spark monitoring dashboard for a Glue resource."]
 
 module GetDataCatalogEncryptionSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_data_catalog_encryption_settings_request,
       get_data_catalog_encryption_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_catalog_encryption_settings_request ->
-    ( get_data_catalog_encryption_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_data_catalog_encryption_settings_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_data_catalog_encryption_settings_request ->
     ( get_data_catalog_encryption_settings_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the security configuration for a specified catalog."]
 
 module GetDataQualityModel : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_data_quality_model_request,
       get_data_quality_model_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_model_request ->
-    ( get_data_quality_model_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_data_quality_model_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_model_request ->
     ( get_data_quality_model_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -13471,232 +11132,167 @@ end
    FailureReason)."]
 
 module GetDataQualityModelResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_data_quality_model_result_request,
       get_data_quality_model_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_model_result_request ->
-    ( get_data_quality_model_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_data_quality_model_result_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_model_result_request ->
     ( get_data_quality_model_result_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieve a statistic's predictions for a given Profile ID."]
 
 module GetDataQualityResult : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_data_quality_result_request,
       get_data_quality_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_result_request ->
-    ( get_data_quality_result_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_data_quality_result_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_result_request ->
     ( get_data_quality_result_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the result of a data quality rule evaluation."]
 
 module GetDataQualityRuleRecommendationRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_data_quality_rule_recommendation_run_request,
       get_data_quality_rule_recommendation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_rule_recommendation_run_request ->
-    ( get_data_quality_rule_recommendation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_data_quality_rule_recommendation_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_rule_recommendation_run_request ->
     ( get_data_quality_rule_recommendation_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets the specified recommendation run that was used to generate rules."]
 
 module GetDataQualityRuleset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_data_quality_ruleset_request,
       get_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_ruleset_request ->
-    ( get_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_data_quality_ruleset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_ruleset_request ->
     ( get_data_quality_ruleset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns an existing ruleset by identifier or name."]
 
 module GetDataQualityRulesetEvaluationRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_data_quality_ruleset_evaluation_run_request,
       get_data_quality_ruleset_evaluation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_ruleset_evaluation_run_request ->
-    ( get_data_quality_ruleset_evaluation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_data_quality_ruleset_evaluation_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_data_quality_ruleset_evaluation_run_request ->
     ( get_data_quality_ruleset_evaluation_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a specific run where a ruleset is evaluated against a data source."]
 
 module GetDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -13704,56 +11300,28 @@ module GetDatabase : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_database_request,
-      get_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_database_request, get_database_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_database_request ->
-    ( get_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_database_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_database_request ->
-    ( get_database_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_database_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves the definition of a specified database."]
 
 module GetDatabases : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -13761,81 +11329,32 @@ module GetDatabases : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_databases_request,
-      get_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_databases_request, get_databases_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_databases_request ->
-    ( get_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_databases_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_databases_request ->
-    ( get_databases_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_databases_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_databases_request,
-      get_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_databases_request, get_databases_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_databases_request ->
-    ( get_databases_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_databases_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -13843,87 +11362,58 @@ end
 [@@ocaml.doc "Retrieves all databases defined in a given Data Catalog."]
 
 module GetDataflowGraph : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_dataflow_graph_request,
-      get_dataflow_graph_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_dataflow_graph_request, get_dataflow_graph_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_dataflow_graph_request ->
-    ( get_dataflow_graph_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_dataflow_graph_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_dataflow_graph_request ->
     ( get_dataflow_graph_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Transforms a Python script into a directed acyclic graph (DAG)."]
 
 module GetDevEndpoint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_dev_endpoint_request,
-      get_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_dev_endpoint_request, get_dev_endpoint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_dev_endpoint_request ->
-    ( get_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_dev_endpoint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_dev_endpoint_request ->
     ( get_dev_endpoint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -13933,71 +11423,41 @@ end
    development endpoint, Glue returns only a public IP address."]
 
 module GetDevEndpoints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_dev_endpoints_request,
-      get_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_dev_endpoints_request, get_dev_endpoints_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_dev_endpoints_request ->
-    ( get_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_dev_endpoints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_dev_endpoints_request ->
     ( get_dev_endpoints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_dev_endpoints_request,
-      get_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_dev_endpoints_request, get_dev_endpoints_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_dev_endpoints_request ->
-    ( get_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_dev_endpoints_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -14009,7 +11469,7 @@ end
    development endpoint, Glue returns only a public IP address."]
 
 module GetEntityRecords : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -14017,50 +11477,25 @@ module GetEntityRecords : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_entity_records_request,
-      get_entity_records_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (get_entity_records_request, get_entity_records_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_entity_records_request ->
-    ( get_entity_records_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_entity_records_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_entity_records_request ->
     ( get_entity_records_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -14073,193 +11508,117 @@ end
    matching the schema when returning rows."]
 
 module GetFormType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_form_type_request,
-      get_form_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_form_type_request, get_form_type_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_form_type_request ->
-    ( get_form_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_form_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_form_type_request ->
-    ( get_form_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_form_type_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves a form type in Glue Data Catalog by its identifier."]
 
 module GetGlossary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_glossary_request,
-      get_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_glossary_request, get_glossary_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_glossary_request ->
-    ( get_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_glossary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_glossary_request ->
-    ( get_glossary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_glossary_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves a business glossary in Glue Data Catalog by its identifier."]
 
 module GetGlossaryTerm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_glossary_term_request,
-      get_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_glossary_term_request, get_glossary_term_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_glossary_term_request ->
-    ( get_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_glossary_term_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_glossary_term_request ->
     ( get_glossary_term_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a glossary term in Glue Data Catalog by its identifier."]
 
 module GetGlueIdentityCenterConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_glue_identity_center_configuration_request,
       get_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_glue_identity_center_configuration_request ->
-    ( get_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_glue_identity_center_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_glue_identity_center_configuration_request ->
     ( get_glue_identity_center_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -14267,7 +11626,7 @@ end
    Identity Center instance and application information."]
 
 module GetIntegrationResourceProperty : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -14275,50 +11634,28 @@ module GetIntegrationResourceProperty : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_integration_resource_property_request,
       get_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_integration_resource_property_request ->
-    ( get_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_integration_resource_property_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_integration_resource_property_request ->
     ( get_integration_resource_property_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -14326,7 +11663,7 @@ end
    Glue database ARN (for the target)"]
 
 module GetIntegrationTableProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -14334,50 +11671,28 @@ module GetIntegrationTableProperties : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_integration_table_properties_request,
       get_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_integration_table_properties_request ->
-    ( get_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_integration_table_properties_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_integration_table_properties_request ->
     ( get_integration_table_properties_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -14386,95 +11701,55 @@ end
    target tables."]
 
 module GetJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_job_request,
-      get_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_job_request, get_job_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_job_request ->
-    ( get_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_job_request -> (get_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_job_request ->
-    ( get_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_job_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves an existing job definition."]
 
 module GetJobBookmark : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_job_bookmark_request,
-      get_job_bookmark_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (get_job_bookmark_request, get_job_bookmark_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_job_bookmark_request ->
-    ( get_job_bookmark_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (get_job_bookmark_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_job_bookmark_request ->
     ( get_job_bookmark_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -14489,118 +11764,65 @@ end
    }Job structure}}}"]
 
 module GetJobRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_job_run_request,
-      get_job_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_job_run_request, get_job_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_job_run_request ->
-    ( get_job_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_job_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_job_run_request ->
-    ( get_job_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_job_run_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves the metadata for a given job run. Job run history is accessible for 365 days for your \
    workflow and job run."]
 
 module GetJobRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_job_runs_request,
-      get_job_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_job_runs_request, get_job_runs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_job_runs_request ->
-    ( get_job_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_job_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_job_runs_request ->
-    ( get_job_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_job_runs_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_job_runs_request,
-      get_job_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_job_runs_request, get_job_runs_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_job_runs_request ->
-    ( get_job_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_job_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -14614,71 +11836,35 @@ end
    returned first."]
 
 module GetJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_jobs_request,
-      get_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_jobs_request, get_jobs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_jobs_request ->
-    ( get_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_jobs_request -> (get_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_jobs_request ->
-    ( get_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_jobs_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_jobs_request,
-      get_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_jobs_request, get_jobs_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_jobs_request ->
-    ( get_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -14689,46 +11875,30 @@ end
 [@@ocaml.doc "Retrieves all current job definitions."]
 
 module GetMLTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_ml_task_run_request,
-      get_ml_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_ml_task_run_request, get_ml_task_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_ml_task_run_request ->
-    ( get_ml_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_ml_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_ml_task_run_request ->
     ( get_ml_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -14738,71 +11908,41 @@ end
    [TaskRunID] and its parent transform's [TransformID]."]
 
 module GetMLTaskRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_ml_task_runs_request,
-      get_ml_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_ml_task_runs_request, get_ml_task_runs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_ml_task_runs_request ->
-    ( get_ml_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_ml_task_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_ml_task_runs_request ->
     ( get_ml_task_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_ml_task_runs_request,
-      get_ml_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_ml_task_runs_request, get_ml_task_runs_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_ml_task_runs_request ->
-    ( get_ml_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_ml_task_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -14816,46 +11956,30 @@ end
   \ This operation returns a list of historic runs and must be paginated."]
 
 module GetMLTransform : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_ml_transform_request,
-      get_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_ml_transform_request, get_ml_transform_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_ml_transform_request ->
-    ( get_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_ml_transform_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_ml_transform_request ->
     ( get_ml_transform_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -14866,71 +11990,41 @@ end
    {!module-GetMLTransform}."]
 
 module GetMLTransforms : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_ml_transforms_request,
-      get_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_ml_transforms_request, get_ml_transforms_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_ml_transforms_request ->
-    ( get_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_ml_transforms_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_ml_transforms_request ->
     ( get_ml_transforms_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_ml_transforms_request,
-      get_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_ml_transforms_request, get_ml_transforms_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_ml_transforms_request ->
-    ( get_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_ml_transforms_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -14943,97 +12037,65 @@ end
    {!module-GetMLTransforms}."]
 
 module GetMapping : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_mapping_request,
-      get_mapping_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_mapping_request, get_mapping_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_mapping_request ->
-    ( get_mapping_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_mapping_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_mapping_request ->
-    ( get_mapping_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_mapping_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates mappings."]
 
 module GetMaterializedViewRefreshTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_materialized_view_refresh_task_run_request,
       get_materialized_view_refresh_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_materialized_view_refresh_task_run_request ->
-    ( get_materialized_view_refresh_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_materialized_view_refresh_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_materialized_view_refresh_task_run_request ->
     ( get_materialized_view_refresh_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Get the associated metadata/information for a task run, given a task run ID."]
 
 module GetPartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -15041,110 +12103,61 @@ module GetPartition : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_partition_request,
-      get_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_partition_request, get_partition_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_partition_request ->
-    ( get_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_partition_request ->
-    ( get_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_partition_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves information about a specified partition."]
 
 module GetPartitionIndexes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_partition_indexes_request,
       get_partition_indexes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_partition_indexes_request ->
-    ( get_partition_indexes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_partition_indexes_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_partition_indexes_request ->
     ( get_partition_indexes_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_partition_indexes_request,
       get_partition_indexes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -15152,15 +12165,7 @@ module GetPartitionIndexes : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_partition_indexes_request ->
-    ( get_partition_indexes_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_partition_indexes_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -15171,7 +12176,7 @@ end
 [@@ocaml.doc "Retrieves the partition indexes associated with a table."]
 
 module GetPartitions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -15181,91 +12186,34 @@ module GetPartitions : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidStateException of invalid_state_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNotReadyException of resource_not_ready_exception ] ->
-    string
+    | `ResourceNotReadyException of resource_not_ready_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_partitions_request,
-      get_partitions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    Smaws_Lib.Operation.t
+    (get_partitions_request, get_partitions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_partitions_request ->
-    ( get_partitions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    result
+    (get_partitions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_partitions_request ->
-    ( get_partitions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_partitions_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( get_partitions_request,
-      get_partitions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_partitions_request, get_partitions_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_partitions_request ->
-    ( get_partitions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidStateException of invalid_state_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    result
-    Seq.t
+    (get_partitions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -15273,142 +12221,88 @@ end
 [@@ocaml.doc "Retrieves information about the partitions in a table."]
 
 module GetPlan : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_plan_request,
-      get_plan_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_plan_request, get_plan_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_plan_request ->
-    ( get_plan_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_plan_request -> (get_plan_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_plan_request ->
-    ( get_plan_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_plan_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Gets code to perform a specified mapping."]
 
 module GetRegistry : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_registry_input,
-      get_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_registry_input, get_registry_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_registry_input ->
-    ( get_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (get_registry_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_registry_input ->
-    ( get_registry_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_registry_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Describes the specified registry in detail."]
 
 module GetResourcePolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_resource_policies_request,
       get_resource_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policies_request ->
-    ( get_resource_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_resource_policies_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policies_request ->
     ( get_resource_policies_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_resource_policies_request,
       get_resource_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -15416,14 +12310,7 @@ module GetResourcePolicies : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policies_request ->
-    ( get_resource_policies_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_resource_policies_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -15438,136 +12325,86 @@ end
    the KMS key, the operation can't return the Data Catalog resource policy."]
 
 module GetResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_resource_policy_request,
-      get_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_resource_policy_request, get_resource_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_request ->
-    ( get_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_resource_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_resource_policy_request ->
     ( get_resource_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a specified resource policy."]
 
 module GetSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_schema_input,
-      get_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_schema_input, get_schema_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_schema_input ->
-    ( get_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_schema_input -> (get_schema_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_schema_input ->
-    ( get_schema_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_schema_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Describes the specified schema in detail."]
 
 module GetSchemaByDefinition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_schema_by_definition_input,
       get_schema_by_definition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_schema_by_definition_input ->
-    ( get_schema_by_definition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (get_schema_by_definition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_schema_by_definition_input ->
     ( get_schema_by_definition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -15578,46 +12415,30 @@ end
    returned. Schema versions in [Deleted] statuses will not be included in the results."]
 
 module GetSchemaVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_schema_version_input,
-      get_schema_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+    (get_schema_version_input, get_schema_version_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_schema_version_input ->
-    ( get_schema_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (get_schema_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_schema_version_input ->
     ( get_schema_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -15625,46 +12446,33 @@ end
    registered. Schema versions in Deleted status will not be included in the results."]
 
 module GetSchemaVersionsDiff : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_schema_versions_diff_input,
       get_schema_versions_diff_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_schema_versions_diff_input ->
-    ( get_schema_versions_diff_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (get_schema_versions_diff_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_schema_versions_diff_input ->
     ( get_schema_versions_diff_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -15674,101 +12482,71 @@ end
    same schema."]
 
 module GetSecurityConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_security_configuration_request,
       get_security_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_security_configuration_request ->
-    ( get_security_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_security_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_security_configuration_request ->
     ( get_security_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a specified security configuration."]
 
 module GetSecurityConfigurations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_security_configurations_request,
       get_security_configurations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_security_configurations_request ->
-    ( get_security_configurations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_security_configurations_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_security_configurations_request ->
     ( get_security_configurations_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_security_configurations_request,
       get_security_configurations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -15776,14 +12554,7 @@ module GetSecurityConfigurations : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_security_configurations_request ->
-    ( get_security_configurations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_security_configurations_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -15794,56 +12565,34 @@ end
 [@@ocaml.doc "Retrieves a list of all security configurations."]
 
 module GetSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_session_request,
-      get_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_session_request, get_session_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_session_request ->
-    ( get_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_session_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_session_request ->
-    ( get_session_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_session_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves the session."]
 
 module GetSessionEndpoint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -15851,110 +12600,60 @@ module GetSessionEndpoint : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_session_endpoint_request,
-      get_session_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_session_endpoint_request, get_session_endpoint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_session_endpoint_request ->
-    ( get_session_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_session_endpoint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_session_endpoint_request ->
     ( get_session_endpoint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Returns the Spark Connect endpoint URL and authentication token for an interactive session."]
 
 module GetStatement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `IllegalSessionStateException of illegal_session_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_statement_request,
-      get_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_statement_request, get_statement_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_statement_request ->
-    ( get_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_statement_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_statement_request ->
-    ( get_statement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_statement_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves the statement."]
 
 module GetTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -15963,229 +12662,123 @@ module GetTable : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNotReadyException of resource_not_ready_exception ] ->
-    string
+    | `ResourceNotReadyException of resource_not_ready_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_table_request,
-      get_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_table_request, get_table_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_table_request ->
-    ( get_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_table_request -> (get_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_table_request ->
-    ( get_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_table_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves the {!Types.type-get_table_response.table} definition in a Data Catalog for a \
    specified table."]
 
 module GetTableOptimizer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_table_optimizer_request,
-      get_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_table_optimizer_request, get_table_optimizer_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_table_optimizer_request ->
-    ( get_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (get_table_optimizer_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_table_optimizer_request ->
     ( get_table_optimizer_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns the configuration of all optimizers associated with a specified table."]
 
 module GetTableVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_table_version_request,
-      get_table_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_table_version_request, get_table_version_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_table_version_request ->
-    ( get_table_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_table_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_table_version_request ->
     ( get_table_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a specified version of a table."]
 
 module GetTableVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_table_versions_request,
-      get_table_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_table_versions_request, get_table_versions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_table_versions_request ->
-    ( get_table_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_table_versions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_table_versions_request ->
     ( get_table_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_table_versions_request,
-      get_table_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_table_versions_request, get_table_versions_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_table_versions_request ->
-    ( get_table_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_table_versions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -16193,7 +12786,7 @@ end
 [@@ocaml.doc "Retrieves a list of strings that identify available versions of a specified table."]
 
 module GetTables : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -16201,81 +12794,32 @@ module GetTables : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_tables_request,
-      get_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_tables_request, get_tables_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_tables_request ->
-    ( get_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_tables_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_tables_request ->
-    ( get_tables_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_tables_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_tables_request,
-      get_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_tables_request, get_tables_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_tables_request ->
-    ( get_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_tables_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -16284,161 +12828,87 @@ end
   "Retrieves the definitions of some or all of the tables in a given {!Types.type-database}."]
 
 module GetTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_tags_request,
-      get_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_tags_request, get_tags_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_tags_request ->
-    ( get_tags_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_tags_request -> (get_tags_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_tags_request ->
-    ( get_tags_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_tags_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves a list of tags associated with a resource."]
 
 module GetTrigger : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_trigger_request,
-      get_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_trigger_request, get_trigger_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_trigger_request ->
-    ( get_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_trigger_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_trigger_request ->
-    ( get_trigger_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_trigger_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves the definition of a trigger."]
 
 module GetTriggers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_triggers_request,
-      get_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_triggers_request, get_triggers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_triggers_request ->
-    ( get_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_triggers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_triggers_request ->
-    ( get_triggers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_triggers_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_triggers_request,
-      get_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_triggers_request, get_triggers_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_triggers_request ->
-    ( get_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_triggers_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -16449,7 +12919,7 @@ end
 [@@ocaml.doc "Gets all the triggers associated with a job."]
 
 module GetUnfilteredPartitionMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -16458,53 +12928,28 @@ module GetUnfilteredPartitionMetadata : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `PermissionTypeMismatchException of permission_type_mismatch_exception ] ->
-    string
+    | `PermissionTypeMismatchException of permission_type_mismatch_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_unfiltered_partition_metadata_request,
       get_unfiltered_partition_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_unfiltered_partition_metadata_request ->
-    ( get_unfiltered_partition_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
-    result
+    (get_unfiltered_partition_metadata_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_unfiltered_partition_metadata_request ->
     ( get_unfiltered_partition_metadata_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -16512,7 +12957,7 @@ end
   \ For IAM authorization, the public IAM action associated with this API is [glue:GetPartition]."]
 
 module GetUnfilteredPartitionsMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -16521,67 +12966,34 @@ module GetUnfilteredPartitionsMetadata : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `PermissionTypeMismatchException of permission_type_mismatch_exception ] ->
-    string
+    | `PermissionTypeMismatchException of permission_type_mismatch_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_unfiltered_partitions_metadata_request,
       get_unfiltered_partitions_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_unfiltered_partitions_metadata_request ->
-    ( get_unfiltered_partitions_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
-    result
+    (get_unfiltered_partitions_metadata_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_unfiltered_partitions_metadata_request ->
     ( get_unfiltered_partitions_metadata_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_unfiltered_partitions_metadata_request,
       get_unfiltered_partitions_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -16589,18 +13001,7 @@ module GetUnfilteredPartitionsMetadata : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_unfiltered_partitions_metadata_request ->
-    ( get_unfiltered_partitions_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
-    result
-    Seq.t
+    (get_unfiltered_partitions_metadata_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -16610,7 +13011,7 @@ end
   \ For IAM authorization, the public IAM action associated with this API is [glue:GetPartitions]."]
 
 module GetUnfilteredTableMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `FederationSourceException of federation_source_exception
@@ -16619,53 +13020,28 @@ module GetUnfilteredTableMetadata : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `PermissionTypeMismatchException of permission_type_mismatch_exception ] ->
-    string
+    | `PermissionTypeMismatchException of permission_type_mismatch_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_unfiltered_table_metadata_request,
       get_unfiltered_table_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_unfiltered_table_metadata_request ->
-    ( get_unfiltered_table_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
-    result
+    (get_unfiltered_table_metadata_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_unfiltered_table_metadata_request ->
     ( get_unfiltered_table_metadata_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `PermissionTypeMismatchException of permission_type_mismatch_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -16674,159 +13050,103 @@ end
   \ For IAM authorization, the public IAM action associated with this API is [glue:GetTable]."]
 
 module GetUsageProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_usage_profile_request,
-      get_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_usage_profile_request, get_usage_profile_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_usage_profile_request ->
-    ( get_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_usage_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_usage_profile_request ->
     ( get_usage_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves information about the specified Glue usage profile."]
 
 module GetUserDefinedFunction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_user_defined_function_request,
       get_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_user_defined_function_request ->
-    ( get_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_user_defined_function_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_user_defined_function_request ->
     ( get_user_defined_function_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a specified function definition from the Data Catalog."]
 
 module GetUserDefinedFunctions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_user_defined_functions_request,
       get_user_defined_functions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_user_defined_functions_request ->
-    ( get_user_defined_functions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_user_defined_functions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_user_defined_functions_request ->
     ( get_user_defined_functions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( get_user_defined_functions_request,
       get_user_defined_functions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -16834,15 +13154,7 @@ module GetUserDefinedFunctions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_user_defined_functions_request ->
-    ( get_user_defined_functions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_user_defined_functions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -16850,91 +13162,56 @@ end
 [@@ocaml.doc "Retrieves multiple function definitions from the Data Catalog."]
 
 module GetWorkflow : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_workflow_request,
-      get_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_workflow_request, get_workflow_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_request ->
-    ( get_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_workflow_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_request ->
-    ( get_workflow_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_workflow_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves resource metadata for a workflow."]
 
 module GetWorkflowRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_workflow_run_request,
-      get_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_workflow_run_request, get_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_run_request ->
-    ( get_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_workflow_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_run_request ->
     ( get_workflow_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -16942,116 +13219,73 @@ end
    your workflow and job run."]
 
 module GetWorkflowRunProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_workflow_run_properties_request,
       get_workflow_run_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_run_properties_request ->
-    ( get_workflow_run_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_workflow_run_properties_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_run_properties_request ->
     ( get_workflow_run_properties_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the workflow run properties which were set during the run."]
 
 module GetWorkflowRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_workflow_runs_request,
-      get_workflow_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (get_workflow_runs_request, get_workflow_runs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_runs_request ->
-    ( get_workflow_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (get_workflow_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_runs_request ->
     ( get_workflow_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_workflow_runs_request,
-      get_workflow_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_workflow_runs_request, get_workflow_runs_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_runs_request ->
-    ( get_workflow_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (get_workflow_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17062,108 +13296,71 @@ end
 [@@ocaml.doc "Retrieves metadata for all runs of a given workflow."]
 
 module ImportCatalogToGlue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( import_catalog_to_glue_request,
       import_catalog_to_glue_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_catalog_to_glue_request ->
-    ( import_catalog_to_glue_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (import_catalog_to_glue_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     import_catalog_to_glue_request ->
     ( import_catalog_to_glue_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Imports an existing Amazon Athena Data Catalog to Glue."]
 
 module ListAssetTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_asset_types_request,
-      list_asset_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_asset_types_request, list_asset_types_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_asset_types_request ->
-    ( list_asset_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_asset_types_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_asset_types_request ->
     ( list_asset_types_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_asset_types_request,
-      list_asset_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_asset_types_request, list_asset_types_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_asset_types_request ->
-    ( list_asset_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_asset_types_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17174,65 +13371,40 @@ end
 [@@ocaml.doc "Lists the asset types defined in Glue Data Catalog."]
 
 module ListBlueprints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_blueprints_request,
-      list_blueprints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (list_blueprints_request, list_blueprints_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_blueprints_request ->
-    ( list_blueprints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_blueprints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_blueprints_request ->
     ( list_blueprints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_blueprints_request,
-      list_blueprints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_blueprints_request, list_blueprints_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_blueprints_request ->
-    ( list_blueprints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_blueprints_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17243,40 +13415,35 @@ end
 [@@ocaml.doc "Lists all the blueprint names in an account."]
 
 module ListColumnStatisticsTaskRuns : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_column_statistics_task_runs_request,
       list_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_column_statistics_task_runs_request ->
-    ( list_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_column_statistics_task_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_column_statistics_task_runs_request ->
     ( list_column_statistics_task_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_column_statistics_task_runs_request,
       list_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -17284,11 +13451,7 @@ module ListColumnStatisticsTaskRuns : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_column_statistics_task_runs_request ->
-    ( list_column_statistics_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_column_statistics_task_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17296,46 +13459,37 @@ end
 [@@ocaml.doc "List all task runs for a particular account."]
 
 module ListConnectionTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `InternalServiceException of internal_service_exception ] ->
-    string
+    | `InternalServiceException of internal_service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_connection_types_request,
       list_connection_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_connection_types_request ->
-    ( list_connection_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception ] )
-    result
+    (list_connection_types_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_connection_types_request ->
     ( list_connection_types_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_connection_types_request,
       list_connection_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -17343,12 +13497,7 @@ module ListConnectionTypes : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_connection_types_request ->
-    ( list_connection_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception ] )
-    result
-    Seq.t
+    (list_connection_types_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17367,52 +13516,33 @@ end
    {!module-DeleteConnectionType}"]
 
 module ListCrawlers : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_crawlers_request,
-      list_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_crawlers_request, list_crawlers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_crawlers_request ->
-    ( list_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_crawlers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_crawlers_request ->
-    ( list_crawlers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_crawlers_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_crawlers_request,
-      list_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_crawlers_request, list_crawlers_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_crawlers_request ->
-    ( list_crawlers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_crawlers_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17426,43 +13556,27 @@ end
    you choose to use tags filtering, only resources with the tag are retrieved."]
 
 module ListCrawls : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_crawls_request,
-      list_crawls_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_crawls_request, list_crawls_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_crawls_request ->
-    ( list_crawls_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_crawls_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_crawls_request ->
-    ( list_crawls_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_crawls_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns all the crawls of a specified crawler. Returns only the crawls that have occurred since \
@@ -17476,51 +13590,38 @@ end
    state, crawl ID, or DPU hour value.}}"]
 
 module ListCustomEntityTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_custom_entity_types_request,
       list_custom_entity_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_custom_entity_types_request ->
-    ( list_custom_entity_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_custom_entity_types_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_custom_entity_types_request ->
     ( list_custom_entity_types_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_custom_entity_types_request,
       list_custom_entity_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -17528,13 +13629,7 @@ module ListCustomEntityTypes : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_custom_entity_types_request ->
-    ( list_custom_entity_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_custom_entity_types_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17542,51 +13637,38 @@ end
 [@@ocaml.doc "Lists all the custom patterns that have been created."]
 
 module ListDataQualityResults : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_data_quality_results_request,
       list_data_quality_results_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_results_request ->
-    ( list_data_quality_results_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_data_quality_results_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_results_request ->
     ( list_data_quality_results_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_data_quality_results_request,
       list_data_quality_results_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -17594,13 +13676,7 @@ module ListDataQualityResults : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_results_request ->
-    ( list_data_quality_results_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_data_quality_results_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17608,51 +13684,38 @@ end
 [@@ocaml.doc "Returns all data quality execution results for your account."]
 
 module ListDataQualityRuleRecommendationRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_data_quality_rule_recommendation_runs_request,
       list_data_quality_rule_recommendation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_rule_recommendation_runs_request ->
-    ( list_data_quality_rule_recommendation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_data_quality_rule_recommendation_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_rule_recommendation_runs_request ->
     ( list_data_quality_rule_recommendation_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_data_quality_rule_recommendation_runs_request,
       list_data_quality_rule_recommendation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -17660,13 +13723,7 @@ module ListDataQualityRuleRecommendationRuns : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_rule_recommendation_runs_request ->
-    ( list_data_quality_rule_recommendation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_data_quality_rule_recommendation_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17674,51 +13731,38 @@ end
 [@@ocaml.doc "Lists the recommendation runs meeting the filter criteria."]
 
 module ListDataQualityRulesetEvaluationRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_data_quality_ruleset_evaluation_runs_request,
       list_data_quality_ruleset_evaluation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_ruleset_evaluation_runs_request ->
-    ( list_data_quality_ruleset_evaluation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_data_quality_ruleset_evaluation_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_ruleset_evaluation_runs_request ->
     ( list_data_quality_ruleset_evaluation_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_data_quality_ruleset_evaluation_runs_request,
       list_data_quality_ruleset_evaluation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -17726,13 +13770,7 @@ module ListDataQualityRulesetEvaluationRuns : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_ruleset_evaluation_runs_request ->
-    ( list_data_quality_ruleset_evaluation_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_data_quality_ruleset_evaluation_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17742,56 +13780,39 @@ end
    source."]
 
 module ListDataQualityRulesets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_data_quality_rulesets_request,
       list_data_quality_rulesets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_rulesets_request ->
-    ( list_data_quality_rulesets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_data_quality_rulesets_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_rulesets_request ->
     ( list_data_quality_rulesets_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_data_quality_rulesets_request,
       list_data_quality_rulesets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -17799,14 +13820,7 @@ module ListDataQualityRulesets : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_rulesets_request ->
-    ( list_data_quality_rulesets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_data_quality_rulesets_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17814,149 +13828,102 @@ end
 [@@ocaml.doc "Returns a paginated list of rulesets for the specified list of Glue tables."]
 
 module ListDataQualityStatisticAnnotations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_data_quality_statistic_annotations_request,
       list_data_quality_statistic_annotations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_statistic_annotations_request ->
-    ( list_data_quality_statistic_annotations_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (list_data_quality_statistic_annotations_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_statistic_annotations_request ->
     ( list_data_quality_statistic_annotations_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieve annotations for a data quality statistic."]
 
 module ListDataQualityStatistics : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_data_quality_statistics_request,
       list_data_quality_statistics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_statistics_request ->
-    ( list_data_quality_statistics_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (list_data_quality_statistics_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_data_quality_statistics_request ->
     ( list_data_quality_statistics_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves a list of data quality statistics."]
 
 module ListDevEndpoints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_dev_endpoints_request,
-      list_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (list_dev_endpoints_request, list_dev_endpoints_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dev_endpoints_request ->
-    ( list_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_dev_endpoints_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_dev_endpoints_request ->
     ( list_dev_endpoints_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_dev_endpoints_request,
-      list_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_dev_endpoints_request, list_dev_endpoints_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_dev_endpoints_request ->
-    ( list_dev_endpoints_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_dev_endpoints_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -17970,7 +13937,7 @@ end
    If you choose to use tags filtering, only resources with the tag are retrieved."]
 
 module ListEntities : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -17978,81 +13945,32 @@ module ListEntities : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_entities_request,
-      list_entities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_entities_request, list_entities_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_entities_request ->
-    ( list_entities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_entities_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_entities_request ->
-    ( list_entities_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_entities_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_entities_request,
-      list_entities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_entities_request, list_entities_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_entities_request ->
-    ( list_entities_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_entities_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18063,71 +13981,41 @@ end
 [@@ocaml.doc "Returns the available entities supported by the connection type."]
 
 module ListFormTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_form_types_request,
-      list_form_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_form_types_request, list_form_types_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_form_types_request ->
-    ( list_form_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_form_types_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_form_types_request ->
     ( list_form_types_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_form_types_request,
-      list_form_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_form_types_request, list_form_types_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_form_types_request ->
-    ( list_form_types_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_form_types_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18138,71 +14026,41 @@ end
 [@@ocaml.doc "Lists the form types defined in Glue Data Catalog."]
 
 module ListGlossaries : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_glossaries_request,
-      list_glossaries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_glossaries_request, list_glossaries_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_glossaries_request ->
-    ( list_glossaries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_glossaries_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_glossaries_request ->
     ( list_glossaries_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_glossaries_request,
-      list_glossaries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_glossaries_request, list_glossaries_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_glossaries_request ->
-    ( list_glossaries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_glossaries_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18213,71 +14071,41 @@ end
 [@@ocaml.doc "Lists business glossaries in Glue Data Catalog."]
 
 module ListGlossaryTerms : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_glossary_terms_request,
-      list_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_glossary_terms_request, list_glossary_terms_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_glossary_terms_request ->
-    ( list_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_glossary_terms_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_glossary_terms_request ->
     ( list_glossary_terms_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_glossary_terms_request,
-      list_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_glossary_terms_request, list_glossary_terms_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_glossary_terms_request ->
-    ( list_glossary_terms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_glossary_terms_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18288,7 +14116,7 @@ end
 [@@ocaml.doc "Lists glossary terms within a business glossary in Glue Data Catalog."]
 
 module ListIntegrationResourceProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -18296,50 +14124,28 @@ module ListIntegrationResourceProperties : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_integration_resource_properties_request,
       list_integration_resource_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_integration_resource_properties_request ->
-    ( list_integration_resource_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_integration_resource_properties_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_integration_resource_properties_request ->
     ( list_integration_resource_properties_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -18347,77 +14153,42 @@ end
    and markers."]
 
 module ListIterableForms : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_iterable_forms_request,
-      list_iterable_forms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (list_iterable_forms_request, list_iterable_forms_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_iterable_forms_request ->
-    ( list_iterable_forms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_iterable_forms_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_iterable_forms_request ->
     ( list_iterable_forms_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_iterable_forms_request,
-      list_iterable_forms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_iterable_forms_request, list_iterable_forms_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_iterable_forms_request ->
-    ( list_iterable_forms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (list_iterable_forms_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18430,71 +14201,35 @@ end
    columns of a table asset."]
 
 module ListJobs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_jobs_request,
-      list_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_jobs_request, list_jobs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_jobs_request ->
-    ( list_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> list_jobs_request -> (list_jobs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_jobs_request ->
-    ( list_jobs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_jobs_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_jobs_request,
-      list_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_jobs_request, list_jobs_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_jobs_request ->
-    ( list_jobs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_jobs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18511,71 +14246,41 @@ end
    choose to use tags filtering, only resources with the tag are retrieved."]
 
 module ListMLTransforms : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_ml_transforms_request,
-      list_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (list_ml_transforms_request, list_ml_transforms_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_ml_transforms_request ->
-    ( list_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_ml_transforms_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_ml_transforms_request ->
     ( list_ml_transforms_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_ml_transforms_request,
-      list_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_ml_transforms_request, list_ml_transforms_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_ml_transforms_request ->
-    ( list_ml_transforms_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_ml_transforms_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18588,51 +14293,38 @@ end
    filtering, only resources with the tags are retrieved."]
 
 module ListMaterializedViewRefreshTaskRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_materialized_view_refresh_task_runs_request,
       list_materialized_view_refresh_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_materialized_view_refresh_task_runs_request ->
-    ( list_materialized_view_refresh_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_materialized_view_refresh_task_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_materialized_view_refresh_task_runs_request ->
     ( list_materialized_view_refresh_task_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_materialized_view_refresh_task_runs_request,
       list_materialized_view_refresh_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -18640,13 +14332,7 @@ module ListMaterializedViewRefreshTaskRuns : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_materialized_view_refresh_task_runs_request ->
-    ( list_materialized_view_refresh_task_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_materialized_view_refresh_task_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18658,65 +14344,40 @@ end
 [@@ocaml.doc "List all task runs for a particular account."]
 
 module ListRegistries : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_registries_input,
-      list_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+    (list_registries_input, list_registries_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_registries_input ->
-    ( list_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (list_registries_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_registries_input ->
     ( list_registries_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_registries_input,
-      list_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_registries_input, list_registries_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_registries_input ->
-    ( list_registries_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
-    Seq.t
+    (list_registries_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18730,71 +14391,41 @@ end
    returned if there are no registries available."]
 
 module ListSchemaVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_schema_versions_input,
-      list_schema_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+    (list_schema_versions_input, list_schema_versions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_schema_versions_input ->
-    ( list_schema_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (list_schema_versions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_schema_versions_input ->
     ( list_schema_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_schema_versions_input,
-      list_schema_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_schema_versions_input, list_schema_versions_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_schema_versions_input ->
-    ( list_schema_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
-    Seq.t
+    (list_schema_versions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18808,71 +14439,37 @@ end
    if there are no schema versions available."]
 
 module ListSchemas : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_schemas_input,
-      list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_schemas_input, list_schemas_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_input ->
-    ( list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (list_schemas_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_input ->
-    ( list_schemas_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_schemas_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_schemas_input,
-      list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_schemas_input, list_schemas_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_schemas_input ->
-    ( list_schemas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
-    Seq.t
+    (list_schemas_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18887,71 +14484,37 @@ end
    registries will be part of the API response."]
 
 module ListSessions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_sessions_request,
-      list_sessions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_sessions_request, list_sessions_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_sessions_request ->
-    ( list_sessions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_sessions_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_sessions_request ->
-    ( list_sessions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_sessions_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_sessions_request,
-      list_sessions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_sessions_request, list_sessions_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_sessions_request ->
-    ( list_sessions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_sessions_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -18959,119 +14522,72 @@ end
 [@@ocaml.doc "Retrieve a list of sessions."]
 
 module ListStatements : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `IllegalSessionStateException of illegal_session_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_statements_request,
-      list_statements_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (list_statements_request, list_statements_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_statements_request ->
-    ( list_statements_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_statements_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_statements_request ->
     ( list_statements_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists statements for the session."]
 
 module ListTableOptimizerRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_table_optimizer_runs_request,
       list_table_optimizer_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_table_optimizer_runs_request ->
-    ( list_table_optimizer_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (list_table_optimizer_runs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_table_optimizer_runs_request ->
     ( list_table_optimizer_runs_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_table_optimizer_runs_request,
       list_table_optimizer_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -19079,16 +14595,7 @@ module ListTableOptimizerRuns : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_table_optimizer_runs_request ->
-    ( list_table_optimizer_runs_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_table_optimizer_runs_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -19099,71 +14606,37 @@ end
 [@@ocaml.doc "Lists the history of previous optimizer runs for a specific table."]
 
 module ListTriggers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_triggers_request,
-      list_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_triggers_request, list_triggers_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_triggers_request ->
-    ( list_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_triggers_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_triggers_request ->
-    ( list_triggers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_triggers_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_triggers_request,
-      list_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_triggers_request, list_triggers_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_triggers_request ->
-    ( list_triggers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_triggers_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -19180,71 +14653,41 @@ end
    you choose to use tags filtering, only resources with the tag are retrieved."]
 
 module ListUsageProfiles : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_usage_profiles_request,
-      list_usage_profiles_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (list_usage_profiles_request, list_usage_profiles_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_usage_profiles_request ->
-    ( list_usage_profiles_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_usage_profiles_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_usage_profiles_request ->
     ( list_usage_profiles_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_usage_profiles_request,
-      list_usage_profiles_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_usage_profiles_request, list_usage_profiles_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_usage_profiles_request ->
-    ( list_usage_profiles_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_usage_profiles_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -19255,65 +14698,38 @@ end
 [@@ocaml.doc "List all the Glue usage profiles."]
 
 module ListWorkflows : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_workflows_request,
-      list_workflows_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (list_workflows_request, list_workflows_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_workflows_request ->
-    ( list_workflows_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (list_workflows_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_workflows_request ->
-    ( list_workflows_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_workflows_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_workflows_request,
-      list_workflows_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_workflows_request, list_workflows_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_workflows_request ->
-    ( list_workflows_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (list_workflows_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -19324,7 +14740,7 @@ end
 [@@ocaml.doc "Lists names of workflows created in the account."]
 
 module ModifyIntegration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -19336,167 +14752,82 @@ module ModifyIntegration : sig
     | `InvalidInputException of invalid_input_exception
     | `InvalidIntegrationStateFault of invalid_integration_state_fault
     | `InvalidStateException of invalid_state_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( modify_integration_request,
-      modify_integration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidIntegrationStateFault of invalid_integration_state_fault
-      | `InvalidStateException of invalid_state_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (modify_integration_request, modify_integration_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     modify_integration_request ->
-    ( modify_integration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidIntegrationStateFault of invalid_integration_state_fault
-      | `InvalidStateException of invalid_state_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (modify_integration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     modify_integration_request ->
     ( modify_integration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IntegrationConflictOperationFault of integration_conflict_operation_fault
-      | `IntegrationNotFoundFault of integration_not_found_fault
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `InvalidIntegrationStateFault of invalid_integration_state_fault
-      | `InvalidStateException of invalid_state_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Modifies a Zero-ETL integration in the caller's account."]
 
 module PutAsset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_asset_request,
-      put_asset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_asset_request, put_asset_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    put_asset_request ->
-    ( put_asset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> put_asset_request -> (put_asset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_asset_request ->
-    ( put_asset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_asset_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation \
    updates it; otherwise, a new asset is created."]
 
 module PutAssetType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_asset_type_request,
-      put_asset_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (put_asset_type_request, put_asset_type_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_asset_type_request ->
-    ( put_asset_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (put_asset_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_asset_type_request ->
-    ( put_asset_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_asset_type_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure of \
@@ -19504,97 +14835,63 @@ end
    exists, it is updated."]
 
 module PutAttachment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_attachment_request,
-      put_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (put_attachment_request, put_attachment_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_attachment_request ->
-    ( put_attachment_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (put_attachment_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_attachment_request ->
-    ( put_attachment_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_attachment_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Attaches a form to an asset or an iterable form item in Glue Data Catalog. If an attachment \
    with the same name already exists, it is overwritten."]
 
 module PutDataCatalogEncryptionSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_data_catalog_encryption_settings_request,
       put_data_catalog_encryption_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_data_catalog_encryption_settings_request ->
-    ( put_data_catalog_encryption_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (put_data_catalog_encryption_settings_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_data_catalog_encryption_settings_request ->
     ( put_data_catalog_encryption_settings_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -19602,191 +14899,124 @@ end
    the specified encryption is applied to every catalog write thereafter."]
 
 module PutDataQualityProfileAnnotation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_data_quality_profile_annotation_request,
       put_data_quality_profile_annotation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_data_quality_profile_annotation_request ->
-    ( put_data_quality_profile_annotation_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (put_data_quality_profile_annotation_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_data_quality_profile_annotation_request ->
     ( put_data_quality_profile_annotation_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Annotate all datapoints for a Profile."]
 
 module PutFormType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_form_type_request,
-      put_form_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_form_type_request, put_form_type_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_form_type_request ->
-    ( put_form_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (put_form_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_form_type_request ->
-    ( put_form_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_form_type_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates or updates a form type in Glue Data Catalog. A form type defines the schema for \
    structured metadata that can be attached to assets."]
 
 module PutResourcePolicy : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConditionCheckFailureException of condition_check_failure_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( put_resource_policy_request,
-      put_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionCheckFailureException of condition_check_failure_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (put_resource_policy_request, put_resource_policy_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_request ->
-    ( put_resource_policy_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionCheckFailureException of condition_check_failure_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (put_resource_policy_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_resource_policy_request ->
     ( put_resource_policy_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConditionCheckFailureException of condition_check_failure_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Sets the Data Catalog resource policy for access control."]
 
 module PutSchemaVersionMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_schema_version_metadata_input,
       put_schema_version_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_schema_version_metadata_input ->
-    ( put_schema_version_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (put_schema_version_metadata_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_schema_version_metadata_input ->
     ( put_schema_version_metadata_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -19794,7 +15024,7 @@ end
    pairs will be allowed per schema version. They can be added over one or more calls."]
 
 module PutWorkflowRunProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -19802,50 +15032,28 @@ module PutWorkflowRunProperties : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_workflow_run_properties_request,
       put_workflow_run_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_workflow_run_properties_request ->
-    ( put_workflow_run_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (put_workflow_run_properties_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_workflow_run_properties_request ->
     ( put_workflow_run_properties_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -19854,95 +15062,66 @@ end
    existing properties."]
 
 module QuerySchemaVersionMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( query_schema_version_metadata_input,
       query_schema_version_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     query_schema_version_metadata_input ->
-    ( query_schema_version_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (query_schema_version_metadata_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     query_schema_version_metadata_input ->
     ( query_schema_version_metadata_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Queries for the schema version metadata information."]
 
 module RegisterConnectionType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_connection_type_request,
       register_connection_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_connection_type_request ->
-    ( register_connection_type_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (register_connection_type_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_connection_type_request ->
     ( register_connection_type_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -19957,54 +15136,35 @@ end
    Bearer, Authorization Code), and Custom Auth configurations."]
 
 module RegisterSchemaVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_schema_version_input,
       register_schema_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_schema_version_input ->
-    ( register_schema_version_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (register_schema_version_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_schema_version_input ->
     ( register_schema_version_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20021,88 +15181,62 @@ end
    of the existing schema is returned to the caller."]
 
 module RemoveSchemaVersionMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( remove_schema_version_metadata_input,
       remove_schema_version_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_schema_version_metadata_input ->
-    ( remove_schema_version_metadata_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (remove_schema_version_metadata_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_schema_version_metadata_input ->
     ( remove_schema_version_metadata_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Removes a key value pair from the schema version metadata for the specified schema version ID."]
 
 module ResetJobBookmark : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( reset_job_bookmark_request,
-      reset_job_bookmark_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (reset_job_bookmark_request, reset_job_bookmark_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reset_job_bookmark_request ->
-    ( reset_job_bookmark_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (reset_job_bookmark_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reset_job_bookmark_request ->
     ( reset_job_bookmark_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20117,54 +15251,32 @@ end
    }Job structure}}}"]
 
 module ResumeWorkflowRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `IllegalWorkflowStateException of illegal_workflow_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( resume_workflow_run_request,
-      resume_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalWorkflowStateException of illegal_workflow_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (resume_workflow_run_request, resume_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     resume_workflow_run_request ->
-    ( resume_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalWorkflowStateException of illegal_workflow_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (resume_workflow_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     resume_workflow_run_request ->
     ( resume_workflow_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalWorkflowStateException of illegal_workflow_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20172,7 +15284,7 @@ end
    run. The selected nodes and all nodes that are downstream from the selected nodes are run."]
 
 module RunStatement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -20183,129 +15295,58 @@ module RunStatement : sig
     | `OperationTimeoutException of operation_timeout_exception
     | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
     | `SessionBusyException of session_busy_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( run_statement_request,
-      run_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `SessionBusyException of session_busy_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (run_statement_request, run_statement_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     run_statement_request ->
-    ( run_statement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `SessionBusyException of session_busy_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (run_statement_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     run_statement_request ->
-    ( run_statement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception
-      | `SessionBusyException of session_busy_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (run_statement_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Executes the statement."]
 
 module SearchAssets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( search_assets_input,
-      search_assets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (search_assets_input, search_assets_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_assets_input ->
-    ( search_assets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (search_assets_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     search_assets_input ->
-    ( search_assets_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (search_assets_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( search_assets_input,
-      search_assets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (search_assets_input, search_assets_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     search_assets_input ->
-    ( search_assets_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (search_assets_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -20318,65 +15359,36 @@ end
    aggregations. Returns matching assets with relevance-ranked results."]
 
 module SearchTables : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( search_tables_request,
-      search_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (search_tables_request, search_tables_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     search_tables_request ->
-    ( search_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (search_tables_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     search_tables_request ->
-    ( search_tables_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (search_tables_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( search_tables_request,
-      search_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (search_tables_request, search_tables_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     search_tables_request ->
-    ( search_tables_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
-    Seq.t
+    (search_tables_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -20392,194 +15404,124 @@ end
    included in the search."]
 
 module StartBlueprintRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `IllegalBlueprintStateException of illegal_blueprint_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_blueprint_run_request,
-      start_blueprint_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalBlueprintStateException of illegal_blueprint_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (start_blueprint_run_request, start_blueprint_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_blueprint_run_request ->
-    ( start_blueprint_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalBlueprintStateException of illegal_blueprint_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (start_blueprint_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_blueprint_run_request ->
     ( start_blueprint_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalBlueprintStateException of illegal_blueprint_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Starts a new run of the specified blueprint."]
 
 module StartColumnStatisticsTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_column_statistics_task_run_request,
       start_column_statistics_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_column_statistics_task_run_request ->
-    ( start_column_statistics_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (start_column_statistics_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_column_statistics_task_run_request ->
     ( start_column_statistics_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ColumnStatisticsTaskRunningException of column_statistics_task_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Starts a column statistics task run, for a specified table and columns."]
 
 module StartColumnStatisticsTaskRunSchedule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_column_statistics_task_run_schedule_request,
       start_column_statistics_task_run_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_column_statistics_task_run_schedule_request ->
-    ( start_column_statistics_task_run_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (start_column_statistics_task_run_schedule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_column_statistics_task_run_schedule_request ->
     ( start_column_statistics_task_run_schedule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Starts a column statistics task run schedule."]
 
 module StartCrawler : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CrawlerRunningException of crawler_running_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( start_crawler_request,
-      start_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (start_crawler_request, start_crawler_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_crawler_request ->
-    ( start_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (start_crawler_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_crawler_request ->
-    ( start_crawler_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (start_crawler_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Starts a crawl using the specified crawler, regardless of what is scheduled. If the crawler is \
@@ -20588,50 +15530,34 @@ end
    }CrawlerRunningException}."]
 
 module StartCrawlerSchedule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `NoScheduleException of no_schedule_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `SchedulerRunningException of scheduler_running_exception
-    | `SchedulerTransitioningException of scheduler_transitioning_exception ] ->
-    string
+    | `SchedulerTransitioningException of scheduler_transitioning_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_crawler_schedule_request,
       start_crawler_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `NoScheduleException of no_schedule_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerRunningException of scheduler_running_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_crawler_schedule_request ->
-    ( start_crawler_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `NoScheduleException of no_schedule_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerRunningException of scheduler_running_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ] )
-    result
+    (start_crawler_schedule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_crawler_schedule_request ->
     ( start_crawler_schedule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `NoScheduleException of no_schedule_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerRunningException of scheduler_running_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20639,46 +15565,33 @@ end
    already running or the schedule state is already [SCHEDULED]."]
 
 module StartDataQualityRuleRecommendationRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_data_quality_rule_recommendation_run_request,
       start_data_quality_rule_recommendation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_data_quality_rule_recommendation_run_request ->
-    ( start_data_quality_rule_recommendation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (start_data_quality_rule_recommendation_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_data_quality_rule_recommendation_run_request ->
     ( start_data_quality_rule_recommendation_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20688,50 +15601,34 @@ end
   \ Recommendation runs are automatically deleted after 90 days."]
 
 module StartDataQualityRulesetEvaluationRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_data_quality_ruleset_evaluation_run_request,
       start_data_quality_ruleset_evaluation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_data_quality_ruleset_evaluation_run_request ->
-    ( start_data_quality_ruleset_evaluation_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (start_data_quality_ruleset_evaluation_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_data_quality_ruleset_evaluation_run_request ->
     ( start_data_quality_ruleset_evaluation_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20740,46 +15637,33 @@ end
    you can retrieve with the {!module-GetDataQualityResult} API."]
 
 module StartExportLabelsTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_export_labels_task_run_request,
       start_export_labels_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_export_labels_task_run_request ->
-    ( start_export_labels_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (start_export_labels_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_export_labels_task_run_request ->
     ( start_export_labels_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20794,50 +15678,34 @@ end
    status of your task run by calling the {!module-GetMLTaskRun} API."]
 
 module StartImportLabelsTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_import_labels_task_run_request,
       start_import_labels_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_import_labels_task_run_request ->
-    ( start_import_labels_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (start_import_labels_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_import_labels_task_run_request ->
     ( start_import_labels_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20863,107 +15731,63 @@ end
   \ You can check on the status of your task run by calling the {!module-GetMLTaskRun} operation."]
 
 module StartJobRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( start_job_run_request,
-      start_job_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (start_job_run_request, start_job_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_job_run_request ->
-    ( start_job_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (start_job_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_job_run_request ->
-    ( start_job_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (start_job_run_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Starts a job run using a job definition."]
 
 module StartMLEvaluationTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `MLTransformNotReadyException of ml_transform_not_ready_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_ml_evaluation_task_run_request,
       start_ml_evaluation_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MLTransformNotReadyException of ml_transform_not_ready_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_ml_evaluation_task_run_request ->
-    ( start_ml_evaluation_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MLTransformNotReadyException of ml_transform_not_ready_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (start_ml_evaluation_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_ml_evaluation_task_run_request ->
     ( start_ml_evaluation_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MLTransformNotReadyException of ml_transform_not_ready_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -20974,50 +15798,34 @@ end
    information about the stats of the [EvaluationTaskRun]."]
 
 module StartMLLabelingSetGenerationTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_ml_labeling_set_generation_task_run_request,
       start_ml_labeling_set_generation_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_ml_labeling_set_generation_task_run_request ->
-    ( start_ml_labeling_set_generation_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (start_ml_labeling_set_generation_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_ml_labeling_set_generation_task_run_request ->
     ( start_ml_labeling_set_generation_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -21038,7 +15846,7 @@ end
    API."]
 
 module StartMaterializedViewRefreshTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -21046,334 +15854,210 @@ module StartMaterializedViewRefreshTaskRun : sig
     | `MaterializedViewRefreshTaskRunningException of
       materialized_view_refresh_task_running_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_materialized_view_refresh_task_run_request,
       start_materialized_view_refresh_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MaterializedViewRefreshTaskRunningException of
-        materialized_view_refresh_task_running_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_materialized_view_refresh_task_run_request ->
-    ( start_materialized_view_refresh_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MaterializedViewRefreshTaskRunningException of
-        materialized_view_refresh_task_running_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (start_materialized_view_refresh_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_materialized_view_refresh_task_run_request ->
     ( start_materialized_view_refresh_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MaterializedViewRefreshTaskRunningException of
-        materialized_view_refresh_task_running_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Starts a materialized view refresh task run, for a specified table and columns."]
 
 module StartTrigger : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( start_trigger_request,
-      start_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (start_trigger_request, start_trigger_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_trigger_request ->
-    ( start_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (start_trigger_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_trigger_request ->
-    ( start_trigger_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (start_trigger_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Starts an existing trigger. See {{: https://docs.aws.amazon.com/glue/latest/dg/trigger-job.html \
    }Triggering Jobs} for information about how different types of trigger are started."]
 
 module StartWorkflowRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_workflow_run_request,
-      start_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (start_workflow_run_request, start_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_workflow_run_request ->
-    ( start_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (start_workflow_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_workflow_run_request ->
     ( start_workflow_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentRunsExceededException of concurrent_runs_exceeded_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Starts a new run of the specified workflow."]
 
 module StopColumnStatisticsTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ColumnStatisticsTaskNotRunningException of column_statistics_task_not_running_exception
     | `ColumnStatisticsTaskStoppingException of column_statistics_task_stopping_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_column_statistics_task_run_request,
       stop_column_statistics_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ColumnStatisticsTaskNotRunningException of column_statistics_task_not_running_exception
-      | `ColumnStatisticsTaskStoppingException of column_statistics_task_stopping_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_column_statistics_task_run_request ->
-    ( stop_column_statistics_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ColumnStatisticsTaskNotRunningException of column_statistics_task_not_running_exception
-      | `ColumnStatisticsTaskStoppingException of column_statistics_task_stopping_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (stop_column_statistics_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_column_statistics_task_run_request ->
     ( stop_column_statistics_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ColumnStatisticsTaskNotRunningException of column_statistics_task_not_running_exception
-      | `ColumnStatisticsTaskStoppingException of column_statistics_task_stopping_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Stops a task run for the specified table."]
 
 module StopColumnStatisticsTaskRunSchedule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_column_statistics_task_run_schedule_request,
       stop_column_statistics_task_run_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_column_statistics_task_run_schedule_request ->
-    ( stop_column_statistics_task_run_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (stop_column_statistics_task_run_schedule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_column_statistics_task_run_schedule_request ->
     ( stop_column_statistics_task_run_schedule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Stops a column statistics task run schedule."]
 
 module StopCrawler : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CrawlerNotRunningException of crawler_not_running_exception
     | `CrawlerStoppingException of crawler_stopping_exception
     | `EntityNotFoundException of entity_not_found_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( stop_crawler_request,
-      stop_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerNotRunningException of crawler_not_running_exception
-      | `CrawlerStoppingException of crawler_stopping_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (stop_crawler_request, stop_crawler_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_crawler_request ->
-    ( stop_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerNotRunningException of crawler_not_running_exception
-      | `CrawlerStoppingException of crawler_stopping_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (stop_crawler_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_crawler_request ->
-    ( stop_crawler_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerNotRunningException of crawler_not_running_exception
-      | `CrawlerStoppingException of crawler_stopping_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_crawler_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "If the specified crawler is running, stops the crawl."]
 
 module StopCrawlerSchedule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `SchedulerNotRunningException of scheduler_not_running_exception
-    | `SchedulerTransitioningException of scheduler_transitioning_exception ] ->
-    string
+    | `SchedulerTransitioningException of scheduler_transitioning_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_crawler_schedule_request,
       stop_crawler_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerNotRunningException of scheduler_not_running_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_crawler_schedule_request ->
-    ( stop_crawler_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerNotRunningException of scheduler_not_running_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ] )
-    result
+    (stop_crawler_schedule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_crawler_schedule_request ->
     ( stop_crawler_schedule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerNotRunningException of scheduler_not_running_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -21381,7 +16065,7 @@ end
    crawler if it is already running."]
 
 module StopMaterializedViewRefreshTaskRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -21389,247 +16073,140 @@ module StopMaterializedViewRefreshTaskRun : sig
       materialized_view_refresh_task_not_running_exception
     | `MaterializedViewRefreshTaskStoppingException of
       materialized_view_refresh_task_stopping_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_materialized_view_refresh_task_run_request,
       stop_materialized_view_refresh_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MaterializedViewRefreshTaskNotRunningException of
-        materialized_view_refresh_task_not_running_exception
-      | `MaterializedViewRefreshTaskStoppingException of
-        materialized_view_refresh_task_stopping_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_materialized_view_refresh_task_run_request ->
-    ( stop_materialized_view_refresh_task_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MaterializedViewRefreshTaskNotRunningException of
-        materialized_view_refresh_task_not_running_exception
-      | `MaterializedViewRefreshTaskStoppingException of
-        materialized_view_refresh_task_stopping_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (stop_materialized_view_refresh_task_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_materialized_view_refresh_task_run_request ->
     ( stop_materialized_view_refresh_task_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `MaterializedViewRefreshTaskNotRunningException of
-        materialized_view_refresh_task_not_running_exception
-      | `MaterializedViewRefreshTaskStoppingException of
-        materialized_view_refresh_task_stopping_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Stops a materialized view refresh task run, for a specified table and columns."]
 
 module StopSession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `IllegalSessionStateException of illegal_session_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( stop_session_request,
-      stop_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (stop_session_request, stop_session_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_session_request ->
-    ( stop_session_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (stop_session_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_session_request ->
-    ( stop_session_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `IllegalSessionStateException of illegal_session_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_session_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Stops the session."]
 
 module StopTrigger : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( stop_trigger_request,
-      stop_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (stop_trigger_request, stop_trigger_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_trigger_request ->
-    ( stop_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (stop_trigger_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_trigger_request ->
-    ( stop_trigger_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_trigger_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Stops a specified trigger."]
 
 module StopWorkflowRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `IllegalWorkflowStateException of illegal_workflow_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( stop_workflow_run_request,
-      stop_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalWorkflowStateException of illegal_workflow_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (stop_workflow_run_request, stop_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_workflow_run_request ->
-    ( stop_workflow_run_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalWorkflowStateException of illegal_workflow_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (stop_workflow_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_workflow_run_request ->
     ( stop_workflow_run_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalWorkflowStateException of illegal_workflow_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Stops the execution of the specified workflow run."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds tags to a resource. A tag is a label you can assign to an Amazon Web Services resource. In \
@@ -21638,7 +16215,7 @@ end
    Glue}."]
 
 module TestConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
@@ -21648,56 +16225,25 @@ module TestConnection : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( test_connection_request,
-      test_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+    (test_connection_request, test_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     test_connection_request ->
-    ( test_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (test_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     test_connection_request ->
     ( test_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -21708,160 +16254,95 @@ end
   \ If the action is successful, the service sends back an HTTP 200 response."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Removes tags from a resource."]
 
 module UpdateAsset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_asset_request,
-      update_asset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_asset_request, update_asset_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_asset_request ->
-    ( update_asset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (update_asset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_asset_request ->
-    ( update_asset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_asset_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the name and description of an existing asset in Glue Data Catalog. Only the fields \
    that you provide are updated."]
 
 module UpdateBlueprint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `IllegalBlueprintStateException of illegal_blueprint_state_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_blueprint_request,
-      update_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalBlueprintStateException of illegal_blueprint_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_blueprint_request, update_blueprint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_blueprint_request ->
-    ( update_blueprint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalBlueprintStateException of illegal_blueprint_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_blueprint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_blueprint_request ->
     ( update_blueprint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IllegalBlueprintStateException of illegal_blueprint_state_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a registered blueprint."]
 
 module UpdateCatalog : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -21870,98 +16351,52 @@ module UpdateCatalog : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_catalog_request,
-      update_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_catalog_request, update_catalog_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_catalog_request ->
-    ( update_catalog_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_catalog_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_catalog_request ->
-    ( update_catalog_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_catalog_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Updates an existing catalog's properties in the Glue Data Catalog."]
 
 module UpdateClassifier : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `VersionMismatchException of version_mismatch_exception ] ->
-    string
+    | `VersionMismatchException of version_mismatch_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_classifier_request,
-      update_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
-    Smaws_Lib.Operation.t
+    (update_classifier_request, update_classifier_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_classifier_request ->
-    ( update_classifier_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
-    result
+    (update_classifier_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_classifier_request ->
     ( update_classifier_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -21971,50 +16406,34 @@ end
    {!Types.type-update_classifier_request.csv_classifier}, depending on which field is present)."]
 
 module UpdateColumnStatisticsForPartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_column_statistics_for_partition_request,
       update_column_statistics_for_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_column_statistics_for_partition_request ->
-    ( update_column_statistics_for_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_column_statistics_for_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_column_statistics_for_partition_request ->
     ( update_column_statistics_for_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -22023,50 +16442,34 @@ end
    {!module-UpdatePartition}."]
 
 module UpdateColumnStatisticsForTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_column_statistics_for_table_request,
       update_column_statistics_for_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_column_statistics_for_table_request ->
-    ( update_column_statistics_for_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_column_statistics_for_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_column_statistics_for_table_request ->
     ( update_column_statistics_for_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -22075,201 +16478,132 @@ end
    {!module-UpdateTable}."]
 
 module UpdateColumnStatisticsTaskSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `VersionMismatchException of version_mismatch_exception ] ->
-    string
+    | `VersionMismatchException of version_mismatch_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_column_statistics_task_settings_request,
       update_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_column_statistics_task_settings_request ->
-    ( update_column_statistics_task_settings_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
-    result
+    (update_column_statistics_task_settings_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_column_statistics_task_settings_request ->
     ( update_column_statistics_task_settings_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates settings for a column statistics task."]
 
 module UpdateConnection : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_connection_request,
-      update_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_connection_request, update_connection_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_connection_request ->
-    ( update_connection_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_connection_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_connection_request ->
     ( update_connection_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a connection definition in the Data Catalog."]
 
 module UpdateCrawler : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `CrawlerRunningException of crawler_running_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `VersionMismatchException of version_mismatch_exception ] ->
-    string
+    | `VersionMismatchException of version_mismatch_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_crawler_request,
-      update_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
-    Smaws_Lib.Operation.t
+    (update_crawler_request, update_crawler_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_crawler_request ->
-    ( update_crawler_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
-    result
+    (update_crawler_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_crawler_request ->
-    ( update_crawler_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `CrawlerRunningException of crawler_running_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `VersionMismatchException of version_mismatch_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_crawler_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates a crawler. If a crawler is running, you must stop it using {!module-StopCrawler} before \
    updating it."]
 
 module UpdateCrawlerSchedule : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `SchedulerTransitioningException of scheduler_transitioning_exception
-    | `VersionMismatchException of version_mismatch_exception ] ->
-    string
+    | `VersionMismatchException of version_mismatch_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_crawler_schedule_request,
       update_crawler_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_crawler_schedule_request ->
-    ( update_crawler_schedule_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception
-      | `VersionMismatchException of version_mismatch_exception ] )
-    result
+    (update_crawler_schedule_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_crawler_schedule_request ->
     ( update_crawler_schedule_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `SchedulerTransitioningException of scheduler_transitioning_exception
-      | `VersionMismatchException of version_mismatch_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the schedule of a crawler using a [cron] expression."]
 
 module UpdateDataQualityRuleset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -22277,56 +16611,34 @@ module UpdateDataQualityRuleset : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_data_quality_ruleset_request,
       update_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_data_quality_ruleset_request ->
-    ( update_data_quality_ruleset_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (update_data_quality_ruleset_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_data_quality_ruleset_request ->
     ( update_data_quality_ruleset_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `IdempotentParameterMismatchException of idempotent_parameter_mismatch_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the specified data quality ruleset."]
 
 module UpdateDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -22336,111 +16648,61 @@ module UpdateDatabase : sig
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_database_request,
-      update_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_database_request, update_database_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_database_request ->
-    ( update_database_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_database_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_database_request ->
     ( update_database_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates an existing database definition in a Data Catalog."]
 
 module UpdateDevEndpoint : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_dev_endpoint_request,
-      update_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (update_dev_endpoint_request, update_dev_endpoint_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_dev_endpoint_request ->
-    ( update_dev_endpoint_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_dev_endpoint_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_dev_endpoint_request ->
     ( update_dev_endpoint_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a specified development endpoint."]
 
 module UpdateGlossary : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -22448,56 +16710,31 @@ module UpdateGlossary : sig
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_glossary_request,
-      update_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (update_glossary_request, update_glossary_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_glossary_request ->
-    ( update_glossary_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (update_glossary_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_glossary_request ->
     ( update_glossary_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a business glossary in Glue Data Catalog."]
 
 module UpdateGlossaryTerm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -22505,103 +16742,59 @@ module UpdateGlossaryTerm : sig
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_glossary_term_request,
-      update_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (update_glossary_term_request, update_glossary_term_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_glossary_term_request ->
-    ( update_glossary_term_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (update_glossary_term_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_glossary_term_request ->
     ( update_glossary_term_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a glossary term in Glue Data Catalog."]
 
 module UpdateGlueIdentityCenterConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_glue_identity_center_configuration_request,
       update_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_glue_identity_center_configuration_request ->
-    ( update_glue_identity_center_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_glue_identity_center_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_glue_identity_center_configuration_request ->
     ( update_glue_identity_center_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -22609,7 +16802,7 @@ end
    permissions for the integration."]
 
 module UpdateIntegrationResourceProperty : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -22617,50 +16810,28 @@ module UpdateIntegrationResourceProperty : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_integration_resource_property_request,
       update_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_integration_resource_property_request ->
-    ( update_integration_resource_property_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_integration_resource_property_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_integration_resource_property_request ->
     ( update_integration_resource_property_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -22670,7 +16841,7 @@ end
    updating resource properties will impact all the integrations using it."]
 
 module UpdateIntegrationTableProperties : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
@@ -22678,50 +16849,28 @@ module UpdateIntegrationTableProperties : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_integration_table_properties_request,
       update_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_integration_table_properties_request ->
-    ( update_integration_table_properties_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_integration_table_properties_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_integration_table_properties_request ->
     ( update_integration_table_properties_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServerException of internal_server_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -22737,58 +16886,36 @@ end
    {!Types.type-update_integration_table_properties_request.resource_arn} and source table."]
 
 module UpdateJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_job_request,
-      update_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_job_request, update_job_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_job_request ->
-    ( update_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_job_request ->
-    ( update_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_job_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates an existing job definition. The previous job definition is completely overwritten by \
    this information."]
 
 module UpdateJobFromSourceControl : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -22796,50 +16923,28 @@ module UpdateJobFromSourceControl : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_job_from_source_control_request,
       update_job_from_source_control_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_job_from_source_control_request ->
-    ( update_job_from_source_control_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_job_from_source_control_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_job_from_source_control_request ->
     ( update_job_from_source_control_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -22849,50 +16954,31 @@ end
   \ This API supports optional parameters which take in the repository information."]
 
 module UpdateMLTransform : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_ml_transform_request,
-      update_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_ml_transform_request, update_ml_transform_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_ml_transform_request ->
-    ( update_ml_transform_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_ml_transform_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_ml_transform_request ->
     ( update_ml_transform_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -22903,99 +16989,61 @@ end
    machine learning transform, or making it more cost-effective)."]
 
 module UpdatePartition : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_partition_request,
-      update_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_partition_request, update_partition_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_partition_request ->
-    ( update_partition_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_partition_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_partition_request ->
     ( update_partition_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a partition."]
 
 module UpdateRegistry : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_registry_input,
-      update_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+    (update_registry_input, update_registry_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_registry_input ->
-    ( update_registry_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (update_registry_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_registry_input ->
     ( update_registry_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -23003,51 +17051,29 @@ end
    properties relate to the registry, and do not modify any of the schemas within the registry."]
 
 module UpdateSchema : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
-    | `InvalidInputException of invalid_input_exception ] ->
-    string
+    | `InvalidInputException of invalid_input_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_schema_input,
-      update_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_schema_input, update_schema_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_schema_input ->
-    ( update_schema_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ] )
-    result
+    (update_schema_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_schema_input ->
-    ( update_schema_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_schema_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the description, compatibility setting, or version checkpoint for a schema set.\n\n\
@@ -23061,7 +17087,7 @@ end
   \ This update will happen only if the schema is in the AVAILABLE state."]
 
 module UpdateSourceControlFromJob : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AlreadyExistsException of already_exists_exception
@@ -23069,50 +17095,28 @@ module UpdateSourceControlFromJob : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_source_control_from_job_request,
       update_source_control_from_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_source_control_from_job_request ->
-    ( update_source_control_from_job_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_source_control_from_job_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_source_control_from_job_request ->
     ( update_source_control_from_job_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AlreadyExistsException of already_exists_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -23122,7 +17126,7 @@ end
   \ This API supports optional parameters which take in the repository information."]
 
 module UpdateTable : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AlreadyExistsException of already_exists_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -23134,68 +17138,28 @@ module UpdateTable : sig
     | `InvalidInputException of invalid_input_exception
     | `OperationTimeoutException of operation_timeout_exception
     | `ResourceNotReadyException of resource_not_ready_exception
-    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] ->
-    string
+    | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_table_request,
-      update_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_table_request, update_table_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_table_request ->
-    ( update_table_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ] )
-    result
+    (update_table_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_table_request ->
-    ( update_table_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AlreadyExistsException of already_exists_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `FederationSourceException of federation_source_exception
-      | `FederationSourceRetryableException of federation_source_retryable_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception
-      | `ResourceNotReadyException of resource_not_ready_exception
-      | `ResourceNumberLimitExceededException of resource_number_limit_exceeded_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_table_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Updates a metadata table in the Data Catalog."]
 
 module UpdateTableOptimizer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ConcurrentModificationException of concurrent_modification_exception
@@ -23203,100 +17167,57 @@ module UpdateTableOptimizer : sig
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_table_optimizer_request,
       update_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_table_optimizer_request ->
-    ( update_table_optimizer_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (update_table_optimizer_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_table_optimizer_request ->
     ( update_table_optimizer_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates the configuration for an existing table optimizer."]
 
 module UpdateTrigger : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_trigger_request,
-      update_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_trigger_request, update_trigger_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_trigger_request ->
-    ( update_trigger_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_trigger_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_trigger_request ->
-    ( update_trigger_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_trigger_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates a trigger definition.\n\n\
@@ -23305,153 +17226,96 @@ end
    you intend to keep them within the Job."]
 
 module UpdateUsageProfile : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
     | `OperationNotSupportedException of operation_not_supported_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_usage_profile_request,
-      update_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_usage_profile_request, update_usage_profile_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_usage_profile_request ->
-    ( update_usage_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_usage_profile_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_usage_profile_request ->
     ( update_usage_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationNotSupportedException of operation_not_supported_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Update an Glue usage profile."]
 
 module UpdateUserDefinedFunction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `EntityNotFoundException of entity_not_found_exception
     | `GlueEncryptionException of glue_encryption_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_user_defined_function_request,
       update_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_user_defined_function_request ->
-    ( update_user_defined_function_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_user_defined_function_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_user_defined_function_request ->
     ( update_user_defined_function_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `EntityNotFoundException of entity_not_found_exception
-      | `GlueEncryptionException of glue_encryption_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates an existing function definition in the Data Catalog."]
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkflow : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConcurrentModificationException of concurrent_modification_exception
     | `EntityNotFoundException of entity_not_found_exception
     | `InternalServiceException of internal_service_exception
     | `InvalidInputException of invalid_input_exception
-    | `OperationTimeoutException of operation_timeout_exception ] ->
-    string
+    | `OperationTimeoutException of operation_timeout_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_workflow_request,
-      update_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    Smaws_Lib.Operation.t
+    (update_workflow_request, update_workflow_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_workflow_request ->
-    ( update_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ] )
-    result
+    (update_workflow_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_workflow_request ->
     ( update_workflow_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConcurrentModificationException of concurrent_modification_exception
-      | `EntityNotFoundException of entity_not_found_exception
-      | `InternalServiceException of internal_service_exception
-      | `InvalidInputException of invalid_input_exception
-      | `OperationTimeoutException of operation_timeout_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates an existing workflow."]

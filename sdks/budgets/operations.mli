@@ -1,7 +1,7 @@
 open Types
 
-module CreateBudget : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BillingViewHealthStatusException of billing_view_health_status_exception
@@ -11,57 +11,45 @@ module CreateBudget : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception
+    | `ResourceLockedException of resource_locked_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ExpiredNextTokenException of expired_next_token_exception ]
 
-  val operation :
-    ( create_budget_request,
-      create_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateBudget : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BillingViewHealthStatusException of billing_view_health_status_exception
+    | `CreationLimitExceededException of creation_limit_exceeded_exception
+    | `DuplicateRecordException of duplicate_record_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (create_budget_request, create_budget_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_budget_request ->
-    ( create_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_budget_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_budget_request ->
-    ( create_budget_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_budget_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a budget and, if included, notifications and subscribers. \n\n\
@@ -78,7 +66,7 @@ end
    [FilterExpression]/{!Types.type-metrics} syntax."]
 
 module CreateBudgetAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `CreationLimitExceededException of creation_limit_exceeded_exception
@@ -87,59 +75,31 @@ module CreateBudgetAction : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_budget_action_request,
-      create_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (create_budget_action_request, create_budget_action_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_budget_action_request ->
-    ( create_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_budget_action_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_budget_action_request ->
     ( create_budget_action_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Creates a budget action."]
 
 module CreateNotification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `CreationLimitExceededException of creation_limit_exceeded_exception
@@ -147,50 +107,25 @@ module CreateNotification : sig
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_notification_request,
-      create_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (create_notification_request, create_notification_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_notification_request ->
-    ( create_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_notification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_notification_request ->
     ( create_notification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -198,7 +133,7 @@ end
    notification."]
 
 module CreateSubscriber : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `CreationLimitExceededException of creation_limit_exceeded_exception
@@ -206,50 +141,25 @@ module CreateSubscriber : sig
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_subscriber_request,
-      create_subscriber_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (create_subscriber_request, create_subscriber_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_subscriber_request ->
-    ( create_subscriber_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (create_subscriber_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_subscriber_request ->
     ( create_subscriber_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `CreationLimitExceededException of creation_limit_exceeded_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -257,51 +167,29 @@ end
    the subscriber."]
 
 module DeleteBudget : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_budget_request,
-      delete_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_budget_request, delete_budget_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_budget_request ->
-    ( delete_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_budget_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_budget_request ->
-    ( delete_budget_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_budget_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a budget. You can delete your budget at any time.\n\n\
@@ -309,103 +197,62 @@ end
    that budget."]
 
 module DeleteBudgetAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ResourceLockedException of resource_locked_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_budget_action_request,
-      delete_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_budget_action_request, delete_budget_action_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_budget_action_request ->
-    ( delete_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_budget_action_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_budget_action_request ->
     ( delete_budget_action_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a budget action."]
 
 module DeleteNotification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_notification_request,
-      delete_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_notification_request, delete_notification_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_notification_request ->
-    ( delete_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_notification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_notification_request ->
     ( delete_notification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -414,50 +261,31 @@ end
    notification."]
 
 module DeleteSubscriber : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_subscriber_request,
-      delete_subscriber_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_subscriber_request, delete_subscriber_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_subscriber_request ->
-    ( delete_subscriber_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (delete_subscriber_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_subscriber_request ->
     ( delete_subscriber_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -465,50 +293,31 @@ end
   \  Deleting the last subscriber to a notification also deletes the notification."]
 
 module DescribeBudget : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_budget_request,
-      describe_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_budget_request, describe_budget_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_request ->
-    ( describe_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budget_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_request ->
     ( describe_budget_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -519,115 +328,74 @@ end
    }Examples} section."]
 
 module DescribeBudgetAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_budget_action_request,
       describe_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_action_request ->
-    ( describe_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budget_action_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_action_request ->
     ( describe_budget_action_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Describes a budget action detail."]
 
 module DescribeBudgetActionHistories : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_budget_action_histories_request,
       describe_budget_action_histories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_action_histories_request ->
-    ( describe_budget_action_histories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budget_action_histories_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_action_histories_request ->
     ( describe_budget_action_histories_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_budget_action_histories_request,
       describe_budget_action_histories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -635,16 +403,7 @@ module DescribeBudgetActionHistories : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_action_histories_request ->
-    ( describe_budget_action_histories_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_budget_action_histories_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -655,61 +414,40 @@ end
 [@@ocaml.doc "Describes a budget action history detail."]
 
 module DescribeBudgetActionsForAccount : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_budget_actions_for_account_request,
       describe_budget_actions_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_actions_for_account_request ->
-    ( describe_budget_actions_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budget_actions_for_account_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_actions_for_account_request ->
     ( describe_budget_actions_for_account_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_budget_actions_for_account_request,
       describe_budget_actions_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -717,15 +455,7 @@ module DescribeBudgetActionsForAccount : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_actions_for_account_request ->
-    ( describe_budget_actions_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_budget_actions_for_account_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -736,66 +466,41 @@ end
 [@@ocaml.doc "Describes all of the budget actions for an account."]
 
 module DescribeBudgetActionsForBudget : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_budget_actions_for_budget_request,
       describe_budget_actions_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_actions_for_budget_request ->
-    ( describe_budget_actions_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budget_actions_for_budget_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_actions_for_budget_request ->
     ( describe_budget_actions_for_budget_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_budget_actions_for_budget_request,
       describe_budget_actions_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -803,16 +508,7 @@ module DescribeBudgetActionsForBudget : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_actions_for_budget_request ->
-    ( describe_budget_actions_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_budget_actions_for_budget_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -823,7 +519,7 @@ end
 [@@ocaml.doc "Describes all of the budget actions for a budget."]
 
 module DescribeBudgetNotificationsForAccount : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -831,63 +527,34 @@ module DescribeBudgetNotificationsForAccount : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_budget_notifications_for_account_request,
       describe_budget_notifications_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_notifications_for_account_request ->
-    ( describe_budget_notifications_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budget_notifications_for_account_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_notifications_for_account_request ->
     ( describe_budget_notifications_for_account_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_budget_notifications_for_account_request,
       describe_budget_notifications_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -895,17 +562,7 @@ module DescribeBudgetNotificationsForAccount : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_notifications_for_account_request ->
-    ( describe_budget_notifications_for_account_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_budget_notifications_for_account_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -917,7 +574,7 @@ end
 [@@ocaml.doc "Lists the budget names and notifications that are associated with an account."]
 
 module DescribeBudgetPerformanceHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BillingViewHealthStatusException of billing_view_health_status_exception
@@ -926,67 +583,34 @@ module DescribeBudgetPerformanceHistory : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_budget_performance_history_request,
       describe_budget_performance_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_performance_history_request ->
-    ( describe_budget_performance_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budget_performance_history_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_performance_history_request ->
     ( describe_budget_performance_history_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_budget_performance_history_request,
       describe_budget_performance_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -994,18 +618,7 @@ module DescribeBudgetPerformanceHistory : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_budget_performance_history_request ->
-    ( describe_budget_performance_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_budget_performance_history_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1015,7 +628,7 @@ end
    available for [ANNUAL] budgets."]
 
 module DescribeBudgets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -1023,81 +636,36 @@ module DescribeBudgets : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_budgets_request,
-      describe_budgets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_budgets_request, describe_budgets_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_budgets_request ->
-    ( describe_budgets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_budgets_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_budgets_request ->
     ( describe_budgets_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_budgets_request,
-      describe_budgets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (describe_budgets_request, describe_budgets_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_budgets_request ->
-    ( describe_budgets_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_budgets_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1113,7 +681,7 @@ end
    }Examples} section."]
 
 module DescribeNotificationsForBudget : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -1121,63 +689,34 @@ module DescribeNotificationsForBudget : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_notifications_for_budget_request,
       describe_notifications_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_notifications_for_budget_request ->
-    ( describe_notifications_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_notifications_for_budget_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_notifications_for_budget_request ->
     ( describe_notifications_for_budget_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_notifications_for_budget_request,
       describe_notifications_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1185,17 +724,7 @@ module DescribeNotificationsForBudget : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_notifications_for_budget_request ->
-    ( describe_notifications_for_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_notifications_for_budget_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1206,7 +735,7 @@ end
 [@@ocaml.doc "Lists the notifications that are associated with a budget."]
 
 module DescribeSubscribersForNotification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ExpiredNextTokenException of expired_next_token_exception
@@ -1214,63 +743,34 @@ module DescribeSubscribersForNotification : sig
     | `InvalidNextTokenException of invalid_next_token_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_subscribers_for_notification_request,
       describe_subscribers_for_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_subscribers_for_notification_request ->
-    ( describe_subscribers_for_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (describe_subscribers_for_notification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_subscribers_for_notification_request ->
     ( describe_subscribers_for_notification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_subscribers_for_notification_request,
       describe_subscribers_for_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1278,17 +778,7 @@ module DescribeSubscribersForNotification : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_subscribers_for_notification_request ->
-    ( describe_subscribers_for_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ExpiredNextTokenException of expired_next_token_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-    Seq.t
+    (describe_subscribers_for_notification_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1299,211 +789,130 @@ end
 [@@ocaml.doc "Lists the subscribers that are associated with a notification."]
 
 module ExecuteBudgetAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ResourceLockedException of resource_locked_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( execute_budget_action_request,
       execute_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     execute_budget_action_request ->
-    ( execute_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (execute_budget_action_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     execute_budget_action_request ->
     ( execute_budget_action_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Executes a budget action."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists tags associated with a budget or budget action resource."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Creates tags for a budget or budget action resource."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes tags associated with a budget or budget action resource."]
 
 module UpdateBudget : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `BillingViewHealthStatusException of billing_view_health_status_exception
@@ -1511,51 +920,23 @@ module UpdateBudget : sig
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_budget_request,
-      update_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_budget_request, update_budget_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_budget_request ->
-    ( update_budget_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (update_budget_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_budget_request ->
-    ( update_budget_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `BillingViewHealthStatusException of billing_view_health_status_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_budget_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates a budget. You can change every part of a budget except for the [budgetName] and the \
@@ -1574,160 +955,94 @@ end
    [FilterExpression]/{!Types.type-metrics} syntax."]
 
 module UpdateBudgetAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
     | `ResourceLockedException of resource_locked_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_budget_action_request,
-      update_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (update_budget_action_request, update_budget_action_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_budget_action_request ->
-    ( update_budget_action_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (update_budget_action_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_budget_action_request ->
     ( update_budget_action_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ResourceLockedException of resource_locked_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a budget action."]
 
 module UpdateNotification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DuplicateRecordException of duplicate_record_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_notification_request,
-      update_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (update_notification_request, update_notification_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_notification_request ->
-    ( update_notification_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (update_notification_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_notification_request ->
     ( update_notification_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a notification."]
 
 module UpdateSubscriber : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DuplicateRecordException of duplicate_record_exception
     | `InternalErrorException of internal_error_exception
     | `InvalidParameterException of invalid_parameter_exception
     | `NotFoundException of not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_subscriber_request,
-      update_subscriber_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (update_subscriber_request, update_subscriber_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_subscriber_request ->
-    ( update_subscriber_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
+    (update_subscriber_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_subscriber_request ->
     ( update_subscriber_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DuplicateRecordException of duplicate_record_exception
-      | `InternalErrorException of internal_error_exception
-      | `InvalidParameterException of invalid_parameter_exception
-      | `NotFoundException of not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Updates a subscriber."]

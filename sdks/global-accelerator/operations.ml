@@ -1,7 +1,30 @@
 open Types
 open Service_metadata
 
-module AddCustomRoutingEndpoints = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `EndpointAlreadyExistsException of endpoint_already_exists_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TransactionInProgressException of transaction_in_progress_exception
+    | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
+    | `IncorrectCidrStateException of incorrect_cidr_state_exception
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
+    | `InvalidPortRangeException of invalid_port_range_exception
+    | `ListenerNotFoundException of listener_not_found_exception
+    | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
+    | `AssociatedListenerFoundException of associated_listener_found_exception
+    | `AttachmentNotFoundException of attachment_not_found_exception
+    | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `EndpointNotFoundException of endpoint_not_found_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
     | `ConflictException _ -> "com.amazonaws.globalaccelerator#ConflictException"
@@ -13,6 +36,27 @@ module AddCustomRoutingEndpoints = struct
         "com.amazonaws.globalaccelerator#InternalServiceErrorException"
     | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
     | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
+    | `TransactionInProgressException _ ->
+        "com.amazonaws.globalaccelerator#TransactionInProgressException"
+    | `ByoipCidrNotFoundException _ -> "com.amazonaws.globalaccelerator#ByoipCidrNotFoundException"
+    | `IncorrectCidrStateException _ ->
+        "com.amazonaws.globalaccelerator#IncorrectCidrStateException"
+    | `AcceleratorNotFoundException _ ->
+        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
+    | `EndpointGroupAlreadyExistsException _ ->
+        "com.amazonaws.globalaccelerator#EndpointGroupAlreadyExistsException"
+    | `InvalidPortRangeException _ -> "com.amazonaws.globalaccelerator#InvalidPortRangeException"
+    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
+    | `AcceleratorNotDisabledException _ ->
+        "com.amazonaws.globalaccelerator#AcceleratorNotDisabledException"
+    | `AssociatedListenerFoundException _ ->
+        "com.amazonaws.globalaccelerator#AssociatedListenerFoundException"
+    | `AttachmentNotFoundException _ ->
+        "com.amazonaws.globalaccelerator#AttachmentNotFoundException"
+    | `AssociatedEndpointGroupFoundException _ ->
+        "com.amazonaws.globalaccelerator#AssociatedEndpointGroupFoundException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
+    | `EndpointNotFoundException _ -> "com.amazonaws.globalaccelerator#EndpointNotFoundException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -35,10 +79,70 @@ module AddCustomRoutingEndpoints = struct
             (Json_deserializers.invalid_argument_exception_of_yojson tree path)
       | _, "LimitExceededException" ->
           `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "TransactionInProgressException" ->
+          `TransactionInProgressException
+            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
+      | _, "ByoipCidrNotFoundException" ->
+          `ByoipCidrNotFoundException
+            (Json_deserializers.byoip_cidr_not_found_exception_of_yojson tree path)
+      | _, "IncorrectCidrStateException" ->
+          `IncorrectCidrStateException
+            (Json_deserializers.incorrect_cidr_state_exception_of_yojson tree path)
+      | _, "AcceleratorNotFoundException" ->
+          `AcceleratorNotFoundException
+            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
+      | _, "EndpointGroupAlreadyExistsException" ->
+          `EndpointGroupAlreadyExistsException
+            (Json_deserializers.endpoint_group_already_exists_exception_of_yojson tree path)
+      | _, "InvalidPortRangeException" ->
+          `InvalidPortRangeException
+            (Json_deserializers.invalid_port_range_exception_of_yojson tree path)
+      | _, "ListenerNotFoundException" ->
+          `ListenerNotFoundException
+            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
+      | _, "AcceleratorNotDisabledException" ->
+          `AcceleratorNotDisabledException
+            (Json_deserializers.accelerator_not_disabled_exception_of_yojson tree path)
+      | _, "AssociatedListenerFoundException" ->
+          `AssociatedListenerFoundException
+            (Json_deserializers.associated_listener_found_exception_of_yojson tree path)
+      | _, "AttachmentNotFoundException" ->
+          `AttachmentNotFoundException
+            (Json_deserializers.attachment_not_found_exception_of_yojson tree path)
+      | _, "AssociatedEndpointGroupFoundException" ->
+          `AssociatedEndpointGroupFoundException
+            (Json_deserializers.associated_endpoint_group_found_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "EndpointNotFoundException" ->
+          `EndpointNotFoundException
+            (Json_deserializers.endpoint_not_found_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddCustomRoutingEndpoints = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `EndpointAlreadyExistsException of endpoint_already_exists_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -57,40 +161,23 @@ module AddCustomRoutingEndpoints = struct
 end
 
 module AddEndpoints = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -108,36 +195,22 @@ module AddEndpoints = struct
 end
 
 module AdvertiseByoipCidr = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `ByoipCidrNotFoundException _ -> "com.amazonaws.globalaccelerator#ByoipCidrNotFoundException"
-    | `IncorrectCidrStateException _ ->
-        "com.amazonaws.globalaccelerator#IncorrectCidrStateException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
+    | `IncorrectCidrStateException of incorrect_cidr_state_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ByoipCidrNotFoundException" ->
-          `ByoipCidrNotFoundException
-            (Json_deserializers.byoip_cidr_not_found_exception_of_yojson tree path)
-      | _, "IncorrectCidrStateException" ->
-          `IncorrectCidrStateException
-            (Json_deserializers.incorrect_cidr_state_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -156,29 +229,20 @@ module AdvertiseByoipCidr = struct
 end
 
 module AllowCustomRoutingTraffic = struct
-  let error_to_string = function
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -197,35 +261,22 @@ module AllowCustomRoutingTraffic = struct
 end
 
 module CreateAccelerator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -244,35 +295,22 @@ module CreateAccelerator = struct
 end
 
 module CreateCrossAccountAttachment = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -291,35 +329,22 @@ module CreateCrossAccountAttachment = struct
 end
 
 module CreateCustomRoutingAccelerator = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -338,48 +363,25 @@ module CreateCustomRoutingAccelerator = struct
 end
 
 module CreateCustomRoutingEndpointGroup = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `EndpointGroupAlreadyExistsException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupAlreadyExistsException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidPortRangeException _ -> "com.amazonaws.globalaccelerator#InvalidPortRangeException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AccessDeniedException of access_denied_exception
+    | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidPortRangeException of invalid_port_range_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "EndpointGroupAlreadyExistsException" ->
-          `EndpointGroupAlreadyExistsException
-            (Json_deserializers.endpoint_group_already_exists_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidPortRangeException" ->
-          `InvalidPortRangeException
-            (Json_deserializers.invalid_port_range_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -399,36 +401,22 @@ module CreateCustomRoutingEndpointGroup = struct
 end
 
 module CreateCustomRoutingListener = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidPortRangeException _ -> "com.amazonaws.globalaccelerator#InvalidPortRangeException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidPortRangeException of invalid_port_range_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidPortRangeException" ->
-          `InvalidPortRangeException
-            (Json_deserializers.invalid_port_range_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -447,44 +435,24 @@ module CreateCustomRoutingListener = struct
 end
 
 module CreateEndpointGroup = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `EndpointGroupAlreadyExistsException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupAlreadyExistsException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AccessDeniedException of access_denied_exception
+    | `EndpointGroupAlreadyExistsException of endpoint_group_already_exists_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "EndpointGroupAlreadyExistsException" ->
-          `EndpointGroupAlreadyExistsException
-            (Json_deserializers.endpoint_group_already_exists_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -503,36 +471,22 @@ module CreateEndpointGroup = struct
 end
 
 module CreateListener = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidPortRangeException _ -> "com.amazonaws.globalaccelerator#InvalidPortRangeException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidPortRangeException of invalid_port_range_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidPortRangeException" ->
-          `InvalidPortRangeException
-            (Json_deserializers.invalid_port_range_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -550,44 +504,23 @@ module CreateListener = struct
 end
 
 module DeleteAccelerator = struct
-  let error_to_string = function
-    | `AcceleratorNotDisabledException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotDisabledException"
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AssociatedListenerFoundException _ ->
-        "com.amazonaws.globalaccelerator#AssociatedListenerFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AssociatedListenerFoundException of associated_listener_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotDisabledException" ->
-          `AcceleratorNotDisabledException
-            (Json_deserializers.accelerator_not_disabled_exception_of_yojson tree path)
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AssociatedListenerFoundException" ->
-          `AssociatedListenerFoundException
-            (Json_deserializers.associated_listener_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -606,37 +539,22 @@ module DeleteAccelerator = struct
 end
 
 module DeleteCrossAccountAttachment = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `AttachmentNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AttachmentNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AttachmentNotFoundException of attachment_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AttachmentNotFoundException" ->
-          `AttachmentNotFoundException
-            (Json_deserializers.attachment_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -655,44 +573,23 @@ module DeleteCrossAccountAttachment = struct
 end
 
 module DeleteCustomRoutingAccelerator = struct
-  let error_to_string = function
-    | `AcceleratorNotDisabledException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotDisabledException"
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AssociatedListenerFoundException _ ->
-        "com.amazonaws.globalaccelerator#AssociatedListenerFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotDisabledException of accelerator_not_disabled_exception
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AssociatedListenerFoundException of associated_listener_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotDisabledException" ->
-          `AcceleratorNotDisabledException
-            (Json_deserializers.accelerator_not_disabled_exception_of_yojson tree path)
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AssociatedListenerFoundException" ->
-          `AssociatedListenerFoundException
-            (Json_deserializers.associated_listener_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -711,29 +608,20 @@ module DeleteCustomRoutingAccelerator = struct
 end
 
 module DeleteCustomRoutingEndpointGroup = struct
-  let error_to_string = function
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -752,33 +640,21 @@ module DeleteCustomRoutingEndpointGroup = struct
 end
 
 module DeleteCustomRoutingListener = struct
-  let error_to_string = function
-    | `AssociatedEndpointGroupFoundException _ ->
-        "com.amazonaws.globalaccelerator#AssociatedEndpointGroupFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AssociatedEndpointGroupFoundException" ->
-          `AssociatedEndpointGroupFoundException
-            (Json_deserializers.associated_endpoint_group_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -797,29 +673,20 @@ module DeleteCustomRoutingListener = struct
 end
 
 module DeleteEndpointGroup = struct
-  let error_to_string = function
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -838,33 +705,21 @@ module DeleteEndpointGroup = struct
 end
 
 module DeleteListener = struct
-  let error_to_string = function
-    | `AssociatedEndpointGroupFoundException _ ->
-        "com.amazonaws.globalaccelerator#AssociatedEndpointGroupFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AssociatedEndpointGroupFoundException of associated_endpoint_group_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AssociatedEndpointGroupFoundException" ->
-          `AssociatedEndpointGroupFoundException
-            (Json_deserializers.associated_endpoint_group_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -883,29 +738,20 @@ module DeleteListener = struct
 end
 
 module DenyCustomRoutingTraffic = struct
-  let error_to_string = function
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -924,36 +770,22 @@ module DenyCustomRoutingTraffic = struct
 end
 
 module DeprovisionByoipCidr = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `ByoipCidrNotFoundException _ -> "com.amazonaws.globalaccelerator#ByoipCidrNotFoundException"
-    | `IncorrectCidrStateException _ ->
-        "com.amazonaws.globalaccelerator#IncorrectCidrStateException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
+    | `IncorrectCidrStateException of incorrect_cidr_state_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ByoipCidrNotFoundException" ->
-          `ByoipCidrNotFoundException
-            (Json_deserializers.byoip_cidr_not_found_exception_of_yojson tree path)
-      | _, "IncorrectCidrStateException" ->
-          `IncorrectCidrStateException
-            (Json_deserializers.incorrect_cidr_state_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -972,29 +804,20 @@ module DeprovisionByoipCidr = struct
 end
 
 module DescribeAccelerator = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1013,29 +836,20 @@ module DescribeAccelerator = struct
 end
 
 module DescribeAcceleratorAttributes = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1054,32 +868,21 @@ module DescribeAcceleratorAttributes = struct
 end
 
 module DescribeCrossAccountAttachment = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `AttachmentNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AttachmentNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AttachmentNotFoundException of attachment_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AttachmentNotFoundException" ->
-          `AttachmentNotFoundException
-            (Json_deserializers.attachment_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1098,29 +901,20 @@ module DescribeCrossAccountAttachment = struct
 end
 
 module DescribeCustomRoutingAccelerator = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1139,29 +933,20 @@ module DescribeCustomRoutingAccelerator = struct
 end
 
 module DescribeCustomRoutingAcceleratorAttributes = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1182,29 +967,20 @@ module DescribeCustomRoutingAcceleratorAttributes = struct
 end
 
 module DescribeCustomRoutingEndpointGroup = struct
-  let error_to_string = function
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1224,28 +1000,20 @@ module DescribeCustomRoutingEndpointGroup = struct
 end
 
 module DescribeCustomRoutingListener = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1264,29 +1032,20 @@ module DescribeCustomRoutingListener = struct
 end
 
 module DescribeEndpointGroup = struct
-  let error_to_string = function
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1305,28 +1064,20 @@ module DescribeEndpointGroup = struct
 end
 
 module DescribeListener = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1345,28 +1096,20 @@ module DescribeListener = struct
 end
 
 module ListAccelerators = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1403,31 +1146,21 @@ module ListAccelerators = struct
 end
 
 module ListByoipCidrs = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1464,31 +1197,21 @@ module ListByoipCidrs = struct
 end
 
 module ListCrossAccountAttachments = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1527,23 +1250,19 @@ module ListCrossAccountAttachments = struct
 end
 
 module ListCrossAccountResourceAccounts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1563,36 +1282,22 @@ module ListCrossAccountResourceAccounts = struct
 end
 
 module ListCrossAccountResources = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1631,28 +1336,20 @@ module ListCrossAccountResources = struct
 end
 
 module ListCustomRoutingAccelerators = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1691,32 +1388,21 @@ module ListCustomRoutingAccelerators = struct
 end
 
 module ListCustomRoutingEndpointGroups = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1755,33 +1441,21 @@ module ListCustomRoutingEndpointGroups = struct
 end
 
 module ListCustomRoutingListeners = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1820,38 +1494,22 @@ module ListCustomRoutingListeners = struct
 end
 
 module ListCustomRoutingPortMappings = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1890,32 +1548,21 @@ module ListCustomRoutingPortMappings = struct
 end
 
 module ListCustomRoutingPortMappingsByDestination = struct
-  let error_to_string = function
-    | `EndpointNotFoundException _ -> "com.amazonaws.globalaccelerator#EndpointNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `EndpointNotFoundException of endpoint_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "EndpointNotFoundException" ->
-          `EndpointNotFoundException
-            (Json_deserializers.endpoint_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1956,32 +1603,21 @@ module ListCustomRoutingPortMappingsByDestination = struct
 end
 
 module ListEndpointGroups = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2018,33 +1654,21 @@ module ListEndpointGroups = struct
 end
 
 module ListListeners = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.globalaccelerator#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2080,43 +1704,23 @@ module ListListeners = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AttachmentNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AttachmentNotFoundException"
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AttachmentNotFoundException of attachment_not_found_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AttachmentNotFoundException" ->
-          `AttachmentNotFoundException
-            (Json_deserializers.attachment_not_found_exception_of_yojson tree path)
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2135,35 +1739,22 @@ module ListTagsForResource = struct
 end
 
 module ProvisionByoipCidr = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `IncorrectCidrStateException _ ->
-        "com.amazonaws.globalaccelerator#IncorrectCidrStateException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `IncorrectCidrStateException of incorrect_cidr_state_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "IncorrectCidrStateException" ->
-          `IncorrectCidrStateException
-            (Json_deserializers.incorrect_cidr_state_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2182,39 +1773,23 @@ module ProvisionByoipCidr = struct
 end
 
 module RemoveCustomRoutingEndpoints = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.globalaccelerator#ConflictException"
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `EndpointNotFoundException _ -> "com.amazonaws.globalaccelerator#EndpointNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `EndpointNotFoundException of endpoint_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "EndpointNotFoundException" ->
-          `EndpointNotFoundException
-            (Json_deserializers.endpoint_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2233,37 +1808,22 @@ module RemoveCustomRoutingEndpoints = struct
 end
 
 module RemoveEndpoints = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2282,29 +1842,20 @@ module RemoveEndpoints = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2322,29 +1873,20 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2362,40 +1904,23 @@ module UntagResource = struct
 end
 
 module UpdateAccelerator = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.globalaccelerator#ConflictException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2414,37 +1939,22 @@ module UpdateAccelerator = struct
 end
 
 module UpdateAcceleratorAttributes = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2463,40 +1973,23 @@ module UpdateAcceleratorAttributes = struct
 end
 
 module UpdateCrossAccountAttachment = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `AttachmentNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AttachmentNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AttachmentNotFoundException of attachment_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AttachmentNotFoundException" ->
-          `AttachmentNotFoundException
-            (Json_deserializers.attachment_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2515,37 +2008,22 @@ module UpdateCrossAccountAttachment = struct
 end
 
 module UpdateCustomRoutingAccelerator = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `ConflictException _ -> "com.amazonaws.globalaccelerator#ConflictException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2564,37 +2042,22 @@ module UpdateCustomRoutingAccelerator = struct
 end
 
 module UpdateCustomRoutingAcceleratorAttributes = struct
-  let error_to_string = function
-    | `AcceleratorNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#AcceleratorNotFoundException"
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `TransactionInProgressException _ ->
-        "com.amazonaws.globalaccelerator#TransactionInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AcceleratorNotFoundException of accelerator_not_found_exception
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `TransactionInProgressException of transaction_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AcceleratorNotFoundException" ->
-          `AcceleratorNotFoundException
-            (Json_deserializers.accelerator_not_found_exception_of_yojson tree path)
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "TransactionInProgressException" ->
-          `TransactionInProgressException
-            (Json_deserializers.transaction_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2615,35 +2078,22 @@ module UpdateCustomRoutingAcceleratorAttributes = struct
 end
 
 module UpdateCustomRoutingListener = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidPortRangeException _ -> "com.amazonaws.globalaccelerator#InvalidPortRangeException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidPortRangeException of invalid_port_range_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidPortRangeException" ->
-          `InvalidPortRangeException
-            (Json_deserializers.invalid_port_range_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2662,35 +2112,22 @@ module UpdateCustomRoutingListener = struct
 end
 
 module UpdateEndpointGroup = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `EndpointGroupNotFoundException _ ->
-        "com.amazonaws.globalaccelerator#EndpointGroupNotFoundException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "EndpointGroupNotFoundException" ->
-          `EndpointGroupNotFoundException
-            (Json_deserializers.endpoint_group_not_found_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2709,35 +2146,22 @@ module UpdateEndpointGroup = struct
 end
 
 module UpdateListener = struct
-  let error_to_string = function
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | `InvalidPortRangeException _ -> "com.amazonaws.globalaccelerator#InvalidPortRangeException"
-    | `LimitExceededException _ -> "com.amazonaws.globalaccelerator#LimitExceededException"
-    | `ListenerNotFoundException _ -> "com.amazonaws.globalaccelerator#ListenerNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidPortRangeException of invalid_port_range_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ListenerNotFoundException of listener_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidPortRangeException" ->
-          `InvalidPortRangeException
-            (Json_deserializers.invalid_port_range_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ListenerNotFoundException" ->
-          `ListenerNotFoundException
-            (Json_deserializers.listener_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2755,36 +2179,22 @@ module UpdateListener = struct
 end
 
 module WithdrawByoipCidr = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.globalaccelerator#AccessDeniedException"
-    | `ByoipCidrNotFoundException _ -> "com.amazonaws.globalaccelerator#ByoipCidrNotFoundException"
-    | `IncorrectCidrStateException _ ->
-        "com.amazonaws.globalaccelerator#IncorrectCidrStateException"
-    | `InternalServiceErrorException _ ->
-        "com.amazonaws.globalaccelerator#InternalServiceErrorException"
-    | `InvalidArgumentException _ -> "com.amazonaws.globalaccelerator#InvalidArgumentException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ByoipCidrNotFoundException of byoip_cidr_not_found_exception
+    | `IncorrectCidrStateException of incorrect_cidr_state_exception
+    | `InternalServiceErrorException of internal_service_error_exception
+    | `InvalidArgumentException of invalid_argument_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ByoipCidrNotFoundException" ->
-          `ByoipCidrNotFoundException
-            (Json_deserializers.byoip_cidr_not_found_exception_of_yojson tree path)
-      | _, "IncorrectCidrStateException" ->
-          `IncorrectCidrStateException
-            (Json_deserializers.incorrect_cidr_state_exception_of_yojson tree path)
-      | _, "InternalServiceErrorException" ->
-          `InternalServiceErrorException
-            (Json_deserializers.internal_service_error_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

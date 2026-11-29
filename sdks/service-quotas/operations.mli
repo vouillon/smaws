@@ -1,7 +1,7 @@
 open Types
 
-module AssociateServiceQuotaTemplate : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
@@ -10,56 +10,55 @@ module AssociateServiceQuotaTemplate : sig
     | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
     | `ServiceException of service_exception
     | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception
+    | `IllegalArgumentException of illegal_argument_exception
+    | `InvalidResourceStateException of invalid_resource_state_exception
+    | `NoSuchResourceException of no_such_resource_exception
+    | `ResourceAlreadyExistsException of resource_already_exists_exception
+    | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
+    | `InvalidPaginationTokenException of invalid_pagination_token_exception
+    | `QuotaExceededException of quota_exceeded_exception
+    | `TagPolicyViolationException of tag_policy_violation_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AssociateServiceQuotaTemplate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+    | `DependencyAccessDeniedException of dependency_access_denied_exception
+    | `NoAvailableOrganizationException of no_available_organization_exception
+    | `OrganizationNotInAllFeaturesModeException of organization_not_in_all_features_mode_exception
+    | `ServiceException of service_exception
+    | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_service_quota_template_request,
       associate_service_quota_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_service_quota_template_request ->
-    ( associate_service_quota_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (associate_service_quota_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_service_quota_template_request ->
     ( associate_service_quota_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `OrganizationNotInAllFeaturesModeException of
-        organization_not_in_all_features_mode_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -69,7 +68,7 @@ end
    quota to your template."]
 
 module CreateSupportCase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DependencyAccessDeniedException of dependency_access_denied_exception
@@ -78,53 +77,25 @@ module CreateSupportCase : sig
     | `NoSuchResourceException of no_such_resource_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_support_case_request,
-      create_support_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidResourceStateException of invalid_resource_state_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (create_support_case_request, create_support_case_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_support_case_request ->
-    ( create_support_case_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidResourceStateException of invalid_resource_state_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (create_support_case_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_support_case_request ->
     ( create_support_case_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidResourceStateException of invalid_resource_state_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -132,7 +103,7 @@ end
    case if the request has a [Pending] status."]
 
 module DeleteServiceQuotaIncreaseRequestFromTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
@@ -142,63 +113,35 @@ module DeleteServiceQuotaIncreaseRequestFromTemplate : sig
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
     | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_service_quota_increase_request_from_template_request,
       delete_service_quota_increase_request_from_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_service_quota_increase_request_from_template_request ->
-    ( delete_service_quota_increase_request_from_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (delete_service_quota_increase_request_from_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_service_quota_increase_request_from_template_request ->
     ( delete_service_quota_increase_request_from_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes the quota increase request for the specified quota from your quota request template."]
 
 module DisassociateServiceQuotaTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
@@ -207,53 +150,28 @@ module DisassociateServiceQuotaTemplate : sig
     | `ServiceException of service_exception
     | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
     | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_service_quota_template_request,
       disassociate_service_quota_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_service_quota_template_request ->
-    ( disassociate_service_quota_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (disassociate_service_quota_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_service_quota_template_request ->
     ( disassociate_service_quota_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -262,7 +180,7 @@ end
    Disabling a quota request template does not apply its quota increase requests."]
 
 module GetAssociationForServiceQuotaTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
@@ -271,102 +189,61 @@ module GetAssociationForServiceQuotaTemplate : sig
     | `ServiceException of service_exception
     | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
     | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_association_for_service_quota_template_request,
       get_association_for_service_quota_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_association_for_service_quota_template_request ->
-    ( get_association_for_service_quota_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_association_for_service_quota_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_association_for_service_quota_template_request ->
     ( get_association_for_service_quota_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `ServiceQuotaTemplateNotInUseException of service_quota_template_not_in_use_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves the status of the association for the quota request template."]
 
 module GetAutoManagementConfiguration : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_auto_management_configuration_request,
       get_auto_management_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_auto_management_configuration_request ->
-    ( get_auto_management_configuration_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_auto_management_configuration_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_auto_management_configuration_request ->
     ( get_auto_management_configuration_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -376,50 +253,34 @@ end
    utilization and notifies you before you run out of your allocated quotas."]
 
 module GetAWSDefaultServiceQuota : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_aws_default_service_quota_request,
       get_aws_default_service_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_aws_default_service_quota_request ->
-    ( get_aws_default_service_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_aws_default_service_quota_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_aws_default_service_quota_request ->
     ( get_aws_default_service_quota_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -427,50 +288,34 @@ end
    quota increases."]
 
 module GetQuotaUtilizationReport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_quota_utilization_report_request,
       get_quota_utilization_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_quota_utilization_report_request ->
-    ( get_quota_utilization_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_quota_utilization_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_quota_utilization_report_request ->
     ( get_quota_utilization_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -485,99 +330,64 @@ end
    pages of results. Reports are automatically deleted after 15 minutes."]
 
 module GetRequestedServiceQuotaChange : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_requested_service_quota_change_request,
       get_requested_service_quota_change_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_requested_service_quota_change_request ->
-    ( get_requested_service_quota_change_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_requested_service_quota_change_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_requested_service_quota_change_request ->
     ( get_requested_service_quota_change_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieves information about the specified quota increase request."]
 
 module GetServiceQuota : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_service_quota_request,
-      get_service_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (get_service_quota_request, get_service_quota_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_service_quota_request ->
-    ( get_service_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_service_quota_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_service_quota_request ->
     ( get_service_quota_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -586,7 +396,7 @@ end
    for a quota, the quota is not retrieved."]
 
 module GetServiceQuotaIncreaseRequestFromTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
@@ -596,122 +406,69 @@ module GetServiceQuotaIncreaseRequestFromTemplate : sig
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
     | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_service_quota_increase_request_from_template_request,
       get_service_quota_increase_request_from_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_service_quota_increase_request_from_template_request ->
-    ( get_service_quota_increase_request_from_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (get_service_quota_increase_request_from_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_service_quota_increase_request_from_template_request ->
     ( get_service_quota_increase_request_from_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Retrieves information about the specified quota increase request in your quota request template."]
 
 module ListAWSDefaultServiceQuotas : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `InvalidPaginationTokenException of invalid_pagination_token_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_aws_default_service_quotas_request,
       list_aws_default_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_aws_default_service_quotas_request ->
-    ( list_aws_default_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_aws_default_service_quotas_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_aws_default_service_quotas_request ->
     ( list_aws_default_service_quotas_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_aws_default_service_quotas_request,
       list_aws_default_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -719,16 +476,7 @@ module ListAWSDefaultServiceQuotas : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_aws_default_service_quotas_request ->
-    ( list_aws_default_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
-    Seq.t
+    (list_aws_default_service_quotas_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -741,66 +489,41 @@ end
    default value does not reflect any quota increases."]
 
 module ListRequestedServiceQuotaChangeHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `InvalidPaginationTokenException of invalid_pagination_token_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_requested_service_quota_change_history_request,
       list_requested_service_quota_change_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_requested_service_quota_change_history_request ->
-    ( list_requested_service_quota_change_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_requested_service_quota_change_history_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_requested_service_quota_change_history_request ->
     ( list_requested_service_quota_change_history_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_requested_service_quota_change_history_request,
       list_requested_service_quota_change_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -808,16 +531,7 @@ module ListRequestedServiceQuotaChangeHistory : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_requested_service_quota_change_history_request ->
-    ( list_requested_service_quota_change_history_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
-    Seq.t
+    (list_requested_service_quota_change_history_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -833,66 +547,41 @@ end
    Responses include any open or closed requests within 90 days."]
 
 module ListRequestedServiceQuotaChangeHistoryByQuota : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `InvalidPaginationTokenException of invalid_pagination_token_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_requested_service_quota_change_history_by_quota_request,
       list_requested_service_quota_change_history_by_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_requested_service_quota_change_history_by_quota_request ->
-    ( list_requested_service_quota_change_history_by_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_requested_service_quota_change_history_by_quota_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_requested_service_quota_change_history_by_quota_request ->
     ( list_requested_service_quota_change_history_by_quota_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_requested_service_quota_change_history_by_quota_request,
       list_requested_service_quota_change_history_by_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -900,16 +589,7 @@ module ListRequestedServiceQuotaChangeHistoryByQuota : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_requested_service_quota_change_history_by_quota_request ->
-    ( list_requested_service_quota_change_history_by_quota_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
-    Seq.t
+    (list_requested_service_quota_change_history_by_quota_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -924,7 +604,7 @@ end
    requests at either the account level, resource level, or all levels."]
 
 module ListServiceQuotaIncreaseRequestsInTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
@@ -933,67 +613,34 @@ module ListServiceQuotaIncreaseRequestsInTemplate : sig
     | `NoAvailableOrganizationException of no_available_organization_exception
     | `ServiceException of service_exception
     | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_service_quota_increase_requests_in_template_request,
       list_service_quota_increase_requests_in_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_service_quota_increase_requests_in_template_request ->
-    ( list_service_quota_increase_requests_in_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_service_quota_increase_requests_in_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_service_quota_increase_requests_in_template_request ->
     ( list_service_quota_increase_requests_in_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_service_quota_increase_requests_in_template_request,
       list_service_quota_increase_requests_in_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1001,18 +648,7 @@ module ListServiceQuotaIncreaseRequestsInTemplate : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_service_quota_increase_requests_in_template_request ->
-    ( list_service_quota_increase_requests_in_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
-    Seq.t
+    (list_service_quota_increase_requests_in_template_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1025,83 +661,43 @@ end
 [@@ocaml.doc "Lists the quota increase requests in the specified quota request template."]
 
 module ListServiceQuotas : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `InvalidPaginationTokenException of invalid_pagination_token_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_service_quotas_request,
-      list_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (list_service_quotas_request, list_service_quotas_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_service_quotas_request ->
-    ( list_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_service_quotas_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_service_quotas_request ->
     ( list_service_quotas_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_service_quotas_request,
-      list_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Paginator.t
+    (list_service_quotas_request, list_service_quotas_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_service_quotas_request ->
-    ( list_service_quotas_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
-    Seq.t
+    (list_service_quotas_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1116,77 +712,38 @@ end
    account level, resource level, or all levels."]
 
 module ListServices : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `InvalidPaginationTokenException of invalid_pagination_token_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_services_request,
-      list_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_services_request, list_services_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_services_request ->
-    ( list_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_services_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_services_request ->
-    ( list_services_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_services_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_services_request,
-      list_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_services_request, list_services_response, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_services_request ->
-    ( list_services_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
-    Seq.t
+    (list_services_response, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1198,56 +755,40 @@ end
   "Lists the names and codes for the Amazon Web Services services integrated with Service Quotas."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_request,
       list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (list_tags_for_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_request ->
     ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns a list of the tags assigned to the specified applied quota."]
 
 module PutServiceQuotaIncreaseRequestIntoTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
@@ -1258,65 +799,34 @@ module PutServiceQuotaIncreaseRequestIntoTemplate : sig
     | `QuotaExceededException of quota_exceeded_exception
     | `ServiceException of service_exception
     | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_service_quota_increase_request_into_template_request,
       put_service_quota_increase_request_into_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `QuotaExceededException of quota_exceeded_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_service_quota_increase_request_into_template_request ->
-    ( put_service_quota_increase_request_into_template_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `QuotaExceededException of quota_exceeded_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (put_service_quota_increase_request_into_template_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_service_quota_increase_request_into_template_request ->
     ( put_service_quota_increase_request_into_template_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoAvailableOrganizationException of no_available_organization_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `QuotaExceededException of quota_exceeded_exception
-      | `ServiceException of service_exception
-      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Adds a quota increase request to your quota request template."]
 
 module RequestServiceQuotaIncrease : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `DependencyAccessDeniedException of dependency_access_denied_exception
@@ -1326,106 +836,62 @@ module RequestServiceQuotaIncrease : sig
     | `QuotaExceededException of quota_exceeded_exception
     | `ResourceAlreadyExistsException of resource_already_exists_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( request_service_quota_increase_request,
       request_service_quota_increase_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidResourceStateException of invalid_resource_state_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `QuotaExceededException of quota_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     request_service_quota_increase_request ->
-    ( request_service_quota_increase_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidResourceStateException of invalid_resource_state_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `QuotaExceededException of quota_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (request_service_quota_increase_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     request_service_quota_increase_request ->
     ( request_service_quota_increase_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `DependencyAccessDeniedException of dependency_access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidResourceStateException of invalid_resource_state_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `QuotaExceededException of quota_exceeded_exception
-      | `ResourceAlreadyExistsException of resource_already_exists_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Submits a quota increase request for the specified quota at the account or resource level."]
 
 module StartAutoManagement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_auto_management_request,
       start_auto_management_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_auto_management_request ->
-    ( start_auto_management_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (start_auto_management_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_auto_management_request ->
     ( start_auto_management_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1435,54 +901,35 @@ end
    Service Quotas utilization and notifies you before you run out of your allocated quotas."]
 
 module StartQuotaUtilizationReport : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `InvalidPaginationTokenException of invalid_pagination_token_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_quota_utilization_report_request,
       start_quota_utilization_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_quota_utilization_report_request ->
-    ( start_quota_utilization_report_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (start_quota_utilization_report_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_quota_utilization_report_request ->
     ( start_quota_utilization_report_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `InvalidPaginationTokenException of invalid_pagination_token_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1494,50 +941,31 @@ end
    status and retrieve the results when the report is ready."]
 
 module StopAutoManagement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( stop_auto_management_request,
-      stop_auto_management_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (stop_auto_management_request, stop_auto_management_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_auto_management_request ->
-    ( stop_auto_management_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (stop_auto_management_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_auto_management_request ->
     ( stop_auto_management_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1547,7 +975,7 @@ end
    notifies you before you run out of your allocated quotas."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
@@ -1555,150 +983,85 @@ module TagResource : sig
     | `ServiceException of service_exception
     | `TagPolicyViolationException of tag_policy_violation_exception
     | `TooManyRequestsException of too_many_requests_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TagPolicyViolationException of tag_policy_violation_exception
-      | `TooManyRequestsException of too_many_requests_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TagPolicyViolationException of tag_policy_violation_exception
-      | `TooManyRequestsException of too_many_requests_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (tag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TagPolicyViolationException of tag_policy_violation_exception
-      | `TooManyRequestsException of too_many_requests_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds tags to the specified applied quota. You can include one or more tags to add to the quota."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_request,
-      untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_request, untag_resource_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (untag_resource_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Removes tags from the specified applied quota. You can specify one or more tags to remove."]
 
 module UpdateAutoManagement : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `IllegalArgumentException of illegal_argument_exception
     | `NoSuchResourceException of no_such_resource_exception
     | `ServiceException of service_exception
-    | `TooManyRequestsException of too_many_requests_exception ] ->
-    string
+    | `TooManyRequestsException of too_many_requests_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_auto_management_request,
       update_auto_management_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_auto_management_request ->
-    ( update_auto_management_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ] )
-    result
+    (update_auto_management_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_auto_management_request ->
     ( update_auto_management_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `IllegalArgumentException of illegal_argument_exception
-      | `NoSuchResourceException of no_such_resource_exception
-      | `ServiceException of service_exception
-      | `TooManyRequestsException of too_many_requests_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

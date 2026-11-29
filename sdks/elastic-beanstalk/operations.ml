@@ -3,10 +3,63 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AbortEnvironmentUpdate = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `ManagedActionInvalidStateException of managed_action_invalid_state_exception
+    | `TooManyEnvironmentsException of too_many_environments_exception
+    | `TooManyApplicationsException of too_many_applications_exception
+    | `CodeBuildNotInServiceRegionException of code_build_not_in_service_region_exception
+    | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
+    | `TooManyApplicationVersionsException of too_many_application_versions_exception
+    | `TooManyBucketsException of too_many_buckets_exception
+    | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception
+    | `TooManyPlatformsException of too_many_platforms_exception
+    | `S3SubscriptionRequiredException of s3_subscription_required_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `SourceBundleDeletionException of source_bundle_deletion_exception
+    | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
   let error_to_string = function
     | `InsufficientPrivilegesException _ ->
         "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
+    | `ElasticBeanstalkServiceException _ ->
+        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
+    | `ManagedActionInvalidStateException _ ->
+        "com.amazonaws.elasticbeanstalk#ManagedActionInvalidStateException"
+    | `TooManyEnvironmentsException _ ->
+        "com.amazonaws.elasticbeanstalk#TooManyEnvironmentsException"
+    | `TooManyApplicationsException _ ->
+        "com.amazonaws.elasticbeanstalk#TooManyApplicationsException"
+    | `CodeBuildNotInServiceRegionException _ ->
+        "com.amazonaws.elasticbeanstalk#CodeBuildNotInServiceRegionException"
+    | `S3LocationNotInServiceRegionException _ ->
+        "com.amazonaws.elasticbeanstalk#S3LocationNotInServiceRegionException"
+    | `TooManyApplicationVersionsException _ ->
+        "com.amazonaws.elasticbeanstalk#TooManyApplicationVersionsException"
+    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
+    | `TooManyConfigurationTemplatesException _ ->
+        "com.amazonaws.elasticbeanstalk#TooManyConfigurationTemplatesException"
+    | `TooManyPlatformsException _ -> "com.amazonaws.elasticbeanstalk#TooManyPlatformsException"
+    | `S3SubscriptionRequiredException _ ->
+        "com.amazonaws.elasticbeanstalk#S3SubscriptionRequiredException"
+    | `OperationInProgressException _ ->
+        "com.amazonaws.elasticbeanstalk#OperationInProgressException"
+    | `SourceBundleDeletionException _ ->
+        "com.amazonaws.elasticbeanstalk#SourceBundleDeletionException"
+    | `PlatformVersionStillReferencedException _ ->
+        "com.amazonaws.elasticbeanstalk#PlatformVersionStillReferencedException"
+    | `InvalidRequestException _ -> "com.amazonaws.elasticbeanstalk#InvalidRequestException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.elasticbeanstalk#ResourceNotFoundException"
+    | `ResourceTypeNotSupportedException _ ->
+        "com.amazonaws.elasticbeanstalk#ResourceTypeNotSupportedException"
+    | `TooManyTagsException _ -> "com.amazonaws.elasticbeanstalk#TooManyTagsException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -18,6 +71,145 @@ module AbortEnvironmentUpdate = struct
         with
         | Ok s -> `InsufficientPrivilegesException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ElasticBeanstalkServiceException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:elastic_beanstalk_service_exception_of_xml
+        with
+        | Ok s -> `ElasticBeanstalkServiceException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ManagedActionInvalidStateException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:managed_action_invalid_state_exception_of_xml
+        with
+        | Ok s -> `ManagedActionInvalidStateException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyEnvironmentsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_environments_exception_of_xml
+        with
+        | Ok s -> `TooManyEnvironmentsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyApplicationsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_applications_exception_of_xml
+        with
+        | Ok s -> `TooManyApplicationsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "CodeBuildNotInServiceRegionException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:code_build_not_in_service_region_exception_of_xml
+        with
+        | Ok s -> `CodeBuildNotInServiceRegionException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "S3LocationNotInServiceRegionException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:s3_location_not_in_service_region_exception_of_xml
+        with
+        | Ok s -> `S3LocationNotInServiceRegionException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyApplicationVersionsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_application_versions_exception_of_xml
+        with
+        | Ok s -> `TooManyApplicationVersionsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyBucketsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_buckets_exception_of_xml
+        with
+        | Ok s -> `TooManyBucketsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyConfigurationTemplatesException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_configuration_templates_exception_of_xml
+        with
+        | Ok s -> `TooManyConfigurationTemplatesException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyPlatformsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_platforms_exception_of_xml
+        with
+        | Ok s -> `TooManyPlatformsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "S3SubscriptionRequiredException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:s3_subscription_required_exception_of_xml
+        with
+        | Ok s -> `S3SubscriptionRequiredException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "OperationInProgressFailure" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:operation_in_progress_exception_of_xml
+        with
+        | Ok s -> `OperationInProgressException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "SourceBundleDeletionFailure" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:source_bundle_deletion_exception_of_xml
+        with
+        | Ok s -> `SourceBundleDeletionException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "PlatformVersionStillReferencedException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:platform_version_still_referenced_exception_of_xml
+        with
+        | Ok s -> `PlatformVersionStillReferencedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidRequestException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_request_exception_of_xml
+        with
+        | Ok s -> `InvalidRequestException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceNotFoundException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_not_found_exception_of_xml
+        with
+        | Ok s -> `ResourceNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceTypeNotSupportedException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_type_not_supported_exception_of_xml
+        with
+        | Ok s -> `ResourceTypeNotSupportedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyTagsException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_tags_exception_of_xml
+        with
+        | Ok s -> `TooManyTagsException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AbortEnvironmentUpdate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -37,29 +229,16 @@ module AbortEnvironmentUpdate = struct
 end
 
 module ApplyEnvironmentManagedAction = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | `ManagedActionInvalidStateException _ ->
-        "com.amazonaws.elasticbeanstalk#ManagedActionInvalidStateException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `ManagedActionInvalidStateException of managed_action_invalid_state_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ManagedActionInvalidStateException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:managed_action_invalid_state_exception_of_xml
-        with
-        | Ok s -> `ManagedActionInvalidStateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -79,20 +258,15 @@ module ApplyEnvironmentManagedAction = struct
 end
 
 module AssociateEnvironmentOperationsRole = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -112,9 +286,11 @@ module AssociateEnvironmentOperationsRole = struct
 end
 
 module CheckDNSAvailability = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -134,29 +310,16 @@ module CheckDNSAvailability = struct
 end
 
 module ComposeEnvironments = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `TooManyEnvironmentsException _ ->
-        "com.amazonaws.elasticbeanstalk#TooManyEnvironmentsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `TooManyEnvironmentsException of too_many_environments_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyEnvironmentsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_environments_exception_of_xml
-        with
-        | Ok s -> `TooManyEnvironmentsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -176,20 +339,15 @@ module ComposeEnvironments = struct
 end
 
 module CreateApplication = struct
-  let error_to_string = function
-    | `TooManyApplicationsException _ ->
-        "com.amazonaws.elasticbeanstalk#TooManyApplicationsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `TooManyApplicationsException of too_many_applications_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TooManyApplicationsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_applications_exception_of_xml
-        with
-        | Ok s -> `TooManyApplicationsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -209,56 +367,19 @@ module CreateApplication = struct
 end
 
 module CreateApplicationVersion = struct
-  let error_to_string = function
-    | `CodeBuildNotInServiceRegionException _ ->
-        "com.amazonaws.elasticbeanstalk#CodeBuildNotInServiceRegionException"
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `S3LocationNotInServiceRegionException _ ->
-        "com.amazonaws.elasticbeanstalk#S3LocationNotInServiceRegionException"
-    | `TooManyApplicationsException _ ->
-        "com.amazonaws.elasticbeanstalk#TooManyApplicationsException"
-    | `TooManyApplicationVersionsException _ ->
-        "com.amazonaws.elasticbeanstalk#TooManyApplicationVersionsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `CodeBuildNotInServiceRegionException of code_build_not_in_service_region_exception
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
+    | `TooManyApplicationsException of too_many_applications_exception
+    | `TooManyApplicationVersionsException of too_many_application_versions_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "CodeBuildNotInServiceRegionException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:code_build_not_in_service_region_exception_of_xml
-        with
-        | Ok s -> `CodeBuildNotInServiceRegionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "S3LocationNotInServiceRegionException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:s3_location_not_in_service_region_exception_of_xml
-        with
-        | Ok s -> `S3LocationNotInServiceRegionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyApplicationsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_applications_exception_of_xml
-        with
-        | Ok s -> `TooManyApplicationsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyApplicationVersionsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_application_versions_exception_of_xml
-        with
-        | Ok s -> `TooManyApplicationVersionsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -278,37 +399,17 @@ module CreateApplicationVersion = struct
 end
 
 module CreateConfigurationTemplate = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
-    | `TooManyConfigurationTemplatesException _ ->
-        "com.amazonaws.elasticbeanstalk#TooManyConfigurationTemplatesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `TooManyBucketsException of too_many_buckets_exception
+    | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyBucketsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_buckets_exception_of_xml
-        with
-        | Ok s -> `TooManyBucketsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyConfigurationTemplatesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_configuration_templates_exception_of_xml
-        with
-        | Ok s -> `TooManyConfigurationTemplatesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -328,29 +429,16 @@ module CreateConfigurationTemplate = struct
 end
 
 module CreateEnvironment = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `TooManyEnvironmentsException _ ->
-        "com.amazonaws.elasticbeanstalk#TooManyEnvironmentsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `TooManyEnvironmentsException of too_many_environments_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyEnvironmentsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_environments_exception_of_xml
-        with
-        | Ok s -> `TooManyEnvironmentsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -370,37 +458,17 @@ module CreateEnvironment = struct
 end
 
 module CreatePlatformVersion = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `TooManyPlatformsException _ -> "com.amazonaws.elasticbeanstalk#TooManyPlatformsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `TooManyPlatformsException of too_many_platforms_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyPlatformsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_platforms_exception_of_xml
-        with
-        | Ok s -> `TooManyPlatformsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -420,37 +488,17 @@ module CreatePlatformVersion = struct
 end
 
 module CreateStorageLocation = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `S3SubscriptionRequiredException _ ->
-        "com.amazonaws.elasticbeanstalk#S3SubscriptionRequiredException"
-    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `S3SubscriptionRequiredException of s3_subscription_required_exception
+    | `TooManyBucketsException of too_many_buckets_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "S3SubscriptionRequiredException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:s3_subscription_required_exception_of_xml
-        with
-        | Ok s -> `S3SubscriptionRequiredException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyBucketsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_buckets_exception_of_xml
-        with
-        | Ok s -> `TooManyBucketsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -470,20 +518,15 @@ module CreateStorageLocation = struct
 end
 
 module DeleteApplication = struct
-  let error_to_string = function
-    | `OperationInProgressException _ ->
-        "com.amazonaws.elasticbeanstalk#OperationInProgressException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationInProgressException of operation_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationInProgressFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -503,47 +546,18 @@ module DeleteApplication = struct
 end
 
 module DeleteApplicationVersion = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `OperationInProgressException _ ->
-        "com.amazonaws.elasticbeanstalk#OperationInProgressException"
-    | `S3LocationNotInServiceRegionException _ ->
-        "com.amazonaws.elasticbeanstalk#S3LocationNotInServiceRegionException"
-    | `SourceBundleDeletionException _ ->
-        "com.amazonaws.elasticbeanstalk#SourceBundleDeletionException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
+    | `SourceBundleDeletionException of source_bundle_deletion_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "S3LocationNotInServiceRegionException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:s3_location_not_in_service_region_exception_of_xml
-        with
-        | Ok s -> `S3LocationNotInServiceRegionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SourceBundleDeletionFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:source_bundle_deletion_exception_of_xml
-        with
-        | Ok s -> `SourceBundleDeletionException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -563,20 +577,15 @@ module DeleteApplicationVersion = struct
 end
 
 module DeleteConfigurationTemplate = struct
-  let error_to_string = function
-    | `OperationInProgressException _ ->
-        "com.amazonaws.elasticbeanstalk#OperationInProgressException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `OperationInProgressException of operation_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "OperationInProgressFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -596,9 +605,11 @@ module DeleteConfigurationTemplate = struct
 end
 
 module DeleteEnvironmentConfiguration = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -618,47 +629,18 @@ module DeleteEnvironmentConfiguration = struct
 end
 
 module DeletePlatformVersion = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `OperationInProgressException _ ->
-        "com.amazonaws.elasticbeanstalk#OperationInProgressException"
-    | `PlatformVersionStillReferencedException _ ->
-        "com.amazonaws.elasticbeanstalk#PlatformVersionStillReferencedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PlatformVersionStillReferencedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:platform_version_still_referenced_exception_of_xml
-        with
-        | Ok s -> `PlatformVersionStillReferencedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -678,20 +660,15 @@ module DeletePlatformVersion = struct
 end
 
 module DescribeAccountAttributes = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -711,9 +688,11 @@ module DescribeAccountAttributes = struct
 end
 
 module DescribeApplicationVersions = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -733,9 +712,11 @@ module DescribeApplicationVersions = struct
 end
 
 module DescribeApplications = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -755,19 +736,14 @@ module DescribeApplications = struct
 end
 
 module DescribeConfigurationOptions = struct
-  let error_to_string = function
-    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `TooManyBucketsException of too_many_buckets_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TooManyBucketsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_buckets_exception_of_xml
-        with
-        | Ok s -> `TooManyBucketsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -787,19 +763,14 @@ module DescribeConfigurationOptions = struct
 end
 
 module DescribeConfigurationSettings = struct
-  let error_to_string = function
-    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `TooManyBucketsException of too_many_buckets_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "TooManyBucketsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_buckets_exception_of_xml
-        with
-        | Ok s -> `TooManyBucketsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -819,28 +790,16 @@ module DescribeConfigurationSettings = struct
 end
 
 module DescribeEnvironmentHealth = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.elasticbeanstalk#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidRequestException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_request_exception_of_xml
-        with
-        | Ok s -> `InvalidRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -860,20 +819,15 @@ module DescribeEnvironmentHealth = struct
 end
 
 module DescribeEnvironmentManagedActionHistory = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -915,20 +869,15 @@ module DescribeEnvironmentManagedActionHistory = struct
 end
 
 module DescribeEnvironmentManagedActions = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -948,20 +897,15 @@ module DescribeEnvironmentManagedActions = struct
 end
 
 module DescribeEnvironmentResources = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -981,9 +925,11 @@ module DescribeEnvironmentResources = struct
 end
 
 module DescribeEnvironments = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1003,9 +949,11 @@ module DescribeEnvironments = struct
 end
 
 module DescribeEvents = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1043,28 +991,16 @@ module DescribeEvents = struct
 end
 
 module DescribeInstancesHealth = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | `InvalidRequestException _ -> "com.amazonaws.elasticbeanstalk#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `InvalidRequestException of invalid_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidRequestException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_request_exception_of_xml
-        with
-        | Ok s -> `InvalidRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1084,29 +1020,16 @@ module DescribeInstancesHealth = struct
 end
 
 module DescribePlatformVersion = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1126,20 +1049,15 @@ module DescribePlatformVersion = struct
 end
 
 module DisassociateEnvironmentOperationsRole = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1159,9 +1077,11 @@ module DisassociateEnvironmentOperationsRole = struct
 end
 
 module ListAvailableSolutionStacks = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1181,9 +1101,11 @@ module ListAvailableSolutionStacks = struct
 end
 
 module ListPlatformBranches = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1218,29 +1140,16 @@ module ListPlatformBranches = struct
 end
 
 module ListPlatformVersions = struct
-  let error_to_string = function
-    | `ElasticBeanstalkServiceException _ ->
-        "com.amazonaws.elasticbeanstalk#ElasticBeanstalkServiceException"
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "ElasticBeanstalkServiceException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:elastic_beanstalk_service_exception_of_xml
-        with
-        | Ok s -> `ElasticBeanstalkServiceException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1278,37 +1187,17 @@ module ListPlatformVersions = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.elasticbeanstalk#ResourceNotFoundException"
-    | `ResourceTypeNotSupportedException _ ->
-        "com.amazonaws.elasticbeanstalk#ResourceTypeNotSupportedException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceTypeNotSupportedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_type_not_supported_exception_of_xml
-        with
-        | Ok s -> `ResourceTypeNotSupportedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1328,20 +1217,15 @@ module ListTagsForResource = struct
 end
 
 module RebuildEnvironment = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1361,9 +1245,11 @@ module RebuildEnvironment = struct
 end
 
 module RequestEnvironmentInfo = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1383,9 +1269,11 @@ module RequestEnvironmentInfo = struct
 end
 
 module RestartAppServer = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1405,9 +1293,11 @@ module RestartAppServer = struct
 end
 
 module RetrieveEnvironmentInfo = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1427,9 +1317,11 @@ module RetrieveEnvironmentInfo = struct
 end
 
 module SwapEnvironmentCNAMEs = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1449,20 +1341,15 @@ module SwapEnvironmentCNAMEs = struct
 end
 
 module TerminateEnvironment = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1482,9 +1369,11 @@ module TerminateEnvironment = struct
 end
 
 module UpdateApplication = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1504,20 +1393,15 @@ module UpdateApplication = struct
 end
 
 module UpdateApplicationResourceLifecycle = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1538,9 +1422,11 @@ module UpdateApplicationResourceLifecycle = struct
 end
 
 module UpdateApplicationVersion = struct
-  let error_to_string = Smaws_Lib.Protocols.AwsQuery.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
     Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1560,28 +1446,16 @@ module UpdateApplicationVersion = struct
 end
 
 module UpdateConfigurationTemplate = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `TooManyBucketsException of too_many_buckets_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyBucketsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_buckets_exception_of_xml
-        with
-        | Ok s -> `TooManyBucketsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1601,28 +1475,16 @@ module UpdateConfigurationTemplate = struct
 end
 
 module UpdateEnvironment = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `TooManyBucketsException of too_many_buckets_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyBucketsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_buckets_exception_of_xml
-        with
-        | Ok s -> `TooManyBucketsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1642,54 +1504,19 @@ module UpdateEnvironment = struct
 end
 
 module UpdateTagsForResource = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `OperationInProgressException _ ->
-        "com.amazonaws.elasticbeanstalk#OperationInProgressException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.elasticbeanstalk#ResourceNotFoundException"
-    | `ResourceTypeNotSupportedException _ ->
-        "com.amazonaws.elasticbeanstalk#ResourceTypeNotSupportedException"
-    | `TooManyTagsException _ -> "com.amazonaws.elasticbeanstalk#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "OperationInProgressFailure" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:operation_in_progress_exception_of_xml
-        with
-        | Ok s -> `OperationInProgressException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFoundException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceTypeNotSupportedException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_type_not_supported_exception_of_xml
-        with
-        | Ok s -> `ResourceTypeNotSupportedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyTagsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_tags_exception_of_xml
-        with
-        | Ok s -> `TooManyTagsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1709,28 +1536,16 @@ module UpdateTagsForResource = struct
 end
 
 module ValidateConfigurationSettings = struct
-  let error_to_string = function
-    | `InsufficientPrivilegesException _ ->
-        "com.amazonaws.elasticbeanstalk#InsufficientPrivilegesException"
-    | `TooManyBucketsException _ -> "com.amazonaws.elasticbeanstalk#TooManyBucketsException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `TooManyBucketsException of too_many_buckets_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "InsufficientPrivilegesException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:insufficient_privileges_exception_of_xml
-        with
-        | Ok s -> `InsufficientPrivilegesException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyBucketsException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_buckets_exception_of_xml
-        with
-        | Ok s -> `TooManyBucketsException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

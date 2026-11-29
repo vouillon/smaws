@@ -1,13 +1,42 @@
 open Types
 open Service_metadata
 
-module CreateHttpNamespace = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceAlreadyExists of namespace_already_exists
+    | `ResourceLimitExceeded of resource_limit_exceeded
+    | `TooManyTagsException of too_many_tags_exception
+    | `NamespaceNotFound of namespace_not_found
+    | `ServiceAlreadyExists of service_already_exists
+    | `ResourceInUse of resource_in_use
+    | `ServiceNotFound of service_not_found
+    | `InstanceNotFound of instance_not_found
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `OperationNotFound of operation_not_found
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `CustomHealthNotFound of custom_health_not_found
+    | `ServiceAttributesLimitExceededException of service_attributes_limit_exceeded_exception ]
+
   let error_to_string = function
     | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
     | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
     | `NamespaceAlreadyExists _ -> "com.amazonaws.servicediscovery#NamespaceAlreadyExists"
     | `ResourceLimitExceeded _ -> "com.amazonaws.servicediscovery#ResourceLimitExceeded"
     | `TooManyTagsException _ -> "com.amazonaws.servicediscovery#TooManyTagsException"
+    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
+    | `ServiceAlreadyExists _ -> "com.amazonaws.servicediscovery#ServiceAlreadyExists"
+    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
+    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
+    | `InstanceNotFound _ -> "com.amazonaws.servicediscovery#InstanceNotFound"
+    | `RequestLimitExceeded _ -> "com.amazonaws.servicediscovery#RequestLimitExceeded"
+    | `OperationNotFound _ -> "com.amazonaws.servicediscovery#OperationNotFound"
+    | `ResourceNotFoundException _ -> "com.amazonaws.servicediscovery#ResourceNotFoundException"
+    | `CustomHealthNotFound _ -> "com.amazonaws.servicediscovery#CustomHealthNotFound"
+    | `ServiceAttributesLimitExceededException _ ->
+        "com.amazonaws.servicediscovery#ServiceAttributesLimitExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -21,10 +50,51 @@ module CreateHttpNamespace = struct
           `ResourceLimitExceeded (Json_deserializers.resource_limit_exceeded_of_yojson tree path)
       | _, "TooManyTagsException" ->
           `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "NamespaceNotFound" ->
+          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
+      | _, "ServiceAlreadyExists" ->
+          `ServiceAlreadyExists (Json_deserializers.service_already_exists_of_yojson tree path)
+      | _, "ResourceInUse" ->
+          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
+      | _, "ServiceNotFound" ->
+          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
+      | _, "InstanceNotFound" ->
+          `InstanceNotFound (Json_deserializers.instance_not_found_of_yojson tree path)
+      | _, "RequestLimitExceeded" ->
+          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
+      | _, "OperationNotFound" ->
+          `OperationNotFound (Json_deserializers.operation_not_found_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "CustomHealthNotFound" ->
+          `CustomHealthNotFound (Json_deserializers.custom_health_not_found_of_yojson tree path)
+      | _, "ServiceAttributesLimitExceededException" ->
+          `ServiceAttributesLimitExceededException
+            (Json_deserializers.service_attributes_limit_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateHttpNamespace = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceAlreadyExists of namespace_already_exists
+    | `ResourceLimitExceeded of resource_limit_exceeded
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -43,29 +113,22 @@ module CreateHttpNamespace = struct
 end
 
 module CreatePrivateDnsNamespace = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceAlreadyExists _ -> "com.amazonaws.servicediscovery#NamespaceAlreadyExists"
-    | `ResourceLimitExceeded _ -> "com.amazonaws.servicediscovery#ResourceLimitExceeded"
-    | `TooManyTagsException _ -> "com.amazonaws.servicediscovery#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceAlreadyExists of namespace_already_exists
+    | `ResourceLimitExceeded of resource_limit_exceeded
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceAlreadyExists" ->
-          `NamespaceAlreadyExists (Json_deserializers.namespace_already_exists_of_yojson tree path)
-      | _, "ResourceLimitExceeded" ->
-          `ResourceLimitExceeded (Json_deserializers.resource_limit_exceeded_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -84,29 +147,22 @@ module CreatePrivateDnsNamespace = struct
 end
 
 module CreatePublicDnsNamespace = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceAlreadyExists _ -> "com.amazonaws.servicediscovery#NamespaceAlreadyExists"
-    | `ResourceLimitExceeded _ -> "com.amazonaws.servicediscovery#ResourceLimitExceeded"
-    | `TooManyTagsException _ -> "com.amazonaws.servicediscovery#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceAlreadyExists of namespace_already_exists
+    | `ResourceLimitExceeded of resource_limit_exceeded
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceAlreadyExists" ->
-          `NamespaceAlreadyExists (Json_deserializers.namespace_already_exists_of_yojson tree path)
-      | _, "ResourceLimitExceeded" ->
-          `ResourceLimitExceeded (Json_deserializers.resource_limit_exceeded_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -125,29 +181,22 @@ module CreatePublicDnsNamespace = struct
 end
 
 module CreateService = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | `ResourceLimitExceeded _ -> "com.amazonaws.servicediscovery#ResourceLimitExceeded"
-    | `ServiceAlreadyExists _ -> "com.amazonaws.servicediscovery#ServiceAlreadyExists"
-    | `TooManyTagsException _ -> "com.amazonaws.servicediscovery#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found
+    | `ResourceLimitExceeded of resource_limit_exceeded
+    | `ServiceAlreadyExists of service_already_exists
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _, "ResourceLimitExceeded" ->
-          `ResourceLimitExceeded (Json_deserializers.resource_limit_exceeded_of_yojson tree path)
-      | _, "ServiceAlreadyExists" ->
-          `ServiceAlreadyExists (Json_deserializers.service_already_exists_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -165,26 +214,21 @@ module CreateService = struct
 end
 
 module DeleteNamespace = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found
+    | `ResourceInUse of resource_in_use ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _, "ResourceInUse" ->
-          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -203,23 +247,20 @@ module DeleteNamespace = struct
 end
 
 module DeleteService = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ResourceInUse of resource_in_use
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ResourceInUse" ->
-          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -237,20 +278,19 @@ module DeleteService = struct
 end
 
 module DeleteServiceAttributes = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -269,29 +309,22 @@ module DeleteServiceAttributes = struct
 end
 
 module DeregisterInstance = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InstanceNotFound _ -> "com.amazonaws.servicediscovery#InstanceNotFound"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InstanceNotFound of instance_not_found
+    | `InvalidInput of invalid_input
+    | `ResourceInUse of resource_in_use
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InstanceNotFound" ->
-          `InstanceNotFound (Json_deserializers.instance_not_found_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ResourceInUse" ->
-          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -310,26 +343,21 @@ module DeregisterInstance = struct
 end
 
 module DiscoverInstances = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | `RequestLimitExceeded _ -> "com.amazonaws.servicediscovery#RequestLimitExceeded"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -348,26 +376,21 @@ module DiscoverInstances = struct
 end
 
 module DiscoverInstancesRevision = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | `RequestLimitExceeded _ -> "com.amazonaws.servicediscovery#RequestLimitExceeded"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found
+    | `RequestLimitExceeded of request_limit_exceeded
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _, "RequestLimitExceeded" ->
-          `RequestLimitExceeded (Json_deserializers.request_limit_exceeded_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -386,23 +409,20 @@ module DiscoverInstancesRevision = struct
 end
 
 module GetInstance = struct
-  let error_to_string = function
-    | `InstanceNotFound _ -> "com.amazonaws.servicediscovery#InstanceNotFound"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceNotFound of instance_not_found
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InstanceNotFound" ->
-          `InstanceNotFound (Json_deserializers.instance_not_found_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -420,23 +440,20 @@ module GetInstance = struct
 end
 
 module GetInstancesHealthStatus = struct
-  let error_to_string = function
-    | `InstanceNotFound _ -> "com.amazonaws.servicediscovery#InstanceNotFound"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InstanceNotFound of instance_not_found
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InstanceNotFound" ->
-          `InstanceNotFound (Json_deserializers.instance_not_found_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -472,20 +489,19 @@ module GetInstancesHealthStatus = struct
 end
 
 module GetNamespace = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -503,20 +519,19 @@ module GetNamespace = struct
 end
 
 module GetOperation = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `OperationNotFound _ -> "com.amazonaws.servicediscovery#OperationNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `OperationNotFound of operation_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "OperationNotFound" ->
-          `OperationNotFound (Json_deserializers.operation_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -534,20 +549,19 @@ module GetOperation = struct
 end
 
 module GetService = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -565,20 +579,19 @@ module GetService = struct
 end
 
 module GetServiceAttributes = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -597,20 +610,19 @@ module GetServiceAttributes = struct
 end
 
 module ListInstances = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -643,17 +655,16 @@ module ListInstances = struct
 end
 
 module ListNamespaces = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -686,17 +697,16 @@ module ListNamespaces = struct
 end
 
 module ListOperations = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -729,17 +739,16 @@ module ListOperations = struct
 end
 
 module ListServices = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -771,21 +780,19 @@ module ListServices = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ResourceNotFoundException _ -> "com.amazonaws.servicediscovery#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -804,29 +811,22 @@ module ListTagsForResource = struct
 end
 
 module RegisterInstance = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
-    | `ResourceLimitExceeded _ -> "com.amazonaws.servicediscovery#ResourceLimitExceeded"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `ResourceInUse of resource_in_use
+    | `ResourceLimitExceeded of resource_limit_exceeded
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ResourceInUse" ->
-          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
-      | _, "ResourceLimitExceeded" ->
-          `ResourceLimitExceeded (Json_deserializers.resource_limit_exceeded_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -845,24 +845,20 @@ module RegisterInstance = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ResourceNotFoundException _ -> "com.amazonaws.servicediscovery#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.servicediscovery#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -880,21 +876,19 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ResourceNotFoundException _ -> "com.amazonaws.servicediscovery#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -912,26 +906,21 @@ module UntagResource = struct
 end
 
 module UpdateHttpNamespace = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found
+    | `ResourceInUse of resource_in_use ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _, "ResourceInUse" ->
-          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -950,26 +939,21 @@ module UpdateHttpNamespace = struct
 end
 
 module UpdateInstanceCustomHealthStatus = struct
-  let error_to_string = function
-    | `CustomHealthNotFound _ -> "com.amazonaws.servicediscovery#CustomHealthNotFound"
-    | `InstanceNotFound _ -> "com.amazonaws.servicediscovery#InstanceNotFound"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CustomHealthNotFound of custom_health_not_found
+    | `InstanceNotFound of instance_not_found
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CustomHealthNotFound" ->
-          `CustomHealthNotFound (Json_deserializers.custom_health_not_found_of_yojson tree path)
-      | _, "InstanceNotFound" ->
-          `InstanceNotFound (Json_deserializers.instance_not_found_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -988,26 +972,21 @@ module UpdateInstanceCustomHealthStatus = struct
 end
 
 module UpdatePrivateDnsNamespace = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found
+    | `ResourceInUse of resource_in_use ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _, "ResourceInUse" ->
-          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1026,26 +1005,21 @@ module UpdatePrivateDnsNamespace = struct
 end
 
 module UpdatePublicDnsNamespace = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `NamespaceNotFound _ -> "com.amazonaws.servicediscovery#NamespaceNotFound"
-    | `ResourceInUse _ -> "com.amazonaws.servicediscovery#ResourceInUse"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `NamespaceNotFound of namespace_not_found
+    | `ResourceInUse of resource_in_use ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "NamespaceNotFound" ->
-          `NamespaceNotFound (Json_deserializers.namespace_not_found_of_yojson tree path)
-      | _, "ResourceInUse" ->
-          `ResourceInUse (Json_deserializers.resource_in_use_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1064,23 +1038,20 @@ module UpdatePublicDnsNamespace = struct
 end
 
 module UpdateService = struct
-  let error_to_string = function
-    | `DuplicateRequest _ -> "com.amazonaws.servicediscovery#DuplicateRequest"
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DuplicateRequest of duplicate_request
+    | `InvalidInput of invalid_input
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DuplicateRequest" ->
-          `DuplicateRequest (Json_deserializers.duplicate_request_of_yojson tree path)
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1098,25 +1069,20 @@ module UpdateService = struct
 end
 
 module UpdateServiceAttributes = struct
-  let error_to_string = function
-    | `InvalidInput _ -> "com.amazonaws.servicediscovery#InvalidInput"
-    | `ServiceAttributesLimitExceededException _ ->
-        "com.amazonaws.servicediscovery#ServiceAttributesLimitExceededException"
-    | `ServiceNotFound _ -> "com.amazonaws.servicediscovery#ServiceNotFound"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidInput of invalid_input
+    | `ServiceAttributesLimitExceededException of service_attributes_limit_exceeded_exception
+    | `ServiceNotFound of service_not_found ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidInput" -> `InvalidInput (Json_deserializers.invalid_input_of_yojson tree path)
-      | _, "ServiceAttributesLimitExceededException" ->
-          `ServiceAttributesLimitExceededException
-            (Json_deserializers.service_attributes_limit_exceeded_exception_of_yojson tree path)
-      | _, "ServiceNotFound" ->
-          `ServiceNotFound (Json_deserializers.service_not_found_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

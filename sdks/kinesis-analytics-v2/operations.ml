@@ -1,7 +1,24 @@
 open Types
 open Service_metadata
 
-module AddApplicationCloudWatchLoggingOption = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `CodeValidationException of code_validation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `UnsupportedOperationException of unsupported_operation_exception
+    | `ResourceProvisionedThroughputExceededException of
+      resource_provisioned_throughput_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `UnableToDetectSchemaException of unable_to_detect_schema_exception ]
+
   let error_to_string = function
     | `ConcurrentModificationException _ ->
         "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
@@ -11,6 +28,17 @@ module AddApplicationCloudWatchLoggingOption = struct
     | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
     | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
     | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
+    | `CodeValidationException _ -> "com.amazonaws.kinesisanalyticsv2#CodeValidationException"
+    | `LimitExceededException _ -> "com.amazonaws.kinesisanalyticsv2#LimitExceededException"
+    | `TooManyTagsException _ -> "com.amazonaws.kinesisanalyticsv2#TooManyTagsException"
+    | `UnsupportedOperationException _ ->
+        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
+    | `ResourceProvisionedThroughputExceededException _ ->
+        "com.amazonaws.kinesisanalyticsv2#ResourceProvisionedThroughputExceededException"
+    | `ServiceUnavailableException _ ->
+        "com.amazonaws.kinesisanalyticsv2#ServiceUnavailableException"
+    | `UnableToDetectSchemaException _ ->
+        "com.amazonaws.kinesisanalyticsv2#UnableToDetectSchemaException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -32,10 +60,50 @@ module AddApplicationCloudWatchLoggingOption = struct
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "CodeValidationException" ->
+          `CodeValidationException
+            (Json_deserializers.code_validation_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
+      | _, "UnsupportedOperationException" ->
+          `UnsupportedOperationException
+            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
+      | _, "ResourceProvisionedThroughputExceededException" ->
+          `ResourceProvisionedThroughputExceededException
+            (Json_deserializers.resource_provisioned_throughput_exceeded_exception_of_yojson tree
+               path)
+      | _, "ServiceUnavailableException" ->
+          `ServiceUnavailableException
+            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
+      | _, "UnableToDetectSchemaException" ->
+          `UnableToDetectSchemaException
+            (Json_deserializers.unable_to_detect_schema_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module AddApplicationCloudWatchLoggingOption = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -55,39 +123,23 @@ module AddApplicationCloudWatchLoggingOption = struct
 end
 
 module AddApplicationInput = struct
-  let error_to_string = function
-    | `CodeValidationException _ -> "com.amazonaws.kinesisanalyticsv2#CodeValidationException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeValidationException of code_validation_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeValidationException" ->
-          `CodeValidationException
-            (Json_deserializers.code_validation_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -106,35 +158,22 @@ module AddApplicationInput = struct
 end
 
 module AddApplicationInputProcessingConfiguration = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -155,35 +194,22 @@ module AddApplicationInputProcessingConfiguration = struct
 end
 
 module AddApplicationOutput = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -202,35 +228,22 @@ module AddApplicationOutput = struct
 end
 
 module AddApplicationReferenceDataSource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -250,36 +263,22 @@ module AddApplicationReferenceDataSource = struct
 end
 
 module AddApplicationVpcConfiguration = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -298,46 +297,25 @@ module AddApplicationVpcConfiguration = struct
 end
 
 module CreateApplication = struct
-  let error_to_string = function
-    | `CodeValidationException _ -> "com.amazonaws.kinesisanalyticsv2#CodeValidationException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesisanalyticsv2#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `TooManyTagsException _ -> "com.amazonaws.kinesisanalyticsv2#TooManyTagsException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeValidationException of code_validation_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `TooManyTagsException of too_many_tags_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeValidationException" ->
-          `CodeValidationException
-            (Json_deserializers.code_validation_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -356,26 +334,20 @@ module CreateApplication = struct
 end
 
 module CreateApplicationPresignedUrl = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -394,43 +366,24 @@ module CreateApplicationPresignedUrl = struct
 end
 
 module CreateApplicationSnapshot = struct
-  let error_to_string = function
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesisanalyticsv2#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -449,40 +402,23 @@ module CreateApplicationSnapshot = struct
 end
 
 module DeleteApplication = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -501,40 +437,23 @@ module DeleteApplication = struct
 end
 
 module DeleteApplicationCloudWatchLoggingOption = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -555,35 +474,22 @@ module DeleteApplicationCloudWatchLoggingOption = struct
 end
 
 module DeleteApplicationInputProcessingConfiguration = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -605,35 +511,22 @@ module DeleteApplicationInputProcessingConfiguration = struct
 end
 
 module DeleteApplicationOutput = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -652,35 +545,22 @@ module DeleteApplicationOutput = struct
 end
 
 module DeleteApplicationReferenceDataSource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -700,40 +580,23 @@ module DeleteApplicationReferenceDataSource = struct
 end
 
 module DeleteApplicationSnapshot = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -752,36 +615,22 @@ module DeleteApplicationSnapshot = struct
 end
 
 module DeleteApplicationVpcConfiguration = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -801,27 +650,20 @@ module DeleteApplicationVpcConfiguration = struct
 end
 
 module DescribeApplication = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -840,28 +682,20 @@ module DescribeApplication = struct
 end
 
 module DescribeApplicationOperation = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -880,28 +714,20 @@ module DescribeApplicationOperation = struct
 end
 
 module DescribeApplicationSnapshot = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -920,28 +746,20 @@ module DescribeApplicationSnapshot = struct
 end
 
 module DescribeApplicationVersion = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -960,44 +778,24 @@ module DescribeApplicationVersion = struct
 end
 
 module DiscoverInputSchema = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceProvisionedThroughputExceededException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ResourceProvisionedThroughputExceededException"
-    | `ServiceUnavailableException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ServiceUnavailableException"
-    | `UnableToDetectSchemaException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnableToDetectSchemaException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceProvisionedThroughputExceededException of
+      resource_provisioned_throughput_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `UnableToDetectSchemaException of unable_to_detect_schema_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceProvisionedThroughputExceededException" ->
-          `ResourceProvisionedThroughputExceededException
-            (Json_deserializers.resource_provisioned_throughput_exceeded_exception_of_yojson tree
-               path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
-      | _, "UnableToDetectSchemaException" ->
-          `UnableToDetectSchemaException
-            (Json_deserializers.unable_to_detect_schema_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1016,28 +814,20 @@ module DiscoverInputSchema = struct
 end
 
 module ListApplicationOperations = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1076,24 +866,19 @@ module ListApplicationOperations = struct
 end
 
 module ListApplicationSnapshots = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1132,28 +917,20 @@ module ListApplicationSnapshots = struct
 end
 
 module ListApplicationVersions = struct
-  let error_to_string = function
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1192,19 +969,17 @@ module ListApplicationVersions = struct
 end
 
 module ListApplications = struct
-  let error_to_string = function
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidRequestException of invalid_request_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1241,28 +1016,20 @@ module ListApplications = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1281,40 +1048,23 @@ module ListTagsForResource = struct
 end
 
 module RollbackApplication = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1333,35 +1083,22 @@ module RollbackApplication = struct
 end
 
 module StartApplication = struct
-  let error_to_string = function
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1380,40 +1117,23 @@ module StartApplication = struct
 end
 
 module StopApplication = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1432,34 +1152,22 @@ module StopApplication = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.kinesisanalyticsv2#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1477,34 +1185,22 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.kinesisanalyticsv2#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1522,47 +1218,25 @@ module UntagResource = struct
 end
 
 module UpdateApplication = struct
-  let error_to_string = function
-    | `CodeValidationException _ -> "com.amazonaws.kinesisanalyticsv2#CodeValidationException"
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidApplicationConfigurationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#InvalidApplicationConfigurationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `InvalidRequestException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidRequestException"
-    | `LimitExceededException _ -> "com.amazonaws.kinesisanalyticsv2#LimitExceededException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CodeValidationException of code_validation_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidApplicationConfigurationException of invalid_application_configuration_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CodeValidationException" ->
-          `CodeValidationException
-            (Json_deserializers.code_validation_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidApplicationConfigurationException" ->
-          `InvalidApplicationConfigurationException
-            (Json_deserializers.invalid_application_configuration_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1581,36 +1255,22 @@ module UpdateApplication = struct
 end
 
 module UpdateApplicationMaintenanceConfiguration = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#ConcurrentModificationException"
-    | `InvalidArgumentException _ -> "com.amazonaws.kinesisanalyticsv2#InvalidArgumentException"
-    | `ResourceInUseException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceInUseException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.kinesisanalyticsv2#ResourceNotFoundException"
-    | `UnsupportedOperationException _ ->
-        "com.amazonaws.kinesisanalyticsv2#UnsupportedOperationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgumentException of invalid_argument_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `UnsupportedOperationException of unsupported_operation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgumentException" ->
-          `InvalidArgumentException
-            (Json_deserializers.invalid_argument_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedOperationException" ->
-          `UnsupportedOperationException
-            (Json_deserializers.unsupported_operation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

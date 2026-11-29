@@ -3,12 +3,83 @@ open Service_metadata
 open Query_deserializers
 open Query_serializers
 
-module AddPermission = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ThrottledException of throttled_exception
+    | `FilterPolicyLimitExceededException of filter_policy_limit_exceeded_exception
+    | `ReplayLimitExceededException of replay_limit_exceeded_exception
+    | `SubscriptionLimitExceededException of subscription_limit_exceeded_exception
+    | `OptedOutException of opted_out_exception
+    | `UserErrorException of user_error_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `StaleTagException of stale_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagPolicyException of tag_policy_exception
+    | `TopicLimitExceededException of topic_limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `InvalidStateException of invalid_state_exception
+    | `ValidationException of validation_exception
+    | `EndpointDisabledException of endpoint_disabled_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `PlatformApplicationDisabledException of platform_application_disabled_exception
+    | `BatchEntryIdsNotDistinctException of batch_entry_ids_not_distinct_exception
+    | `BatchRequestTooLongException of batch_request_too_long_exception
+    | `EmptyBatchRequestException of empty_batch_request_exception
+    | `InvalidBatchEntryIdException of invalid_batch_entry_id_exception
+    | `TooManyEntriesInBatchRequestException of too_many_entries_in_batch_request_exception
+    | `VerificationException of verification_exception ]
+
   let error_to_string = function
     | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
     | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
     | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
     | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
+    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
+    | `FilterPolicyLimitExceededException _ ->
+        "com.amazonaws.sns#FilterPolicyLimitExceededException"
+    | `ReplayLimitExceededException _ -> "com.amazonaws.sns#ReplayLimitExceededException"
+    | `SubscriptionLimitExceededException _ ->
+        "com.amazonaws.sns#SubscriptionLimitExceededException"
+    | `OptedOutException _ -> "com.amazonaws.sns#OptedOutException"
+    | `UserErrorException _ -> "com.amazonaws.sns#UserErrorException"
+    | `ConcurrentAccessException _ -> "com.amazonaws.sns#ConcurrentAccessException"
+    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
+    | `StaleTagException _ -> "com.amazonaws.sns#StaleTagException"
+    | `TagLimitExceededException _ -> "com.amazonaws.sns#TagLimitExceededException"
+    | `TagPolicyException _ -> "com.amazonaws.sns#TagPolicyException"
+    | `TopicLimitExceededException _ -> "com.amazonaws.sns#TopicLimitExceededException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.sns#ResourceNotFoundException"
+    | `InvalidStateException _ -> "com.amazonaws.sns#InvalidStateException"
+    | `ValidationException _ -> "com.amazonaws.sns#ValidationException"
+    | `EndpointDisabledException _ -> "com.amazonaws.sns#EndpointDisabledException"
+    | `InvalidParameterValueException _ -> "com.amazonaws.sns#InvalidParameterValueException"
+    | `KMSAccessDeniedException _ -> "com.amazonaws.sns#KMSAccessDeniedException"
+    | `KMSDisabledException _ -> "com.amazonaws.sns#KMSDisabledException"
+    | `KMSInvalidStateException _ -> "com.amazonaws.sns#KMSInvalidStateException"
+    | `KMSNotFoundException _ -> "com.amazonaws.sns#KMSNotFoundException"
+    | `KMSOptInRequired _ -> "com.amazonaws.sns#KMSOptInRequired"
+    | `KMSThrottlingException _ -> "com.amazonaws.sns#KMSThrottlingException"
+    | `PlatformApplicationDisabledException _ ->
+        "com.amazonaws.sns#PlatformApplicationDisabledException"
+    | `BatchEntryIdsNotDistinctException _ -> "com.amazonaws.sns#BatchEntryIdsNotDistinctException"
+    | `BatchRequestTooLongException _ -> "com.amazonaws.sns#BatchRequestTooLongException"
+    | `EmptyBatchRequestException _ -> "com.amazonaws.sns#EmptyBatchRequestException"
+    | `InvalidBatchEntryIdException _ -> "com.amazonaws.sns#InvalidBatchEntryIdException"
+    | `TooManyEntriesInBatchRequestException _ ->
+        "com.amazonaws.sns#TooManyEntriesInBatchRequestException"
+    | `VerificationException _ -> "com.amazonaws.sns#VerificationException"
     | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
@@ -40,54 +111,6 @@ module AddPermission = struct
             ~structParser:not_found_exception_of_xml
         with
         | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : add_permission_input) -> [])
-      ~input_serializer:(fun (request : add_permission_input) ->
-        add_permission_input_to_query [] request)
-      ~action:"AddPermission" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : add_permission_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_permission_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CheckIfPhoneNumberIsOptedOut = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "Throttled" -> (
         match
@@ -96,73 +119,12 @@ module CheckIfPhoneNumberIsOptedOut = struct
         with
         | Ok s -> `ThrottledException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : check_if_phone_number_is_opted_out_input) -> [])
-      ~input_serializer:(fun (request : check_if_phone_number_is_opted_out_input) ->
-        check_if_phone_number_is_opted_out_input_to_query [] request)
-      ~action:"CheckIfPhoneNumberIsOptedOut"
-      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
-      ~output_deserializer:check_if_phone_number_is_opted_out_response_of_xml ~error_deserializer
-
-  let request context (request : check_if_phone_number_is_opted_out_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : check_if_phone_number_is_opted_out_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ConfirmSubscription = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `FilterPolicyLimitExceededException _ ->
-        "com.amazonaws.sns#FilterPolicyLimitExceededException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | `ReplayLimitExceededException _ -> "com.amazonaws.sns#ReplayLimitExceededException"
-    | `SubscriptionLimitExceededException _ ->
-        "com.amazonaws.sns#SubscriptionLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "FilterPolicyLimitExceeded" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:filter_policy_limit_exceeded_exception_of_xml
         with
         | Ok s -> `FilterPolicyLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "ReplayLimitExceeded" -> (
         match
@@ -178,171 +140,12 @@ module ConfirmSubscription = struct
         with
         | Ok s -> `SubscriptionLimitExceededException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : confirm_subscription_input) -> [])
-      ~input_serializer:(fun (request : confirm_subscription_input) ->
-        confirm_subscription_input_to_query [] request)
-      ~action:"ConfirmSubscription" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~output_deserializer:confirm_subscription_response_of_xml ~error_deserializer
-
-  let request context (request : confirm_subscription_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : confirm_subscription_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreatePlatformApplication = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_platform_application_input) -> [])
-      ~input_serializer:(fun (request : create_platform_application_input) ->
-        create_platform_application_input_to_query [] request)
-      ~action:"CreatePlatformApplication" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~output_deserializer:create_platform_application_response_of_xml ~error_deserializer
-
-  let request context (request : create_platform_application_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_platform_application_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreatePlatformEndpoint = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_platform_endpoint_input) -> [])
-      ~input_serializer:(fun (request : create_platform_endpoint_input) ->
-        create_platform_endpoint_input_to_query [] request)
-      ~action:"CreatePlatformEndpoint" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~output_deserializer:create_endpoint_response_of_xml ~error_deserializer
-
-  let request context (request : create_platform_endpoint_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_platform_endpoint_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateSMSSandboxPhoneNumber = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `OptedOutException _ -> "com.amazonaws.sns#OptedOutException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | `UserErrorException _ -> "com.amazonaws.sns#UserErrorException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "OptedOut" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:opted_out_exception_of_xml
         with
         | Ok s -> `OptedOutException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "UserError" -> (
         match
@@ -351,66 +154,12 @@ module CreateSMSSandboxPhoneNumber = struct
         with
         | Ok s -> `UserErrorException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.AwsQuery.operation
-      ~endpoint_params:(fun (_ : create_sms_sandbox_phone_number_input) -> [])
-      ~input_serializer:(fun (request : create_sms_sandbox_phone_number_input) ->
-        create_sms_sandbox_phone_number_input_to_query [] request)
-      ~action:"CreateSMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
-      ~service ~output_deserializer:create_sms_sandbox_phone_number_result_of_xml
-      ~error_deserializer
-
-  let request context (request : create_sms_sandbox_phone_number_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_sms_sandbox_phone_number_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateTopic = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `ConcurrentAccessException _ -> "com.amazonaws.sns#ConcurrentAccessException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `StaleTagException _ -> "com.amazonaws.sns#StaleTagException"
-    | `TagLimitExceededException _ -> "com.amazonaws.sns#TagLimitExceededException"
-    | `TagPolicyException _ -> "com.amazonaws.sns#TagPolicyException"
-    | `TopicLimitExceededException _ -> "com.amazonaws.sns#TopicLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
-
-  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "ConcurrentAccess" -> (
         match
           Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
             ~structParser:concurrent_access_exception_of_xml
         with
         | Ok s -> `ConcurrentAccessException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | "InvalidSecurity" -> (
         match
@@ -447,6 +196,339 @@ module CreateTopic = struct
         with
         | Ok s -> `TopicLimitExceededException s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ResourceNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:resource_not_found_exception_of_xml
+        with
+        | Ok s -> `ResourceNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidState" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_state_exception_of_xml
+        with
+        | Ok s -> `InvalidStateException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ValidationException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:validation_exception_of_xml
+        with
+        | Ok s -> `ValidationException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "EndpointDisabled" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:endpoint_disabled_exception_of_xml
+        with
+        | Ok s -> `EndpointDisabledException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "ParameterValueInvalid" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_parameter_value_exception_of_xml
+        with
+        | Ok s -> `InvalidParameterValueException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "KMSAccessDenied" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:kms_access_denied_exception_of_xml
+        with
+        | Ok s -> `KMSAccessDeniedException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "KMSDisabled" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:kms_disabled_exception_of_xml
+        with
+        | Ok s -> `KMSDisabledException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "KMSInvalidState" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:kms_invalid_state_exception_of_xml
+        with
+        | Ok s -> `KMSInvalidStateException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "KMSNotFound" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:kms_not_found_exception_of_xml
+        with
+        | Ok s -> `KMSNotFoundException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "KMSOptInRequired" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:kms_opt_in_required_of_xml
+        with
+        | Ok s -> `KMSOptInRequired s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "KMSThrottling" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:kms_throttling_exception_of_xml
+        with
+        | Ok s -> `KMSThrottlingException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "PlatformApplicationDisabled" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:platform_application_disabled_exception_of_xml
+        with
+        | Ok s -> `PlatformApplicationDisabledException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "BatchEntryIdsNotDistinct" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:batch_entry_ids_not_distinct_exception_of_xml
+        with
+        | Ok s -> `BatchEntryIdsNotDistinctException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "BatchRequestTooLong" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:batch_request_too_long_exception_of_xml
+        with
+        | Ok s -> `BatchRequestTooLongException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "EmptyBatchRequest" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:empty_batch_request_exception_of_xml
+        with
+        | Ok s -> `EmptyBatchRequestException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "InvalidBatchEntryId" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:invalid_batch_entry_id_exception_of_xml
+        with
+        | Ok s -> `InvalidBatchEntryIdException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "TooManyEntriesInBatchRequest" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:too_many_entries_in_batch_request_exception_of_xml
+        with
+        | Ok s -> `TooManyEntriesInBatchRequestException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | "VerificationException" -> (
+        match
+          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
+            ~structParser:verification_exception_of_xml
+        with
+        | Ok s -> `VerificationException s
+        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+end
+
+module AddPermission = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : add_permission_input) -> [])
+      ~input_serializer:(fun (request : add_permission_input) ->
+        add_permission_input_to_query [] request)
+      ~action:"AddPermission" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : add_permission_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_permission_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CheckIfPhoneNumberIsOptedOut = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : check_if_phone_number_is_opted_out_input) -> [])
+      ~input_serializer:(fun (request : check_if_phone_number_is_opted_out_input) ->
+        check_if_phone_number_is_opted_out_input_to_query [] request)
+      ~action:"CheckIfPhoneNumberIsOptedOut"
+      ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/" ~service
+      ~output_deserializer:check_if_phone_number_is_opted_out_response_of_xml ~error_deserializer
+
+  let request context (request : check_if_phone_number_is_opted_out_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : check_if_phone_number_is_opted_out_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ConfirmSubscription = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `FilterPolicyLimitExceededException of filter_policy_limit_exceeded_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ReplayLimitExceededException of replay_limit_exceeded_exception
+    | `SubscriptionLimitExceededException of subscription_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : confirm_subscription_input) -> [])
+      ~input_serializer:(fun (request : confirm_subscription_input) ->
+        confirm_subscription_input_to_query [] request)
+      ~action:"ConfirmSubscription" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:confirm_subscription_response_of_xml ~error_deserializer
+
+  let request context (request : confirm_subscription_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : confirm_subscription_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreatePlatformApplication = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_platform_application_input) -> [])
+      ~input_serializer:(fun (request : create_platform_application_input) ->
+        create_platform_application_input_to_query [] request)
+      ~action:"CreatePlatformApplication" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:create_platform_application_response_of_xml ~error_deserializer
+
+  let request context (request : create_platform_application_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_platform_application_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreatePlatformEndpoint = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_platform_endpoint_input) -> [])
+      ~input_serializer:(fun (request : create_platform_endpoint_input) ->
+        create_platform_endpoint_input_to_query [] request)
+      ~action:"CreatePlatformEndpoint" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:create_endpoint_response_of_xml ~error_deserializer
+
+  let request context (request : create_platform_endpoint_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_platform_endpoint_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateSMSSandboxPhoneNumber = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `OptedOutException of opted_out_exception
+    | `ThrottledException of throttled_exception
+    | `UserErrorException of user_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.AwsQuery.operation
+      ~endpoint_params:(fun (_ : create_sms_sandbox_phone_number_input) -> [])
+      ~input_serializer:(fun (request : create_sms_sandbox_phone_number_input) ->
+        create_sms_sandbox_phone_number_input_to_query [] request)
+      ~action:"CreateSMSSandboxPhoneNumber" ~xmlNamespace:"http://sns.amazonaws.com/doc/2010-03-31/"
+      ~service ~output_deserializer:create_sms_sandbox_phone_number_result_of_xml
+      ~error_deserializer
+
+  let request context (request : create_sms_sandbox_phone_number_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_sms_sandbox_phone_number_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateTopic = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `StaleTagException of stale_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagPolicyException of tag_policy_exception
+    | `TopicLimitExceededException of topic_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -465,35 +547,17 @@ module CreateTopic = struct
 end
 
 module DeleteEndpoint = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -512,35 +576,17 @@ module DeleteEndpoint = struct
 end
 
 module DeletePlatformApplication = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -560,59 +606,20 @@ module DeletePlatformApplication = struct
 end
 
 module DeleteSMSSandboxPhoneNumber = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.sns#ResourceNotFoundException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | `UserErrorException _ -> "com.amazonaws.sns#UserErrorException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottledException of throttled_exception
+    | `UserErrorException of user_error_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "UserError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:user_error_exception_of_xml
-        with
-        | Ok s -> `UserErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -632,75 +639,22 @@ module DeleteSMSSandboxPhoneNumber = struct
 end
 
 module DeleteTopic = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `ConcurrentAccessException _ -> "com.amazonaws.sns#ConcurrentAccessException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidStateException _ -> "com.amazonaws.sns#InvalidStateException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | `StaleTagException _ -> "com.amazonaws.sns#StaleTagException"
-    | `TagPolicyException _ -> "com.amazonaws.sns#TagPolicyException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidStateException of invalid_state_exception
+    | `NotFoundException of not_found_exception
+    | `StaleTagException of stale_tag_exception
+    | `TagPolicyException of tag_policy_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConcurrentAccess" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_access_exception_of_xml
-        with
-        | Ok s -> `ConcurrentAccessException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_state_exception_of_xml
-        with
-        | Ok s -> `InvalidStateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleTag" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_tag_exception_of_xml
-        with
-        | Ok s -> `StaleTagException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TagPolicy" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tag_policy_exception_of_xml
-        with
-        | Ok s -> `TagPolicyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -719,51 +673,19 @@ module DeleteTopic = struct
 end
 
 module GetDataProtectionPolicy = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -782,43 +704,18 @@ module GetDataProtectionPolicy = struct
 end
 
 module GetEndpointAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -837,43 +734,18 @@ module GetEndpointAttributes = struct
 end
 
 module GetPlatformApplicationAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -893,43 +765,18 @@ module GetPlatformApplicationAttributes = struct
 end
 
 module GetSMSAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -948,35 +795,17 @@ module GetSMSAttributes = struct
 end
 
 module GetSMSSandboxAccountStatus = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -995,43 +824,18 @@ module GetSMSSandboxAccountStatus = struct
 end
 
 module GetSubscriptionAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1050,51 +854,19 @@ module GetSubscriptionAttributes = struct
 end
 
 module GetTopicAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1113,43 +885,18 @@ module GetTopicAttributes = struct
 end
 
 module ListEndpointsByPlatformApplication = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1190,51 +937,19 @@ module ListEndpointsByPlatformApplication = struct
 end
 
 module ListOriginationNumbers = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | `ValidationException _ -> "com.amazonaws.sns#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1273,43 +988,18 @@ module ListOriginationNumbers = struct
 end
 
 module ListPhoneNumbersOptedOut = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1348,35 +1038,17 @@ module ListPhoneNumbersOptedOut = struct
 end
 
 module ListPlatformApplications = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1415,51 +1087,19 @@ module ListPlatformApplications = struct
 end
 
 module ListSMSSandboxPhoneNumbers = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.sns#ResourceNotFoundException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1498,35 +1138,17 @@ module ListSMSSandboxPhoneNumbers = struct
 end
 
 module ListSubscriptions = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1563,43 +1185,18 @@ module ListSubscriptions = struct
 end
 
 module ListSubscriptionsByTopic = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1638,51 +1235,19 @@ module ListSubscriptionsByTopic = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `ConcurrentAccessException _ -> "com.amazonaws.sns#ConcurrentAccessException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.sns#ResourceNotFoundException"
-    | `TagPolicyException _ -> "com.amazonaws.sns#TagPolicyException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TagPolicyException of tag_policy_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConcurrentAccess" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_access_exception_of_xml
-        with
-        | Ok s -> `ConcurrentAccessException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TagPolicy" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tag_policy_exception_of_xml
-        with
-        | Ok s -> `TagPolicyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1701,35 +1266,17 @@ module ListTagsForResource = struct
 end
 
 module ListTopics = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1764,43 +1311,18 @@ module ListTopics = struct
 end
 
 module OptInPhoneNumber = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1819,132 +1341,29 @@ module OptInPhoneNumber = struct
 end
 
 module Publish = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `EndpointDisabledException _ -> "com.amazonaws.sns#EndpointDisabledException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.sns#InvalidParameterValueException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `KMSAccessDeniedException _ -> "com.amazonaws.sns#KMSAccessDeniedException"
-    | `KMSDisabledException _ -> "com.amazonaws.sns#KMSDisabledException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.sns#KMSInvalidStateException"
-    | `KMSNotFoundException _ -> "com.amazonaws.sns#KMSNotFoundException"
-    | `KMSOptInRequired _ -> "com.amazonaws.sns#KMSOptInRequired"
-    | `KMSThrottlingException _ -> "com.amazonaws.sns#KMSThrottlingException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | `PlatformApplicationDisabledException _ ->
-        "com.amazonaws.sns#PlatformApplicationDisabledException"
-    | `ValidationException _ -> "com.amazonaws.sns#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `EndpointDisabledException of endpoint_disabled_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `NotFoundException of not_found_exception
+    | `PlatformApplicationDisabledException of platform_application_disabled_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EndpointDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:endpoint_disabled_exception_of_xml
-        with
-        | Ok s -> `EndpointDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ParameterValueInvalid" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSAccessDenied" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_access_denied_exception_of_xml
-        with
-        | Ok s -> `KMSAccessDeniedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_disabled_exception_of_xml
-        with
-        | Ok s -> `KMSDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSInvalidState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_invalid_state_exception_of_xml
-        with
-        | Ok s -> `KMSInvalidStateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_not_found_exception_of_xml
-        with
-        | Ok s -> `KMSNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSOptInRequired" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_opt_in_required_of_xml
-        with
-        | Ok s -> `KMSOptInRequired s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSThrottling" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_throttling_exception_of_xml
-        with
-        | Ok s -> `KMSThrottlingException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PlatformApplicationDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:platform_application_disabled_exception_of_xml
-        with
-        | Ok s -> `PlatformApplicationDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -1961,173 +1380,34 @@ module Publish = struct
 end
 
 module PublishBatch = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `BatchEntryIdsNotDistinctException _ -> "com.amazonaws.sns#BatchEntryIdsNotDistinctException"
-    | `BatchRequestTooLongException _ -> "com.amazonaws.sns#BatchRequestTooLongException"
-    | `EmptyBatchRequestException _ -> "com.amazonaws.sns#EmptyBatchRequestException"
-    | `EndpointDisabledException _ -> "com.amazonaws.sns#EndpointDisabledException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidBatchEntryIdException _ -> "com.amazonaws.sns#InvalidBatchEntryIdException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidParameterValueException _ -> "com.amazonaws.sns#InvalidParameterValueException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `KMSAccessDeniedException _ -> "com.amazonaws.sns#KMSAccessDeniedException"
-    | `KMSDisabledException _ -> "com.amazonaws.sns#KMSDisabledException"
-    | `KMSInvalidStateException _ -> "com.amazonaws.sns#KMSInvalidStateException"
-    | `KMSNotFoundException _ -> "com.amazonaws.sns#KMSNotFoundException"
-    | `KMSOptInRequired _ -> "com.amazonaws.sns#KMSOptInRequired"
-    | `KMSThrottlingException _ -> "com.amazonaws.sns#KMSThrottlingException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | `PlatformApplicationDisabledException _ ->
-        "com.amazonaws.sns#PlatformApplicationDisabledException"
-    | `TooManyEntriesInBatchRequestException _ ->
-        "com.amazonaws.sns#TooManyEntriesInBatchRequestException"
-    | `ValidationException _ -> "com.amazonaws.sns#ValidationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `BatchEntryIdsNotDistinctException of batch_entry_ids_not_distinct_exception
+    | `BatchRequestTooLongException of batch_request_too_long_exception
+    | `EmptyBatchRequestException of empty_batch_request_exception
+    | `EndpointDisabledException of endpoint_disabled_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidBatchEntryIdException of invalid_batch_entry_id_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidParameterValueException of invalid_parameter_value_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `KMSAccessDeniedException of kms_access_denied_exception
+    | `KMSDisabledException of kms_disabled_exception
+    | `KMSInvalidStateException of kms_invalid_state_exception
+    | `KMSNotFoundException of kms_not_found_exception
+    | `KMSOptInRequired of kms_opt_in_required
+    | `KMSThrottlingException of kms_throttling_exception
+    | `NotFoundException of not_found_exception
+    | `PlatformApplicationDisabledException of platform_application_disabled_exception
+    | `TooManyEntriesInBatchRequestException of too_many_entries_in_batch_request_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "BatchEntryIdsNotDistinct" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:batch_entry_ids_not_distinct_exception_of_xml
-        with
-        | Ok s -> `BatchEntryIdsNotDistinctException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "BatchRequestTooLong" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:batch_request_too_long_exception_of_xml
-        with
-        | Ok s -> `BatchRequestTooLongException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EmptyBatchRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:empty_batch_request_exception_of_xml
-        with
-        | Ok s -> `EmptyBatchRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "EndpointDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:endpoint_disabled_exception_of_xml
-        with
-        | Ok s -> `EndpointDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidBatchEntryId" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_batch_entry_id_exception_of_xml
-        with
-        | Ok s -> `InvalidBatchEntryIdException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ParameterValueInvalid" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_value_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterValueException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSAccessDenied" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_access_denied_exception_of_xml
-        with
-        | Ok s -> `KMSAccessDeniedException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_disabled_exception_of_xml
-        with
-        | Ok s -> `KMSDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSInvalidState" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_invalid_state_exception_of_xml
-        with
-        | Ok s -> `KMSInvalidStateException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_not_found_exception_of_xml
-        with
-        | Ok s -> `KMSNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSOptInRequired" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_opt_in_required_of_xml
-        with
-        | Ok s -> `KMSOptInRequired s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "KMSThrottling" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:kms_throttling_exception_of_xml
-        with
-        | Ok s -> `KMSThrottlingException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "PlatformApplicationDisabled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:platform_application_disabled_exception_of_xml
-        with
-        | Ok s -> `PlatformApplicationDisabledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TooManyEntriesInBatchRequest" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:too_many_entries_in_batch_request_exception_of_xml
-        with
-        | Ok s -> `TooManyEntriesInBatchRequestException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ValidationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:validation_exception_of_xml
-        with
-        | Ok s -> `ValidationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2146,51 +1426,19 @@ module PublishBatch = struct
 end
 
 module PutDataProtectionPolicy = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2210,43 +1458,18 @@ module PutDataProtectionPolicy = struct
 end
 
 module RemovePermission = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2265,43 +1488,18 @@ module RemovePermission = struct
 end
 
 module SetEndpointAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2321,43 +1519,18 @@ module SetEndpointAttributes = struct
 end
 
 module SetPlatformApplicationAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2377,43 +1550,18 @@ module SetPlatformApplicationAttributes = struct
 end
 
 module SetSMSAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ThrottledException of throttled_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2432,60 +1580,20 @@ module SetSMSAttributes = struct
 end
 
 module SetSubscriptionAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `FilterPolicyLimitExceededException _ ->
-        "com.amazonaws.sns#FilterPolicyLimitExceededException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | `ReplayLimitExceededException _ -> "com.amazonaws.sns#ReplayLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `FilterPolicyLimitExceededException of filter_policy_limit_exceeded_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ReplayLimitExceededException of replay_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "FilterPolicyLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:filter_policy_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `FilterPolicyLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ReplayLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:replay_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `ReplayLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2505,51 +1613,19 @@ module SetSubscriptionAttributes = struct
 end
 
 module SetTopicAttributes = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2568,77 +1644,22 @@ module SetTopicAttributes = struct
 end
 
 module Subscribe = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `FilterPolicyLimitExceededException _ ->
-        "com.amazonaws.sns#FilterPolicyLimitExceededException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | `ReplayLimitExceededException _ -> "com.amazonaws.sns#ReplayLimitExceededException"
-    | `SubscriptionLimitExceededException _ ->
-        "com.amazonaws.sns#SubscriptionLimitExceededException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `FilterPolicyLimitExceededException of filter_policy_limit_exceeded_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `NotFoundException of not_found_exception
+    | `ReplayLimitExceededException of replay_limit_exceeded_exception
+    | `SubscriptionLimitExceededException of subscription_limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "FilterPolicyLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:filter_policy_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `FilterPolicyLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ReplayLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:replay_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `ReplayLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "SubscriptionLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:subscription_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `SubscriptionLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2656,67 +1677,21 @@ module Subscribe = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `ConcurrentAccessException _ -> "com.amazonaws.sns#ConcurrentAccessException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.sns#ResourceNotFoundException"
-    | `StaleTagException _ -> "com.amazonaws.sns#StaleTagException"
-    | `TagLimitExceededException _ -> "com.amazonaws.sns#TagLimitExceededException"
-    | `TagPolicyException _ -> "com.amazonaws.sns#TagPolicyException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `StaleTagException of stale_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagPolicyException of tag_policy_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConcurrentAccess" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_access_exception_of_xml
-        with
-        | Ok s -> `ConcurrentAccessException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleTag" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_tag_exception_of_xml
-        with
-        | Ok s -> `StaleTagException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TagLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tag_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `TagLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TagPolicy" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tag_policy_exception_of_xml
-        with
-        | Ok s -> `TagPolicyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2735,51 +1710,19 @@ module TagResource = struct
 end
 
 module Unsubscribe = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `InvalidSecurityException _ -> "com.amazonaws.sns#InvalidSecurityException"
-    | `NotFoundException _ -> "com.amazonaws.sns#NotFoundException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `InvalidSecurityException of invalid_security_exception
+    | `NotFoundException of not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidSecurity" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_security_exception_of_xml
-        with
-        | Ok s -> `InvalidSecurityException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "NotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:not_found_exception_of_xml
-        with
-        | Ok s -> `NotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2797,67 +1740,21 @@ module Unsubscribe = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `ConcurrentAccessException _ -> "com.amazonaws.sns#ConcurrentAccessException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.sns#ResourceNotFoundException"
-    | `StaleTagException _ -> "com.amazonaws.sns#StaleTagException"
-    | `TagLimitExceededException _ -> "com.amazonaws.sns#TagLimitExceededException"
-    | `TagPolicyException _ -> "com.amazonaws.sns#TagPolicyException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `ConcurrentAccessException of concurrent_access_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `StaleTagException of stale_tag_exception
+    | `TagLimitExceededException of tag_limit_exceeded_exception
+    | `TagPolicyException of tag_policy_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ConcurrentAccess" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:concurrent_access_exception_of_xml
-        with
-        | Ok s -> `ConcurrentAccessException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "StaleTag" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:stale_tag_exception_of_xml
-        with
-        | Ok s -> `StaleTagException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TagLimitExceeded" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tag_limit_exceeded_exception_of_xml
-        with
-        | Ok s -> `TagLimitExceededException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "TagPolicy" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:tag_policy_exception_of_xml
-        with
-        | Ok s -> `TagPolicyException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =
@@ -2876,59 +1773,20 @@ module UntagResource = struct
 end
 
 module VerifySMSSandboxPhoneNumber = struct
-  let error_to_string = function
-    | `AuthorizationErrorException _ -> "com.amazonaws.sns#AuthorizationErrorException"
-    | `InternalErrorException _ -> "com.amazonaws.sns#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.sns#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.sns#ResourceNotFoundException"
-    | `ThrottledException _ -> "com.amazonaws.sns#ThrottledException"
-    | `VerificationException _ -> "com.amazonaws.sns#VerificationException"
-    | #Smaws_Lib.Protocols.AwsQuery.error as e -> Smaws_Lib.Protocols.AwsQuery.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `AuthorizationErrorException of authorization_error_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottledException of throttled_exception
+    | `VerificationException of verification_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body =
-    match error.Smaws_Lib.Protocols.AwsQuery.Error.code with
-    | "AuthorizationError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:authorization_error_exception_of_xml
-        with
-        | Ok s -> `AuthorizationErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InternalError" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:internal_error_exception_of_xml
-        with
-        | Ok s -> `InternalErrorException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "InvalidParameter" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:invalid_parameter_exception_of_xml
-        with
-        | Ok s -> `InvalidParameterException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "ResourceNotFound" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:resource_not_found_exception_of_xml
-        with
-        | Ok s -> `ResourceNotFoundException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "Throttled" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:throttled_exception_of_xml
-        with
-        | Ok s -> `ThrottledException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
-    | "VerificationException" -> (
-        match
-          Smaws_Lib.Protocols.AwsQuery.Response.parse_error_struct ~body
-            ~structParser:verification_exception_of_xml
-        with
-        | Ok s -> `VerificationException s
-        | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
+    match (Errors.error_deserializer error ~body : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
     | _ -> Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error
 
   let operation =

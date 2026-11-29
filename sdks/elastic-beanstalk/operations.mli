@@ -1,72 +1,90 @@
 open Types
 
-module AbortEnvironmentUpdate : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+    | `ManagedActionInvalidStateException of managed_action_invalid_state_exception
+    | `TooManyEnvironmentsException of too_many_environments_exception
+    | `TooManyApplicationsException of too_many_applications_exception
+    | `CodeBuildNotInServiceRegionException of code_build_not_in_service_region_exception
+    | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
+    | `TooManyApplicationVersionsException of too_many_application_versions_exception
+    | `TooManyBucketsException of too_many_buckets_exception
+    | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception
+    | `TooManyPlatformsException of too_many_platforms_exception
+    | `S3SubscriptionRequiredException of s3_subscription_required_exception
+    | `OperationInProgressException of operation_in_progress_exception
+    | `SourceBundleDeletionException of source_bundle_deletion_exception
+    | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AbortEnvironmentUpdate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( abort_environment_update_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     abort_environment_update_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     abort_environment_update_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Cancels in-progress environment configuration update or application version deployment."]
 
 module ApplyEnvironmentManagedAction : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-    | `ManagedActionInvalidStateException of managed_action_invalid_state_exception ] ->
-    string
+    | `ManagedActionInvalidStateException of managed_action_invalid_state_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( apply_environment_managed_action_request,
       apply_environment_managed_action_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `ManagedActionInvalidStateException of managed_action_invalid_state_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     apply_environment_managed_action_request ->
-    ( apply_environment_managed_action_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `ManagedActionInvalidStateException of managed_action_invalid_state_exception ] )
-    result
+    (apply_environment_managed_action_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     apply_environment_managed_action_request ->
     ( apply_environment_managed_action_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `ManagedActionInvalidStateException of managed_action_invalid_state_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -75,34 +93,30 @@ end
    {!module-DescribeEnvironmentManagedActions}."]
 
 module AssociateEnvironmentOperationsRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( associate_environment_operations_role_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     associate_environment_operations_role_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     associate_environment_operations_role_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -113,62 +127,58 @@ end
    roles} in the {i AWS Elastic Beanstalk Developer Guide}."]
 
 module CheckDNSAvailability : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( check_dns_availability_message,
       check_dns_availability_result_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     check_dns_availability_message ->
-    (check_dns_availability_result_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (check_dns_availability_result_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     check_dns_availability_message ->
     ( check_dns_availability_result_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Checks if the specified CNAME is available."]
 
 module ComposeEnvironments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
-    | `TooManyEnvironmentsException of too_many_environments_exception ] ->
-    string
+    | `TooManyEnvironmentsException of too_many_environments_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( compose_environments_message,
       environment_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyEnvironmentsException of too_many_environments_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     compose_environments_message ->
-    ( environment_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyEnvironmentsException of too_many_environments_exception ] )
-    result
+    (environment_descriptions_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     compose_environments_message ->
     ( environment_descriptions_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyEnvironmentsException of too_many_environments_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -180,34 +190,27 @@ end
    }Compose Environments} for details."]
 
 module CreateApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `TooManyApplicationsException of too_many_applications_exception ] ->
-    string
+    | `TooManyApplicationsException of too_many_applications_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_application_message,
-      application_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyApplicationsException of too_many_applications_exception ] )
-    Smaws_Lib.Operation.t
+    (create_application_message, application_description_message, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_application_message ->
-    ( application_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyApplicationsException of too_many_applications_exception ] )
-    result
+    (application_description_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_application_message ->
     ( application_description_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyApplicationsException of too_many_applications_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -215,50 +218,34 @@ end
    versions."]
 
 module CreateApplicationVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `CodeBuildNotInServiceRegionException of code_build_not_in_service_region_exception
     | `InsufficientPrivilegesException of insufficient_privileges_exception
     | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
     | `TooManyApplicationsException of too_many_applications_exception
-    | `TooManyApplicationVersionsException of too_many_application_versions_exception ] ->
-    string
+    | `TooManyApplicationVersionsException of too_many_application_versions_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_application_version_message,
       application_version_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CodeBuildNotInServiceRegionException of code_build_not_in_service_region_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
-      | `TooManyApplicationsException of too_many_applications_exception
-      | `TooManyApplicationVersionsException of too_many_application_versions_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_application_version_message ->
-    ( application_version_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CodeBuildNotInServiceRegionException of code_build_not_in_service_region_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
-      | `TooManyApplicationsException of too_many_applications_exception
-      | `TooManyApplicationVersionsException of too_many_application_versions_exception ] )
-    result
+    (application_version_description_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_application_version_message ->
     ( application_version_description_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `CodeBuildNotInServiceRegionException of code_build_not_in_service_region_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
-      | `TooManyApplicationsException of too_many_applications_exception
-      | `TooManyApplicationVersionsException of too_many_application_versions_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -280,42 +267,32 @@ end
    exception when you attempt to launch an environment from the application version."]
 
 module CreateConfigurationTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
     | `TooManyBucketsException of too_many_buckets_exception
-    | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception ] ->
-    string
+    | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_configuration_template_message,
       configuration_settings_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception
-      | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_template_message ->
-    ( configuration_settings_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception
-      | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception ] )
-    result
+    (configuration_settings_description, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_configuration_template_message ->
     ( configuration_settings_description Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception
-      | `TooManyConfigurationTemplatesException of too_many_configuration_templates_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -332,122 +309,90 @@ end
    {!module-ListAvailableSolutionStacks}}}"]
 
 module CreateEnvironment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
-    | `TooManyEnvironmentsException of too_many_environments_exception ] ->
-    string
+    | `TooManyEnvironmentsException of too_many_environments_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_environment_message,
-      environment_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyEnvironmentsException of too_many_environments_exception ] )
-    Smaws_Lib.Operation.t
+    (create_environment_message, environment_description, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_environment_message ->
-    ( environment_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyEnvironmentsException of too_many_environments_exception ] )
-    result
+    (environment_description, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_environment_message ->
-    ( environment_description Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyEnvironmentsException of too_many_environments_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (environment_description Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Launches an AWS Elastic Beanstalk environment for the specified application using the specified \
    configuration."]
 
 module CreatePlatformVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
     | `InsufficientPrivilegesException of insufficient_privileges_exception
-    | `TooManyPlatformsException of too_many_platforms_exception ] ->
-    string
+    | `TooManyPlatformsException of too_many_platforms_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_platform_version_request,
       create_platform_version_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyPlatformsException of too_many_platforms_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_platform_version_request ->
-    ( create_platform_version_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyPlatformsException of too_many_platforms_exception ] )
-    result
+    (create_platform_version_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_platform_version_request ->
     ( create_platform_version_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyPlatformsException of too_many_platforms_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Create a new version of your custom platform."]
 
 module CreateStorageLocation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
     | `S3SubscriptionRequiredException of s3_subscription_required_exception
-    | `TooManyBucketsException of too_many_buckets_exception ] ->
-    string
+    | `TooManyBucketsException of too_many_buckets_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       create_storage_location_result_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `S3SubscriptionRequiredException of s3_subscription_required_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( create_storage_location_result_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `S3SubscriptionRequiredException of s3_subscription_required_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
-    result
+    (create_storage_location_result_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( create_storage_location_result_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `S3SubscriptionRequiredException of s3_subscription_required_exception
-      | `TooManyBucketsException of too_many_buckets_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -457,34 +402,30 @@ end
    {!module-CreateStorageLocation} still returns the bucket name but does not create a new bucket."]
 
 module DeleteApplication : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `OperationInProgressException of operation_in_progress_exception ] ->
-    string
+    | `OperationInProgressException of operation_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationInProgressException of operation_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationInProgressException of operation_in_progress_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationInProgressException of operation_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -493,46 +434,33 @@ end
   \  You cannot delete an application that has a running environment."]
 
 module DeleteApplicationVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
     | `OperationInProgressException of operation_in_progress_exception
     | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
-    | `SourceBundleDeletionException of source_bundle_deletion_exception ] ->
-    string
+    | `SourceBundleDeletionException of source_bundle_deletion_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_application_version_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
-      | `SourceBundleDeletionException of source_bundle_deletion_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_application_version_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
-      | `SourceBundleDeletionException of source_bundle_deletion_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_application_version_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `S3LocationNotInServiceRegionException of s3_location_not_in_service_region_exception
-      | `SourceBundleDeletionException of source_bundle_deletion_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -540,34 +468,30 @@ end
   \  You cannot delete an application version that is associated with a running environment."]
 
 module DeleteConfigurationTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `OperationInProgressException of operation_in_progress_exception ] ->
-    string
+    | `OperationInProgressException of operation_in_progress_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_configuration_template_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationInProgressException of operation_in_progress_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_template_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationInProgressException of operation_in_progress_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_configuration_template_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `OperationInProgressException of operation_in_progress_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -577,25 +501,28 @@ end
    the running environment."]
 
 module DeleteEnvironmentConfiguration : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_environment_configuration_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_environment_configuration_message ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_environment_configuration_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -607,81 +534,62 @@ end
    configuration remains in existence until it is deleted with this action."]
 
 module DeletePlatformVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
     | `InsufficientPrivilegesException of insufficient_privileges_exception
     | `OperationInProgressException of operation_in_progress_exception
-    | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception ] ->
-    string
+    | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_platform_version_request,
       delete_platform_version_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception ]
-    )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_platform_version_request ->
-    ( delete_platform_version_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception ]
-    )
-    result
+    (delete_platform_version_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_platform_version_request ->
     ( delete_platform_version_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `PlatformVersionStillReferencedException of platform_version_still_referenced_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes the specified version of a custom platform."]
 
 module DescribeAccountAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       describe_account_attributes_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    ( describe_account_attributes_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (describe_account_attributes_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( describe_account_attributes_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -690,81 +598,83 @@ end
   \ The result currently has one set of attributes\226\128\148resource quotas."]
 
 module DescribeApplicationVersions : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_application_versions_message,
       application_version_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_application_versions_message ->
-    (application_version_descriptions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (application_version_descriptions_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_application_versions_message ->
     ( application_version_descriptions_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Retrieve a list of application versions."]
 
 module DescribeApplications : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_applications_message,
       application_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_applications_message ->
-    (application_descriptions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (application_descriptions_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_applications_message ->
     ( application_descriptions_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns the descriptions of existing applications."]
 
 module DescribeConfigurationOptions : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `TooManyBucketsException of too_many_buckets_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `TooManyBucketsException of too_many_buckets_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_configuration_options_message,
       configuration_options_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyBucketsException of too_many_buckets_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_options_message ->
-    ( configuration_options_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyBucketsException of too_many_buckets_exception ] )
-    result
+    (configuration_options_description, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_options_message ->
     ( configuration_options_description Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyBucketsException of too_many_buckets_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -774,33 +684,29 @@ end
    environment if an option value is changed."]
 
 module DescribeConfigurationSettings : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsQuery.error | `TooManyBucketsException of too_many_buckets_exception ] ->
-    string
+  type errors =
+    [ Smaws_Lib.Protocols.AwsQuery.error | `TooManyBucketsException of too_many_buckets_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_configuration_settings_message,
       configuration_settings_descriptions,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyBucketsException of too_many_buckets_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_settings_message ->
-    ( configuration_settings_descriptions,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyBucketsException of too_many_buckets_exception ] )
-    result
+    (configuration_settings_descriptions, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_configuration_settings_message ->
     ( configuration_settings_descriptions Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `TooManyBucketsException of too_many_buckets_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -815,38 +721,31 @@ end
    {ul {- {!module-DeleteEnvironmentConfiguration}}}"]
 
 module DescribeEnvironmentHealth : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-    | `InvalidRequestException of invalid_request_exception ] ->
-    string
+    | `InvalidRequestException of invalid_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_environment_health_request,
       describe_environment_health_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InvalidRequestException of invalid_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_health_request ->
-    ( describe_environment_health_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    result
+    (describe_environment_health_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_health_request ->
     ( describe_environment_health_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InvalidRequestException of invalid_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -855,41 +754,36 @@ end
    Health."]
 
 module DescribeEnvironmentManagedActionHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] ->
-    string
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_environment_managed_action_history_request,
       describe_environment_managed_action_history_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_managed_action_history_request ->
-    ( describe_environment_managed_action_history_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
-    result
+    (describe_environment_managed_action_history_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_managed_action_history_request ->
     ( describe_environment_managed_action_history_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( describe_environment_managed_action_history_request,
       describe_environment_managed_action_history_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -897,11 +791,7 @@ module DescribeEnvironmentManagedActionHistory : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_managed_action_history_request ->
-    ( describe_environment_managed_action_history_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
-    result
-    Seq.t
+    (describe_environment_managed_action_history_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -912,129 +802,121 @@ end
 [@@ocaml.doc "Lists an environment's completed and failed managed actions."]
 
 module DescribeEnvironmentManagedActions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] ->
-    string
+    | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_environment_managed_actions_request,
       describe_environment_managed_actions_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_managed_actions_request ->
-    ( describe_environment_managed_actions_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
-    result
+    (describe_environment_managed_actions_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_managed_actions_request ->
     ( describe_environment_managed_actions_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Lists an environment's upcoming and in-progress managed actions."]
 
 module DescribeEnvironmentResources : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_environment_resources_message,
       environment_resource_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_resources_message ->
-    ( environment_resource_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (environment_resource_descriptions_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_environment_resources_message ->
     ( environment_resource_descriptions_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns AWS resources for this environment."]
 
 module DescribeEnvironments : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_environments_message,
       environment_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_environments_message ->
-    (environment_descriptions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (environment_descriptions_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_environments_message ->
     ( environment_descriptions_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns descriptions for existing environments."]
 
 module DescribeEvents : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_events_message,
-      event_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (describe_events_message, event_descriptions_message, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_events_message ->
-    (event_descriptions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (event_descriptions_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_events_message ->
     ( event_descriptions_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( describe_events_message,
-      event_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Paginator.t
+    (describe_events_message, event_descriptions_message, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     describe_events_message ->
-    (event_descriptions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+    (event_descriptions_message, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1048,38 +930,31 @@ end
    {!Types.type-describe_events_message.next_token}."]
 
 module DescribeInstancesHealth : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-    | `InvalidRequestException of invalid_request_exception ] ->
-    string
+    | `InvalidRequestException of invalid_request_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_instances_health_request,
       describe_instances_health_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InvalidRequestException of invalid_request_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_instances_health_request ->
-    ( describe_instances_health_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InvalidRequestException of invalid_request_exception ] )
-    result
+    (describe_instances_health_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_instances_health_request ->
     ( describe_instances_health_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InvalidRequestException of invalid_request_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1089,38 +964,31 @@ end
    reporting}."]
 
 module DescribePlatformVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_platform_version_request,
       describe_platform_version_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_platform_version_request ->
-    ( describe_platform_version_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (describe_platform_version_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_platform_version_request ->
     ( describe_platform_version_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1131,34 +999,30 @@ end
    Beanstalk Platforms Glossary}."]
 
 module DisassociateEnvironmentOperationsRole : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( disassociate_environment_operations_role_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disassociate_environment_operations_role_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disassociate_environment_operations_role_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1169,25 +1033,28 @@ end
    roles} in the {i AWS Elastic Beanstalk Developer Guide}."]
 
 module ListAvailableSolutionStacks : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( Smaws_Lib.Smithy_api.Types.unit_,
       list_available_solution_stacks_result_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
-    (list_available_solution_stacks_result_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_available_solution_stacks_result_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     Smaws_Lib.Smithy_api.Types.unit_ ->
     ( list_available_solution_stacks_result_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1195,31 +1062,34 @@ end
    reverse chronological order."]
 
 module ListPlatformBranches : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_platform_branches_request,
       list_platform_branches_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_platform_branches_request ->
-    (list_platform_branches_result, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (list_platform_branches_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_platform_branches_request ->
     ( list_platform_branches_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_platform_branches_request,
       list_platform_branches_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1227,7 +1097,7 @@ module ListPlatformBranches : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_platform_branches_request ->
-    (list_platform_branches_result, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+    (list_platform_branches_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1240,46 +1110,37 @@ end
    Beanstalk Platforms Glossary}."]
 
 module ListPlatformVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_platform_versions_request,
       list_platform_versions_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_platform_versions_request ->
-    ( list_platform_versions_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (list_platform_versions_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_platform_versions_request ->
     ( list_platform_versions_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_platform_versions_request,
       list_platform_versions_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1287,12 +1148,7 @@ module ListPlatformVersions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_platform_versions_request ->
-    ( list_platform_versions_result,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
-    Seq.t
+    (list_platform_versions_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1309,42 +1165,32 @@ end
    Beanstalk Platforms Glossary}."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception ] ->
-    string
+    | `ResourceTypeNotSupportedException of resource_type_not_supported_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_tags_for_resource_message,
       resource_tags_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_message ->
-    ( resource_tags_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception ] )
-    result
+    (resource_tags_description_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_message ->
     ( resource_tags_description_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1356,34 +1202,30 @@ end
    }Tagging Application Resources}."]
 
 module RebuildEnvironment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( rebuild_environment_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     rebuild_environment_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     rebuild_environment_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1391,25 +1233,28 @@ end
    balancer, etc.) for a specified environment and forces a restart."]
 
 module RequestEnvironmentInfo : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( request_environment_info_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     request_environment_info_message ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     request_environment_info_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1429,25 +1274,28 @@ end
    {ul {- {!module-RetrieveEnvironmentInfo}}}"]
 
 module RestartAppServer : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( restart_app_server_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     restart_app_server_message ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     restart_app_server_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1455,25 +1303,28 @@ end
    instance."]
 
 module RetrieveEnvironmentInfo : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( retrieve_environment_info_message,
       retrieve_environment_info_result_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     retrieve_environment_info_message ->
-    (retrieve_environment_info_result_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (retrieve_environment_info_result_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     retrieve_environment_info_message ->
     ( retrieve_environment_info_result_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1483,82 +1334,76 @@ end
    {ul {- {!module-RequestEnvironmentInfo}}}"]
 
 module SwapEnvironmentCNAMEs : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( swap_environment_cnam_es_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     swap_environment_cnam_es_message ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     swap_environment_cnam_es_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Swaps the CNAMEs of two environments."]
 
 module TerminateEnvironment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( terminate_environment_message,
-      environment_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    Smaws_Lib.Operation.t
+    (terminate_environment_message, environment_description, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     terminate_environment_message ->
-    ( environment_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (environment_description, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     terminate_environment_message ->
-    ( environment_description Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (environment_description Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Terminates the specified environment."]
 
 module UpdateApplication : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_application_message,
-      application_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
-    Smaws_Lib.Operation.t
+    (update_application_message, application_description_message, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_application_message ->
-    (application_description_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (application_description_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_application_message ->
     ( application_description_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1567,58 +1412,57 @@ end
    clear these properties, specify an empty string."]
 
 module UpdateApplicationResourceLifecycle : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
-    | `InsufficientPrivilegesException of insufficient_privileges_exception ] ->
-    string
+    | `InsufficientPrivilegesException of insufficient_privileges_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_application_resource_lifecycle_message,
       application_resource_lifecycle_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_application_resource_lifecycle_message ->
-    ( application_resource_lifecycle_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
-    result
+    (application_resource_lifecycle_description_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_application_resource_lifecycle_message ->
     ( application_resource_lifecycle_description_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Modifies lifecycle settings for an application."]
 
 module UpdateApplicationVersion : sig
-  val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
+  type errors = [ | Smaws_Lib.Protocols.AwsQuery.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_application_version_message,
       application_version_description_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_application_version_message ->
-    (application_version_description_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    (application_version_description_message, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_application_version_message ->
     ( application_version_description_message Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1627,38 +1471,31 @@ end
    clear properties, specify an empty string."]
 
 module UpdateConfigurationTemplate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
-    | `TooManyBucketsException of too_many_buckets_exception ] ->
-    string
+    | `TooManyBucketsException of too_many_buckets_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_configuration_template_message,
       configuration_settings_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_template_message ->
-    ( configuration_settings_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
-    result
+    (configuration_settings_description, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_configuration_template_message ->
     ( configuration_settings_description Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1672,39 +1509,27 @@ end
    {ul {- {!module-DescribeConfigurationOptions}}}"]
 
 module UpdateEnvironment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
-    | `TooManyBucketsException of too_many_buckets_exception ] ->
-    string
+    | `TooManyBucketsException of too_many_buckets_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_environment_message,
-      environment_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
-    Smaws_Lib.Operation.t
+    (update_environment_message, environment_description, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_environment_message ->
-    ( environment_description,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
-    result
+    (environment_description, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_environment_message ->
-    ( environment_description Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (environment_description Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates the environment description, deploys a new application version, updates the \
@@ -1717,50 +1542,34 @@ end
    returns two setting descriptions with different [DeploymentStatus] values."]
 
 module UpdateTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
     | `OperationInProgressException of operation_in_progress_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
+    | `TooManyTagsException of too_many_tags_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_tags_for_resource_message,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_tags_for_resource_message ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_tags_for_resource_message ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `OperationInProgressException of operation_in_progress_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1785,38 +1594,31 @@ end
    }Creating a Custom User Policy}."]
 
 module ValidateConfigurationSettings : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsQuery.error
     | `InsufficientPrivilegesException of insufficient_privileges_exception
-    | `TooManyBucketsException of too_many_buckets_exception ] ->
-    string
+    | `TooManyBucketsException of too_many_buckets_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( validate_configuration_settings_message,
       configuration_settings_validation_messages,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     validate_configuration_settings_message ->
-    ( configuration_settings_validation_messages,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ] )
-    result
+    (configuration_settings_validation_messages, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     validate_configuration_settings_message ->
     ( configuration_settings_validation_messages Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsQuery.error
-      | `InsufficientPrivilegesException of insufficient_privileges_exception
-      | `TooManyBucketsException of too_many_buckets_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1829,7 +1631,7 @@ module Waiters : sig
   val environment_exists :
     ( describe_environments_message,
       environment_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> DescribeEnvironments.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_environment_exists :
@@ -1837,7 +1639,7 @@ module Waiters : sig
     max_wait:float ->
     describe_environments_message ->
     ( ( environment_descriptions_message Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+        ([> DescribeEnvironments.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (environment_descriptions_message, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -1848,7 +1650,7 @@ module Waiters : sig
   val environment_terminated :
     ( describe_environments_message,
       environment_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> DescribeEnvironments.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_environment_terminated :
@@ -1856,7 +1658,7 @@ module Waiters : sig
     max_wait:float ->
     describe_environments_message ->
     ( ( environment_descriptions_message Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+        ([> DescribeEnvironments.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (environment_descriptions_message, 'error) Smaws_Lib.Waiter.failure )
     result
@@ -1867,7 +1669,7 @@ module Waiters : sig
   val environment_updated :
     ( describe_environments_message,
       environment_descriptions_message,
-      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+      [> DescribeEnvironments.errors ] )
     Smaws_Lib.Waiter.t
 
   val wait_until_environment_updated :
@@ -1875,7 +1677,7 @@ module Waiters : sig
     max_wait:float ->
     describe_environments_message ->
     ( ( environment_descriptions_message Smaws_Lib.Response.t,
-        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+        ([> DescribeEnvironments.errors ] as 'error) * Smaws_Lib.Response.metadata )
       result,
       (environment_descriptions_message, 'error) Smaws_Lib.Waiter.failure )
     result

@@ -1,7 +1,41 @@
 open Types
 open Service_metadata
 
-module ContinueServiceDeployment = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceDeploymentNotFoundException of service_deployment_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `UpdateInProgressException of update_in_progress_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `PlatformTaskDefinitionIncompatibilityException of
+      platform_task_definition_incompatibility_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `TargetNotFoundException of target_not_found_exception
+    | `ClusterContainsCapacityProviderException of cluster_contains_capacity_provider_exception
+    | `ClusterContainsContainerInstancesException of cluster_contains_container_instances_exception
+    | `ClusterContainsServicesException of cluster_contains_services_exception
+    | `ClusterContainsTasksException of cluster_contains_tasks_exception
+    | `DaemonNotActiveException of daemon_not_active_exception
+    | `DaemonNotFoundException of daemon_not_found_exception
+    | `TaskSetNotFoundException of task_set_not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TargetNotConnectedException of target_not_connected_exception
+    | `AttributeLimitExceededException of attribute_limit_exceeded_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `BlockedException of blocked_exception
+    | `ConflictException of conflict_exception
+    | `MissingVersionException of missing_version_exception
+    | `NoUpdateAvailableException of no_update_available_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
     | `ClientException _ -> "com.amazonaws.ecs#ClientException"
@@ -10,6 +44,33 @@ module ContinueServiceDeployment = struct
     | `ServiceDeploymentNotFoundException _ ->
         "com.amazonaws.ecs#ServiceDeploymentNotFoundException"
     | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
+    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
+    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
+    | `UpdateInProgressException _ -> "com.amazonaws.ecs#UpdateInProgressException"
+    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
+    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
+    | `PlatformTaskDefinitionIncompatibilityException _ ->
+        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException"
+    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
+    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
+    | `TargetNotFoundException _ -> "com.amazonaws.ecs#TargetNotFoundException"
+    | `ClusterContainsCapacityProviderException _ ->
+        "com.amazonaws.ecs#ClusterContainsCapacityProviderException"
+    | `ClusterContainsContainerInstancesException _ ->
+        "com.amazonaws.ecs#ClusterContainsContainerInstancesException"
+    | `ClusterContainsServicesException _ -> "com.amazonaws.ecs#ClusterContainsServicesException"
+    | `ClusterContainsTasksException _ -> "com.amazonaws.ecs#ClusterContainsTasksException"
+    | `DaemonNotActiveException _ -> "com.amazonaws.ecs#DaemonNotActiveException"
+    | `DaemonNotFoundException _ -> "com.amazonaws.ecs#DaemonNotFoundException"
+    | `TaskSetNotFoundException _ -> "com.amazonaws.ecs#TaskSetNotFoundException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.ecs#ResourceNotFoundException"
+    | `TargetNotConnectedException _ -> "com.amazonaws.ecs#TargetNotConnectedException"
+    | `AttributeLimitExceededException _ -> "com.amazonaws.ecs#AttributeLimitExceededException"
+    | `ResourceInUseException _ -> "com.amazonaws.ecs#ResourceInUseException"
+    | `BlockedException _ -> "com.amazonaws.ecs#BlockedException"
+    | `ConflictException _ -> "com.amazonaws.ecs#ConflictException"
+    | `MissingVersionException _ -> "com.amazonaws.ecs#MissingVersionException"
+    | `NoUpdateAvailableException _ -> "com.amazonaws.ecs#NoUpdateAvailableException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -29,10 +90,99 @@ module ContinueServiceDeployment = struct
       | _, "UnsupportedFeatureException" ->
           `UnsupportedFeatureException
             (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
+      | _, "ClusterNotFoundException" ->
+          `ClusterNotFoundException
+            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
+      | _, "LimitExceededException" ->
+          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "UpdateInProgressException" ->
+          `UpdateInProgressException
+            (Json_deserializers.update_in_progress_exception_of_yojson tree path)
+      | _, "NamespaceNotFoundException" ->
+          `NamespaceNotFoundException
+            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
+      | _, "PlatformUnknownException" ->
+          `PlatformUnknownException
+            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
+      | _, "PlatformTaskDefinitionIncompatibilityException" ->
+          `PlatformTaskDefinitionIncompatibilityException
+            (Json_deserializers.platform_task_definition_incompatibility_exception_of_yojson tree
+               path)
+      | _, "ServiceNotActiveException" ->
+          `ServiceNotActiveException
+            (Json_deserializers.service_not_active_exception_of_yojson tree path)
+      | _, "ServiceNotFoundException" ->
+          `ServiceNotFoundException
+            (Json_deserializers.service_not_found_exception_of_yojson tree path)
+      | _, "TargetNotFoundException" ->
+          `TargetNotFoundException
+            (Json_deserializers.target_not_found_exception_of_yojson tree path)
+      | _, "ClusterContainsCapacityProviderException" ->
+          `ClusterContainsCapacityProviderException
+            (Json_deserializers.cluster_contains_capacity_provider_exception_of_yojson tree path)
+      | _, "ClusterContainsContainerInstancesException" ->
+          `ClusterContainsContainerInstancesException
+            (Json_deserializers.cluster_contains_container_instances_exception_of_yojson tree path)
+      | _, "ClusterContainsServicesException" ->
+          `ClusterContainsServicesException
+            (Json_deserializers.cluster_contains_services_exception_of_yojson tree path)
+      | _, "ClusterContainsTasksException" ->
+          `ClusterContainsTasksException
+            (Json_deserializers.cluster_contains_tasks_exception_of_yojson tree path)
+      | _, "DaemonNotActiveException" ->
+          `DaemonNotActiveException
+            (Json_deserializers.daemon_not_active_exception_of_yojson tree path)
+      | _, "DaemonNotFoundException" ->
+          `DaemonNotFoundException
+            (Json_deserializers.daemon_not_found_exception_of_yojson tree path)
+      | _, "TaskSetNotFoundException" ->
+          `TaskSetNotFoundException
+            (Json_deserializers.task_set_not_found_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "TargetNotConnectedException" ->
+          `TargetNotConnectedException
+            (Json_deserializers.target_not_connected_exception_of_yojson tree path)
+      | _, "AttributeLimitExceededException" ->
+          `AttributeLimitExceededException
+            (Json_deserializers.attribute_limit_exceeded_exception_of_yojson tree path)
+      | _, "ResourceInUseException" ->
+          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
+      | _, "BlockedException" ->
+          `BlockedException (Json_deserializers.blocked_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "MissingVersionException" ->
+          `MissingVersionException
+            (Json_deserializers.missing_version_exception_of_yojson tree path)
+      | _, "NoUpdateAvailableException" ->
+          `NoUpdateAvailableException
+            (Json_deserializers.no_update_available_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module ContinueServiceDeployment = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceDeploymentNotFoundException of service_deployment_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -51,43 +201,25 @@ module ContinueServiceDeployment = struct
 end
 
 module CreateCapacityProvider = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | `UpdateInProgressException _ -> "com.amazonaws.ecs#UpdateInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception
+    | `UpdateInProgressException of update_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _, "UpdateInProgressException" ->
-          `UpdateInProgressException
-            (Json_deserializers.update_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -106,32 +238,22 @@ module CreateCapacityProvider = struct
 end
 
 module CreateCluster = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NamespaceNotFoundException" ->
-          `NamespaceNotFoundException
-            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -149,40 +271,24 @@ module CreateCluster = struct
 end
 
 module CreateDaemon = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PlatformUnknownException" ->
-          `PlatformUnknownException
-            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -200,46 +306,26 @@ module CreateDaemon = struct
 end
 
 module CreateExpressGatewayService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `PlatformTaskDefinitionIncompatibilityException _ ->
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException"
-    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PlatformTaskDefinitionIncompatibilityException of
+      platform_task_definition_incompatibility_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PlatformTaskDefinitionIncompatibilityException" ->
-          `PlatformTaskDefinitionIncompatibilityException
-            (Json_deserializers.platform_task_definition_incompatibility_exception_of_yojson tree
-               path)
-      | _, "PlatformUnknownException" ->
-          `PlatformUnknownException
-            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -258,50 +344,27 @@ module CreateExpressGatewayService = struct
 end
 
 module CreateService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
-    | `PlatformTaskDefinitionIncompatibilityException _ ->
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException"
-    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `PlatformTaskDefinitionIncompatibilityException of
+      platform_task_definition_incompatibility_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NamespaceNotFoundException" ->
-          `NamespaceNotFoundException
-            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
-      | _, "PlatformTaskDefinitionIncompatibilityException" ->
-          `PlatformTaskDefinitionIncompatibilityException
-            (Json_deserializers.platform_task_definition_incompatibility_exception_of_yojson tree
-               path)
-      | _, "PlatformUnknownException" ->
-          `PlatformUnknownException
-            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -319,61 +382,30 @@ module CreateService = struct
 end
 
 module CreateTaskSet = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
-    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
-    | `PlatformTaskDefinitionIncompatibilityException _ ->
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException"
-    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `PlatformTaskDefinitionIncompatibilityException of
+      platform_task_definition_incompatibility_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "NamespaceNotFoundException" ->
-          `NamespaceNotFoundException
-            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
-      | _, "PlatformTaskDefinitionIncompatibilityException" ->
-          `PlatformTaskDefinitionIncompatibilityException
-            (Json_deserializers.platform_task_definition_incompatibility_exception_of_yojson tree
-               path)
-      | _, "PlatformUnknownException" ->
-          `PlatformUnknownException
-            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -391,28 +423,21 @@ module CreateTaskSet = struct
 end
 
 module DeleteAccountSetting = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -431,36 +456,23 @@ module DeleteAccountSetting = struct
 end
 
 module DeleteAttributes = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `TargetNotFoundException _ -> "com.amazonaws.ecs#TargetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `TargetNotFoundException of target_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -479,40 +491,24 @@ module DeleteAttributes = struct
 end
 
 module DeleteCapacityProvider = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | `UpdateInProgressException _ -> "com.amazonaws.ecs#UpdateInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception
+    | `UpdateInProgressException of update_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _, "UpdateInProgressException" ->
-          `UpdateInProgressException
-            (Json_deserializers.update_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -531,54 +527,27 @@ module DeleteCapacityProvider = struct
 end
 
 module DeleteCluster = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterContainsCapacityProviderException _ ->
-        "com.amazonaws.ecs#ClusterContainsCapacityProviderException"
-    | `ClusterContainsContainerInstancesException _ ->
-        "com.amazonaws.ecs#ClusterContainsContainerInstancesException"
-    | `ClusterContainsServicesException _ -> "com.amazonaws.ecs#ClusterContainsServicesException"
-    | `ClusterContainsTasksException _ -> "com.amazonaws.ecs#ClusterContainsTasksException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UpdateInProgressException _ -> "com.amazonaws.ecs#UpdateInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterContainsCapacityProviderException of cluster_contains_capacity_provider_exception
+    | `ClusterContainsContainerInstancesException of cluster_contains_container_instances_exception
+    | `ClusterContainsServicesException of cluster_contains_services_exception
+    | `ClusterContainsTasksException of cluster_contains_tasks_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UpdateInProgressException of update_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterContainsCapacityProviderException" ->
-          `ClusterContainsCapacityProviderException
-            (Json_deserializers.cluster_contains_capacity_provider_exception_of_yojson tree path)
-      | _, "ClusterContainsContainerInstancesException" ->
-          `ClusterContainsContainerInstancesException
-            (Json_deserializers.cluster_contains_container_instances_exception_of_yojson tree path)
-      | _, "ClusterContainsServicesException" ->
-          `ClusterContainsServicesException
-            (Json_deserializers.cluster_contains_services_exception_of_yojson tree path)
-      | _, "ClusterContainsTasksException" ->
-          `ClusterContainsTasksException
-            (Json_deserializers.cluster_contains_tasks_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UpdateInProgressException" ->
-          `UpdateInProgressException
-            (Json_deserializers.update_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -596,44 +565,25 @@ module DeleteCluster = struct
 end
 
 module DeleteDaemon = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `DaemonNotActiveException _ -> "com.amazonaws.ecs#DaemonNotActiveException"
-    | `DaemonNotFoundException _ -> "com.amazonaws.ecs#DaemonNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `DaemonNotActiveException of daemon_not_active_exception
+    | `DaemonNotFoundException of daemon_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "DaemonNotActiveException" ->
-          `DaemonNotActiveException
-            (Json_deserializers.daemon_not_active_exception_of_yojson tree path)
-      | _, "DaemonNotFoundException" ->
-          `DaemonNotFoundException
-            (Json_deserializers.daemon_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -651,28 +601,21 @@ module DeleteDaemon = struct
 end
 
 module DeleteDaemonTaskDefinition = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -691,44 +634,25 @@ module DeleteDaemonTaskDefinition = struct
 end
 
 module DeleteExpressGatewayService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -747,36 +671,23 @@ module DeleteExpressGatewayService = struct
 end
 
 module DeleteService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotFoundException of service_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -794,28 +705,21 @@ module DeleteService = struct
 end
 
 module DeleteTaskDefinitions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -834,51 +738,27 @@ module DeleteTaskDefinitions = struct
 end
 
 module DeleteTaskSet = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `TaskSetNotFoundException _ -> "com.amazonaws.ecs#TaskSetNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `TaskSetNotFoundException of task_set_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "TaskSetNotFoundException" ->
-          `TaskSetNotFoundException
-            (Json_deserializers.task_set_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -896,32 +776,22 @@ module DeleteTaskSet = struct
 end
 
 module DeregisterContainerInstance = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -940,28 +810,21 @@ module DeregisterContainerInstance = struct
 end
 
 module DeregisterTaskDefinition = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -980,36 +843,23 @@ module DeregisterTaskDefinition = struct
 end
 
 module DescribeCapacityProviders = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1028,28 +878,21 @@ module DescribeCapacityProviders = struct
 end
 
 module DescribeClusters = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1068,32 +911,22 @@ module DescribeClusters = struct
 end
 
 module DescribeContainerInstances = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1112,40 +945,24 @@ module DescribeContainerInstances = struct
 end
 
 module DescribeDaemon = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `DaemonNotFoundException _ -> "com.amazonaws.ecs#DaemonNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `DaemonNotFoundException of daemon_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "DaemonNotFoundException" ->
-          `DaemonNotFoundException
-            (Json_deserializers.daemon_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1163,36 +980,23 @@ module DescribeDaemon = struct
 end
 
 module DescribeDaemonDeployments = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1211,36 +1015,23 @@ module DescribeDaemonDeployments = struct
 end
 
 module DescribeDaemonRevisions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1259,28 +1050,21 @@ module DescribeDaemonRevisions = struct
 end
 
 module DescribeDaemonTaskDefinition = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1299,40 +1083,24 @@ module DescribeDaemonTaskDefinition = struct
 end
 
 module DescribeExpressGatewayService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.ecs#ResourceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1351,40 +1119,24 @@ module DescribeExpressGatewayService = struct
 end
 
 module DescribeServiceDeployments = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1403,40 +1155,24 @@ module DescribeServiceDeployments = struct
 end
 
 module DescribeServiceRevisions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1455,32 +1191,22 @@ module DescribeServiceRevisions = struct
 end
 
 module DescribeServices = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1499,28 +1225,21 @@ module DescribeServices = struct
 end
 
 module DescribeTaskDefinition = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1539,44 +1258,25 @@ module DescribeTaskDefinition = struct
 end
 
 module DescribeTaskSets = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1595,32 +1295,22 @@ module DescribeTaskSets = struct
 end
 
 module DescribeTasks = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1638,28 +1328,21 @@ module DescribeTasks = struct
 end
 
 module DiscoverPollEndpoint = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1678,36 +1361,23 @@ module DiscoverPollEndpoint = struct
 end
 
 module ExecuteCommand = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `TargetNotConnectedException _ -> "com.amazonaws.ecs#TargetNotConnectedException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `TargetNotConnectedException of target_not_connected_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "TargetNotConnectedException" ->
-          `TargetNotConnectedException
-            (Json_deserializers.target_not_connected_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1725,40 +1395,24 @@ module ExecuteCommand = struct
 end
 
 module GetTaskProtection = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.ecs#ResourceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1777,28 +1431,21 @@ module GetTaskProtection = struct
 end
 
 module ListAccountSettings = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1835,32 +1482,22 @@ module ListAccountSettings = struct
 end
 
 module ListAttributes = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1896,28 +1533,21 @@ module ListAttributes = struct
 end
 
 module ListClusters = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1952,32 +1582,22 @@ module ListClusters = struct
 end
 
 module ListContainerInstances = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2016,36 +1636,23 @@ module ListContainerInstances = struct
 end
 
 module ListDaemonDeployments = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2064,28 +1671,21 @@ module ListDaemonDeployments = struct
 end
 
 module ListDaemonTaskDefinitions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2104,36 +1704,23 @@ module ListDaemonTaskDefinitions = struct
 end
 
 module ListDaemons = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2151,40 +1738,24 @@ module ListDaemons = struct
 end
 
 module ListServiceDeployments = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2203,32 +1774,22 @@ module ListServiceDeployments = struct
 end
 
 module ListServices = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2263,32 +1824,22 @@ module ListServices = struct
 end
 
 module ListServicesByNamespace = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NamespaceNotFoundException" ->
-          `NamespaceNotFoundException
-            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2327,32 +1878,22 @@ module ListServicesByNamespace = struct
 end
 
 module ListTagsForResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2371,28 +1912,21 @@ module ListTagsForResource = struct
 end
 
 module ListTaskDefinitionFamilies = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2431,28 +1965,21 @@ module ListTaskDefinitionFamilies = struct
 end
 
 module ListTaskDefinitions = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2489,36 +2016,23 @@ module ListTaskDefinitions = struct
 end
 
 module ListTasks = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotFoundException of service_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2553,28 +2067,21 @@ module ListTasks = struct
 end
 
 module PutAccountSetting = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2593,28 +2100,21 @@ module PutAccountSetting = struct
 end
 
 module PutAccountSettingDefault = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2633,40 +2133,24 @@ module PutAccountSettingDefault = struct
 end
 
 module PutAttributes = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `AttributeLimitExceededException _ -> "com.amazonaws.ecs#AttributeLimitExceededException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `TargetNotFoundException _ -> "com.amazonaws.ecs#TargetNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AttributeLimitExceededException of attribute_limit_exceeded_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `TargetNotFoundException of target_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "AttributeLimitExceededException" ->
-          `AttributeLimitExceededException
-            (Json_deserializers.attribute_limit_exceeded_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "TargetNotFoundException" ->
-          `TargetNotFoundException
-            (Json_deserializers.target_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2684,39 +2168,24 @@ module PutAttributes = struct
 end
 
 module PutClusterCapacityProviders = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ResourceInUseException _ -> "com.amazonaws.ecs#ResourceInUseException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UpdateInProgressException _ -> "com.amazonaws.ecs#UpdateInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceInUseException of resource_in_use_exception
+    | `ServerException of server_exception
+    | `UpdateInProgressException of update_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceInUseException" ->
-          `ResourceInUseException (Json_deserializers.resource_in_use_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UpdateInProgressException" ->
-          `UpdateInProgressException
-            (Json_deserializers.update_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2735,32 +2204,22 @@ module PutClusterCapacityProviders = struct
 end
 
 module RegisterContainerInstance = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2779,31 +2238,22 @@ module RegisterContainerInstance = struct
 end
 
 module RegisterDaemonTaskDefinition = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2822,31 +2272,22 @@ module RegisterDaemonTaskDefinition = struct
 end
 
 module RegisterTaskDefinition = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2865,52 +2306,28 @@ module RegisterTaskDefinition = struct
 end
 
 module RunTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `BlockedException _ -> "com.amazonaws.ecs#BlockedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `ConflictException _ -> "com.amazonaws.ecs#ConflictException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `PlatformTaskDefinitionIncompatibilityException _ ->
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException"
-    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `BlockedException of blocked_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `ConflictException of conflict_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PlatformTaskDefinitionIncompatibilityException of
+      platform_task_definition_incompatibility_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "BlockedException" ->
-          `BlockedException (Json_deserializers.blocked_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PlatformTaskDefinitionIncompatibilityException" ->
-          `PlatformTaskDefinitionIncompatibilityException
-            (Json_deserializers.platform_task_definition_incompatibility_exception_of_yojson tree
-               path)
-      | _, "PlatformUnknownException" ->
-          `PlatformUnknownException
-            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2928,40 +2345,24 @@ module RunTask = struct
 end
 
 module StartTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NamespaceNotFoundException" ->
-          `NamespaceNotFoundException
-            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -2979,40 +2380,24 @@ module StartTask = struct
 end
 
 module StopServiceDeployment = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ConflictException _ -> "com.amazonaws.ecs#ConflictException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceDeploymentNotFoundException _ ->
-        "com.amazonaws.ecs#ServiceDeploymentNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ConflictException of conflict_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceDeploymentNotFoundException of service_deployment_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceDeploymentNotFoundException" ->
-          `ServiceDeploymentNotFoundException
-            (Json_deserializers.service_deployment_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3031,32 +2416,22 @@ module StopServiceDeployment = struct
 end
 
 module StopTask = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3074,32 +2449,22 @@ module StopTask = struct
 end
 
 module SubmitAttachmentStateChanges = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3118,32 +2483,22 @@ module SubmitAttachmentStateChanges = struct
 end
 
 module SubmitContainerStateChange = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3162,32 +2517,22 @@ module SubmitContainerStateChange = struct
 end
 
 module SubmitTaskStateChange = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3206,39 +2551,24 @@ module SubmitTaskStateChange = struct
 end
 
 module TagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.ecs#ResourceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3256,36 +2586,23 @@ module TagResource = struct
 end
 
 module UntagResource = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.ecs#ResourceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3303,36 +2620,23 @@ module UntagResource = struct
 end
 
 module UpdateCapacityProvider = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3351,36 +2655,23 @@ module UpdateCapacityProvider = struct
 end
 
 module UpdateCluster = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NamespaceNotFoundException" ->
-          `NamespaceNotFoundException
-            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3398,36 +2689,23 @@ module UpdateCluster = struct
 end
 
 module UpdateClusterSettings = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UpdateInProgressException _ -> "com.amazonaws.ecs#UpdateInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `UpdateInProgressException of update_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UpdateInProgressException" ->
-          `UpdateInProgressException
-            (Json_deserializers.update_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3446,44 +2724,25 @@ module UpdateClusterSettings = struct
 end
 
 module UpdateContainerAgent = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `MissingVersionException _ -> "com.amazonaws.ecs#MissingVersionException"
-    | `NoUpdateAvailableException _ -> "com.amazonaws.ecs#NoUpdateAvailableException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UpdateInProgressException _ -> "com.amazonaws.ecs#UpdateInProgressException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `MissingVersionException of missing_version_exception
+    | `NoUpdateAvailableException of no_update_available_exception
+    | `ServerException of server_exception
+    | `UpdateInProgressException of update_in_progress_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "MissingVersionException" ->
-          `MissingVersionException
-            (Json_deserializers.missing_version_exception_of_yojson tree path)
-      | _, "NoUpdateAvailableException" ->
-          `NoUpdateAvailableException
-            (Json_deserializers.no_update_available_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UpdateInProgressException" ->
-          `UpdateInProgressException
-            (Json_deserializers.update_in_progress_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3502,32 +2761,22 @@ module UpdateContainerAgent = struct
 end
 
 module UpdateContainerInstancesState = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3546,48 +2795,26 @@ module UpdateContainerInstancesState = struct
 end
 
 module UpdateDaemon = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `DaemonNotActiveException _ -> "com.amazonaws.ecs#DaemonNotActiveException"
-    | `DaemonNotFoundException _ -> "com.amazonaws.ecs#DaemonNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `DaemonNotActiveException of daemon_not_active_exception
+    | `DaemonNotFoundException of daemon_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "DaemonNotActiveException" ->
-          `DaemonNotActiveException
-            (Json_deserializers.daemon_not_active_exception_of_yojson tree path)
-      | _, "DaemonNotFoundException" ->
-          `DaemonNotFoundException
-            (Json_deserializers.daemon_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "PlatformUnknownException" ->
-          `PlatformUnknownException
-            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3605,44 +2832,25 @@ module UpdateDaemon = struct
 end
 
 module UpdateExpressGatewayService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3661,58 +2869,29 @@ module UpdateExpressGatewayService = struct
 end
 
 module UpdateService = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `NamespaceNotFoundException _ -> "com.amazonaws.ecs#NamespaceNotFoundException"
-    | `PlatformTaskDefinitionIncompatibilityException _ ->
-        "com.amazonaws.ecs#PlatformTaskDefinitionIncompatibilityException"
-    | `PlatformUnknownException _ -> "com.amazonaws.ecs#PlatformUnknownException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NamespaceNotFoundException of namespace_not_found_exception
+    | `PlatformTaskDefinitionIncompatibilityException of
+      platform_task_definition_incompatibility_exception
+    | `PlatformUnknownException of platform_unknown_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NamespaceNotFoundException" ->
-          `NamespaceNotFoundException
-            (Json_deserializers.namespace_not_found_exception_of_yojson tree path)
-      | _, "PlatformTaskDefinitionIncompatibilityException" ->
-          `PlatformTaskDefinitionIncompatibilityException
-            (Json_deserializers.platform_task_definition_incompatibility_exception_of_yojson tree
-               path)
-      | _, "PlatformUnknownException" ->
-          `PlatformUnknownException
-            (Json_deserializers.platform_unknown_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3730,48 +2909,26 @@ module UpdateService = struct
 end
 
 module UpdateServicePrimaryTaskSet = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `TaskSetNotFoundException _ -> "com.amazonaws.ecs#TaskSetNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `TaskSetNotFoundException of task_set_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "TaskSetNotFoundException" ->
-          `TaskSetNotFoundException
-            (Json_deserializers.task_set_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3790,40 +2947,24 @@ module UpdateServicePrimaryTaskSet = struct
 end
 
 module UpdateTaskProtection = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.ecs#ResourceNotFoundException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServerException of server_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -3842,51 +2983,27 @@ module UpdateTaskProtection = struct
 end
 
 module UpdateTaskSet = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.ecs#AccessDeniedException"
-    | `ClientException _ -> "com.amazonaws.ecs#ClientException"
-    | `ClusterNotFoundException _ -> "com.amazonaws.ecs#ClusterNotFoundException"
-    | `InvalidParameterException _ -> "com.amazonaws.ecs#InvalidParameterException"
-    | `LimitExceededException _ -> "com.amazonaws.ecs#LimitExceededException"
-    | `ServerException _ -> "com.amazonaws.ecs#ServerException"
-    | `ServiceNotActiveException _ -> "com.amazonaws.ecs#ServiceNotActiveException"
-    | `ServiceNotFoundException _ -> "com.amazonaws.ecs#ServiceNotFoundException"
-    | `TaskSetNotFoundException _ -> "com.amazonaws.ecs#TaskSetNotFoundException"
-    | `UnsupportedFeatureException _ -> "com.amazonaws.ecs#UnsupportedFeatureException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `TaskSetNotFoundException of task_set_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ClientException" ->
-          `ClientException (Json_deserializers.client_exception_of_yojson tree path)
-      | _, "ClusterNotFoundException" ->
-          `ClusterNotFoundException
-            (Json_deserializers.cluster_not_found_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ServerException" ->
-          `ServerException (Json_deserializers.server_exception_of_yojson tree path)
-      | _, "ServiceNotActiveException" ->
-          `ServiceNotActiveException
-            (Json_deserializers.service_not_active_exception_of_yojson tree path)
-      | _, "ServiceNotFoundException" ->
-          `ServiceNotFoundException
-            (Json_deserializers.service_not_found_exception_of_yojson tree path)
-      | _, "TaskSetNotFoundException" ->
-          `TaskSetNotFoundException
-            (Json_deserializers.task_set_not_found_exception_of_yojson tree path)
-      | _, "UnsupportedFeatureException" ->
-          `UnsupportedFeatureException
-            (Json_deserializers.unsupported_feature_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

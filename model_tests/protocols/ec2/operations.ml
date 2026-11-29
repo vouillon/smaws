@@ -3,111 +3,12 @@ open Service_metadata
 open Query_deserializers
 open Ec2_query_serializers
 
-module DatetimeOffsets = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.Ec2Query.error
+    | `ComplexError of complex_error
+    | `InvalidGreeting of invalid_greeting ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.Ec2Query.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Ec2_query_serializers.unit__to_query [] request)
-      ~action:"DatetimeOffsets" ~service ~output_deserializer:datetime_offsets_output_of_xml
-      ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module EmptyInputAndEmptyOutput = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.Ec2Query.operation
-      ~endpoint_params:(fun (_ : empty_input_and_empty_output_input) -> [])
-      ~input_serializer:(fun (request : empty_input_and_empty_output_input) ->
-        empty_input_and_empty_output_input_to_query [] request)
-      ~action:"EmptyInputAndEmptyOutput" ~service
-      ~output_deserializer:empty_input_and_empty_output_output_of_xml ~error_deserializer
-
-  let request context (request : empty_input_and_empty_output_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : empty_input_and_empty_output_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module EndpointOperation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.Ec2Query.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Ec2_query_serializers.unit__to_query [] request)
-      ~action:"EndpointOperation" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module EndpointWithHostLabelOperation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.Ec2Query.operation
-      ~endpoint_params:(fun (_ : host_label_input) -> [])
-      ~input_serializer:(fun (request : host_label_input) -> host_label_input_to_query [] request)
-      ~action:"EndpointWithHostLabelOperation" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
-
-  let request context (request : host_label_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : host_label_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module FractionalSeconds = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
-
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
-    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
-
-  let operation =
-    Smaws_Lib.Protocols.Ec2Query.operation
-      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
-      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
-        Smaws_Lib.Smithy_api.Ec2_query_serializers.unit__to_query [] request)
-      ~action:"FractionalSeconds" ~service ~output_deserializer:fractional_seconds_output_of_xml
-      ~error_deserializer
-
-  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GreetingWithErrors = struct
   let error_to_string = function
     | `ComplexError _ -> "aws.protocoltests.ec2#ComplexError"
     | `InvalidGreeting _ -> "aws.protocoltests.ec2#InvalidGreeting"
@@ -130,6 +31,132 @@ module GreetingWithErrors = struct
         | Ok s -> `InvalidGreeting s
         | Error (Smaws_Lib.Xml.Parse.XmlParseError msg) -> `XmlParseError msg)
     | _ -> Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
+end
+
+module DatetimeOffsets = struct
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
+    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.Ec2Query.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Ec2_query_serializers.unit__to_query [] request)
+      ~action:"DatetimeOffsets" ~service ~output_deserializer:datetime_offsets_output_of_xml
+      ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module EmptyInputAndEmptyOutput = struct
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
+    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.Ec2Query.operation
+      ~endpoint_params:(fun (_ : empty_input_and_empty_output_input) -> [])
+      ~input_serializer:(fun (request : empty_input_and_empty_output_input) ->
+        empty_input_and_empty_output_input_to_query [] request)
+      ~action:"EmptyInputAndEmptyOutput" ~service
+      ~output_deserializer:empty_input_and_empty_output_output_of_xml ~error_deserializer
+
+  let request context (request : empty_input_and_empty_output_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : empty_input_and_empty_output_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module EndpointOperation = struct
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
+    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.Ec2Query.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Ec2_query_serializers.unit__to_query [] request)
+      ~action:"EndpointOperation" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module EndpointWithHostLabelOperation = struct
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
+    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.Ec2Query.operation
+      ~endpoint_params:(fun (_ : host_label_input) -> [])
+      ~input_serializer:(fun (request : host_label_input) -> host_label_input_to_query [] request)
+      ~action:"EndpointWithHostLabelOperation" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+
+  let request context (request : host_label_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : host_label_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module FractionalSeconds = struct
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
+    Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
+
+  let operation =
+    Smaws_Lib.Protocols.Ec2Query.operation
+      ~endpoint_params:(fun (_ : Smaws_Lib.Smithy_api.Types.unit_) -> [])
+      ~input_serializer:(fun (request : Smaws_Lib.Smithy_api.Types.unit_) ->
+        Smaws_Lib.Smithy_api.Ec2_query_serializers.unit__to_query [] request)
+      ~action:"FractionalSeconds" ~service ~output_deserializer:fractional_seconds_output_of_xml
+      ~error_deserializer
+
+  let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GreetingWithErrors = struct
+  type errors =
+    [ Smaws_Lib.Protocols.Ec2Query.error
+    | `ComplexError of complex_error
+    | `InvalidGreeting of invalid_greeting ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
+    Errors.error_deserializer error ~body
 
   let operation =
     Smaws_Lib.Protocols.Ec2Query.operation
@@ -147,9 +174,11 @@ module GreetingWithErrors = struct
 end
 
 module HostWithPathOperation = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -168,9 +197,11 @@ module HostWithPathOperation = struct
 end
 
 module IgnoresWrappingXmlName = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -189,9 +220,11 @@ module IgnoresWrappingXmlName = struct
 end
 
 module NestedStructures = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -210,9 +243,11 @@ module NestedStructures = struct
 end
 
 module NoInputAndOutput = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -231,9 +266,11 @@ module NoInputAndOutput = struct
 end
 
 module PutWithContentEncoding = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -252,9 +289,11 @@ module PutWithContentEncoding = struct
 end
 
 module QueryIdempotencyTokenAutoFill = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -273,9 +312,11 @@ module QueryIdempotencyTokenAutoFill = struct
 end
 
 module QueryLists = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -293,9 +334,11 @@ module QueryLists = struct
 end
 
 module QueryTimestamps = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -314,9 +357,11 @@ module QueryTimestamps = struct
 end
 
 module RecursiveXmlShapes = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -335,9 +380,11 @@ module RecursiveXmlShapes = struct
 end
 
 module SimpleInputParams = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -356,9 +403,11 @@ module SimpleInputParams = struct
 end
 
 module SimpleScalarXmlProperties = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -377,9 +426,11 @@ module SimpleScalarXmlProperties = struct
 end
 
 module XmlBlobs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -397,9 +448,11 @@ module XmlBlobs = struct
 end
 
 module XmlEmptyBlobs = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -418,9 +471,11 @@ module XmlEmptyBlobs = struct
 end
 
 module XmlEmptyLists = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -439,9 +494,11 @@ module XmlEmptyLists = struct
 end
 
 module XmlEnums = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -459,9 +516,11 @@ module XmlEnums = struct
 end
 
 module XmlIntEnums = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -480,9 +539,11 @@ module XmlIntEnums = struct
 end
 
 module XmlLists = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -500,9 +561,11 @@ module XmlLists = struct
 end
 
 module XmlNamespaces = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =
@@ -521,9 +584,11 @@ module XmlNamespaces = struct
 end
 
 module XmlTimestamps = struct
-  let error_to_string = Smaws_Lib.Protocols.Ec2Query.error_to_string
+  type errors = [ | Smaws_Lib.Protocols.Ec2Query.error ]
 
-  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body:_ =
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer (error : Smaws_Lib.Protocols.Ec2Query.Error.t) ~body =
     Smaws_Lib.Protocols.Ec2Query.Errors.default_handler error
 
   let operation =

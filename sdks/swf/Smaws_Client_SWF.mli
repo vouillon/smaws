@@ -1071,39 +1071,53 @@ val make_count_closed_workflow_executions_input :
   count_closed_workflow_executions_input
 (** {1:operations Operations} *)
 
-module CountClosedWorkflowExecutions : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault
+    | `TypeNotDeprecatedFault of type_not_deprecated_fault
+    | `TypeDeprecatedFault of type_deprecated_fault
+    | `DomainDeprecatedFault of domain_deprecated_fault
+    | `LimitExceededFault of limit_exceeded_fault
+    | `TypeAlreadyExistsFault of type_already_exists_fault
+    | `DomainAlreadyExistsFault of domain_already_exists_fault
+    | `TooManyTagsFault of too_many_tags_fault
+    | `DefaultUndefinedFault of default_undefined_fault
+    | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CountClosedWorkflowExecutions : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `OperationNotPermittedFault of operation_not_permitted_fault
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( count_closed_workflow_executions_input,
       workflow_execution_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     count_closed_workflow_executions_input ->
-    ( workflow_execution_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (workflow_execution_count, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     count_closed_workflow_executions_input ->
     ( workflow_execution_count Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1128,38 +1142,31 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module CountOpenWorkflowExecutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( count_open_workflow_executions_input,
       workflow_execution_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     count_open_workflow_executions_input ->
-    ( workflow_execution_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (workflow_execution_count, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     count_open_workflow_executions_input ->
     ( workflow_execution_count Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1184,39 +1191,27 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module CountPendingActivityTasks : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( count_pending_activity_tasks_input,
-      pending_task_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (count_pending_activity_tasks_input, pending_task_count, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     count_pending_activity_tasks_input ->
-    ( pending_task_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (pending_task_count, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     count_pending_activity_tasks_input ->
-    ( pending_task_count Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (pending_task_count Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the estimated number of activity tasks in the specified task list. The count returned \
@@ -1236,39 +1231,27 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module CountPendingDecisionTasks : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( count_pending_decision_tasks_input,
-      pending_task_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (count_pending_decision_tasks_input, pending_task_count, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     count_pending_decision_tasks_input ->
-    ( pending_task_count,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (pending_task_count, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     count_pending_decision_tasks_input ->
-    ( pending_task_count Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (pending_task_count Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the estimated number of decision tasks in the specified task list. The count returned \
@@ -1288,42 +1271,32 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DeleteActivityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeNotDeprecatedFault of type_not_deprecated_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_activity_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeNotDeprecatedFault of type_not_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_activity_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeNotDeprecatedFault of type_not_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_activity_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeNotDeprecatedFault of type_not_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1347,42 +1320,32 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DeleteWorkflowType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeNotDeprecatedFault of type_not_deprecated_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_workflow_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeNotDeprecatedFault of type_not_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_workflow_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeNotDeprecatedFault of type_not_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_workflow_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeNotDeprecatedFault of type_not_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1406,42 +1369,32 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DeprecateActivityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeDeprecatedFault of type_deprecated_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deprecate_activity_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deprecate_activity_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deprecate_activity_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1464,42 +1417,29 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DeprecateDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DomainDeprecatedFault of domain_deprecated_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( deprecate_domain_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainDeprecatedFault of domain_deprecated_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (deprecate_domain_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deprecate_domain_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainDeprecatedFault of domain_deprecated_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deprecate_domain_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainDeprecatedFault of domain_deprecated_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1522,42 +1462,32 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DeprecateWorkflowType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeDeprecatedFault of type_deprecated_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( deprecate_workflow_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     deprecate_workflow_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     deprecate_workflow_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1583,39 +1513,27 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DescribeActivityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_activity_type_input,
-      activity_type_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (describe_activity_type_input, activity_type_detail, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_activity_type_input ->
-    ( activity_type_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (activity_type_detail, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_activity_type_input ->
-    ( activity_type_detail Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (activity_type_detail Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about the specified activity type. This includes configuration settings \
@@ -1636,39 +1554,24 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DescribeDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( describe_domain_input,
-      domain_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (describe_domain_input, domain_detail, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_domain_input ->
-    ( domain_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    'http_type Smaws_Lib.Context.t -> describe_domain_input -> (domain_detail, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_domain_input ->
-    ( domain_detail Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (domain_detail Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about the specified domain, including description and status.\n\n\
@@ -1685,38 +1588,31 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DescribeWorkflowExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_workflow_execution_input,
       workflow_execution_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_workflow_execution_input ->
-    ( workflow_execution_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (workflow_execution_detail, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_workflow_execution_input ->
     ( workflow_execution_detail Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1737,39 +1633,27 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module DescribeWorkflowType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_workflow_type_input,
-      workflow_type_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (describe_workflow_type_input, workflow_type_detail, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_workflow_type_input ->
-    ( workflow_type_detail,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (workflow_type_detail, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_workflow_type_input ->
-    ( workflow_type_detail Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (workflow_type_detail Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about the specified {i workflow type}. This includes configuration settings \
@@ -1791,59 +1675,35 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module GetWorkflowExecutionHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_workflow_execution_history_input,
-      history,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_workflow_execution_history_input, history, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_execution_history_input ->
-    ( history,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (history, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_execution_history_input ->
-    ( history Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (history Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( get_workflow_execution_history_input,
-      history,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (get_workflow_execution_history_input, history, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_workflow_execution_history_input ->
-    ( history,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
-    Seq.t
+    (history, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1871,59 +1731,37 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module ListActivityTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_activity_types_input,
-      activity_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (list_activity_types_input, activity_type_infos, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_activity_types_input ->
-    ( activity_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (activity_type_infos, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_activity_types_input ->
-    ( activity_type_infos Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (activity_type_infos Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_activity_types_input,
-      activity_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Paginator.t
+    (list_activity_types_input, activity_type_infos, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_activity_types_input ->
-    ( activity_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
-    Seq.t
+    (activity_type_infos, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1950,46 +1788,37 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module ListClosedWorkflowExecutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_closed_workflow_executions_input,
       workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_closed_workflow_executions_input ->
-    ( workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (workflow_execution_infos, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_closed_workflow_executions_input ->
     ( workflow_execution_infos Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_closed_workflow_executions_input,
       workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -1997,12 +1826,7 @@ module ListClosedWorkflowExecutions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_closed_workflow_executions_input ->
-    ( workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
-    Seq.t
+    (workflow_execution_infos, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2033,53 +1857,30 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module ListDomains : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `OperationNotPermittedFault of operation_not_permitted_fault ] ->
-    string
+    | `OperationNotPermittedFault of operation_not_permitted_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_domains_input,
-      domain_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_domains_input, domain_infos, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_domains_input ->
-    ( domain_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault ] )
-    result
+    'http_type Smaws_Lib.Context.t -> list_domains_input -> (domain_infos, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_domains_input ->
-    ( domain_infos Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (domain_infos Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_domains_input,
-      domain_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_domains_input, domain_infos, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_domains_input ->
-    ( domain_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault ] )
-    result
-    Seq.t
+    'http_type Smaws_Lib.Context.t -> list_domains_input -> (domain_infos, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2107,46 +1908,37 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module ListOpenWorkflowExecutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_open_workflow_executions_input,
       workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_open_workflow_executions_input ->
-    ( workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (workflow_execution_infos, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_open_workflow_executions_input ->
     ( workflow_execution_infos Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_open_workflow_executions_input,
       workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -2154,12 +1946,7 @@ module ListOpenWorkflowExecutions : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_open_workflow_executions_input ->
-    ( workflow_execution_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
-    Seq.t
+    (workflow_execution_infos, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2190,100 +1977,65 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_tags_for_resource_input,
-      list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (list_tags_for_resource_input, list_tags_for_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
-    ( list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (list_tags_for_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
     ( list_tags_for_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "List tags for a given domain."]
 
 module ListWorkflowTypes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_workflow_types_input,
-      workflow_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (list_workflow_types_input, workflow_type_infos, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_workflow_types_input ->
-    ( workflow_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (workflow_type_infos, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_workflow_types_input ->
-    ( workflow_type_infos Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (workflow_type_infos Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
   val paginator :
-    ( list_workflow_types_input,
-      workflow_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Paginator.t
+    (list_workflow_types_input, workflow_type_infos, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_workflow_types_input ->
-    ( workflow_type_infos,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
-    Seq.t
+    (workflow_type_infos, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2307,43 +2059,27 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module PollForActivityTask : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( poll_for_activity_task_input,
-      activity_task,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (poll_for_activity_task_input, activity_task, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     poll_for_activity_task_input ->
-    ( activity_task,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (activity_task, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     poll_for_activity_task_input ->
-    ( activity_task Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (activity_task Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Used by workers to get an {!Types.type-activity_task} from the specified activity \
@@ -2370,65 +2106,36 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module PollForDecisionTask : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( poll_for_decision_task_input,
-      decision_task,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (poll_for_decision_task_input, decision_task, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     poll_for_decision_task_input ->
-    ( decision_task,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (decision_task, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     poll_for_decision_task_input ->
-    ( decision_task Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (decision_task Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( poll_for_decision_task_input,
-      decision_task,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (poll_for_decision_task_input, decision_task, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     poll_for_decision_task_input ->
-    ( decision_task,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
-    Seq.t
+    (decision_task, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2470,39 +2177,27 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RecordActivityTaskHeartbeat : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( record_activity_task_heartbeat_input,
-      activity_task_status,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (record_activity_task_heartbeat_input, activity_task_status, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     record_activity_task_heartbeat_input ->
-    ( activity_task_status,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (activity_task_status, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     record_activity_task_heartbeat_input ->
-    ( activity_task_status Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (activity_task_status Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Used by activity workers to report to the service that the {!Types.type-activity_task} \
@@ -2539,46 +2234,33 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RegisterActivityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeAlreadyExistsFault of type_already_exists_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_activity_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_activity_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_activity_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2605,46 +2287,30 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RegisterDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DomainAlreadyExistsFault of domain_already_exists_fault
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `TooManyTagsFault of too_many_tags_fault ] ->
-    string
+    | `TooManyTagsFault of too_many_tags_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( register_domain_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainAlreadyExistsFault of domain_already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TooManyTagsFault of too_many_tags_fault ] )
-    Smaws_Lib.Operation.t
+    (register_domain_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_domain_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainAlreadyExistsFault of domain_already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TooManyTagsFault of too_many_tags_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_domain_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainAlreadyExistsFault of domain_already_exists_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TooManyTagsFault of too_many_tags_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2663,46 +2329,33 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RegisterWorkflowType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeAlreadyExistsFault of type_already_exists_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_workflow_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_workflow_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_workflow_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2729,38 +2382,31 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RequestCancelWorkflowExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( request_cancel_workflow_execution_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     request_cancel_workflow_execution_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     request_cancel_workflow_execution_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2785,38 +2431,31 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RespondActivityTaskCanceled : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( respond_activity_task_canceled_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     respond_activity_task_canceled_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     respond_activity_task_canceled_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2847,38 +2486,31 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RespondActivityTaskCompleted : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( respond_activity_task_completed_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     respond_activity_task_completed_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     respond_activity_task_completed_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2910,38 +2542,31 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RespondActivityTaskFailed : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( respond_activity_task_failed_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     respond_activity_task_failed_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     respond_activity_task_failed_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2970,38 +2595,31 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module RespondDecisionTaskCompleted : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( respond_decision_task_completed_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     respond_decision_task_completed_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     respond_decision_task_completed_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3023,38 +2641,31 @@ end
    Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module SignalWorkflowExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( signal_workflow_execution_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     signal_workflow_execution_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     signal_workflow_execution_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3077,55 +2688,28 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module StartWorkflowExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DefaultUndefinedFault of default_undefined_fault
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeDeprecatedFault of type_deprecated_fault
     | `UnknownResourceFault of unknown_resource_fault
-    | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ] ->
-    string
+    | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( start_workflow_execution_input,
-      run,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DefaultUndefinedFault of default_undefined_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault
-      | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (start_workflow_execution_input, run, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    start_workflow_execution_input ->
-    ( run,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DefaultUndefinedFault of default_undefined_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault
-      | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ] )
-    result
+    'http_type Smaws_Lib.Context.t -> start_workflow_execution_input -> (run, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_workflow_execution_input ->
-    ( run Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DefaultUndefinedFault of default_undefined_fault
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeDeprecatedFault of type_deprecated_fault
-      | `UnknownResourceFault of unknown_resource_fault
-      | `WorkflowExecutionAlreadyStartedFault of workflow_execution_already_started_fault ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (run Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Starts an execution of the workflow type in the specified domain using the provided \
@@ -3152,84 +2736,61 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TooManyTagsFault of too_many_tags_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_resource_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TooManyTagsFault of too_many_tags_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (tag_resource_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TooManyTagsFault of too_many_tags_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TooManyTagsFault of too_many_tags_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Add a tag to a Amazon SWF domain.\n\n  Amazon SWF supports a maximum of 50 tags per resource."]
 
 module TerminateWorkflowExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( terminate_workflow_execution_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     terminate_workflow_execution_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     terminate_workflow_execution_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3255,42 +2816,32 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module UndeprecateActivityType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeAlreadyExistsFault of type_already_exists_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( undeprecate_activity_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     undeprecate_activity_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     undeprecate_activity_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3314,42 +2865,29 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module UndeprecateDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `DomainAlreadyExistsFault of domain_already_exists_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( undeprecate_domain_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainAlreadyExistsFault of domain_already_exists_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (undeprecate_domain_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     undeprecate_domain_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainAlreadyExistsFault of domain_already_exists_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     undeprecate_domain_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `DomainAlreadyExistsFault of domain_already_exists_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3370,42 +2908,32 @@ end
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
 module UndeprecateWorkflowType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `OperationNotPermittedFault of operation_not_permitted_fault
     | `TypeAlreadyExistsFault of type_already_exists_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( undeprecate_workflow_type_input,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     undeprecate_workflow_type_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     undeprecate_workflow_type_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `TypeAlreadyExistsFault of type_already_exists_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3430,42 +2958,29 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `LimitExceededFault of limit_exceeded_fault
     | `OperationNotPermittedFault of operation_not_permitted_fault
-    | `UnknownResourceFault of unknown_resource_fault ] ->
-    string
+    | `UnknownResourceFault of unknown_resource_fault ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_resource_input,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    Smaws_Lib.Operation.t
+    (untag_resource_input, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `LimitExceededFault of limit_exceeded_fault
-      | `OperationNotPermittedFault of operation_not_permitted_fault
-      | `UnknownResourceFault of unknown_resource_fault ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Remove a tag from a Amazon SWF domain."]

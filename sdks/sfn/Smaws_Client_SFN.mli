@@ -871,8 +871,8 @@ val make_create_activity_input :
   create_activity_input
 (** {1:operations Operations} *)
 
-module CreateActivity : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActivityAlreadyExists of activity_already_exists
     | `ActivityLimitExceeded of activity_limit_exceeded
@@ -880,51 +880,66 @@ module CreateActivity : sig
     | `InvalidName of invalid_name
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsThrottlingException of kms_throttling_exception
-    | `TooManyTags of too_many_tags ] ->
-    string
+    | `TooManyTags of too_many_tags
+    | `ConflictException of conflict_exception
+    | `InvalidArn of invalid_arn
+    | `InvalidDefinition of invalid_definition
+    | `InvalidLoggingConfiguration of invalid_logging_configuration
+    | `InvalidTracingConfiguration of invalid_tracing_configuration
+    | `StateMachineAlreadyExists of state_machine_already_exists
+    | `StateMachineDeleting of state_machine_deleting
+    | `StateMachineLimitExceeded of state_machine_limit_exceeded
+    | `StateMachineTypeNotSupported of state_machine_type_not_supported
+    | `ValidationException of validation_exception
+    | `ResourceNotFound of resource_not_found
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ActivityDoesNotExist of activity_does_not_exist
+    | `ExecutionDoesNotExist of execution_does_not_exist
+    | `KmsInvalidStateException of kms_invalid_state_exception
+    | `StateMachineDoesNotExist of state_machine_does_not_exist
+    | `ActivityWorkerLimitExceeded of activity_worker_limit_exceeded
+    | `InvalidToken of invalid_token
+    | `ExecutionLimitExceeded of execution_limit_exceeded
+    | `ExecutionNotRedrivable of execution_not_redrivable
+    | `TaskDoesNotExist of task_does_not_exist
+    | `TaskTimedOut of task_timed_out
+    | `InvalidOutput of invalid_output
+    | `ExecutionAlreadyExists of execution_already_exists
+    | `InvalidExecutionInput of invalid_execution_input
+    | `MissingRequiredParameter of missing_required_parameter ]
 
-  val operation :
-    ( create_activity_input,
-      create_activity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityAlreadyExists of activity_already_exists
-      | `ActivityLimitExceeded of activity_limit_exceeded
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TooManyTags of too_many_tags ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module CreateActivity : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActivityAlreadyExists of activity_already_exists
+    | `ActivityLimitExceeded of activity_limit_exceeded
+    | `InvalidEncryptionConfiguration of invalid_encryption_configuration
+    | `InvalidName of invalid_name
+    | `KmsAccessDeniedException of kms_access_denied_exception
+    | `KmsThrottlingException of kms_throttling_exception
+    | `TooManyTags of too_many_tags ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (create_activity_input, create_activity_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_activity_input ->
-    ( create_activity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityAlreadyExists of activity_already_exists
-      | `ActivityLimitExceeded of activity_limit_exceeded
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TooManyTags of too_many_tags ] )
-    result
+    (create_activity_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_activity_input ->
-    ( create_activity_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityAlreadyExists of activity_already_exists
-      | `ActivityLimitExceeded of activity_limit_exceeded
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TooManyTags of too_many_tags ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_activity_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an activity. An activity is a task that you write in any programming language and host \
@@ -942,7 +957,7 @@ end
    {!Types.type-create_activity_input.tags} will not be updated, even if they are different."]
 
 module CreateStateMachine : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InvalidArn of invalid_arn
@@ -958,74 +973,25 @@ module CreateStateMachine : sig
     | `StateMachineLimitExceeded of state_machine_limit_exceeded
     | `StateMachineTypeNotSupported of state_machine_type_not_supported
     | `TooManyTags of too_many_tags
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_state_machine_input,
-      create_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidLoggingConfiguration of invalid_logging_configuration
-      | `InvalidName of invalid_name
-      | `InvalidTracingConfiguration of invalid_tracing_configuration
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineAlreadyExists of state_machine_already_exists
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineLimitExceeded of state_machine_limit_exceeded
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `TooManyTags of too_many_tags
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (create_state_machine_input, create_state_machine_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_state_machine_input ->
-    ( create_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidLoggingConfiguration of invalid_logging_configuration
-      | `InvalidName of invalid_name
-      | `InvalidTracingConfiguration of invalid_tracing_configuration
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineAlreadyExists of state_machine_already_exists
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineLimitExceeded of state_machine_limit_exceeded
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `TooManyTags of too_many_tags
-      | `ValidationException of validation_exception ] )
-    result
+    (create_state_machine_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_state_machine_input ->
     ( create_state_machine_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidLoggingConfiguration of invalid_logging_configuration
-      | `InvalidName of invalid_name
-      | `InvalidTracingConfiguration of invalid_tracing_configuration
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineAlreadyExists of state_machine_already_exists
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineLimitExceeded of state_machine_limit_exceeded
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `TooManyTags of too_many_tags
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1058,7 +1024,7 @@ end
    {!Types.type-create_state_machine_input.tags} will not be updated, even if they are different."]
 
 module CreateStateMachineAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InvalidArn of invalid_arn
@@ -1066,50 +1032,28 @@ module CreateStateMachineAlias : sig
     | `ResourceNotFound of resource_not_found
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `StateMachineDeleting of state_machine_deleting
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_state_machine_alias_input,
       create_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidName of invalid_name
-      | `ResourceNotFound of resource_not_found
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_state_machine_alias_input ->
-    ( create_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidName of invalid_name
-      | `ResourceNotFound of resource_not_found
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `ValidationException of validation_exception ] )
-    result
+    (create_state_machine_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_state_machine_alias_input ->
     ( create_state_machine_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidName of invalid_name
-      | `ResourceNotFound of resource_not_found
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1142,65 +1086,49 @@ end
    {!module-UpdateStateMachineAlias}} {- {!module-DeleteStateMachineAlias}}}"]
 
 module DeleteActivity : sig
-  val error_to_string : [ Smaws_Lib.Protocols.AwsJson.error | `InvalidArn of invalid_arn ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidArn of invalid_arn ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_activity_input,
-      delete_activity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidArn of invalid_arn ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_activity_input, delete_activity_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_activity_input ->
-    ( delete_activity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidArn of invalid_arn ] )
-    result
+    (delete_activity_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_activity_input ->
-    ( delete_activity_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidArn of invalid_arn ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_activity_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes an activity."]
 
 module DeleteStateMachine : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_state_machine_input,
-      delete_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_state_machine_input, delete_state_machine_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_state_machine_input ->
-    ( delete_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_state_machine_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_state_machine_input ->
     ( delete_state_machine_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1228,46 +1156,33 @@ end
    minute). Running executions may emit logs after {!module-DeleteStateMachine} API is called."]
 
 module DeleteStateMachineAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InvalidArn of invalid_arn
     | `ResourceNotFound of resource_not_found
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_state_machine_alias_input,
       delete_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_state_machine_alias_input ->
-    ( delete_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_state_machine_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_state_machine_alias_input ->
     ( delete_state_machine_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1283,42 +1198,32 @@ end
    {!module-ListStateMachineAliases}} {- {!module-UpdateStateMachineAlias}}}"]
 
 module DeleteStateMachineVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InvalidArn of invalid_arn
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_state_machine_version_input,
       delete_state_machine_version_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_state_machine_version_input ->
-    ( delete_state_machine_version_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ] )
-    result
+    (delete_state_machine_version_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_state_machine_version_input ->
     ( delete_state_machine_version_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1337,38 +1242,28 @@ end
    {ul {- {!module-PublishStateMachineVersion}} {- {!module-ListStateMachineVersions}}}"]
 
 module DescribeActivity : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActivityDoesNotExist of activity_does_not_exist
-    | `InvalidArn of invalid_arn ] ->
-    string
+    | `InvalidArn of invalid_arn ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_activity_input,
-      describe_activity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityDoesNotExist of activity_does_not_exist
-      | `InvalidArn of invalid_arn ] )
-    Smaws_Lib.Operation.t
+    (describe_activity_input, describe_activity_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_activity_input ->
-    ( describe_activity_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityDoesNotExist of activity_does_not_exist
-      | `InvalidArn of invalid_arn ] )
-    result
+    (describe_activity_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_activity_input ->
     ( describe_activity_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityDoesNotExist of activity_does_not_exist
-      | `InvalidArn of invalid_arn ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1377,50 +1272,31 @@ end
    recent updates and changes."]
 
 module DescribeExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExecutionDoesNotExist of execution_does_not_exist
     | `InvalidArn of invalid_arn
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsInvalidStateException of kms_invalid_state_exception
-    | `KmsThrottlingException of kms_throttling_exception ] ->
-    string
+    | `KmsThrottlingException of kms_throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_execution_input,
-      describe_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (describe_execution_input, describe_execution_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_execution_input ->
-    ( describe_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    result
+    (describe_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_execution_input ->
     ( describe_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1438,39 +1314,27 @@ end
    unless a Map Run dispatched them."]
 
 module DescribeMapRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
-    | `ResourceNotFound of resource_not_found ] ->
-    string
+    | `ResourceNotFound of resource_not_found ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_map_run_input,
-      describe_map_run_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ] )
-    Smaws_Lib.Operation.t
+    (describe_map_run_input, describe_map_run_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_map_run_input ->
-    ( describe_map_run_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ] )
-    result
+    (describe_map_run_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_map_run_input ->
-    ( describe_map_run_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (describe_map_run_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Provides information about a Map Run's configuration, progress, and results. If you've {{: \
@@ -1481,50 +1345,31 @@ end
    Map Run} in the {i Step Functions Developer Guide}."]
 
 module DescribeStateMachine : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsInvalidStateException of kms_invalid_state_exception
     | `KmsThrottlingException of kms_throttling_exception
-    | `StateMachineDoesNotExist of state_machine_does_not_exist ] ->
-    string
+    | `StateMachineDoesNotExist of state_machine_does_not_exist ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( describe_state_machine_input,
-      describe_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDoesNotExist of state_machine_does_not_exist ] )
-    Smaws_Lib.Operation.t
+    (describe_state_machine_input, describe_state_machine_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_state_machine_input ->
-    ( describe_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDoesNotExist of state_machine_does_not_exist ] )
-    result
+    (describe_state_machine_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_state_machine_input ->
     ( describe_state_machine_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDoesNotExist of state_machine_does_not_exist ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1552,42 +1397,32 @@ end
    recent updates and changes."]
 
 module DescribeStateMachineAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `ResourceNotFound of resource_not_found
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_state_machine_alias_input,
       describe_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_state_machine_alias_input ->
-    ( describe_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ] )
-    result
+    (describe_state_machine_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_state_machine_alias_input ->
     ( describe_state_machine_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1600,50 +1435,34 @@ end
    {!module-UpdateStateMachineAlias}} {- {!module-DeleteStateMachineAlias}}}"]
 
 module DescribeStateMachineForExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExecutionDoesNotExist of execution_does_not_exist
     | `InvalidArn of invalid_arn
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsInvalidStateException of kms_invalid_state_exception
-    | `KmsThrottlingException of kms_throttling_exception ] ->
-    string
+    | `KmsThrottlingException of kms_throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( describe_state_machine_for_execution_input,
       describe_state_machine_for_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     describe_state_machine_for_execution_input ->
-    ( describe_state_machine_for_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    result
+    (describe_state_machine_for_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     describe_state_machine_for_execution_input ->
     ( describe_state_machine_for_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1656,54 +1475,32 @@ end
   \  This API action is not supported by [EXPRESS] state machines."]
 
 module GetActivityTask : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ActivityDoesNotExist of activity_does_not_exist
     | `ActivityWorkerLimitExceeded of activity_worker_limit_exceeded
     | `InvalidArn of invalid_arn
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsInvalidStateException of kms_invalid_state_exception
-    | `KmsThrottlingException of kms_throttling_exception ] ->
-    string
+    | `KmsThrottlingException of kms_throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_activity_task_input,
-      get_activity_task_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityDoesNotExist of activity_does_not_exist
-      | `ActivityWorkerLimitExceeded of activity_worker_limit_exceeded
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_activity_task_input, get_activity_task_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_activity_task_input ->
-    ( get_activity_task_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityDoesNotExist of activity_does_not_exist
-      | `ActivityWorkerLimitExceeded of activity_worker_limit_exceeded
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    result
+    (get_activity_task_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_activity_task_input ->
     ( get_activity_task_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ActivityDoesNotExist of activity_does_not_exist
-      | `ActivityWorkerLimitExceeded of activity_worker_limit_exceeded
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1721,83 +1518,43 @@ end
    When Polling for Activity Tasks} in the Step Functions Developer Guide."]
 
 module GetExecutionHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExecutionDoesNotExist of execution_does_not_exist
     | `InvalidArn of invalid_arn
     | `InvalidToken of invalid_token
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsInvalidStateException of kms_invalid_state_exception
-    | `KmsThrottlingException of kms_throttling_exception ] ->
-    string
+    | `KmsThrottlingException of kms_throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_execution_history_input,
-      get_execution_history_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    Smaws_Lib.Operation.t
+    (get_execution_history_input, get_execution_history_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_execution_history_input ->
-    ( get_execution_history_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    result
+    (get_execution_history_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_execution_history_input ->
     ( get_execution_history_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( get_execution_history_input,
-      get_execution_history_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    Smaws_Lib.Paginator.t
+    (get_execution_history_input, get_execution_history_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     get_execution_history_input ->
-    ( get_execution_history_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception ] )
-    result
-    Seq.t
+    (get_execution_history_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1818,46 +1575,32 @@ end
   \ This API action is not supported by [EXPRESS] state machines."]
 
 module ListActivities : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_activities_input,
-      list_activities_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_activities_input, list_activities_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_activities_input ->
-    ( list_activities_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    result
+    (list_activities_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_activities_input ->
-    ( list_activities_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_activities_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_activities_input,
-      list_activities_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_activities_input, list_activities_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_activities_input ->
-    ( list_activities_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    result
-    Seq.t
+    (list_activities_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1876,83 +1619,39 @@ end
    recent updates and changes."]
 
 module ListExecutions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `InvalidToken of invalid_token
     | `ResourceNotFound of resource_not_found
     | `StateMachineDoesNotExist of state_machine_does_not_exist
     | `StateMachineTypeNotSupported of state_machine_type_not_supported
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_executions_input,
-      list_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_executions_input, list_executions_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_executions_input ->
-    ( list_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `ValidationException of validation_exception ] )
-    result
+    (list_executions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_executions_input ->
-    ( list_executions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_executions_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_executions_input,
-      list_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_executions_input, list_executions_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_executions_input ->
-    ( list_executions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported
-      | `ValidationException of validation_exception ] )
-    result
-    Seq.t
+    (list_executions_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1982,65 +1681,36 @@ end
   \  This API action is not supported by [EXPRESS] state machines."]
 
 module ListMapRuns : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExecutionDoesNotExist of execution_does_not_exist
     | `InvalidArn of invalid_arn
-    | `InvalidToken of invalid_token ] ->
-    string
+    | `InvalidToken of invalid_token ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_map_runs_input,
-      list_map_runs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_map_runs_input, list_map_runs_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_map_runs_input ->
-    ( list_map_runs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token ] )
-    result
+    (list_map_runs_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_map_runs_input ->
-    ( list_map_runs_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_map_runs_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_map_runs_input,
-      list_map_runs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_map_runs_input, list_map_runs_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_map_runs_input ->
-    ( list_map_runs_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token ] )
-    result
-    Seq.t
+    (list_map_runs_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2054,50 +1724,34 @@ end
    needed."]
 
 module ListStateMachineAliases : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `InvalidToken of invalid_token
     | `ResourceNotFound of resource_not_found
     | `StateMachineDeleting of state_machine_deleting
-    | `StateMachineDoesNotExist of state_machine_does_not_exist ] ->
-    string
+    | `StateMachineDoesNotExist of state_machine_does_not_exist ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_state_machine_aliases_input,
       list_state_machine_aliases_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_state_machine_aliases_input ->
-    ( list_state_machine_aliases_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist ] )
-    result
+    (list_state_machine_aliases_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_state_machine_aliases_input ->
     ( list_state_machine_aliases_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2120,42 +1774,32 @@ end
    {!module-UpdateStateMachineAlias}} {- {!module-DeleteStateMachineAlias}}}"]
 
 module ListStateMachineVersions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `InvalidToken of invalid_token
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_state_machine_versions_input,
       list_state_machine_versions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_state_machine_versions_input ->
-    ( list_state_machine_versions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ValidationException of validation_exception ] )
-    result
+    (list_state_machine_versions_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_state_machine_versions_input ->
     ( list_state_machine_versions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidToken of invalid_token
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2173,46 +1817,36 @@ end
    {ul {- {!module-PublishStateMachineVersion}} {- {!module-DeleteStateMachineVersion}}}"]
 
 module ListStateMachines : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_state_machines_input,
-      list_state_machines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    Smaws_Lib.Operation.t
+    (list_state_machines_input, list_state_machines_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_state_machines_input ->
-    ( list_state_machines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    result
+    (list_state_machines_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_state_machines_input ->
     ( list_state_machines_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
-    ( list_state_machines_input,
-      list_state_machines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    Smaws_Lib.Paginator.t
+    (list_state_machines_input, list_state_machines_output, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_state_machines_input ->
-    ( list_state_machines_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
-    result
-    Seq.t
+    (list_state_machines_output, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -2231,38 +1865,28 @@ end
    recent updates and changes."]
 
 module ListTagsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
-    | `ResourceNotFound of resource_not_found ] ->
-    string
+    | `ResourceNotFound of resource_not_found ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_tags_for_resource_input,
-      list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ] )
-    Smaws_Lib.Operation.t
+    (list_tags_for_resource_input, list_tags_for_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
-    ( list_tags_for_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ] )
-    result
+    (list_tags_for_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_tags_for_resource_input ->
     ( list_tags_for_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2271,54 +1895,35 @@ end
    @]."]
 
 module PublishStateMachineVersion : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InvalidArn of invalid_arn
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `StateMachineDeleting of state_machine_deleting
     | `StateMachineDoesNotExist of state_machine_does_not_exist
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( publish_state_machine_version_input,
       publish_state_machine_version_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     publish_state_machine_version_input ->
-    ( publish_state_machine_version_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ] )
-    result
+    (publish_state_machine_version_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     publish_state_machine_version_input ->
     ( publish_state_machine_version_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2342,50 +1947,31 @@ end
    {ul {- {!module-DeleteStateMachineVersion}} {- {!module-ListStateMachineVersions}}}"]
 
 module RedriveExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExecutionDoesNotExist of execution_does_not_exist
     | `ExecutionLimitExceeded of execution_limit_exceeded
     | `ExecutionNotRedrivable of execution_not_redrivable
     | `InvalidArn of invalid_arn
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( redrive_execution_input,
-      redrive_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `ExecutionLimitExceeded of execution_limit_exceeded
-      | `ExecutionNotRedrivable of execution_not_redrivable
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (redrive_execution_input, redrive_execution_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     redrive_execution_input ->
-    ( redrive_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `ExecutionLimitExceeded of execution_limit_exceeded
-      | `ExecutionNotRedrivable of execution_not_redrivable
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ] )
-    result
+    (redrive_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     redrive_execution_input ->
     ( redrive_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `ExecutionLimitExceeded of execution_limit_exceeded
-      | `ExecutionNotRedrivable of execution_not_redrivable
-      | `InvalidArn of invalid_arn
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2428,54 +2014,32 @@ end
    [ExecutionRedriven] history event and at least one other history event.}}"]
 
 module SendTaskFailure : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidToken of invalid_token
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsInvalidStateException of kms_invalid_state_exception
     | `KmsThrottlingException of kms_throttling_exception
     | `TaskDoesNotExist of task_does_not_exist
-    | `TaskTimedOut of task_timed_out ] ->
-    string
+    | `TaskTimedOut of task_timed_out ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( send_task_failure_input,
-      send_task_failure_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ] )
-    Smaws_Lib.Operation.t
+    (send_task_failure_input, send_task_failure_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_task_failure_input ->
-    ( send_task_failure_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ] )
-    result
+    (send_task_failure_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_task_failure_input ->
     ( send_task_failure_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2492,42 +2056,29 @@ end
    {!Types.type-send_task_failure_input.cause} fields because no data needs to be encrypted."]
 
 module SendTaskHeartbeat : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidToken of invalid_token
     | `TaskDoesNotExist of task_does_not_exist
-    | `TaskTimedOut of task_timed_out ] ->
-    string
+    | `TaskTimedOut of task_timed_out ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( send_task_heartbeat_input,
-      send_task_heartbeat_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidToken of invalid_token
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ] )
-    Smaws_Lib.Operation.t
+    (send_task_heartbeat_input, send_task_heartbeat_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_task_heartbeat_input ->
-    ( send_task_heartbeat_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidToken of invalid_token
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ] )
-    result
+    (send_task_heartbeat_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_task_heartbeat_input ->
     ( send_task_heartbeat_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidToken of invalid_token
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2551,7 +2102,7 @@ end
    received. Use [HeartbeatSeconds] to configure the timeout interval for heartbeats."]
 
 module SendTaskSuccess : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidOutput of invalid_output
     | `InvalidToken of invalid_token
@@ -2559,50 +2110,25 @@ module SendTaskSuccess : sig
     | `KmsInvalidStateException of kms_invalid_state_exception
     | `KmsThrottlingException of kms_throttling_exception
     | `TaskDoesNotExist of task_does_not_exist
-    | `TaskTimedOut of task_timed_out ] ->
-    string
+    | `TaskTimedOut of task_timed_out ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( send_task_success_input,
-      send_task_success_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidOutput of invalid_output
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ] )
-    Smaws_Lib.Operation.t
+    (send_task_success_input, send_task_success_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_task_success_input ->
-    ( send_task_success_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidOutput of invalid_output
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ] )
-    result
+    (send_task_success_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_task_success_input ->
     ( send_task_success_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidOutput of invalid_output
-      | `InvalidToken of invalid_token
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `TaskDoesNotExist of task_does_not_exist
-      | `TaskTimedOut of task_timed_out ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2614,7 +2140,7 @@ end
    {!Types.type-send_task_success_input.task_token} completed successfully."]
 
 module StartExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExecutionAlreadyExists of execution_already_exists
     | `ExecutionLimitExceeded of execution_limit_exceeded
@@ -2626,63 +2152,23 @@ module StartExecution : sig
     | `KmsThrottlingException of kms_throttling_exception
     | `StateMachineDeleting of state_machine_deleting
     | `StateMachineDoesNotExist of state_machine_does_not_exist
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( start_execution_input,
-      start_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionAlreadyExists of execution_already_exists
-      | `ExecutionLimitExceeded of execution_limit_exceeded
-      | `InvalidArn of invalid_arn
-      | `InvalidExecutionInput of invalid_execution_input
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (start_execution_input, start_execution_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_execution_input ->
-    ( start_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionAlreadyExists of execution_already_exists
-      | `ExecutionLimitExceeded of execution_limit_exceeded
-      | `InvalidArn of invalid_arn
-      | `InvalidExecutionInput of invalid_execution_input
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ] )
-    result
+    (start_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_execution_input ->
-    ( start_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionAlreadyExists of execution_already_exists
-      | `ExecutionLimitExceeded of execution_limit_exceeded
-      | `InvalidArn of invalid_arn
-      | `InvalidExecutionInput of invalid_execution_input
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (start_execution_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Starts a state machine execution.\n\n\
@@ -2716,7 +2202,7 @@ end
   \  {!module-StartExecution} isn't idempotent for [EXPRESS] workflows."]
 
 module StartSyncExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `InvalidExecutionInput of invalid_execution_input
@@ -2726,56 +2212,25 @@ module StartSyncExecution : sig
     | `KmsThrottlingException of kms_throttling_exception
     | `StateMachineDeleting of state_machine_deleting
     | `StateMachineDoesNotExist of state_machine_does_not_exist
-    | `StateMachineTypeNotSupported of state_machine_type_not_supported ] ->
-    string
+    | `StateMachineTypeNotSupported of state_machine_type_not_supported ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_sync_execution_input,
-      start_sync_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidExecutionInput of invalid_execution_input
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported ] )
-    Smaws_Lib.Operation.t
+    (start_sync_execution_input, start_sync_execution_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_sync_execution_input ->
-    ( start_sync_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidExecutionInput of invalid_execution_input
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported ] )
-    result
+    (start_sync_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_sync_execution_input ->
     ( start_sync_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidExecutionInput of invalid_execution_input
-      | `InvalidName of invalid_name
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `StateMachineTypeNotSupported of state_machine_type_not_supported ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2788,55 +2243,30 @@ end
   \   This API action isn't logged in CloudTrail."]
 
 module StopExecution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ExecutionDoesNotExist of execution_does_not_exist
     | `InvalidArn of invalid_arn
     | `KmsAccessDeniedException of kms_access_denied_exception
     | `KmsInvalidStateException of kms_invalid_state_exception
     | `KmsThrottlingException of kms_throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( stop_execution_input,
-      stop_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (stop_execution_input, stop_execution_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_execution_input ->
-    ( stop_execution_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
+    (stop_execution_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_execution_input ->
-    ( stop_execution_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ExecutionDoesNotExist of execution_does_not_exist
-      | `InvalidArn of invalid_arn
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsInvalidStateException of kms_invalid_state_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_execution_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Stops an execution.\n\n\
@@ -2848,43 +2278,27 @@ end
    {!Types.type-stop_execution_input.cause} fields because no data needs to be encrypted."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `ResourceNotFound of resource_not_found
-    | `TooManyTags of too_many_tags ] ->
-    string
+    | `TooManyTags of too_many_tags ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_input,
-      tag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `TooManyTags of too_many_tags ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_input, tag_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `TooManyTags of too_many_tags ] )
-    result
+    (tag_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_input ->
-    ( tag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `TooManyTags of too_many_tags ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Add a tag to a Step Functions resource.\n\n\
@@ -2897,47 +2311,26 @@ end
    @]."]
 
 module TestState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `InvalidDefinition of invalid_definition
     | `InvalidExecutionInput of invalid_execution_input
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( test_state_input,
-      test_state_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidExecutionInput of invalid_execution_input
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (test_state_input, test_state_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    test_state_input ->
-    ( test_state_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidExecutionInput of invalid_execution_input
-      | `ValidationException of validation_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> test_state_input -> (test_state_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     test_state_input ->
-    ( test_state_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidExecutionInput of invalid_execution_input
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (test_state_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Accepts the definition of a single state and executes it. You can test a state without creating \
@@ -2986,87 +2379,58 @@ end
    }Map} states."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
-    | `ResourceNotFound of resource_not_found ] ->
-    string
+    | `ResourceNotFound of resource_not_found ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( untag_resource_input,
-      untag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (untag_resource_input, untag_resource_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ] )
-    result
+    (untag_resource_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_input ->
-    ( untag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Remove a tag from a Step Functions resource"]
 
 module UpdateMapRun : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidArn of invalid_arn
     | `ResourceNotFound of resource_not_found
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_map_run_input,
-      update_map_run_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_map_run_input, update_map_run_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_map_run_input ->
-    ( update_map_run_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ] )
-    result
+    (update_map_run_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_map_run_input ->
-    ( update_map_run_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_map_run_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates an in-progress Map Run's configuration to include changes to the settings that control \
    maximum concurrency and Map Run failure."]
 
 module UpdateStateMachine : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InvalidArn of invalid_arn
@@ -3080,68 +2444,25 @@ module UpdateStateMachine : sig
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `StateMachineDeleting of state_machine_deleting
     | `StateMachineDoesNotExist of state_machine_does_not_exist
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_state_machine_input,
-      update_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidLoggingConfiguration of invalid_logging_configuration
-      | `InvalidTracingConfiguration of invalid_tracing_configuration
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `MissingRequiredParameter of missing_required_parameter
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ] )
-    Smaws_Lib.Operation.t
+    (update_state_machine_input, update_state_machine_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_state_machine_input ->
-    ( update_state_machine_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidLoggingConfiguration of invalid_logging_configuration
-      | `InvalidTracingConfiguration of invalid_tracing_configuration
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `MissingRequiredParameter of missing_required_parameter
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ] )
-    result
+    (update_state_machine_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_state_machine_input ->
     ( update_state_machine_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `InvalidDefinition of invalid_definition
-      | `InvalidEncryptionConfiguration of invalid_encryption_configuration
-      | `InvalidLoggingConfiguration of invalid_logging_configuration
-      | `InvalidTracingConfiguration of invalid_tracing_configuration
-      | `KmsAccessDeniedException of kms_access_denied_exception
-      | `KmsThrottlingException of kms_throttling_exception
-      | `MissingRequiredParameter of missing_required_parameter
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `StateMachineDeleting of state_machine_deleting
-      | `StateMachineDoesNotExist of state_machine_does_not_exist
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3190,50 +2511,34 @@ end
    {!Types.type-update_state_machine_input.role_arn}."]
 
 module UpdateStateMachineAlias : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `ConflictException of conflict_exception
     | `InvalidArn of invalid_arn
     | `ResourceNotFound of resource_not_found
     | `StateMachineDeleting of state_machine_deleting
-    | `ValidationException of validation_exception ] ->
-    string
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_state_machine_alias_input,
       update_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDeleting of state_machine_deleting
-      | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_state_machine_alias_input ->
-    ( update_state_machine_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDeleting of state_machine_deleting
-      | `ValidationException of validation_exception ] )
-    result
+    (update_state_machine_alias_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_state_machine_alias_input ->
     ( update_state_machine_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ConflictException of conflict_exception
-      | `InvalidArn of invalid_arn
-      | `ResourceNotFound of resource_not_found
-      | `StateMachineDeleting of state_machine_deleting
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3260,29 +2565,28 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module ValidateStateMachineDefinition : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] -> string
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( validate_state_machine_definition_input,
       validate_state_machine_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     validate_state_machine_definition_input ->
-    ( validate_state_machine_definition_output,
-      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] )
-    result
+    (validate_state_machine_definition_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     validate_state_machine_definition_input ->
     ( validate_state_machine_definition_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

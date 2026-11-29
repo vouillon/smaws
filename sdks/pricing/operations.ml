@@ -1,7 +1,18 @@
 open Types
 open Service_metadata
 
-module DescribeServices = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.pricing#AccessDeniedException"
     | `ExpiredNextTokenException _ -> "com.amazonaws.pricing#ExpiredNextTokenException"
@@ -10,6 +21,7 @@ module DescribeServices = struct
     | `InvalidParameterException _ -> "com.amazonaws.pricing#InvalidParameterException"
     | `NotFoundException _ -> "com.amazonaws.pricing#NotFoundException"
     | `ThrottlingException _ -> "com.amazonaws.pricing#ThrottlingException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.pricing#ResourceNotFoundException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -31,10 +43,34 @@ module DescribeServices = struct
           `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module DescribeServices = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -73,39 +109,24 @@ module DescribeServices = struct
 end
 
 module GetAttributeValues = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.pricing#AccessDeniedException"
-    | `ExpiredNextTokenException _ -> "com.amazonaws.pricing#ExpiredNextTokenException"
-    | `InternalErrorException _ -> "com.amazonaws.pricing#InternalErrorException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.pricing#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.pricing#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.pricing#NotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.pricing#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ExpiredNextTokenException" ->
-          `ExpiredNextTokenException
-            (Json_deserializers.expired_next_token_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -144,35 +165,23 @@ module GetAttributeValues = struct
 end
 
 module GetPriceListFileUrl = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.pricing#AccessDeniedException"
-    | `InternalErrorException _ -> "com.amazonaws.pricing#InternalErrorException"
-    | `InvalidParameterException _ -> "com.amazonaws.pricing#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.pricing#NotFoundException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.pricing#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.pricing#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -193,39 +202,24 @@ module GetPriceListFileUrl = struct
 end
 
 module GetProducts = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.pricing#AccessDeniedException"
-    | `ExpiredNextTokenException _ -> "com.amazonaws.pricing#ExpiredNextTokenException"
-    | `InternalErrorException _ -> "com.amazonaws.pricing#InternalErrorException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.pricing#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.pricing#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.pricing#NotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.pricing#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ExpiredNextTokenException" ->
-          `ExpiredNextTokenException
-            (Json_deserializers.expired_next_token_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors
@@ -262,43 +256,19 @@ module GetProducts = struct
 end
 
 module ListPriceLists = struct
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.pricing#AccessDeniedException"
-    | `ExpiredNextTokenException _ -> "com.amazonaws.pricing#ExpiredNextTokenException"
-    | `InternalErrorException _ -> "com.amazonaws.pricing#InternalErrorException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.pricing#InvalidNextTokenException"
-    | `InvalidParameterException _ -> "com.amazonaws.pricing#InvalidParameterException"
-    | `NotFoundException _ -> "com.amazonaws.pricing#NotFoundException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.pricing#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.pricing#ThrottlingException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ExpiredNextTokenException of expired_next_token_exception
+    | `InternalErrorException of internal_error_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `NotFoundException of not_found_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
 
-  let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ExpiredNextTokenException" ->
-          `ExpiredNextTokenException
-            (Json_deserializers.expired_next_token_exception_of_yojson tree path)
-      | _, "InternalErrorException" ->
-          `InternalErrorException (Json_deserializers.internal_error_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidParameterException" ->
-          `InvalidParameterException
-            (Json_deserializers.invalid_parameter_exception_of_yojson tree path)
-      | _, "NotFoundException" ->
-          `NotFoundException (Json_deserializers.not_found_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
 
   let operation =
     Smaws_Lib.Operation.with_retryable_errors

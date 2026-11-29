@@ -1,7 +1,19 @@
 open Types
 open Service_metadata
 
-module BatchExecuteStatement = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActiveSessionsExceededException of active_sessions_exceeded_exception
+    | `ActiveStatementsExceededException of active_statements_exceeded_exception
+    | `BatchExecuteStatementException of batch_execute_statement_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception
+    | `DatabaseConnectionException of database_connection_exception
+    | `QueryTimeoutException of query_timeout_exception
+    | `ExecuteStatementException of execute_statement_exception ]
+
   let error_to_string = function
     | `ActiveSessionsExceededException _ ->
         "com.amazonaws.redshiftdata#ActiveSessionsExceededException"
@@ -12,6 +24,9 @@ module BatchExecuteStatement = struct
     | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
     | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
     | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
+    | `DatabaseConnectionException _ -> "com.amazonaws.redshiftdata#DatabaseConnectionException"
+    | `QueryTimeoutException _ -> "com.amazonaws.redshiftdata#QueryTimeoutException"
+    | `ExecuteStatementException _ -> "com.amazonaws.redshiftdata#ExecuteStatementException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -33,10 +48,38 @@ module BatchExecuteStatement = struct
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "DatabaseConnectionException" ->
+          `DatabaseConnectionException
+            (Json_deserializers.database_connection_exception_of_yojson tree path)
+      | _, "QueryTimeoutException" ->
+          `QueryTimeoutException (Json_deserializers.query_timeout_exception_of_yojson tree path)
+      | _, "ExecuteStatementException" ->
+          `ExecuteStatementException
+            (Json_deserializers.execute_statement_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module BatchExecuteStatement = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActiveSessionsExceededException of active_sessions_exceeded_exception
+    | `ActiveStatementsExceededException of active_statements_exceeded_exception
+    | `BatchExecuteStatementException of batch_execute_statement_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -55,33 +98,22 @@ module BatchExecuteStatement = struct
 end
 
 module CancelStatement = struct
-  let error_to_string = function
-    | `DatabaseConnectionException _ -> "com.amazonaws.redshiftdata#DatabaseConnectionException"
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `QueryTimeoutException _ -> "com.amazonaws.redshiftdata#QueryTimeoutException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DatabaseConnectionException of database_connection_exception
+    | `InternalServerException of internal_server_exception
+    | `QueryTimeoutException of query_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DatabaseConnectionException" ->
-          `DatabaseConnectionException
-            (Json_deserializers.database_connection_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "QueryTimeoutException" ->
-          `QueryTimeoutException (Json_deserializers.query_timeout_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -100,26 +132,20 @@ module CancelStatement = struct
 end
 
 module DescribeStatement = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -138,33 +164,22 @@ module DescribeStatement = struct
 end
 
 module DescribeTable = struct
-  let error_to_string = function
-    | `DatabaseConnectionException _ -> "com.amazonaws.redshiftdata#DatabaseConnectionException"
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `QueryTimeoutException _ -> "com.amazonaws.redshiftdata#QueryTimeoutException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DatabaseConnectionException of database_connection_exception
+    | `InternalServerException of internal_server_exception
+    | `QueryTimeoutException of query_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DatabaseConnectionException" ->
-          `DatabaseConnectionException
-            (Json_deserializers.database_connection_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "QueryTimeoutException" ->
-          `QueryTimeoutException (Json_deserializers.query_timeout_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -200,40 +215,23 @@ module DescribeTable = struct
 end
 
 module ExecuteStatement = struct
-  let error_to_string = function
-    | `ActiveSessionsExceededException _ ->
-        "com.amazonaws.redshiftdata#ActiveSessionsExceededException"
-    | `ActiveStatementsExceededException _ ->
-        "com.amazonaws.redshiftdata#ActiveStatementsExceededException"
-    | `ExecuteStatementException _ -> "com.amazonaws.redshiftdata#ExecuteStatementException"
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ActiveSessionsExceededException of active_sessions_exceeded_exception
+    | `ActiveStatementsExceededException of active_statements_exceeded_exception
+    | `ExecuteStatementException of execute_statement_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ActiveSessionsExceededException" ->
-          `ActiveSessionsExceededException
-            (Json_deserializers.active_sessions_exceeded_exception_of_yojson tree path)
-      | _, "ActiveStatementsExceededException" ->
-          `ActiveStatementsExceededException
-            (Json_deserializers.active_statements_exceeded_exception_of_yojson tree path)
-      | _, "ExecuteStatementException" ->
-          `ExecuteStatementException
-            (Json_deserializers.execute_statement_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -251,26 +249,20 @@ module ExecuteStatement = struct
 end
 
 module GetStatementResult = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -307,26 +299,20 @@ module GetStatementResult = struct
 end
 
 module GetStatementResultV2 = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -365,33 +351,22 @@ module GetStatementResultV2 = struct
 end
 
 module ListDatabases = struct
-  let error_to_string = function
-    | `DatabaseConnectionException _ -> "com.amazonaws.redshiftdata#DatabaseConnectionException"
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `QueryTimeoutException _ -> "com.amazonaws.redshiftdata#QueryTimeoutException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DatabaseConnectionException of database_connection_exception
+    | `InternalServerException of internal_server_exception
+    | `QueryTimeoutException of query_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DatabaseConnectionException" ->
-          `DatabaseConnectionException
-            (Json_deserializers.database_connection_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "QueryTimeoutException" ->
-          `QueryTimeoutException (Json_deserializers.query_timeout_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -427,33 +402,22 @@ module ListDatabases = struct
 end
 
 module ListSchemas = struct
-  let error_to_string = function
-    | `DatabaseConnectionException _ -> "com.amazonaws.redshiftdata#DatabaseConnectionException"
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `QueryTimeoutException _ -> "com.amazonaws.redshiftdata#QueryTimeoutException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DatabaseConnectionException of database_connection_exception
+    | `InternalServerException of internal_server_exception
+    | `QueryTimeoutException of query_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DatabaseConnectionException" ->
-          `DatabaseConnectionException
-            (Json_deserializers.database_connection_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "QueryTimeoutException" ->
-          `QueryTimeoutException (Json_deserializers.query_timeout_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -488,26 +452,20 @@ module ListSchemas = struct
 end
 
 module ListStatements = struct
-  let error_to_string = function
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -543,33 +501,22 @@ module ListStatements = struct
 end
 
 module ListTables = struct
-  let error_to_string = function
-    | `DatabaseConnectionException _ -> "com.amazonaws.redshiftdata#DatabaseConnectionException"
-    | `InternalServerException _ -> "com.amazonaws.redshiftdata#InternalServerException"
-    | `QueryTimeoutException _ -> "com.amazonaws.redshiftdata#QueryTimeoutException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.redshiftdata#ResourceNotFoundException"
-    | `ValidationException _ -> "com.amazonaws.redshiftdata#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DatabaseConnectionException of database_connection_exception
+    | `InternalServerException of internal_server_exception
+    | `QueryTimeoutException of query_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "DatabaseConnectionException" ->
-          `DatabaseConnectionException
-            (Json_deserializers.database_connection_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "QueryTimeoutException" ->
-          `QueryTimeoutException (Json_deserializers.query_timeout_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

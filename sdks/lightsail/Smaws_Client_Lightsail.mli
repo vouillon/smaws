@@ -1930,8 +1930,8 @@ val make_allocate_static_ip_request :
   static_ip_name:resource_name -> unit -> allocate_static_ip_request
 (** {1:operations Operations} *)
 
-module AllocateStaticIp : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -1940,106 +1940,77 @@ module AllocateStaticIp : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AllocateStaticIp : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `AccountSetupInProgressException of account_setup_in_progress_exception
+    | `InvalidInputException of invalid_input_exception
+    | `NotFoundException of not_found_exception
+    | `OperationFailureException of operation_failure_exception
+    | `RegionSetupInProgressException of region_setup_in_progress_exception
+    | `ServiceException of service_exception
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( allocate_static_ip_request,
-      allocate_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (allocate_static_ip_request, allocate_static_ip_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     allocate_static_ip_request ->
-    ( allocate_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (allocate_static_ip_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     allocate_static_ip_request ->
     ( allocate_static_ip_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Allocates a static IP address."]
 
 module AttachCertificateToDistribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_certificate_to_distribution_request,
       attach_certificate_to_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_certificate_to_distribution_request ->
-    ( attach_certificate_to_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (attach_certificate_to_distribution_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_certificate_to_distribution_request ->
     ( attach_certificate_to_distribution_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2055,7 +2026,7 @@ end
    distributions are located in the [us-east-1] Region."]
 
 module AttachDisk : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2064,54 +2035,23 @@ module AttachDisk : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( attach_disk_request,
-      attach_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (attach_disk_request, attach_disk_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_disk_request ->
-    ( attach_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (attach_disk_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_disk_request ->
-    ( attach_disk_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (attach_disk_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Attaches a block storage disk to a running or stopped Lightsail instance and exposes it to the \
@@ -2122,7 +2062,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module AttachInstancesToLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2131,53 +2071,28 @@ module AttachInstancesToLoadBalancer : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_instances_to_load_balancer_request,
       attach_instances_to_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_instances_to_load_balancer_request ->
-    ( attach_instances_to_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (attach_instances_to_load_balancer_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_instances_to_load_balancer_request ->
     ( attach_instances_to_load_balancer_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2191,7 +2106,7 @@ end
    }Lightsail Developer Guide}."]
 
 module AttachLoadBalancerTlsCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2200,53 +2115,28 @@ module AttachLoadBalancerTlsCertificate : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( attach_load_balancer_tls_certificate_request,
       attach_load_balancer_tls_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancer_tls_certificate_request ->
-    ( attach_load_balancer_tls_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (attach_load_balancer_tls_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_load_balancer_tls_certificate_request ->
     ( attach_load_balancer_tls_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2263,7 +2153,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module AttachStaticIp : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2272,59 +2162,29 @@ module AttachStaticIp : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( attach_static_ip_request,
-      attach_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (attach_static_ip_request, attach_static_ip_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     attach_static_ip_request ->
-    ( attach_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (attach_static_ip_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     attach_static_ip_request ->
-    ( attach_static_ip_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (attach_static_ip_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Attaches a static IP address to a specific Amazon Lightsail instance."]
 
 module CloseInstancePublicPorts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2333,53 +2193,28 @@ module CloseInstancePublicPorts : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( close_instance_public_ports_request,
       close_instance_public_ports_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     close_instance_public_ports_request ->
-    ( close_instance_public_ports_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (close_instance_public_ports_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     close_instance_public_ports_request ->
     ( close_instance_public_ports_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2392,7 +2227,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CopySnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2401,54 +2236,23 @@ module CopySnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( copy_snapshot_request,
-      copy_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (copy_snapshot_request, copy_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     copy_snapshot_request ->
-    ( copy_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (copy_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     copy_snapshot_request ->
-    ( copy_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (copy_snapshot_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Copies a manual snapshot of an instance or disk as another manual snapshot, or copies an \
@@ -2462,51 +2266,29 @@ end
    restorable auto snapshot] parameters."]
 
 module CreateBucket : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_bucket_request,
-      create_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_bucket_request, create_bucket_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_bucket_request ->
-    ( create_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_bucket_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_bucket_request ->
-    ( create_bucket_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_bucket_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates an Amazon Lightsail bucket.\n\n\
@@ -2517,54 +2299,35 @@ end
    Amazon Lightsail} in the {i Amazon Lightsail Developer Guide}."]
 
 module CreateBucketAccessKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_bucket_access_key_request,
       create_bucket_access_key_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_bucket_access_key_request ->
-    ( create_bucket_access_key_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_bucket_access_key_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_bucket_access_key_request ->
     ( create_bucket_access_key_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2584,54 +2347,32 @@ end
    key, you must create a new access key."]
 
 module CreateCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_certificate_request,
-      create_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_certificate_request, create_certificate_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_certificate_request ->
-    ( create_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_certificate_request ->
     ( create_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2647,7 +2388,7 @@ end
    distributions are located in the [us-east-1] Region."]
 
 module CreateCloudFormationStack : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2656,53 +2397,28 @@ module CreateCloudFormationStack : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_cloud_formation_stack_request,
       create_cloud_formation_stack_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_cloud_formation_stack_request ->
-    ( create_cloud_formation_stack_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_cloud_formation_stack_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_cloud_formation_stack_request ->
     ( create_cloud_formation_stack_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2714,7 +2430,7 @@ end
    formation stack] operation again with the same export snapshot record."]
 
 module CreateContactMethod : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -2722,50 +2438,25 @@ module CreateContactMethod : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_contact_method_request,
-      create_contact_method_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_contact_method_request, create_contact_method_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_contact_method_request ->
-    ( create_contact_method_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_contact_method_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_contact_method_request ->
     ( create_contact_method_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2782,54 +2473,35 @@ end
    }Lightsail Developer Guide}."]
 
 module CreateContainerService : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_container_service_request,
       create_container_service_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_container_service_request ->
-    ( create_container_service_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_container_service_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_container_service_request ->
     ( create_container_service_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2840,54 +2512,35 @@ end
    }Container services in Amazon Lightsail} in the {i Lightsail Dev Guide}."]
 
 module CreateContainerServiceDeployment : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_container_service_deployment_request,
       create_container_service_deployment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_container_service_deployment_request ->
-    ( create_container_service_deployment_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_container_service_deployment_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_container_service_deployment_request ->
     ( create_container_service_deployment_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2904,54 +2557,35 @@ end
    Lightsail Developer Guide}."]
 
 module CreateContainerServiceRegistryLogin : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_container_service_registry_login_request,
       create_container_service_registry_login_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_container_service_registry_login_request ->
-    ( create_container_service_registry_login_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_container_service_registry_login_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_container_service_registry_login_request ->
     ( create_container_service_registry_login_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -2975,7 +2609,7 @@ end
    Amazon Lightsail Developer Guide}."]
 
 module CreateDisk : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -2984,54 +2618,23 @@ module CreateDisk : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_disk_request,
-      create_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_disk_request, create_disk_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_disk_request ->
-    ( create_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_disk_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_disk_request ->
-    ( create_disk_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_disk_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a block storage disk that can be attached to an Amazon Lightsail instance in the same \
@@ -3042,7 +2645,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateDiskFromSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3051,53 +2654,28 @@ module CreateDiskFromSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_disk_from_snapshot_request,
       create_disk_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_disk_from_snapshot_request ->
-    ( create_disk_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_disk_from_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_disk_from_snapshot_request ->
     ( create_disk_from_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3110,7 +2688,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateDiskSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3119,53 +2697,25 @@ module CreateDiskSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_disk_snapshot_request,
-      create_disk_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_disk_snapshot_request, create_disk_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_disk_snapshot_request ->
-    ( create_disk_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_disk_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_disk_snapshot_request ->
     ( create_disk_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3192,54 +2742,32 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateDistribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_distribution_request,
-      create_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_distribution_request, create_distribution_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_distribution_request ->
-    ( create_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_distribution_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_distribution_request ->
     ( create_distribution_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3251,7 +2779,7 @@ end
    }Content delivery networks in Amazon Lightsail}."]
 
 module CreateDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3260,54 +2788,23 @@ module CreateDomain : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_domain_request,
-      create_domain_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_domain_request, create_domain_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_domain_request ->
-    ( create_domain_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_domain_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_domain_request ->
-    ( create_domain_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_domain_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a domain resource for the specified domain (example.com).\n\n\
@@ -3317,7 +2814,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateDomainEntry : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3326,53 +2823,25 @@ module CreateDomainEntry : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_domain_entry_request,
-      create_domain_entry_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_domain_entry_request, create_domain_entry_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_domain_entry_request ->
-    ( create_domain_entry_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_domain_entry_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_domain_entry_request ->
     ( create_domain_entry_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3385,54 +2854,35 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateGUISessionAccessDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_gui_session_access_details_request,
       create_gui_session_access_details_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_gui_session_access_details_request ->
-    ( create_gui_session_access_details_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_gui_session_access_details_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_gui_session_access_details_request ->
     ( create_gui_session_access_details_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3443,7 +2893,7 @@ end
   \ Use {!module-StartGUISession} to open the session."]
 
 module CreateInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3452,54 +2902,24 @@ module CreateInstances : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_instances_request,
-      create_instances_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_instances_request, create_instances_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_instances_request ->
-    ( create_instances_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_instances_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_instances_request ->
-    ( create_instances_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_instances_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates one or more Amazon Lightsail instances.\n\n\
@@ -3509,7 +2929,7 @@ end
    }Lightsail Developer Guide}."]
 
 module CreateInstancesFromSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3518,53 +2938,28 @@ module CreateInstancesFromSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_instances_from_snapshot_request,
       create_instances_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_instances_from_snapshot_request ->
-    ( create_instances_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_instances_from_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_instances_from_snapshot_request ->
     ( create_instances_from_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3576,7 +2971,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateInstanceSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3585,53 +2980,28 @@ module CreateInstanceSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_instance_snapshot_request,
       create_instance_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_instance_snapshot_request ->
-    ( create_instance_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_instance_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_instance_snapshot_request ->
     ( create_instance_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3643,7 +3013,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateKeyPair : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3652,54 +3022,24 @@ module CreateKeyPair : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_key_pair_request,
-      create_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_key_pair_request, create_key_pair_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_key_pair_request ->
-    ( create_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_key_pair_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_key_pair_request ->
-    ( create_key_pair_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_key_pair_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a custom SSH key pair that you can use with an Amazon Lightsail instance.\n\n\
@@ -3713,7 +3053,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3722,53 +3062,25 @@ module CreateLoadBalancer : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( create_load_balancer_request,
-      create_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (create_load_balancer_request, create_load_balancer_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_request ->
-    ( create_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_load_balancer_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_request ->
     ( create_load_balancer_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3785,7 +3097,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateLoadBalancerTlsCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3794,53 +3106,28 @@ module CreateLoadBalancerTlsCertificate : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_load_balancer_tls_certificate_request,
       create_load_balancer_tls_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_tls_certificate_request ->
-    ( create_load_balancer_tls_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_load_balancer_tls_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_load_balancer_tls_certificate_request ->
     ( create_load_balancer_tls_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3853,7 +3140,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateRelationalDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3862,53 +3149,28 @@ module CreateRelationalDatabase : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_relational_database_request,
       create_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_request ->
-    ( create_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_relational_database_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_request ->
     ( create_relational_database_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3919,7 +3181,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateRelationalDatabaseFromSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3928,53 +3190,28 @@ module CreateRelationalDatabaseFromSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_relational_database_from_snapshot_request,
       create_relational_database_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_from_snapshot_request ->
-    ( create_relational_database_from_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_relational_database_from_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_from_snapshot_request ->
     ( create_relational_database_from_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -3988,7 +3225,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module CreateRelationalDatabaseSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -3997,53 +3234,28 @@ module CreateRelationalDatabaseSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( create_relational_database_snapshot_request,
       create_relational_database_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_snapshot_request ->
-    ( create_relational_database_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (create_relational_database_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_relational_database_snapshot_request ->
     ( create_relational_database_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4055,7 +3267,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteAlarm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -4063,51 +3275,23 @@ module DeleteAlarm : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_alarm_request,
-      delete_alarm_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_alarm_request, delete_alarm_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_alarm_request ->
-    ( delete_alarm_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_alarm_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_alarm_request ->
-    ( delete_alarm_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_alarm_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes an alarm.\n\n\
@@ -4118,7 +3302,7 @@ end
    Amazon Lightsail}."]
 
 module DeleteAutoSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -4126,50 +3310,25 @@ module DeleteAutoSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_auto_snapshot_request,
-      delete_auto_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_auto_snapshot_request, delete_auto_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_auto_snapshot_request ->
-    ( delete_auto_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_auto_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_auto_snapshot_request ->
     ( delete_auto_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4178,55 +3337,30 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteBucket : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_bucket_request,
-      delete_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_bucket_request, delete_bucket_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bucket_request ->
-    ( delete_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_bucket_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_bucket_request ->
-    ( delete_bucket_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_bucket_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes a Amazon Lightsail bucket.\n\n\
@@ -4234,54 +3368,35 @@ end
    in your account or another Amazon Web Services account."]
 
 module DeleteBucketAccessKey : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_bucket_access_key_request,
       delete_bucket_access_key_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_bucket_access_key_request ->
-    ( delete_bucket_access_key_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_bucket_access_key_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_bucket_access_key_request ->
     ( delete_bucket_access_key_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4293,54 +3408,32 @@ end
    Guide}."]
 
 module DeleteCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_certificate_request,
-      delete_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_certificate_request, delete_certificate_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_certificate_request ->
-    ( delete_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_certificate_request ->
     ( delete_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4350,7 +3443,7 @@ end
    {!module-DetachCertificateFromDistribution} action to detach a certificate from a distribution."]
 
 module DeleteContactMethod : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -4358,50 +3451,25 @@ module DeleteContactMethod : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_contact_method_request,
-      delete_contact_method_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_contact_method_request, delete_contact_method_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_contact_method_request ->
-    ( delete_contact_method_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_contact_method_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_contact_method_request ->
     ( delete_contact_method_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4414,114 +3482,76 @@ end
    }Notifications in Amazon Lightsail}."]
 
 module DeleteContainerImage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_container_image_request,
       delete_container_image_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_image_request ->
-    ( delete_container_image_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_container_image_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_container_image_request ->
     ( delete_container_image_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Deletes a container image that is registered to your Amazon Lightsail container service."]
 
 module DeleteContainerService : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_container_service_request,
       delete_container_service_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_container_service_request ->
-    ( delete_container_service_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_container_service_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_container_service_request ->
     ( delete_container_service_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes your Amazon Lightsail container service."]
 
 module DeleteDisk : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -4530,54 +3560,23 @@ module DeleteDisk : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_disk_request,
-      delete_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_disk_request, delete_disk_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_disk_request ->
-    ( delete_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_disk_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_disk_request ->
-    ( delete_disk_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_disk_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified block storage disk. The disk must be in the [available] state (not \
@@ -4589,7 +3588,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteDiskSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -4598,53 +3597,25 @@ module DeleteDiskSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_disk_snapshot_request,
-      delete_disk_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_disk_snapshot_request, delete_disk_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_disk_snapshot_request ->
-    ( delete_disk_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_disk_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_disk_snapshot_request ->
     ( delete_disk_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4660,60 +3631,38 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteDistribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_distribution_request,
-      delete_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_distribution_request, delete_distribution_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_distribution_request ->
-    ( delete_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_distribution_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_distribution_request ->
     ( delete_distribution_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes your Amazon Lightsail content delivery network (CDN) distribution."]
 
 module DeleteDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -4722,54 +3671,23 @@ module DeleteDomain : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( delete_domain_request,
-      delete_domain_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (delete_domain_request, delete_domain_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_request ->
-    ( delete_domain_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_domain_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_request ->
-    ( delete_domain_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_domain_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified domain recordset and all of its domain records.\n\n\
@@ -4779,7 +3697,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteDomainEntry : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -4788,53 +3706,25 @@ module DeleteDomainEntry : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_domain_entry_request,
-      delete_domain_entry_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_domain_entry_request, delete_domain_entry_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_entry_request ->
-    ( delete_domain_entry_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_domain_entry_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_domain_entry_request ->
     ( delete_domain_entry_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4845,7 +3735,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -4854,54 +3744,24 @@ module DeleteInstance : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_instance_request,
-      delete_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_instance_request, delete_instance_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_request ->
-    ( delete_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_instance_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_request ->
-    ( delete_instance_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_instance_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes an Amazon Lightsail instance.\n\n\
@@ -4911,7 +3771,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteInstanceSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -4920,53 +3780,28 @@ module DeleteInstanceSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_instance_snapshot_request,
       delete_instance_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_snapshot_request ->
-    ( delete_instance_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_instance_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_instance_snapshot_request ->
     ( delete_instance_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -4978,7 +3813,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteKeyPair : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -4987,54 +3822,24 @@ module DeleteKeyPair : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_key_pair_request,
-      delete_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_key_pair_request, delete_key_pair_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_key_pair_request ->
-    ( delete_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_key_pair_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_key_pair_request ->
-    ( delete_key_pair_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (delete_key_pair_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified key pair by removing the public key from Amazon Lightsail.\n\n\
@@ -5053,7 +3858,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteKnownHostKeys : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5062,53 +3867,28 @@ module DeleteKnownHostKeys : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_known_host_keys_request,
       delete_known_host_keys_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_known_host_keys_request ->
-    ( delete_known_host_keys_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_known_host_keys_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_known_host_keys_request ->
     ( delete_known_host_keys_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5123,7 +3903,7 @@ end
    client}."]
 
 module DeleteLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5132,53 +3912,25 @@ module DeleteLoadBalancer : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_load_balancer_request,
-      delete_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (delete_load_balancer_request, delete_load_balancer_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_request ->
-    ( delete_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_load_balancer_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_request ->
     ( delete_load_balancer_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5191,7 +3943,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteLoadBalancerTlsCertificate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5200,53 +3952,28 @@ module DeleteLoadBalancerTlsCertificate : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_load_balancer_tls_certificate_request,
       delete_load_balancer_tls_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_tls_certificate_request ->
-    ( delete_load_balancer_tls_certificate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_load_balancer_tls_certificate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_load_balancer_tls_certificate_request ->
     ( delete_load_balancer_tls_certificate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5258,7 +3985,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteRelationalDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5267,53 +3994,28 @@ module DeleteRelationalDatabase : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_relational_database_request,
       delete_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_relational_database_request ->
-    ( delete_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_relational_database_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_relational_database_request ->
     ( delete_relational_database_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5324,7 +4026,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DeleteRelationalDatabaseSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5333,53 +4035,28 @@ module DeleteRelationalDatabaseSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( delete_relational_database_snapshot_request,
       delete_relational_database_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_relational_database_snapshot_request ->
-    ( delete_relational_database_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (delete_relational_database_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_relational_database_snapshot_request ->
     ( delete_relational_database_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5391,54 +4068,35 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DetachCertificateFromDistribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_certificate_from_distribution_request,
       detach_certificate_from_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_certificate_from_distribution_request ->
-    ( detach_certificate_from_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (detach_certificate_from_distribution_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_certificate_from_distribution_request ->
     ( detach_certificate_from_distribution_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5448,7 +4106,7 @@ end
    domains that are associated with the certificate."]
 
 module DetachDisk : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5457,54 +4115,23 @@ module DetachDisk : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( detach_disk_request,
-      detach_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (detach_disk_request, detach_disk_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_disk_request ->
-    ( detach_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (detach_disk_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_disk_request ->
-    ( detach_disk_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (detach_disk_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Detaches a stopped block storage disk from a Lightsail instance. Make sure to unmount any file \
@@ -5516,7 +4143,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DetachInstancesFromLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5525,53 +4152,28 @@ module DetachInstancesFromLoadBalancer : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( detach_instances_from_load_balancer_request,
       detach_instances_from_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_instances_from_load_balancer_request ->
-    ( detach_instances_from_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (detach_instances_from_load_balancer_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_instances_from_load_balancer_request ->
     ( detach_instances_from_load_balancer_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5585,7 +4187,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DetachStaticIp : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5594,59 +4196,29 @@ module DetachStaticIp : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( detach_static_ip_request,
-      detach_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (detach_static_ip_request, detach_static_ip_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     detach_static_ip_request ->
-    ( detach_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (detach_static_ip_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     detach_static_ip_request ->
-    ( detach_static_ip_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (detach_static_ip_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Detaches a static IP from the Amazon Lightsail instance to which it is attached."]
 
 module DisableAddOn : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -5654,51 +4226,23 @@ module DisableAddOn : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( disable_add_on_request,
-      disable_add_on_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (disable_add_on_request, disable_add_on_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     disable_add_on_request ->
-    ( disable_add_on_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (disable_add_on_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     disable_add_on_request ->
-    ( disable_add_on_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (disable_add_on_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Disables an add-on for an Amazon Lightsail resource. For more information, see the {{: \
@@ -5706,7 +4250,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module DownloadDefaultKeyPair : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5715,53 +4259,28 @@ module DownloadDefaultKeyPair : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( download_default_key_pair_request,
       download_default_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     download_default_key_pair_request ->
-    ( download_default_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (download_default_key_pair_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     download_default_key_pair_request ->
     ( download_default_key_pair_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -5770,7 +4289,7 @@ end
    exist in the Amazon Web Services Region."]
 
 module EnableAddOn : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -5778,51 +4297,23 @@ module EnableAddOn : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( enable_add_on_request,
-      enable_add_on_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (enable_add_on_request, enable_add_on_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     enable_add_on_request ->
-    ( enable_add_on_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (enable_add_on_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     enable_add_on_request ->
-    ( enable_add_on_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (enable_add_on_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Enables or modifies an add-on for an Amazon Lightsail resource. For more information, see the \
@@ -5831,7 +4322,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module ExportSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5840,54 +4331,24 @@ module ExportSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( export_snapshot_request,
-      export_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (export_snapshot_request, export_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     export_snapshot_request ->
-    ( export_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (export_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     export_snapshot_request ->
-    ( export_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (export_snapshot_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Exports an Amazon Lightsail instance or block storage disk snapshot to Amazon Elastic Compute \
@@ -5906,7 +4367,7 @@ end
    snapshots that you can export to Amazon EC2."]
 
 module GetActiveNames : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -5915,59 +4376,29 @@ module GetActiveNames : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_active_names_request,
-      get_active_names_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_active_names_request, get_active_names_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_active_names_request ->
-    ( get_active_names_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_active_names_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_active_names_request ->
-    ( get_active_names_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_active_names_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns the names of all active (not deleted) resources."]
 
 module GetAlarms : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -5975,51 +4406,21 @@ module GetAlarms : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_alarms_request,
-      get_alarms_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_alarms_request, get_alarms_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_alarms_request ->
-    ( get_alarms_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_alarms_request -> (get_alarms_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_alarms_request ->
-    ( get_alarms_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_alarms_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about the configured alarms. Specify an alarm name in your request to \
@@ -6032,7 +4433,7 @@ end
    Amazon Lightsail}."]
 
 module GetAutoSnapshots : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -6040,50 +4441,25 @@ module GetAutoSnapshots : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_auto_snapshots_request,
-      get_auto_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_auto_snapshots_request, get_auto_snapshots_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_auto_snapshots_request ->
-    ( get_auto_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_auto_snapshots_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_auto_snapshots_request ->
     ( get_auto_snapshots_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6093,7 +4469,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module GetBlueprints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -6102,54 +4478,23 @@ module GetBlueprints : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_blueprints_request,
-      get_blueprints_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_blueprints_request, get_blueprints_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_blueprints_request ->
-    ( get_blueprints_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_blueprints_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_blueprints_request ->
-    ( get_blueprints_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_blueprints_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the list of available instance images, or {i blueprints}. You can use a blueprint to \
@@ -6162,54 +4507,35 @@ end
    application releases."]
 
 module GetBucketAccessKeys : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_bucket_access_keys_request,
       get_bucket_access_keys_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_access_keys_request ->
-    ( get_bucket_access_keys_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_bucket_access_keys_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_access_keys_request ->
     ( get_bucket_access_keys_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6221,50 +4547,31 @@ end
    key."]
 
 module GetBucketBundles : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_bucket_bundles_request,
-      get_bucket_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_bucket_bundles_request, get_bucket_bundles_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_bundles_request ->
-    ( get_bucket_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_bucket_bundles_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_bundles_request ->
     ( get_bucket_bundles_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6276,54 +4583,35 @@ end
    }UpdateBucketBundle} action to update the bundle for a bucket."]
 
 module GetBucketMetricData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_bucket_metric_data_request,
       get_bucket_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_metric_data_request ->
-    ( get_bucket_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_bucket_metric_data_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_bucket_metric_data_request ->
     ( get_bucket_metric_data_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6333,55 +4621,30 @@ end
    by those objects."]
 
 module GetBuckets : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_buckets_request,
-      get_buckets_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_buckets_request, get_buckets_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_buckets_request ->
-    ( get_buckets_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_buckets_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_buckets_request ->
-    ( get_buckets_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_buckets_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about one or more Amazon Lightsail buckets. The information returned \
@@ -6392,7 +4655,7 @@ end
    Amazon Lightsail} in the {i Amazon Lightsail Developer Guide}."]
 
 module GetBundles : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -6401,54 +4664,23 @@ module GetBundles : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_bundles_request,
-      get_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_bundles_request, get_bundles_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_bundles_request ->
-    ( get_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_bundles_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_bundles_request ->
-    ( get_bundles_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_bundles_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns the bundles that you can apply to an Amazon Lightsail instance when you create it.\n\n\
@@ -6457,55 +4689,31 @@ end
   \  Bundles are referred to as {i instance plans} in the Lightsail console."]
 
 module GetCertificates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_certificates_request,
-      get_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_certificates_request, get_certificates_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_certificates_request ->
-    ( get_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_certificates_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_certificates_request ->
-    ( get_certificates_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_certificates_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about one or more Amazon Lightsail SSL/TLS certificates.\n\n\
@@ -6515,7 +4723,7 @@ end
    name, and tags."]
 
 module GetCloudFormationStackRecords : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -6524,53 +4732,28 @@ module GetCloudFormationStackRecords : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_cloud_formation_stack_records_request,
       get_cloud_formation_stack_records_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_cloud_formation_stack_records_request ->
-    ( get_cloud_formation_stack_records_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_cloud_formation_stack_records_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_cloud_formation_stack_records_request ->
     ( get_cloud_formation_stack_records_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6580,7 +4763,7 @@ end
    Lightsail snapshot."]
 
 module GetContactMethods : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -6588,50 +4771,25 @@ module GetContactMethods : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_contact_methods_request,
-      get_contact_methods_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_contact_methods_request, get_contact_methods_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_contact_methods_request ->
-    ( get_contact_methods_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_contact_methods_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_contact_methods_request ->
     ( get_contact_methods_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6645,46 +4803,33 @@ end
    }Notifications in Amazon Lightsail}."]
 
 module GetContainerAPIMetadata : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_container_api_metadata_request,
       get_container_api_metadata_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_api_metadata_request ->
-    ( get_container_api_metadata_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_container_api_metadata_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_container_api_metadata_request ->
     ( get_container_api_metadata_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6692,54 +4837,32 @@ end
    Lightsail Control (lightsailctl) plugin."]
 
 module GetContainerImages : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_container_images_request,
-      get_container_images_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_container_images_request, get_container_images_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_images_request ->
-    ( get_container_images_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_container_images_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_container_images_request ->
     ( get_container_images_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6749,54 +4872,32 @@ end
    Those images are not registered to your Lightsail container service."]
 
 module GetContainerLog : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_container_log_request,
-      get_container_log_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_container_log_request, get_container_log_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_log_request ->
-    ( get_container_log_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_container_log_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_container_log_request ->
     ( get_container_log_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6809,54 +4910,35 @@ end
    quotas} in the {i Amazon Web Services General Reference}."]
 
 module GetContainerServiceDeployments : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_container_service_deployments_request,
       get_container_service_deployments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_service_deployments_request ->
-    ( get_container_service_deployments_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_container_service_deployments_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_container_service_deployments_request ->
     ( get_container_service_deployments_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6870,54 +4952,35 @@ end
    }Amazon Lightsail endpoints and quotas} in the {i Amazon Web Services General Reference}."]
 
 module GetContainerServiceMetricData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_container_service_metric_data_request,
       get_container_service_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_service_metric_data_request ->
-    ( get_container_service_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_container_service_metric_data_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_container_service_metric_data_request ->
     ( get_container_service_metric_data_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6926,54 +4989,35 @@ end
    maintain the reliability, availability, and performance of your resources."]
 
 module GetContainerServicePowers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_container_service_powers_request,
       get_container_service_powers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_service_powers_request ->
-    ( get_container_service_powers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_container_service_powers_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_container_service_powers_request ->
     ( get_container_service_powers_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -6982,107 +5026,66 @@ end
    container service."]
 
 module GetContainerServices : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_container_services_request,
       container_services_list_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_container_services_request ->
-    ( container_services_list_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (container_services_list_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_container_services_request ->
     ( container_services_list_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about one or more of your Amazon Lightsail container services."]
 
 module GetCostEstimate : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_cost_estimate_request,
-      get_cost_estimate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_cost_estimate_request, get_cost_estimate_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_cost_estimate_request ->
-    ( get_cost_estimate_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_cost_estimate_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_cost_estimate_request ->
     ( get_cost_estimate_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7090,7 +5093,7 @@ end
    not generate for a resource that has been deleted."]
 
 module GetDisk : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7099,59 +5102,26 @@ module GetDisk : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_disk_request,
-      get_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_disk_request, get_disk_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_disk_request ->
-    ( get_disk_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_disk_request -> (get_disk_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_disk_request ->
-    ( get_disk_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_disk_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about a specific block storage disk."]
 
 module GetDisks : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7160,59 +5130,26 @@ module GetDisks : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_disks_request,
-      get_disks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_disks_request, get_disks_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_disks_request ->
-    ( get_disks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_disks_request -> (get_disks_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_disks_request ->
-    ( get_disks_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_disks_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about all block storage disks in your AWS account and region."]
 
 module GetDiskSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7221,59 +5158,31 @@ module GetDiskSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_disk_snapshot_request,
-      get_disk_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_disk_snapshot_request, get_disk_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_disk_snapshot_request ->
-    ( get_disk_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_disk_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_disk_snapshot_request ->
     ( get_disk_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about a specific block storage disk snapshot."]
 
 module GetDiskSnapshots : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7282,107 +5191,60 @@ module GetDiskSnapshots : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_disk_snapshots_request,
-      get_disk_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_disk_snapshots_request, get_disk_snapshots_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_disk_snapshots_request ->
-    ( get_disk_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_disk_snapshots_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_disk_snapshots_request ->
     ( get_disk_snapshots_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
   "Returns information about all block storage disk snapshots in your AWS account and region."]
 
 module GetDistributionBundles : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_distribution_bundles_request,
       get_distribution_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_bundles_request ->
-    ( get_distribution_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_distribution_bundles_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_bundles_request ->
     ( get_distribution_bundles_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7392,54 +5254,35 @@ end
    distribution."]
 
 module GetDistributionLatestCacheReset : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_distribution_latest_cache_reset_request,
       get_distribution_latest_cache_reset_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_latest_cache_reset_request ->
-    ( get_distribution_latest_cache_reset_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_distribution_latest_cache_reset_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_latest_cache_reset_request ->
     ( get_distribution_latest_cache_reset_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7447,54 +5290,35 @@ end
    delivery network (CDN) distribution."]
 
 module GetDistributionMetricData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_distribution_metric_data_request,
       get_distribution_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_metric_data_request ->
-    ( get_distribution_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_distribution_metric_data_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_distribution_metric_data_request ->
     ( get_distribution_metric_data_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7505,54 +5329,32 @@ end
    performance of your resources."]
 
 module GetDistributions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_distributions_request,
-      get_distributions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_distributions_request, get_distributions_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_distributions_request ->
-    ( get_distributions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_distributions_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_distributions_request ->
     ( get_distributions_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7560,7 +5362,7 @@ end
    distributions."]
 
 module GetDomain : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7569,59 +5371,26 @@ module GetDomain : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_domain_request,
-      get_domain_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_domain_request, get_domain_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_domain_request ->
-    ( get_domain_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> get_domain_request -> (get_domain_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_domain_request ->
-    ( get_domain_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_domain_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about a specific domain recordset."]
 
 module GetDomains : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7630,59 +5399,28 @@ module GetDomains : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_domains_request,
-      get_domains_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_domains_request, get_domains_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_domains_request ->
-    ( get_domains_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_domains_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_domains_request ->
-    ( get_domains_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_domains_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns a list of all domains in the user's account."]
 
 module GetExportSnapshotRecords : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7691,53 +5429,28 @@ module GetExportSnapshotRecords : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_export_snapshot_records_request,
       get_export_snapshot_records_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_export_snapshot_records_request ->
-    ( get_export_snapshot_records_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_export_snapshot_records_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_export_snapshot_records_request ->
     ( get_export_snapshot_records_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7748,7 +5461,7 @@ end
    }CreateCloudFormationStack} action."]
 
 module GetInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7757,61 +5470,30 @@ module GetInstance : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_instance_request,
-      get_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_instance_request, get_instance_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_request ->
-    ( get_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instance_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_request ->
-    ( get_instance_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_instance_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about a specific Amazon Lightsail instance, which is a virtual private \
    server."]
 
 module GetInstanceAccessDetails : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7820,53 +5502,28 @@ module GetInstanceAccessDetails : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_instance_access_details_request,
       get_instance_access_details_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_access_details_request ->
-    ( get_instance_access_details_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instance_access_details_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_access_details_request ->
     ( get_instance_access_details_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7878,7 +5535,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module GetInstanceMetricData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7887,53 +5544,28 @@ module GetInstanceMetricData : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_instance_metric_data_request,
       get_instance_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_metric_data_request ->
-    ( get_instance_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instance_metric_data_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_metric_data_request ->
     ( get_instance_metric_data_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -7944,7 +5576,7 @@ end
    performance of your resources."]
 
 module GetInstancePortStates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -7953,53 +5585,28 @@ module GetInstancePortStates : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_instance_port_states_request,
       get_instance_port_states_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_port_states_request ->
-    ( get_instance_port_states_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instance_port_states_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_port_states_request ->
     ( get_instance_port_states_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8007,7 +5614,7 @@ end
    allowed to connect to the instance through the ports, and the protocol."]
 
 module GetInstances : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8016,60 +5623,29 @@ module GetInstances : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_instances_request,
-      get_instances_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_instances_request, get_instances_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instances_request ->
-    ( get_instances_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instances_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instances_request ->
-    ( get_instances_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_instances_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about all Amazon Lightsail virtual private servers, or {i instances}."]
 
 module GetInstanceSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8078,59 +5654,31 @@ module GetInstanceSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_instance_snapshot_request,
-      get_instance_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_instance_snapshot_request, get_instance_snapshot_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_snapshot_request ->
-    ( get_instance_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instance_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_snapshot_request ->
     ( get_instance_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about a specific instance snapshot."]
 
 module GetInstanceSnapshots : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8139,59 +5687,34 @@ module GetInstanceSnapshots : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_instance_snapshots_request,
       get_instance_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_snapshots_request ->
-    ( get_instance_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instance_snapshots_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_snapshots_request ->
     ( get_instance_snapshots_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns all instance snapshots for the user's account."]
 
 module GetInstanceState : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8200,59 +5723,31 @@ module GetInstanceState : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_instance_state_request,
-      get_instance_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_instance_state_request, get_instance_state_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_instance_state_request ->
-    ( get_instance_state_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_instance_state_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_instance_state_request ->
     ( get_instance_state_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns the state of a specific instance. Works on one instance at a time."]
 
 module GetKeyPair : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8261,59 +5756,28 @@ module GetKeyPair : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_key_pair_request,
-      get_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_key_pair_request, get_key_pair_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_key_pair_request ->
-    ( get_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_key_pair_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_key_pair_request ->
-    ( get_key_pair_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_key_pair_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about a specific key pair."]
 
 module GetKeyPairs : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8322,59 +5786,28 @@ module GetKeyPairs : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_key_pairs_request,
-      get_key_pairs_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_key_pairs_request, get_key_pairs_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_key_pairs_request ->
-    ( get_key_pairs_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_key_pairs_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_key_pairs_request ->
-    ( get_key_pairs_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_key_pairs_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about all key pairs in the user's account."]
 
 module GetLoadBalancer : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8383,59 +5816,31 @@ module GetLoadBalancer : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_load_balancer_request,
-      get_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_load_balancer_request, get_load_balancer_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_request ->
-    ( get_load_balancer_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_load_balancer_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_request ->
     ( get_load_balancer_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about the specified Lightsail load balancer."]
 
 module GetLoadBalancerMetricData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8444,53 +5849,28 @@ module GetLoadBalancerMetricData : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_load_balancer_metric_data_request,
       get_load_balancer_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_metric_data_request ->
-    ( get_load_balancer_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_load_balancer_metric_data_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_metric_data_request ->
     ( get_load_balancer_metric_data_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8500,7 +5880,7 @@ end
    performance of your resources."]
 
 module GetLoadBalancers : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8509,59 +5889,31 @@ module GetLoadBalancers : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_load_balancers_request,
-      get_load_balancers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_load_balancers_request, get_load_balancers_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancers_request ->
-    ( get_load_balancers_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_load_balancers_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancers_request ->
     ( get_load_balancers_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about all load balancers in an account."]
 
 module GetLoadBalancerTlsCertificates : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8570,53 +5922,28 @@ module GetLoadBalancerTlsCertificates : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_load_balancer_tls_certificates_request,
       get_load_balancer_tls_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_tls_certificates_request ->
-    ( get_load_balancer_tls_certificates_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_load_balancer_tls_certificates_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_tls_certificates_request ->
     ( get_load_balancer_tls_certificates_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8627,54 +5954,35 @@ end
    active and the other is inactive."]
 
 module GetLoadBalancerTlsPolicies : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
     | `InvalidInputException of invalid_input_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_load_balancer_tls_policies_request,
       get_load_balancer_tls_policies_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_tls_policies_request ->
-    ( get_load_balancer_tls_policies_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_load_balancer_tls_policies_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_load_balancer_tls_policies_request ->
     ( get_load_balancer_tls_policies_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -8685,7 +5993,7 @@ end
    Lightsail Developer Guide}."]
 
 module GetOperation : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8694,61 +6002,30 @@ module GetOperation : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_operation_request,
-      get_operation_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_operation_request, get_operation_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_operation_request ->
-    ( get_operation_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_operation_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_operation_request ->
-    ( get_operation_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_operation_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about a specific operation. Operations include events such as when you \
    create an instance, allocate a static IP, attach a static IP, and so on."]
 
 module GetOperations : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8757,54 +6034,23 @@ module GetOperations : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_operations_request,
-      get_operations_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_operations_request, get_operations_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_operations_request ->
-    ( get_operations_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_operations_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_operations_request ->
-    ( get_operations_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_operations_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns information about all operations.\n\n\
@@ -8813,7 +6059,7 @@ end
    value from the previous request."]
 
 module GetOperationsForResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8822,59 +6068,34 @@ module GetOperationsForResource : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_operations_for_resource_request,
       get_operations_for_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_operations_for_resource_request ->
-    ( get_operations_for_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_operations_for_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_operations_for_resource_request ->
     ( get_operations_for_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Gets operations for a specific resource (an instance or a static IP)."]
 
 module GetRegions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8883,61 +6104,30 @@ module GetRegions : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_regions_request,
-      get_regions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_regions_request, get_regions_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_regions_request ->
-    ( get_regions_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_regions_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_regions_request ->
-    ( get_regions_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_regions_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Returns a list of all valid regions for Amazon Lightsail. Use the [include availability zones] \
    parameter to also return the Availability Zones in a region."]
 
 module GetRelationalDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -8946,59 +6136,34 @@ module GetRelationalDatabase : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_request,
       get_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_request ->
-    ( get_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_request ->
     ( get_relational_database_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about a specific database in Amazon Lightsail."]
 
 module GetRelationalDatabaseBlueprints : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9007,53 +6172,28 @@ module GetRelationalDatabaseBlueprints : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_blueprints_request,
       get_relational_database_blueprints_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_blueprints_request ->
-    ( get_relational_database_blueprints_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_blueprints_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_blueprints_request ->
     ( get_relational_database_blueprints_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9062,7 +6202,7 @@ end
   \ You can use a blueprint ID to create a new database that runs a specific database engine."]
 
 module GetRelationalDatabaseBundles : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9071,53 +6211,28 @@ module GetRelationalDatabaseBundles : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_bundles_request,
       get_relational_database_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_bundles_request ->
-    ( get_relational_database_bundles_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_bundles_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_bundles_request ->
     ( get_relational_database_bundles_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9126,7 +6241,7 @@ end
   \ You can use a bundle ID to create a new database with explicit performance specifications."]
 
 module GetRelationalDatabaseEvents : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9135,59 +6250,34 @@ module GetRelationalDatabaseEvents : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_events_request,
       get_relational_database_events_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_events_request ->
-    ( get_relational_database_events_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_events_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_events_request ->
     ( get_relational_database_events_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns a list of events for a specific database in Amazon Lightsail."]
 
 module GetRelationalDatabaseLogEvents : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9196,59 +6286,34 @@ module GetRelationalDatabaseLogEvents : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_log_events_request,
       get_relational_database_log_events_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_log_events_request ->
-    ( get_relational_database_log_events_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_log_events_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_log_events_request ->
     ( get_relational_database_log_events_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns a list of log events for a database in Amazon Lightsail."]
 
 module GetRelationalDatabaseLogStreams : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9257,59 +6322,34 @@ module GetRelationalDatabaseLogStreams : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_log_streams_request,
       get_relational_database_log_streams_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_log_streams_request ->
-    ( get_relational_database_log_streams_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_log_streams_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_log_streams_request ->
     ( get_relational_database_log_streams_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns a list of available log streams for a specific database in Amazon Lightsail."]
 
 module GetRelationalDatabaseMasterUserPassword : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9318,53 +6358,28 @@ module GetRelationalDatabaseMasterUserPassword : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_master_user_password_request,
       get_relational_database_master_user_password_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_master_user_password_request ->
-    ( get_relational_database_master_user_password_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_master_user_password_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_master_user_password_request ->
     ( get_relational_database_master_user_password_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9374,7 +6389,7 @@ end
    control via resource tags applied to the resource identified by relationalDatabaseName."]
 
 module GetRelationalDatabaseMetricData : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9383,53 +6398,28 @@ module GetRelationalDatabaseMetricData : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_metric_data_request,
       get_relational_database_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_metric_data_request ->
-    ( get_relational_database_metric_data_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_metric_data_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_metric_data_request ->
     ( get_relational_database_metric_data_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9439,7 +6429,7 @@ end
    performance of your resources."]
 
 module GetRelationalDatabaseParameters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9448,53 +6438,28 @@ module GetRelationalDatabaseParameters : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_parameters_request,
       get_relational_database_parameters_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_parameters_request ->
-    ( get_relational_database_parameters_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_parameters_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_parameters_request ->
     ( get_relational_database_parameters_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9505,7 +6470,7 @@ end
    parameter is modifiable, the allowed values, and the data types."]
 
 module GetRelationalDatabases : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9514,59 +6479,34 @@ module GetRelationalDatabases : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_databases_request,
       get_relational_databases_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_databases_request ->
-    ( get_relational_databases_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_databases_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_databases_request ->
     ( get_relational_databases_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about all of your databases in Amazon Lightsail."]
 
 module GetRelationalDatabaseSnapshot : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9575,59 +6515,34 @@ module GetRelationalDatabaseSnapshot : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_snapshot_request,
       get_relational_database_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_snapshot_request ->
-    ( get_relational_database_snapshot_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_snapshot_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_snapshot_request ->
     ( get_relational_database_snapshot_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about a specific database snapshot in Amazon Lightsail."]
 
 module GetRelationalDatabaseSnapshots : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9636,106 +6551,59 @@ module GetRelationalDatabaseSnapshots : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( get_relational_database_snapshots_request,
       get_relational_database_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_snapshots_request ->
-    ( get_relational_database_snapshots_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_relational_database_snapshots_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_relational_database_snapshots_request ->
     ( get_relational_database_snapshots_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Returns information about all of your database snapshots in Amazon Lightsail."]
 
 module GetSetupHistory : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_setup_history_request,
-      get_setup_history_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (get_setup_history_request, get_setup_history_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_setup_history_request ->
-    ( get_setup_history_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_setup_history_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_setup_history_request ->
     ( get_setup_history_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -9743,7 +6611,7 @@ end
    that were ran on the target instance."]
 
 module GetStaticIp : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9752,59 +6620,28 @@ module GetStaticIp : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_static_ip_request,
-      get_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_static_ip_request, get_static_ip_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_static_ip_request ->
-    ( get_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_static_ip_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_static_ip_request ->
-    ( get_static_ip_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_static_ip_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about an Amazon Lightsail static IP."]
 
 module GetStaticIps : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9813,59 +6650,28 @@ module GetStaticIps : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_static_ips_request,
-      get_static_ips_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_static_ips_request, get_static_ips_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_static_ips_request ->
-    ( get_static_ips_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (get_static_ips_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_static_ips_request ->
-    ( get_static_ips_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_static_ips_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about all static IPs in the user's account."]
 
 module ImportKeyPair : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9874,59 +6680,29 @@ module ImportKeyPair : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( import_key_pair_request,
-      import_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (import_key_pair_request, import_key_pair_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     import_key_pair_request ->
-    ( import_key_pair_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (import_key_pair_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     import_key_pair_request ->
-    ( import_key_pair_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (import_key_pair_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Imports a public SSH key from a specific key pair."]
 
 module IsVpcPeered : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9935,59 +6711,28 @@ module IsVpcPeered : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( is_vpc_peered_request,
-      is_vpc_peered_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (is_vpc_peered_request, is_vpc_peered_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     is_vpc_peered_request ->
-    ( is_vpc_peered_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (is_vpc_peered_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     is_vpc_peered_request ->
-    ( is_vpc_peered_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (is_vpc_peered_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns a Boolean value indicating whether your Lightsail VPC is peered."]
 
 module OpenInstancePublicPorts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -9996,53 +6741,28 @@ module OpenInstancePublicPorts : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( open_instance_public_ports_request,
       open_instance_public_ports_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     open_instance_public_ports_request ->
-    ( open_instance_public_ports_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (open_instance_public_ports_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     open_instance_public_ports_request ->
     ( open_instance_public_ports_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10056,7 +6776,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module PeerVpc : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10065,59 +6785,26 @@ module PeerVpc : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( peer_vpc_request,
-      peer_vpc_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (peer_vpc_request, peer_vpc_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    peer_vpc_request ->
-    ( peer_vpc_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> peer_vpc_request -> (peer_vpc_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     peer_vpc_request ->
-    ( peer_vpc_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (peer_vpc_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Peers the Lightsail VPC with the user's default VPC."]
 
 module PutAlarm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -10125,51 +6812,21 @@ module PutAlarm : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( put_alarm_request,
-      put_alarm_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (put_alarm_request, put_alarm_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    put_alarm_request ->
-    ( put_alarm_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> put_alarm_request -> (put_alarm_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_alarm_request ->
-    ( put_alarm_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (put_alarm_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates or updates an alarm, and associates it with the specified metric.\n\n\
@@ -10190,7 +6847,7 @@ end
    }Lightsail Developer Guide}."]
 
 module PutInstancePublicPorts : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10199,53 +6856,28 @@ module PutInstancePublicPorts : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( put_instance_public_ports_request,
       put_instance_public_ports_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     put_instance_public_ports_request ->
-    ( put_instance_public_ports_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (put_instance_public_ports_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     put_instance_public_ports_request ->
     ( put_instance_public_ports_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10262,7 +6894,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module RebootInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10271,54 +6903,24 @@ module RebootInstance : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( reboot_instance_request,
-      reboot_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (reboot_instance_request, reboot_instance_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reboot_instance_request ->
-    ( reboot_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (reboot_instance_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reboot_instance_request ->
-    ( reboot_instance_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (reboot_instance_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Restarts a specific instance.\n\n\
@@ -10328,7 +6930,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module RebootRelationalDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10337,53 +6939,28 @@ module RebootRelationalDatabase : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( reboot_relational_database_request,
       reboot_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reboot_relational_database_request ->
-    ( reboot_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (reboot_relational_database_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reboot_relational_database_request ->
     ( reboot_relational_database_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10394,54 +6971,35 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module RegisterContainerImage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( register_container_image_request,
       register_container_image_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     register_container_image_request ->
-    ( register_container_image_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (register_container_image_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     register_container_image_request ->
     ( register_container_image_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10454,7 +7012,7 @@ end
    Amazon Lightsail Developer Guide}."]
 
 module ReleaseStaticIp : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10463,106 +7021,59 @@ module ReleaseStaticIp : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( release_static_ip_request,
-      release_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (release_static_ip_request, release_static_ip_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     release_static_ip_request ->
-    ( release_static_ip_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (release_static_ip_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     release_static_ip_request ->
     ( release_static_ip_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc "Deletes a specific static IP from your account."]
 
 module ResetDistributionCache : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( reset_distribution_cache_request,
       reset_distribution_cache_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     reset_distribution_cache_request ->
-    ( reset_distribution_cache_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (reset_distribution_cache_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     reset_distribution_cache_request ->
     ( reset_distribution_cache_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10572,7 +7083,7 @@ end
    serves, and caches it from the origin."]
 
 module SendContactMethodVerification : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -10580,50 +7091,28 @@ module SendContactMethodVerification : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( send_contact_method_verification_request,
       send_contact_method_verification_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_contact_method_verification_request ->
-    ( send_contact_method_verification_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (send_contact_method_verification_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_contact_method_verification_request ->
     ( send_contact_method_verification_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10642,7 +7131,7 @@ end
    confirmed as valid."]
 
 module SetIpAddressType : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10651,53 +7140,25 @@ module SetIpAddressType : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( set_ip_address_type_request,
-      set_ip_address_type_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (set_ip_address_type_request, set_ip_address_type_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_ip_address_type_request ->
-    ( set_ip_address_type_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (set_ip_address_type_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_ip_address_type_request ->
     ( set_ip_address_type_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10707,54 +7168,35 @@ end
    only."]
 
 module SetResourceAccessForBucket : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_resource_access_for_bucket_request,
       set_resource_access_for_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_resource_access_for_bucket_request ->
-    ( set_resource_access_for_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (set_resource_access_for_bucket_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_resource_access_for_bucket_request ->
     ( set_resource_access_for_bucket_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10763,54 +7205,32 @@ end
    Web Services Region."]
 
 module SetupInstanceHttps : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( setup_instance_https_request,
-      setup_instance_https_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (setup_instance_https_request, setup_instance_https_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     setup_instance_https_request ->
-    ( setup_instance_https_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (setup_instance_https_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     setup_instance_https_request ->
     ( setup_instance_https_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10820,54 +7240,32 @@ end
    or equal to 63 characters in length."]
 
 module StartGUISession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( start_gui_session_request,
-      start_gui_session_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (start_gui_session_request, start_gui_session_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_gui_session_request ->
-    ( start_gui_session_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (start_gui_session_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_gui_session_request ->
     ( start_gui_session_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -10876,7 +7274,7 @@ end
    Use this action to resume the session after it expires."]
 
 module StartInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10885,54 +7283,23 @@ module StartInstance : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( start_instance_request,
-      start_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (start_instance_request, start_instance_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_instance_request ->
-    ( start_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (start_instance_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_instance_request ->
-    ( start_instance_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (start_instance_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Starts a specific Amazon Lightsail instance from a stopped state. To restart an instance, use \
@@ -10948,7 +7315,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module StartRelationalDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -10957,53 +7324,28 @@ module StartRelationalDatabase : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_relational_database_request,
       start_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_relational_database_request ->
-    ( start_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (start_relational_database_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_relational_database_request ->
     ( start_relational_database_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11015,55 +7357,31 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module StopGUISession : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( stop_gui_session_request,
-      stop_gui_session_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (stop_gui_session_request, stop_gui_session_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_gui_session_request ->
-    ( stop_gui_session_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (stop_gui_session_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_gui_session_request ->
-    ( stop_gui_session_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_gui_session_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Terminates a web-based Amazon DCV session that\226\128\153s used to access a virtual \
@@ -11071,7 +7389,7 @@ end
    data will be lost."]
 
 module StopInstance : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11080,54 +7398,23 @@ module StopInstance : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( stop_instance_request,
-      stop_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (stop_instance_request, stop_instance_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_instance_request ->
-    ( stop_instance_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (stop_instance_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_instance_request ->
-    ( stop_instance_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (stop_instance_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Stops a specific Amazon Lightsail instance that is currently running.\n\n\
@@ -11142,7 +7429,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module StopRelationalDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11151,53 +7438,28 @@ module StopRelationalDatabase : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( stop_relational_database_request,
       stop_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     stop_relational_database_request ->
-    ( stop_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (stop_relational_database_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     stop_relational_database_request ->
     ( stop_relational_database_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11211,7 +7473,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module TagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11220,54 +7482,23 @@ module TagResource : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( tag_resource_request,
-      tag_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (tag_resource_request, tag_resource_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (tag_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_resource_request ->
-    ( tag_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (tag_resource_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Adds one or more tags to the specified Amazon Lightsail resource. Each resource can have a \
@@ -11281,7 +7512,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module TestAlarm : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
@@ -11289,51 +7520,21 @@ module TestAlarm : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( test_alarm_request,
-      test_alarm_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (test_alarm_request, test_alarm_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    test_alarm_request ->
-    ( test_alarm_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> test_alarm_request -> (test_alarm_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     test_alarm_request ->
-    ( test_alarm_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (test_alarm_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Tests an alarm by displaying a banner on the Amazon Lightsail console. If a notification \
@@ -11346,7 +7547,7 @@ end
    Amazon Lightsail}."]
 
 module UnpeerVpc : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11355,59 +7556,26 @@ module UnpeerVpc : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( unpeer_vpc_request,
-      unpeer_vpc_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (unpeer_vpc_request, unpeer_vpc_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
-    'http_type Smaws_Lib.Context.t ->
-    unpeer_vpc_request ->
-    ( unpeer_vpc_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    'http_type Smaws_Lib.Context.t -> unpeer_vpc_request -> (unpeer_vpc_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     unpeer_vpc_request ->
-    ( unpeer_vpc_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (unpeer_vpc_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Unpeers the Lightsail VPC from the user's default VPC."]
 
 module UntagResource : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11416,54 +7584,23 @@ module UntagResource : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( untag_resource_request,
-      untag_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (untag_resource_request, untag_resource_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (untag_resource_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_resource_request ->
-    ( untag_resource_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (untag_resource_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Deletes the specified set of tag keys and their values from the specified Amazon Lightsail \
@@ -11474,55 +7611,30 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module UpdateBucket : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( update_bucket_request,
-      update_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (update_bucket_request, update_bucket_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_bucket_request ->
-    ( update_bucket_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_bucket_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_bucket_request ->
-    ( update_bucket_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (update_bucket_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Updates an existing Amazon Lightsail bucket.\n\n\
@@ -11530,54 +7642,32 @@ end
    accessibility, and the Amazon Web Services accounts that can access the bucket."]
 
 module UpdateBucketBundle : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_bucket_bundle_request,
-      update_bucket_bundle_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (update_bucket_bundle_request, update_bucket_bundle_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_bucket_bundle_request ->
-    ( update_bucket_bundle_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_bucket_bundle_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_bucket_bundle_request ->
     ( update_bucket_bundle_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11596,54 +7686,35 @@ end
    bucket with ample storage space and data transfer for a long time to come."]
 
 module UpdateContainerService : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_container_service_request,
       update_container_service_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_container_service_request ->
-    ( update_container_service_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_container_service_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_container_service_request ->
     ( update_container_service_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11651,54 +7722,32 @@ end
    and public domain names."]
 
 module UpdateDistribution : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_distribution_request,
-      update_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (update_distribution_request, update_distribution_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_distribution_request ->
-    ( update_distribution_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_distribution_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_distribution_request ->
     ( update_distribution_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11706,54 +7755,35 @@ end
   \ Use this action to update the configuration of your existing distribution."]
 
 module UpdateDistributionBundle : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InvalidInputException of invalid_input_exception
     | `NotFoundException of not_found_exception
     | `OperationFailureException of operation_failure_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_distribution_bundle_request,
       update_distribution_bundle_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_distribution_bundle_request ->
-    ( update_distribution_bundle_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_distribution_bundle_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_distribution_bundle_request ->
     ( update_distribution_bundle_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11768,7 +7798,7 @@ end
    indicate whether you can currently update your distribution's bundle."]
 
 module UpdateDomainEntry : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11777,53 +7807,25 @@ module UpdateDomainEntry : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( update_domain_entry_request,
-      update_domain_entry_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    Smaws_Lib.Operation.t
+    (update_domain_entry_request, update_domain_entry_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_domain_entry_request ->
-    ( update_domain_entry_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_domain_entry_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_domain_entry_request ->
     ( update_domain_entry_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11834,7 +7836,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module UpdateInstanceMetadataOptions : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11843,53 +7845,28 @@ module UpdateInstanceMetadataOptions : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_instance_metadata_options_request,
       update_instance_metadata_options_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_instance_metadata_options_request ->
-    ( update_instance_metadata_options_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_instance_metadata_options_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_instance_metadata_options_request ->
     ( update_instance_metadata_options_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11902,7 +7879,7 @@ end
    }Use IMDSv2 with an Amazon Lightsail instance} in the {i Amazon Lightsail Developer Guide}."]
 
 module UpdateLoadBalancerAttribute : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11911,53 +7888,28 @@ module UpdateLoadBalancerAttribute : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_load_balancer_attribute_request,
       update_load_balancer_attribute_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_load_balancer_attribute_request ->
-    ( update_load_balancer_attribute_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_load_balancer_attribute_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_load_balancer_attribute_request ->
     ( update_load_balancer_attribute_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -11970,7 +7922,7 @@ end
    }Amazon Lightsail Developer Guide}."]
 
 module UpdateRelationalDatabase : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -11979,53 +7931,28 @@ module UpdateRelationalDatabase : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_relational_database_request,
       update_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_relational_database_request ->
-    ( update_relational_database_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_relational_database_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_relational_database_request ->
     ( update_relational_database_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -12039,7 +7966,7 @@ end
 
 (** {1:service Service metadata and endpoint resolution} *)
 module UpdateRelationalDatabaseParameters : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `AccountSetupInProgressException of account_setup_in_progress_exception
@@ -12048,53 +7975,28 @@ module UpdateRelationalDatabaseParameters : sig
     | `OperationFailureException of operation_failure_exception
     | `RegionSetupInProgressException of region_setup_in_progress_exception
     | `ServiceException of service_exception
-    | `UnauthenticatedException of unauthenticated_exception ] ->
-    string
+    | `UnauthenticatedException of unauthenticated_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( update_relational_database_parameters_request,
       update_relational_database_parameters_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     update_relational_database_parameters_request ->
-    ( update_relational_database_parameters_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ] )
-    result
+    (update_relational_database_parameters_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     update_relational_database_parameters_request ->
     ( update_relational_database_parameters_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `AccountSetupInProgressException of account_setup_in_progress_exception
-      | `InvalidInputException of invalid_input_exception
-      | `NotFoundException of not_found_exception
-      | `OperationFailureException of operation_failure_exception
-      | `RegionSetupInProgressException of region_setup_in_progress_exception
-      | `ServiceException of service_exception
-      | `UnauthenticatedException of unauthenticated_exception ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc

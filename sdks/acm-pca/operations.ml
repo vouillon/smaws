@@ -1,12 +1,49 @@
 open Types
 open Service_metadata
 
-module CreateCertificateAuthority = struct
+module Errors = struct
+  type t =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgsException of invalid_args_exception
+    | `InvalidPolicyException of invalid_policy_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `RequestInProgressException of request_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `PermissionAlreadyExistsException of permission_already_exists_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `LockoutPreventedException of lockout_prevented_exception
+    | `CertificateMismatchException of certificate_mismatch_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `MalformedCertificateException of malformed_certificate_exception
+    | `MalformedCSRException of malformed_csr_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `RequestAlreadyProcessedException of request_already_processed_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
   let error_to_string = function
     | `InvalidArgsException _ -> "com.amazonaws.acmpca#InvalidArgsException"
     | `InvalidPolicyException _ -> "com.amazonaws.acmpca#InvalidPolicyException"
     | `InvalidTagException _ -> "com.amazonaws.acmpca#InvalidTagException"
     | `LimitExceededException _ -> "com.amazonaws.acmpca#LimitExceededException"
+    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
+    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
+    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
+    | `RequestInProgressException _ -> "com.amazonaws.acmpca#RequestInProgressException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
+    | `PermissionAlreadyExistsException _ -> "com.amazonaws.acmpca#PermissionAlreadyExistsException"
+    | `ConcurrentModificationException _ -> "com.amazonaws.acmpca#ConcurrentModificationException"
+    | `LockoutPreventedException _ -> "com.amazonaws.acmpca#LockoutPreventedException"
+    | `CertificateMismatchException _ -> "com.amazonaws.acmpca#CertificateMismatchException"
+    | `InvalidRequestException _ -> "com.amazonaws.acmpca#InvalidRequestException"
+    | `MalformedCertificateException _ -> "com.amazonaws.acmpca#MalformedCertificateException"
+    | `MalformedCSRException _ -> "com.amazonaws.acmpca#MalformedCSRException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.acmpca#InvalidNextTokenException"
+    | `RequestAlreadyProcessedException _ -> "com.amazonaws.acmpca#RequestAlreadyProcessedException"
+    | `TooManyTagsException _ -> "com.amazonaws.acmpca#TooManyTagsException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -19,10 +56,68 @@ module CreateCertificateAuthority = struct
           `InvalidTagException (Json_deserializers.invalid_tag_exception_of_yojson tree path)
       | _, "LimitExceededException" ->
           `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
+      | _, "InvalidArnException" ->
+          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
+      | _, "InvalidStateException" ->
+          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
+      | _, "RequestFailedException" ->
+          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
+      | _, "RequestInProgressException" ->
+          `RequestInProgressException
+            (Json_deserializers.request_in_progress_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "PermissionAlreadyExistsException" ->
+          `PermissionAlreadyExistsException
+            (Json_deserializers.permission_already_exists_exception_of_yojson tree path)
+      | _, "ConcurrentModificationException" ->
+          `ConcurrentModificationException
+            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
+      | _, "LockoutPreventedException" ->
+          `LockoutPreventedException
+            (Json_deserializers.lockout_prevented_exception_of_yojson tree path)
+      | _, "CertificateMismatchException" ->
+          `CertificateMismatchException
+            (Json_deserializers.certificate_mismatch_exception_of_yojson tree path)
+      | _, "InvalidRequestException" ->
+          `InvalidRequestException
+            (Json_deserializers.invalid_request_exception_of_yojson tree path)
+      | _, "MalformedCertificateException" ->
+          `MalformedCertificateException
+            (Json_deserializers.malformed_certificate_exception_of_yojson tree path)
+      | _, "MalformedCSRException" ->
+          `MalformedCSRException (Json_deserializers.malformed_csr_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
+      | _, "RequestAlreadyProcessedException" ->
+          `RequestAlreadyProcessedException
+            (Json_deserializers.request_already_processed_exception_of_yojson tree path)
+      | _, "TooManyTagsException" ->
+          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateCertificateAuthority = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgsException of invalid_args_exception
+    | `InvalidPolicyException of invalid_policy_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `LimitExceededException of limit_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -41,35 +136,23 @@ module CreateCertificateAuthority = struct
 end
 
 module CreateCertificateAuthorityAuditReport = struct
-  let error_to_string = function
-    | `InvalidArgsException _ -> "com.amazonaws.acmpca#InvalidArgsException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `RequestInProgressException _ -> "com.amazonaws.acmpca#RequestInProgressException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgsException of invalid_args_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `RequestInProgressException of request_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgsException" ->
-          `InvalidArgsException (Json_deserializers.invalid_args_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "RequestInProgressException" ->
-          `RequestInProgressException
-            (Json_deserializers.request_in_progress_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -89,35 +172,23 @@ module CreateCertificateAuthorityAuditReport = struct
 end
 
 module CreatePermission = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.acmpca#LimitExceededException"
-    | `PermissionAlreadyExistsException _ -> "com.amazonaws.acmpca#PermissionAlreadyExistsException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `PermissionAlreadyExistsException of permission_already_exists_exception
+    | `RequestFailedException of request_failed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "PermissionAlreadyExistsException" ->
-          `PermissionAlreadyExistsException
-            (Json_deserializers.permission_already_exists_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -136,29 +207,21 @@ module CreatePermission = struct
 end
 
 module DeleteCertificateAuthority = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.acmpca#ConcurrentModificationException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -177,28 +240,21 @@ module DeleteCertificateAuthority = struct
 end
 
 module DeletePermission = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -217,36 +273,23 @@ module DeletePermission = struct
 end
 
 module DeletePolicy = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.acmpca#ConcurrentModificationException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `LockoutPreventedException _ -> "com.amazonaws.acmpca#LockoutPreventedException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `LockoutPreventedException of lockout_prevented_exception
+    | `RequestFailedException of request_failed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "LockoutPreventedException" ->
-          `LockoutPreventedException
-            (Json_deserializers.lockout_prevented_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -265,22 +308,19 @@ module DeletePolicy = struct
 end
 
 module DescribeCertificateAuthority = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -299,25 +339,20 @@ module DescribeCertificateAuthority = struct
 end
 
 module DescribeCertificateAuthorityAuditReport = struct
-  let error_to_string = function
-    | `InvalidArgsException _ -> "com.amazonaws.acmpca#InvalidArgsException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgsException of invalid_args_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgsException" ->
-          `InvalidArgsException (Json_deserializers.invalid_args_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -338,32 +373,22 @@ module DescribeCertificateAuthorityAuditReport = struct
 end
 
 module GetCertificate = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `RequestInProgressException _ -> "com.amazonaws.acmpca#RequestInProgressException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `RequestInProgressException of request_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "RequestInProgressException" ->
-          `RequestInProgressException
-            (Json_deserializers.request_in_progress_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -381,25 +406,20 @@ module GetCertificate = struct
 end
 
 module GetCertificateAuthorityCertificate = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -419,32 +439,22 @@ module GetCertificateAuthorityCertificate = struct
 end
 
 module GetCertificateAuthorityCsr = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `RequestInProgressException _ -> "com.amazonaws.acmpca#RequestInProgressException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `RequestInProgressException of request_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "RequestInProgressException" ->
-          `RequestInProgressException
-            (Json_deserializers.request_in_progress_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -463,28 +473,21 @@ module GetCertificateAuthorityCsr = struct
 end
 
 module GetPolicy = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -502,48 +505,26 @@ module GetPolicy = struct
 end
 
 module ImportCertificateAuthorityCertificate = struct
-  let error_to_string = function
-    | `CertificateMismatchException _ -> "com.amazonaws.acmpca#CertificateMismatchException"
-    | `ConcurrentModificationException _ -> "com.amazonaws.acmpca#ConcurrentModificationException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidRequestException _ -> "com.amazonaws.acmpca#InvalidRequestException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `MalformedCertificateException _ -> "com.amazonaws.acmpca#MalformedCertificateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `RequestInProgressException _ -> "com.amazonaws.acmpca#RequestInProgressException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `CertificateMismatchException of certificate_mismatch_exception
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `InvalidStateException of invalid_state_exception
+    | `MalformedCertificateException of malformed_certificate_exception
+    | `RequestFailedException of request_failed_exception
+    | `RequestInProgressException of request_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "CertificateMismatchException" ->
-          `CertificateMismatchException
-            (Json_deserializers.certificate_mismatch_exception_of_yojson tree path)
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "MalformedCertificateException" ->
-          `MalformedCertificateException
-            (Json_deserializers.malformed_certificate_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "RequestInProgressException" ->
-          `RequestInProgressException
-            (Json_deserializers.request_in_progress_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -562,34 +543,23 @@ module ImportCertificateAuthorityCertificate = struct
 end
 
 module IssueCertificate = struct
-  let error_to_string = function
-    | `InvalidArgsException _ -> "com.amazonaws.acmpca#InvalidArgsException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.acmpca#LimitExceededException"
-    | `MalformedCSRException _ -> "com.amazonaws.acmpca#MalformedCSRException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArgsException of invalid_args_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `MalformedCSRException of malformed_csr_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArgsException" ->
-          `InvalidArgsException (Json_deserializers.invalid_args_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "MalformedCSRException" ->
-          `MalformedCSRException (Json_deserializers.malformed_csr_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -608,19 +578,18 @@ module IssueCertificate = struct
 end
 
 module ListCertificateAuthorities = struct
-  let error_to_string = function
-    | `InvalidNextTokenException _ -> "com.amazonaws.acmpca#InvalidNextTokenException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidNextTokenException of invalid_next_token_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -659,32 +628,22 @@ module ListCertificateAuthorities = struct
 end
 
 module ListPermissions = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.acmpca#InvalidNextTokenException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -721,28 +680,21 @@ module ListPermissions = struct
 end
 
 module ListTags = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `RequestFailedException of request_failed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -777,39 +729,24 @@ module ListTags = struct
 end
 
 module PutPolicy = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.acmpca#ConcurrentModificationException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidPolicyException _ -> "com.amazonaws.acmpca#InvalidPolicyException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `LockoutPreventedException _ -> "com.amazonaws.acmpca#LockoutPreventedException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidPolicyException of invalid_policy_exception
+    | `InvalidStateException of invalid_state_exception
+    | `LockoutPreventedException of lockout_prevented_exception
+    | `RequestFailedException of request_failed_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidPolicyException" ->
-          `InvalidPolicyException (Json_deserializers.invalid_policy_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "LockoutPreventedException" ->
-          `LockoutPreventedException
-            (Json_deserializers.lockout_prevented_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -828,25 +765,20 @@ module PutPolicy = struct
 end
 
 module RestoreCertificateAuthority = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -865,47 +797,26 @@ module RestoreCertificateAuthority = struct
 end
 
 module RevokeCertificate = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.acmpca#ConcurrentModificationException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidRequestException _ -> "com.amazonaws.acmpca#InvalidRequestException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `LimitExceededException _ -> "com.amazonaws.acmpca#LimitExceededException"
-    | `RequestAlreadyProcessedException _ -> "com.amazonaws.acmpca#RequestAlreadyProcessedException"
-    | `RequestFailedException _ -> "com.amazonaws.acmpca#RequestFailedException"
-    | `RequestInProgressException _ -> "com.amazonaws.acmpca#RequestInProgressException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `InvalidStateException of invalid_state_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `RequestAlreadyProcessedException of request_already_processed_exception
+    | `RequestFailedException of request_failed_exception
+    | `RequestInProgressException of request_in_progress_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidRequestException" ->
-          `InvalidRequestException
-            (Json_deserializers.invalid_request_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "LimitExceededException" ->
-          `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "RequestAlreadyProcessedException" ->
-          `RequestAlreadyProcessedException
-            (Json_deserializers.request_already_processed_exception_of_yojson tree path)
-      | _, "RequestFailedException" ->
-          `RequestFailedException (Json_deserializers.request_failed_exception_of_yojson tree path)
-      | _, "RequestInProgressException" ->
-          `RequestInProgressException
-            (Json_deserializers.request_in_progress_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -924,31 +835,22 @@ module RevokeCertificate = struct
 end
 
 module TagCertificateAuthority = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `InvalidTagException _ -> "com.amazonaws.acmpca#InvalidTagException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | `TooManyTagsException _ -> "com.amazonaws.acmpca#TooManyTagsException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TooManyTagsException of too_many_tags_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "InvalidTagException" ->
-          `InvalidTagException (Json_deserializers.invalid_tag_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "TooManyTagsException" ->
-          `TooManyTagsException (Json_deserializers.too_many_tags_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -967,28 +869,21 @@ module TagCertificateAuthority = struct
 end
 
 module UntagCertificateAuthority = struct
-  let error_to_string = function
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `InvalidTagException _ -> "com.amazonaws.acmpca#InvalidTagException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidStateException of invalid_state_exception
+    | `InvalidTagException of invalid_tag_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "InvalidTagException" ->
-          `InvalidTagException (Json_deserializers.invalid_tag_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
@@ -1007,35 +902,23 @@ module UntagCertificateAuthority = struct
 end
 
 module UpdateCertificateAuthority = struct
-  let error_to_string = function
-    | `ConcurrentModificationException _ -> "com.amazonaws.acmpca#ConcurrentModificationException"
-    | `InvalidArgsException _ -> "com.amazonaws.acmpca#InvalidArgsException"
-    | `InvalidArnException _ -> "com.amazonaws.acmpca#InvalidArnException"
-    | `InvalidPolicyException _ -> "com.amazonaws.acmpca#InvalidPolicyException"
-    | `InvalidStateException _ -> "com.amazonaws.acmpca#InvalidStateException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.acmpca#ResourceNotFoundException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConcurrentModificationException of concurrent_modification_exception
+    | `InvalidArgsException of invalid_args_exception
+    | `InvalidArnException of invalid_arn_exception
+    | `InvalidPolicyException of invalid_policy_exception
+    | `InvalidStateException of invalid_state_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "ConcurrentModificationException" ->
-          `ConcurrentModificationException
-            (Json_deserializers.concurrent_modification_exception_of_yojson tree path)
-      | _, "InvalidArgsException" ->
-          `InvalidArgsException (Json_deserializers.invalid_args_exception_of_yojson tree path)
-      | _, "InvalidArnException" ->
-          `InvalidArnException (Json_deserializers.invalid_arn_exception_of_yojson tree path)
-      | _, "InvalidPolicyException" ->
-          `InvalidPolicyException (Json_deserializers.invalid_policy_exception_of_yojson tree path)
-      | _, "InvalidStateException" ->
-          `InvalidStateException (Json_deserializers.invalid_state_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation

@@ -1,54 +1,70 @@
 open Types
 
-module AddPermission : sig
-  val error_to_string :
+module Errors : sig
+  type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `OverLimit of over_limit
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `MessageNotInflight of message_not_inflight
+    | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
+    | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
+    | `EmptyBatchRequest of empty_batch_request
+    | `InvalidBatchEntryId of invalid_batch_entry_id
+    | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
+    | `InvalidAttributeName of invalid_attribute_name
+    | `InvalidAttributeValue of invalid_attribute_value
+    | `QueueDeletedRecently of queue_deleted_recently
+    | `QueueNameExists of queue_name_exists
+    | `InvalidIdFormat of invalid_id_format
+    | `PurgeQueueInProgress of purge_queue_in_progress
+    | `KmsAccessDenied of kms_access_denied
+    | `KmsDisabled of kms_disabled
+    | `KmsInvalidKeyUsage of kms_invalid_key_usage
+    | `KmsInvalidState of kms_invalid_state
+    | `KmsNotFound of kms_not_found
+    | `KmsOptInRequired of kms_opt_in_required
+    | `KmsThrottled of kms_throttled
+    | `InvalidMessageContents of invalid_message_contents
+    | `BatchRequestTooLong of batch_request_too_long ]
+
+  val error_to_string : t -> string
+end
+[@@ocaml.doc
+  "The errors of the service's operations: the protocol's errors and every error that an operation \
+   declares. Each operation narrows it to its own [errors]."]
+
+module AddPermission : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InvalidAddress of invalid_address
+    | `InvalidSecurity of invalid_security
+    | `OverLimit of over_limit
+    | `QueueDoesNotExist of queue_does_not_exist
+    | `RequestThrottled of request_throttled
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( add_permission_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (add_permission_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     add_permission_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     add_permission_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -76,50 +92,34 @@ end
    Guide}."]
 
 module CancelMessageMoveTask : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `RequestThrottled of request_throttled
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( cancel_message_move_task_request,
       cancel_message_move_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     cancel_message_move_task_request ->
-    ( cancel_message_move_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (cancel_message_move_task_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     cancel_message_move_task_request ->
     ( cancel_message_move_task_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -135,7 +135,7 @@ end
    message movement task is supported per queue at any given time.}}"]
 
 module ChangeMessageVisibility : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
@@ -143,50 +143,28 @@ module ChangeMessageVisibility : sig
     | `QueueDoesNotExist of queue_does_not_exist
     | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( change_message_visibility_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `MessageNotInflight of message_not_inflight
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     change_message_visibility_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `MessageNotInflight of message_not_inflight
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     change_message_visibility_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `MessageNotInflight of message_not_inflight
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -233,7 +211,7 @@ end
    next time the message is received."]
 
 module ChangeMessageVisibilityBatch : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
     | `EmptyBatchRequest of empty_batch_request
@@ -243,56 +221,28 @@ module ChangeMessageVisibilityBatch : sig
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
     | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( change_message_visibility_batch_request,
       change_message_visibility_batch_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     change_message_visibility_batch_request ->
-    ( change_message_visibility_batch_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (change_message_visibility_batch_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     change_message_visibility_batch_request ->
     ( change_message_visibility_batch_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -304,7 +254,7 @@ end
    you should check for batch errors even when the call returns an HTTP status code of [200]."]
 
 module CreateQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidAttributeName of invalid_attribute_name
@@ -313,54 +263,23 @@ module CreateQueue : sig
     | `QueueDeletedRecently of queue_deleted_recently
     | `QueueNameExists of queue_name_exists
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( create_queue_request,
-      create_queue_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidAttributeValue of invalid_attribute_value
-      | `InvalidSecurity of invalid_security
-      | `QueueDeletedRecently of queue_deleted_recently
-      | `QueueNameExists of queue_name_exists
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (create_queue_request, create_queue_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     create_queue_request ->
-    ( create_queue_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidAttributeValue of invalid_attribute_value
-      | `InvalidSecurity of invalid_security
-      | `QueueDeletedRecently of queue_deleted_recently
-      | `QueueNameExists of queue_name_exists
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (create_queue_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     create_queue_request ->
-    ( create_queue_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidAttributeValue of invalid_attribute_value
-      | `InvalidSecurity of invalid_security
-      | `QueueDeletedRecently of queue_deleted_recently
-      | `QueueNameExists of queue_name_exists
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (create_queue_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Creates a new standard or FIFO queue. You can pass one or more attributes in the request. Keep \
@@ -401,7 +320,7 @@ end
    Guide}."]
 
 module DeleteMessage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidIdFormat of invalid_id_format
@@ -409,50 +328,25 @@ module DeleteMessage : sig
     | `QueueDoesNotExist of queue_does_not_exist
     | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_message_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidIdFormat of invalid_id_format
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (delete_message_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_message_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidIdFormat of invalid_id_format
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_message_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidIdFormat of invalid_id_format
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `ReceiptHandleIsInvalid of receipt_handle_is_invalid
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -477,7 +371,7 @@ end
    application is idempotent, so that receiving a message more than once does not cause issues."]
 
 module DeleteMessageBatch : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
     | `EmptyBatchRequest of empty_batch_request
@@ -487,56 +381,25 @@ module DeleteMessageBatch : sig
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
     | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_message_batch_request,
-      delete_message_batch_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (delete_message_batch_request, delete_message_batch_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_message_batch_request ->
-    ( delete_message_batch_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (delete_message_batch_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_message_batch_request ->
     ( delete_message_batch_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -547,50 +410,31 @@ end
    you should check for batch errors even when the call returns an HTTP status code of [200]."]
 
 module DeleteQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( delete_queue_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (delete_queue_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     delete_queue_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     delete_queue_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -611,54 +455,32 @@ end
   \ The delete operation uses the HTTP [GET] verb."]
 
 module GetQueueAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidAttributeName of invalid_attribute_name
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( get_queue_attributes_request,
-      get_queue_attributes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (get_queue_attributes_request, get_queue_attributes_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_queue_attributes_request ->
-    ( get_queue_attributes_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (get_queue_attributes_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_queue_attributes_request ->
     ( get_queue_attributes_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -668,51 +490,29 @@ end
    }FIFO}, you can check whether [QueueName] ends with the [.fifo] suffix."]
 
 module GetQueueUrl : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( get_queue_url_request,
-      get_queue_url_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (get_queue_url_request, get_queue_url_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     get_queue_url_request ->
-    ( get_queue_url_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (get_queue_url_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     get_queue_url_request ->
-    ( get_queue_url_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (get_queue_url_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "The {!module-GetQueueUrl} API returns the URL of an existing Amazon SQS queue. This is useful \
@@ -726,61 +526,40 @@ end
    }Allow developers to write messages to a shared queue} in the {i Amazon SQS Developer Guide}."]
 
 module ListDeadLetterSourceQueues : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_dead_letter_source_queues_request,
       list_dead_letter_source_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_dead_letter_source_queues_request ->
-    ( list_dead_letter_source_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (list_dead_letter_source_queues_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_dead_letter_source_queues_request ->
     ( list_dead_letter_source_queues_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 
   val paginator :
     ( list_dead_letter_source_queues_request,
       list_dead_letter_source_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
@@ -788,15 +567,7 @@ module ListDeadLetterSourceQueues : sig
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_dead_letter_source_queues_request ->
-    ( list_dead_letter_source_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
-    Seq.t
+    (list_dead_letter_source_queues_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -822,50 +593,34 @@ end
    }Using Amazon SQS Dead-Letter Queues} in the {i Amazon SQS Developer Guide}."]
 
 module ListMessageMoveTasks : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `RequestThrottled of request_throttled
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( list_message_move_tasks_request,
       list_message_move_tasks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_message_move_tasks_request ->
-    ( list_message_move_tasks_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (list_message_move_tasks_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_message_move_tasks_request ->
     ( list_message_move_tasks_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -879,51 +634,30 @@ end
    message movement task is supported per queue at any given time.}}"]
 
 module ListQueueTags : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( list_queue_tags_request,
-      list_queue_tags_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (list_queue_tags_request, list_queue_tags_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_queue_tags_request ->
-    ( list_queue_tags_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (list_queue_tags_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_queue_tags_request ->
-    ( list_queue_tags_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_queue_tags_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "List all cost allocation tags added to the specified Amazon SQS queue. For an overview, see {{: \
@@ -935,71 +669,37 @@ end
    Guide}."]
 
 module ListQueues : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( list_queues_request,
-      list_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (list_queues_request, list_queues_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     list_queues_request ->
-    ( list_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (list_queues_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     list_queues_request ->
-    ( list_queues_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (list_queues_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 
-  val paginator :
-    ( list_queues_request,
-      list_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Paginator.t
+  val paginator : (list_queues_request, list_queues_result, [> errors ]) Smaws_Lib.Paginator.t
   [@@ocaml.doc
     " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
 
   val pages :
     'http_type Smaws_Lib.Context.t ->
     list_queues_request ->
-    ( list_queues_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
-    Seq.t
+    (list_queues_result, [> errors ]) result Seq.t
   [@@ocaml.doc
     " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
     \        element "]
@@ -1026,54 +726,32 @@ end
    Guide}."]
 
 module PurgeQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `PurgeQueueInProgress of purge_queue_in_progress
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( purge_queue_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `PurgeQueueInProgress of purge_queue_in_progress
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (purge_queue_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     purge_queue_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `PurgeQueueInProgress of purge_queue_in_progress
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     purge_queue_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `PurgeQueueInProgress of purge_queue_in_progress
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1089,7 +767,7 @@ end
    queue is being purged."]
 
 module ReceiveMessage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
@@ -1103,69 +781,24 @@ module ReceiveMessage : sig
     | `OverLimit of over_limit
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( receive_message_request,
-      receive_message_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (receive_message_request, receive_message_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     receive_message_request ->
-    ( receive_message_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (receive_message_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     receive_message_request ->
-    ( receive_message_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (receive_message_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Retrieves one or more messages (up to 10), from the specified queue. Using the \
@@ -1197,50 +830,31 @@ end
    recommend that you structure your code so that it can handle new attributes gracefully."]
 
 module RemovePermission : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( remove_permission_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (remove_permission_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     remove_permission_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     remove_permission_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1256,7 +870,7 @@ end
    in your IAM policy.}}"]
 
 module SendMessage : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidMessageContents of invalid_message_contents
@@ -1270,69 +884,23 @@ module SendMessage : sig
     | `KmsThrottled of kms_throttled
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
-  val operation :
-    ( send_message_request,
-      send_message_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidMessageContents of invalid_message_contents
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+  val error_to_string : errors -> string
+
+  val operation : (send_message_request, send_message_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_message_request ->
-    ( send_message_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidMessageContents of invalid_message_contents
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (send_message_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_message_request ->
-    ( send_message_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidMessageContents of invalid_message_contents
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
-    result
+    (send_message_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
   "Delivers a message to the specified queue.\n\n\
@@ -1345,7 +913,7 @@ end
    characters to avoid this exception."]
 
 module SendMessageBatch : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
     | `BatchRequestTooLong of batch_request_too_long
@@ -1363,80 +931,25 @@ module SendMessageBatch : sig
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
     | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( send_message_batch_request,
-      send_message_batch_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `BatchRequestTooLong of batch_request_too_long
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (send_message_batch_request, send_message_batch_result, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     send_message_batch_request ->
-    ( send_message_batch_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `BatchRequestTooLong of batch_request_too_long
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (send_message_batch_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     send_message_batch_request ->
     ( send_message_batch_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `BatchEntryIdsNotDistinct of batch_entry_ids_not_distinct
-      | `BatchRequestTooLong of batch_request_too_long
-      | `EmptyBatchRequest of empty_batch_request
-      | `InvalidAddress of invalid_address
-      | `InvalidBatchEntryId of invalid_batch_entry_id
-      | `InvalidSecurity of invalid_security
-      | `KmsAccessDenied of kms_access_denied
-      | `KmsDisabled of kms_disabled
-      | `KmsInvalidKeyUsage of kms_invalid_key_usage
-      | `KmsInvalidState of kms_invalid_state
-      | `KmsNotFound of kms_not_found
-      | `KmsOptInRequired of kms_opt_in_required
-      | `KmsThrottled of kms_throttled
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `TooManyEntriesInBatchRequest of too_many_entries_in_batch_request
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1460,7 +973,7 @@ end
    value for the queue."]
 
 module SetQueueAttributes : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidAttributeName of invalid_attribute_name
@@ -1469,53 +982,28 @@ module SetQueueAttributes : sig
     | `OverLimit of over_limit
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( set_queue_attributes_request,
       Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidAttributeValue of invalid_attribute_value
-      | `InvalidSecurity of invalid_security
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     set_queue_attributes_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidAttributeValue of invalid_attribute_value
-      | `InvalidSecurity of invalid_security
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     set_queue_attributes_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidAttributeName of invalid_attribute_name
-      | `InvalidAttributeValue of invalid_attribute_value
-      | `InvalidSecurity of invalid_security
-      | `OverLimit of over_limit
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1536,50 +1024,34 @@ end
    in your IAM policy.}}"]
 
 module StartMessageMoveTask : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `RequestThrottled of request_throttled
     | `ResourceNotFoundException of resource_not_found_exception
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
     ( start_message_move_task_request,
       start_message_move_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ] )
+      [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     start_message_move_task_request ->
-    ( start_message_move_task_result,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (start_message_move_task_result, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     start_message_move_task_request ->
     ( start_message_move_task_result Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `RequestThrottled of request_throttled
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1597,50 +1069,31 @@ end
    movement task is supported per queue at any given time.}}"]
 
 module TagQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( tag_queue_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (tag_queue_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     tag_queue_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     tag_queue_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
@@ -1661,50 +1114,31 @@ end
    Guide}."]
 
 module UntagQueue : sig
-  val error_to_string :
+  type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InvalidAddress of invalid_address
     | `InvalidSecurity of invalid_security
     | `QueueDoesNotExist of queue_does_not_exist
     | `RequestThrottled of request_throttled
-    | `UnsupportedOperation of unsupported_operation ] ->
-    string
+    | `UnsupportedOperation of unsupported_operation ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
 
   val operation :
-    ( untag_queue_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    Smaws_Lib.Operation.t
+    (untag_queue_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
     untag_queue_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ] )
-    result
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
     untag_queue_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InvalidAddress of invalid_address
-      | `InvalidSecurity of invalid_security
-      | `QueueDoesNotExist of queue_does_not_exist
-      | `RequestThrottled of request_throttled
-      | `UnsupportedOperation of unsupported_operation ]
-      * Smaws_Lib.Response.metadata )
+      [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
